@@ -19,13 +19,13 @@
   IgnorableNamespaces="uap mp rescap uap3 uap17 desktop6 virtualization">
 
   <Identity
-    Name="Microsoft.IntelligentTerminal"
-    Publisher="CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US"
+    Name="SWESwarm.SWETerminal"
+    Publisher="CN=SWE SWARM"
     Version="0.3.0.0" />
 
   <Properties>
     <DisplayName>ms-resource:AppStoreName</DisplayName>
-    <PublisherDisplayName>Microsoft Corporation</PublisherDisplayName>
+    <PublisherDisplayName>SWE SWARM</PublisherDisplayName>
     <Logo>Images\StoreLogo.png</Logo>
     <!-- Older versions of Windows 10 respect this -->
     <desktop6:RegistryWriteVirtualization>disabled</desktop6:RegistryWriteVirtualization>
@@ -188,7 +188,7 @@
         <uap3:Extension Category="windows.appExtension">
             <uap3:AppExtension Name="com.microsoft.windows.terminal.host"
                 Id="Terminal"
-                DisplayName="Terminal"
+                DisplayName="SWE Terminal"
                 Description="Terminal host built from microsoft/terminal open source repository"
                 PublicFolder="Public">
                 <uap3:Properties>
@@ -212,11 +212,11 @@
                 <com:ExeServer DisplayName="OpenConsole" Executable="OpenConsole.exe">
                     <com:Class Id="7ABAC0AD-3AEF-4556-ABE7-C1812594E071"/>
                 </com:ExeServer>
-                <com:ExeServer DisplayName="IntelligentTerminal" Executable="WindowsTerminal.exe">
+                <com:ExeServer DisplayName="SWETerminal" Executable="WindowsTerminal.exe">
                     <com:Class Id="ECC17785-94ED-4359-B545-0472B7D0275F"/>
                     <com:Class Id="A2E4F6B8-1C3D-4E5F-A6B7-C8D9E0F1A2B3"/> <!-- TerminalProtocolComServer (Release) -->
                 </com:ExeServer>
-                <com:SurrogateServer DisplayName="IntelligentTerminalShellExt">
+                <com:SurrogateServer DisplayName="SWETerminalShellExt">
                     <com:Class Id="1E1F2315-7C3C-4603-BE7B-D2F2117D6DFF" Path="WindowsTerminalShellExt.dll" ThreadingModel="STA"/>
                 </com:SurrogateServer>
             </com:ComServer>
@@ -224,10 +224,10 @@
         <desktop4:Extension Category="windows.fileExplorerContextMenus">
             <desktop4:FileExplorerContextMenus>
                 <desktop5:ItemType Type="Directory">
-                    <desktop5:Verb Id="OpenIntelligentTerminalHere" Clsid="1E1F2315-7C3C-4603-BE7B-D2F2117D6DFF" />
+                    <desktop5:Verb Id="OpenSWETerminalHere" Clsid="1E1F2315-7C3C-4603-BE7B-D2F2117D6DFF" />
                 </desktop5:ItemType>
                 <desktop5:ItemType Type="Directory\Background">
-                  <desktop5:Verb Id="OpenIntelligentTerminalHere" Clsid="1E1F2315-7C3C-4603-BE7B-D2F2117D6DFF" />
+                  <desktop5:Verb Id="OpenSWETerminalHere" Clsid="1E1F2315-7C3C-4603-BE7B-D2F2117D6DFF" />
                 </desktop5:ItemType>
             </desktop4:FileExplorerContextMenus>
         </desktop4:Extension>
@@ -246,8 +246,8 @@
       EntryPoint="Windows.FullTrustApplication">
       <uap:VisualElements
         AppListEntry="none"
-        DisplayName="Intelligent Terminal CLI"
-        Description="Intelligent Terminal command-line client"
+        DisplayName="SWE Terminal CLI"
+        Description="SWE Terminal command-line client"
         BackgroundColor="transparent"
         Square150x150Logo="Images\Square150x150Logo.png"
         Square44x44Logo="Images\Square44x44Logo.png" />
@@ -264,8 +264,8 @@
       EntryPoint="Windows.FullTrustApplication">
       <uap:VisualElements
         AppListEntry="none"
-        DisplayName="Intelligent Terminal Agent CLI"
-        Description="Intelligent Terminal agent command-line client"
+        DisplayName="SWE Terminal Agent CLI"
+        Description="SWE Terminal agent command-line client"
         BackgroundColor="transparent"
         Square150x150Logo="Images\Square150x150Logo.png"
         Square44x44Logo="Images\Square44x44Logo.png" />

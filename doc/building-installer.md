@@ -35,7 +35,7 @@ swe-terminal-<version>-<arch>-msix.zip
 Five lines, in order. Step details below.
 
 ```powershell
-# 0. Bump manifest + _sign_msix.cmd to the new version
+# 0. Set the Dev manifest version for the build
 # 1. (skipped — cert is committed)
 # 2. cargo build --release --target {x86_64,aarch64}-pc-windows-msvc --manifest-path tools/wta/Cargo.toml
 # 3. .\_build_msix_x64.cmd   AND THEN   .\_build_msix_arm64.cmd      # serial — see note
@@ -50,15 +50,10 @@ The driver scripts ([`_build_msix_x64.cmd`](../_build_msix_x64.cmd), [`_build_ms
 
 ### Step 0: Bump the version
 
-**Edit two files**, both with the same version string:
-
-1. `src\cascadia\CascadiaPackage\Package-Dev.appxmanifest`:
-   ```xml
-   <Identity Name="SWETerminal" Publisher="CN=SWE SWARM" Version="0.7.0.X" />
-   ```
-2. [`_sign_msix.cmd`](../_sign_msix.cmd) — the version is hardcoded in two signtool path lines. Search-replace the old version → new.
-
-> The script doesn't read the manifest. If you forget to bump it, signtool will look for a nonexistent MSIX path and fail.
+Set the four-part `Identity` version in
+`src\cascadia\CascadiaPackage\Package-Dev.appxmanifest` before building.
+[`_sign_msix.cmd`](../_sign_msix.cmd) reads that version for both architectures.
+Use the same value in place of `0.7.0.X` in the ZIP examples.
 
 ### Step 1: Dev signing certificate
 

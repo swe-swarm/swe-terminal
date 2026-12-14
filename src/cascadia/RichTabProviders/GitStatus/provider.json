@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "id": "com.microsoft.intelligent-terminal.git-status",
+  "id": "com.microsoft.swe-terminal.git-status",
   "displayName": "Git Status",
   "publisher": "Microsoft",
   "version": "1.0.0",

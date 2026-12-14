@@ -10,13 +10,13 @@
   IgnorableNamespaces="uap uap3 uap5 desktop com rescap">
 
   <Identity
-    Name="IntelligentTerminal.Worktree.__WORKTREE_TOKEN__"
-    Publisher="CN=Intelligent Terminal Dev"
+    Name="SWETerminal.Worktree.__WORKTREE_TOKEN__"
+    Publisher="CN=SWE SWARM"
     Version="__DEV_PACKAGE_VERSION__" />
 
   <Properties>
-    <DisplayName>Intelligent Terminal Dev (__WORKTREE_TOKEN__)</DisplayName>
-    <PublisherDisplayName>Intelligent Terminal</PublisherDisplayName>
+    <DisplayName>SWE Terminal Dev (__WORKTREE_TOKEN__)</DisplayName>
+    <PublisherDisplayName>SWE SWARM</PublisherDisplayName>
     <Logo>Images\StoreLogo.png</Logo>
   </Properties>
 
@@ -31,7 +31,7 @@
   <Applications>
     <Application Id="App" Executable="$targetnametoken$.exe" EntryPoint="$targetentrypoint$">
       <uap:VisualElements
-        DisplayName="Intelligent Terminal Dev (__WORKTREE_TOKEN__)"
+        DisplayName="SWE Terminal Dev (__WORKTREE_TOKEN__)"
         Description="Isolated worktree verification package"
         BackgroundColor="transparent"
         Square150x150Logo="Images\Square150x150Logo.png"
@@ -41,7 +41,7 @@
           <uap5:StartupTask
             TaskId="StartTerminalOnLoginTask"
             Enabled="false"
-            DisplayName="Intelligent Terminal Dev (__WORKTREE_TOKEN__)" />
+            DisplayName="SWE Terminal Dev (__WORKTREE_TOKEN__)" />
         </uap5:Extension>
         <uap3:Extension Category="windows.appExecutionAlias" Executable="wtai.exe" EntryPoint="Windows.FullTrustApplication">
           <uap3:AppExecutionAlias>
@@ -50,7 +50,7 @@
         </uap3:Extension>
         <com:Extension Category="windows.comServer">
           <com:ComServer>
-            <com:ExeServer DisplayName="Intelligent Terminal Dev (__WORKTREE_TOKEN__)" Executable="WindowsTerminal.exe">
+            <com:ExeServer DisplayName="SWE Terminal Dev (__WORKTREE_TOKEN__)" Executable="WindowsTerminal.exe">
               <com:Class Id="__PROTOCOL_CLSID__" />
             </com:ExeServer>
           </com:ComServer>
@@ -61,7 +61,7 @@
     <Application Id="Wtcli" Executable="wtcli.exe" EntryPoint="Windows.FullTrustApplication">
       <uap:VisualElements
         AppListEntry="none"
-        DisplayName="Intelligent Terminal CLI (__WORKTREE_TOKEN__)"
+        DisplayName="SWE Terminal CLI (__WORKTREE_TOKEN__)"
         Description="Isolated worktree command-line client"
         BackgroundColor="transparent"
         Square150x150Logo="Images\Square150x150Logo.png"
@@ -78,7 +78,7 @@
     <Application Id="WtaCli" Executable="wta.exe" EntryPoint="Windows.FullTrustApplication">
       <uap:VisualElements
         AppListEntry="none"
-        DisplayName="Intelligent Terminal Agent CLI (__WORKTREE_TOKEN__)"
+        DisplayName="SWE Terminal Agent CLI (__WORKTREE_TOKEN__)"
         Description="Isolated worktree agent command-line client"
         BackgroundColor="transparent"
         Square150x150Logo="Images\Square150x150Logo.png"

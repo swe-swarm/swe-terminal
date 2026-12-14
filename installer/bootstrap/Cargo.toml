@@ -1,9 +1,9 @@
 [package]
-name = "intelligent-terminal-installer-bootstrap"
+name = "swe-terminal-installer-bootstrap"
 version = "0.1.0"
 edition = "2021"
-description = "Target-architecture bootstrap for the local Intelligent Terminal installer"
+description = "Target-architecture bootstrap for the local SWE Terminal installer"
 
 [[bin]]
-name = "intelligent-terminal-installer-bootstrap"
+name = "swe-terminal-installer-bootstrap"
 path = "src/main.rs"

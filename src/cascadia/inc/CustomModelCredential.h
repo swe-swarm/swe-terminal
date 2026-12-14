@@ -15,7 +15,7 @@
 
 namespace Microsoft::Terminal::CustomModels
 {
-    inline constexpr std::wstring_view CredentialResource{ L"IntelligentTerminal.LocalModelProvider" };
+    inline constexpr std::wstring_view CredentialResource{ L"SWETerminal.LocalModelProvider" };
 
     inline std::wstring CredentialTarget(const winrt::hstring& credentialId)
     {
@@ -75,7 +75,7 @@ namespace Microsoft::Terminal::CustomModels
         credential.CredentialBlobSize = static_cast<DWORD>(apiKeyUtf8.size());
         credential.CredentialBlob = reinterpret_cast<LPBYTE>(apiKeyUtf8.data());
         credential.Persist = CRED_PERSIST_LOCAL_MACHINE;
-        credential.UserName = const_cast<wchar_t*>(L"Intelligent Terminal");
+        credential.UserName = const_cast<wchar_t*>(L"SWE Terminal");
         THROW_IF_WIN32_BOOL_FALSE(CredWriteW(&credential, 0));
 
         if (!previousCredentialId.empty())

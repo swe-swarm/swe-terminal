@@ -22,7 +22,7 @@ namespace Microsoft::Terminal::RichTab::Provider
 
         bool _IsBuiltInGitStatus(const Registration& provider)
         {
-            return provider.manifest.id == "com.microsoft.intelligent-terminal.git-status" &&
+            return provider.manifest.id == "com.microsoft.swe-terminal.git-status" &&
                    provider.origin == RegistrationOrigin::BuiltInCatalog &&
                    provider.kind == RegistrationKind::Managed &&
                    provider.enabled && provider.integrityValid &&
@@ -32,7 +32,7 @@ namespace Microsoft::Terminal::RichTab::Provider
         bool _IsDiagnosticEligible(const Registration& provider) noexcept
         {
             return provider.origin == RegistrationOrigin::BuiltInCatalog &&
-                   provider.manifest.id == "com.microsoft.intelligent-terminal.git-status";
+                   provider.manifest.id == "com.microsoft.swe-terminal.git-status";
         }
 
         uint8_t _FieldMask(const std::vector<std::string>& fields) noexcept
@@ -670,7 +670,7 @@ namespace Microsoft::Terminal::RichTab::Provider
         {
             if (workingDirectoryChanged)
             {
-                _Refresh(sessionId, ActivationEvent::WorkingDirectoryChanged, false, "com.microsoft.intelligent-terminal.git-status");
+                _Refresh(sessionId, ActivationEvent::WorkingDirectoryChanged, false, "com.microsoft.swe-terminal.git-status");
             }
             else
             {
@@ -795,7 +795,7 @@ namespace Microsoft::Terminal::RichTab::Provider
         {
             callback(update);
         }
-        _Refresh(sessionId, ActivationEvent::WorkingDirectoryChanged, false, "com.microsoft.intelligent-terminal.git-status");
+        _Refresh(sessionId, ActivationEvent::WorkingDirectoryChanged, false, "com.microsoft.swe-terminal.git-status");
     }
 
     uint64_t ProviderBroker::_CwdTokenLocked(const std::filesystem::path& path)
@@ -1387,10 +1387,10 @@ namespace Microsoft::Terminal::RichTab::Provider
             }
         }
         uint64_t cwdToken = 0;
-        if (const auto fields = visibleFields.find("com.microsoft.intelligent-terminal.git-status");
+        if (const auto fields = visibleFields.find("com.microsoft.swe-terminal.git-status");
             fields == visibleFields.end() || fields->second.contains("workingDirectory"))
         {
-            if (const auto snapshot = snapshots.find("com.microsoft.intelligent-terminal.git-status");
+            if (const auto snapshot = snapshots.find("com.microsoft.swe-terminal.git-status");
                 snapshot != snapshots.end() && snapshot->second.fields.contains("workingDirectory"))
             {
                 cwdToken = snapshot->second.diagnosticCwdToken;

@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-    FRE Test Reset Tool for Intelligent Terminal.
+    FRE Test Reset Tool for SWE Terminal.
     Helps testers reset the First Run Experience to test it repeatedly.
 
 .DESCRIPTION
@@ -22,7 +22,7 @@ $ErrorActionPreference = 'Continue'
 
 function Find-StateJson {
     $pkgDir = "$env:LOCALAPPDATA\Packages"
-    $candidates = Get-ChildItem -Path $pkgDir -Directory -Filter "IntelligentTerminal_*" -ErrorAction SilentlyContinue
+    $candidates = Get-ChildItem -Path $pkgDir -Directory -Filter "SWETerminal_*" -ErrorAction SilentlyContinue
     foreach ($dir in $candidates) {
         $state = Join-Path $dir.FullName "LocalState\state.json"
         if (Test-Path $state) { return $state }
@@ -34,7 +34,7 @@ function Reset-FreFlag {
     Write-Host "`n[1] Resetting FRE flag..." -ForegroundColor Cyan
     $stateFile = Find-StateJson
     if (-not $stateFile) {
-        Write-Host "    state.json not found. Has Intelligent Terminal been launched at least once?" -ForegroundColor Yellow
+        Write-Host "    state.json not found. Has SWE Terminal been launched at least once?" -ForegroundColor Yellow
         return
     }
     $json = Get-Content $stateFile -Raw | ConvertFrom-Json
@@ -157,7 +157,7 @@ function Add-FakeCopilotCredential {
 
 Write-Host ""
 Write-Host "========================================" -ForegroundColor White
-Write-Host "  FRE Test Reset - Intelligent Terminal" -ForegroundColor White
+Write-Host "  FRE Test Reset - SWE Terminal" -ForegroundColor White
 Write-Host "========================================" -ForegroundColor White
 Write-Host ""
 Write-Host "  [1] Reset FRE flag" -ForegroundColor White
@@ -187,4 +187,4 @@ if ($choice -match '[Aa]') {
     if ($choice -match '4') { Add-FakeCopilotCredential }
 }
 
-Write-Host "`nDone! Launch Intelligent Terminal (F5) to test FRE.`n" -ForegroundColor Cyan
+Write-Host "`nDone! Launch SWE Terminal (F5) to test FRE.`n" -ForegroundColor Cyan

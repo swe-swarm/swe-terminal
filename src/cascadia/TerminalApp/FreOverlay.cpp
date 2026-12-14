@@ -934,7 +934,7 @@ namespace winrt::TerminalApp::implementation
                     return;
                 }
 
-                const auto destDir = ::IntelligentTerminal::LogDirVersioned() / L"winget";
+                const auto destDir = ::SWETerminal::LogDirVersioned() / L"winget";
                 std::filesystem::create_directories(destDir, ec);
                 if (ec)
                 {
@@ -1426,7 +1426,7 @@ namespace winrt::TerminalApp::implementation
             if (GetCurrentPackageFamilyName(&familyLength, familyName.data()) == ERROR_SUCCESS)
             {
                 familyName.resize(::wcslen(familyName.c_str()));
-                if (familyName.starts_with(L"IntelligentTerminal_"))
+                if (familyName.starts_with(L"SWETerminal_"))
                 {
                     const auto failureMarker =
                         std::filesystem::path{ winrt::Windows::Storage::ApplicationData::Current().LocalFolder().Path().c_str() } /
@@ -1459,7 +1459,7 @@ namespace winrt::TerminalApp::implementation
     void FreOverlay::_ShowProblem(FreProblemKind kind)
     {
         // Base doc; prerequisites and shell integration deep-link to a section.
-        static constexpr std::wstring_view baseUrl{ L"https://aka.ms/intelligent-terminal-dependency" };
+        static constexpr std::wstring_view baseUrl{ L"https://github.com/swe-swarm/swe-terminal/blob/HEAD/doc/installing-dependencies.md" };
 
         std::wstring url{ baseUrl };
 
@@ -1521,7 +1521,7 @@ namespace winrt::TerminalApp::implementation
                                         int32_t hr,
                                         uint32_t installerErrorCode)
     {
-        static constexpr std::wstring_view baseUrl{ L"https://aka.ms/intelligent-terminal-dependency" };
+        static constexpr std::wstring_view baseUrl{ L"https://github.com/swe-swarm/swe-terminal/blob/HEAD/doc/installing-dependencies.md" };
         std::wstring url{ baseUrl };
 
         // Per-package: URL anchor + display name. The display name is a

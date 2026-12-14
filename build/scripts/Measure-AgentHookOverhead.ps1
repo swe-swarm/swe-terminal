@@ -28,7 +28,7 @@
       end-to-end ordering is meaningful or noise.
 
     Every hook path in all three configurations exits at its own
-    WT_COM_CLSID gate when run outside an Intelligent Terminal pane, so the COM
+    WT_COM_CLSID gate when run outside an SWE Terminal pane, so the COM
     round trip is excluded from both parts. That is the same for A, B and C, so
     it does not bias the comparison -- but it means absolute numbers here are a
     lower bound on in-pane cost.
@@ -50,7 +50,7 @@ param(
 $ErrorActionPreference = 'Stop'
 
 $RepoRoot     = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
-$InstalledDir = Join-Path $env:USERPROFILE '.copilot\installed-plugins\wt-local\wt-agent-hooks'
+$InstalledDir = Join-Path $env:USERPROFILE '.copilot\installed-plugins\swe-local\swe-hooks'
 $HooksJson    = Join-Path $InstalledDir 'hooks\hooks.json'
 $BridgePs1    = Join-Path $InstalledDir 'hooks\send-event.ps1'
 # Both historical configurations are pinned to commits rather than branch names
@@ -60,6 +60,8 @@ $BridgePs1    = Join-Path $InstalledDir 'hooks\send-event.ps1'
 #   B = the merge of the native-bridge work, which still subscribed PreToolUse.
 $LegacyCommit       = '9a9a17b280ddc24209914ed83dd8ed00acb5e830'
 $NativeBridgeCommit = 'e610bacc181c488d806fef1e84520761adbd2be4'
+# Both pinned revisions predate the swe-hooks rename.
+$HistoricalHooksDir = 'tools/wta/wt-agent-hooks/copilot/wt-agent-hooks/hooks'
 
 # Per-tool topics repeat once per tool call and are the only thing the three
 # configurations differ on. The session lifecycle around them is identical, and
@@ -171,7 +173,7 @@ function Get-Median {
 # ---- configuration install / restore -------------------------------------
 
 function Backup-InstalledBundle {
-    $backup = Join-Path $env:TEMP ("wt-agent-hooks-backup-" + [guid]::NewGuid().ToString('N'))
+    $backup = Join-Path $env:TEMP ("swe-hooks-backup-" + [guid]::NewGuid().ToString('N'))
     Copy-Item -LiteralPath $InstalledDir -Destination $backup -Recurse -Force
     $backup
 }
@@ -186,7 +188,7 @@ function Install-Config {
     param([Parameter(Mandatory)][ValidateSet('A', 'B', 'C')][string]$Config)
 
     if ($Config -eq 'A') {
-        Get-RepoFileAt -Revision "${LegacyCommit}^" -RepoPath 'tools/wta/wt-agent-hooks/copilot/wt-agent-hooks/hooks/send-event.ps1' |
+        Get-RepoFileAt -Revision "${LegacyCommit}^" -RepoPath "$HistoricalHooksDir/send-event.ps1" |
             Set-Content -LiteralPath $BridgePs1 -Encoding utf8
         # Absolute path rather than the plugin-root placeholder: this writes the
         # *installed* copy directly, so no expansion step runs over it.
@@ -198,7 +200,7 @@ function Install-Config {
         # manifest. Ordinal replacement has no special characters at all. The
         # backslash doubling is the JSON escape, which is still needed because
         # this builds a JSON string value by hand.
-        $json = Get-RepoFileAt -Revision "${LegacyCommit}^" -RepoPath 'tools/wta/wt-agent-hooks/copilot/wt-agent-hooks/hooks/hooks.json'
+        $json = Get-RepoFileAt -Revision "${LegacyCommit}^" -RepoPath "$HistoricalHooksDir/hooks.json"
         $escaped = $BridgePs1.Replace('\', '\\')
         $json = $json.Replace('${CLAUDE_PLUGIN_ROOT}/hooks/send-event.ps1', $escaped)
         $json = $json.Replace('${COPILOT_PLUGIN_ROOT}/hooks/send-event.ps1', $escaped)
@@ -209,10 +211,10 @@ function Install-Config {
 
     if (Test-Path $BridgePs1) { Remove-Item -LiteralPath $BridgePs1 -Force }
     $source = if ($Config -eq 'B') {
-        Get-RepoFileAt -Revision $NativeBridgeCommit -RepoPath 'tools/wta/wt-agent-hooks/copilot/wt-agent-hooks/hooks/hooks.json'
+        Get-RepoFileAt -Revision $NativeBridgeCommit -RepoPath "$HistoricalHooksDir/hooks.json"
     }
     else {
-        Get-Content -LiteralPath (Join-Path $RepoRoot 'tools\wta\wt-agent-hooks\copilot\wt-agent-hooks\hooks\hooks.json') -Raw
+        Get-Content -LiteralPath (Join-Path $RepoRoot 'tools\wta\swe-hooks\copilot\swe-hooks\hooks\hooks.json') -Raw
     }
     $source | Set-Content -LiteralPath $HooksJson -Encoding utf8
 }

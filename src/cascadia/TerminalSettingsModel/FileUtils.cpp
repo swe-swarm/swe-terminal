@@ -9,7 +9,7 @@
 #include <WtExeUtils.h>
 
 static constexpr std::wstring_view UnpackagedSettingsFolderName{ L"Microsoft\\Windows Terminal\\" };
-static constexpr std::wstring_view ReleaseSettingsFolder{ L"Packages\\Microsoft.WindowsTerminal_8wekyb3d8bbwe\\LocalState\\" };
+static constexpr std::wstring_view ReleaseSettingsFolder{ L"Packages\\SWESwarm.SWETerminal_rjpbba99tt37e\\LocalState\\" };
 static constexpr std::wstring_view PortableModeMarkerFile{ L".portable" };
 static constexpr std::wstring_view PortableModeSettingsFolder{ L"settings" };
 
@@ -59,7 +59,7 @@ namespace winrt::Microsoft::Terminal::Settings::Model
         return baseSettingsPath;
     }
 
-    // Returns a path like C:\Users\<username>\AppData\Local\Packages\Microsoft.WindowsTerminal_8wekyb3d8bbwe\LocalState
+    // Returns a path like C:\Users\<username>\AppData\Local\Packages\SWESwarm.SWETerminal_rjpbba99tt37e\LocalState
     // to the path of the stable release settings
     std::filesystem::path GetReleaseSettingsPath()
     {
@@ -72,7 +72,7 @@ namespace winrt::Microsoft::Terminal::Settings::Model
             // Returns a path like C:\Users\<username>\AppData\Local
             std::filesystem::path parentDirectoryForSettingsFile{ localAppDataFolder.get() };
 
-            //Appending \Packages\Microsoft.WindowsTerminal_8wekyb3d8bbwe\LocalState to the settings path
+            //Appending \Packages\SWESwarm.SWETerminal_rjpbba99tt37e\LocalState to the settings path
             parentDirectoryForSettingsFile /= ReleaseSettingsFolder;
 
             if (!IsPackaged())

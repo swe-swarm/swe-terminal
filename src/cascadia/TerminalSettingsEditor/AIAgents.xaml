@@ -192,7 +192,7 @@
                     <Run x:Name="PageSubtitlePrefix"
                          Foreground="{ThemeResource TextFillColorSecondaryBrush}" /><Run Text=" " /><InlineUIContainer>
                         <HyperlinkButton x:Name="PageSubtitlePrivacyLinkButton"
-                                         NavigateUri="https://aka.ms/intelligent-terminal-privacy"
+                                         NavigateUri="https://github.com/swe-swarm/swe-terminal/blob/HEAD/PRIVACY.md"
                                          Style="{StaticResource InlineSettingsLinkStyle}">
                             <TextBlock x:Name="PageSubtitlePrivacyLink"
                                        Loaded="InlineLinkText_Loaded"
@@ -302,7 +302,7 @@
                     <TextBlock x:Name="AcpAgentDescriptionText"
                                Style="{StaticResource SettingsPageItemDescriptionStyle}">
                         <Run x:Name="AcpAgentDescriptionBefore" />
-                        <Hyperlink NavigateUri="https://aka.ms/intelligent-terminal-acpref">
+                        <Hyperlink NavigateUri="https://github.com/swe-swarm/swe-terminal/blob/HEAD/doc/installing-dependencies.md#agent-clis">
                             <Run x:Name="AcpAgentDescriptionAcpToken" />
                         </Hyperlink>
                         <Run x:Name="AcpAgentDescriptionAfter" />
@@ -426,7 +426,7 @@
                                     <Run x:Name="CustomModelsCaptionPrefix" /><InlineUIContainer>
                                         <HyperlinkButton x:Name="CustomModelsLearnMoreButton"
                                                          FontSize="12"
-                                                         NavigateUri="https://github.com/microsoft/intelligent-terminal#custom-providers-byok"
+                                                         NavigateUri="https://github.com/swe-swarm/swe-terminal#custom-providers-byok"
                                                          Style="{StaticResource InlineSettingsLinkStyle}">
                                             <TextBlock x:Name="CustomModelsCaptionLink"
                                                        Loaded="InlineLinkText_Loaded"

@@ -6,7 +6,7 @@
 // WSL flavor — per-distro bash shell integration. Exposes WslBashFlavor,
 // a concrete IShellFlavor that derives from BashFlavor. Construction
 // resolves the distro's $HOME (cached per process) and builds the
-// \\wsl$\<distro>\…\.bashrc + \\wsl$\<distro>\…\.intelligent-terminal\
+// \\wsl$\<distro>\…\.bashrc + \\wsl$\<distro>\…\.swe-terminal\
 // UNC paths; everything downstream is identical to native bash —
 // ordinary fstream works transparently over the WSL UNC mount.
 //
@@ -655,7 +655,7 @@ namespace Microsoft::Terminal::ShellIntegration::Wsl
             // (IsSafeDistroName / IsSafeHome) before being returned.
             _distName = id.name;
             _profilePath = UncPath(_distName, id.home + "/.bashrc");
-            _scriptDir = std::filesystem::path{ UncPath(_distName, id.home + "/.intelligent-terminal") };
+            _scriptDir = std::filesystem::path{ UncPath(_distName, id.home + "/.swe-terminal") };
             _valid = true;
         }
 

@@ -33,7 +33,7 @@ set SOLUTION_DIR=%CD%\
 set COMMON=/p:Platform=x64 /p:Configuration=Release /p:WindowsTerminalBranding=Dev /p:SolutionDir=%SOLUTION_DIR% /m /nologo
 
 rem Wipe the wapproj's Release intermediates so glob-based Content items
-rem (like wt-agent-hooks\**) get re-evaluated. Without this, an incremental
+rem (like swe-hooks\**) get re-evaluated. Without this, an incremental
 rem MSIX build keeps the cached file list and silently drops freshly-added
 rem files from the package.
 if exist "src\cascadia\CascadiaPackage\obj\x64\Release" rmdir /s /q "src\cascadia\CascadiaPackage\obj\x64\Release"

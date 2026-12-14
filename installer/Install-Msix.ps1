@@ -3,7 +3,7 @@ param([switch]$Force)
 $ErrorActionPreference = 'Stop'
 $scriptDir = Split-Path -Parent $MyInvocation.MyCommand.Path
 
-# Remove legacy AgenticTerminal install (product was renamed to IntelligentTerminal)
+# Remove legacy AgenticTerminal install (product was renamed to SWETerminal)
 $legacyAppx = Get-AppxPackage *AgenticTerminal* -ErrorAction SilentlyContinue
 if ($legacyAppx) {
     Write-Host "Removing legacy AgenticTerminal package ($($legacyAppx.Version))..."
@@ -22,22 +22,22 @@ if (Test-Path $legacyStartMenu) {
     Remove-Item $legacyStartMenu -Recurse -Force
 }
 
-# Remove any existing IntelligentTerminal registration (packaged or unpackaged)
-$existing = Get-AppxPackage *IntelligentTerminal* -ErrorAction SilentlyContinue
+# Remove any existing SWETerminal registration (packaged or unpackaged)
+$existing = Get-AppxPackage *SWETerminal* -ErrorAction SilentlyContinue
 if ($existing) {
-    Write-Host "Removing existing IntelligentTerminal package ($($existing.Version))..."
+    Write-Host "Removing existing SWETerminal package ($($existing.Version))..."
     $existing | Remove-AppxPackage
 }
 
 # Remove old unpackaged install files if present
-$unpackagedPath = "$env:LOCALAPPDATA\Programs\IntelligentTerminal"
+$unpackagedPath = "$env:LOCALAPPDATA\Programs\SWETerminal"
 if (Test-Path $unpackagedPath) {
     Write-Host "Removing old unpackaged install at $unpackagedPath..."
     Remove-Item $unpackagedPath -Recurse -Force
 }
 
 # Trust the dev certificate only if not already trusted
-$cer = Get-Item "$scriptDir\IntelligentTerminalDev.cer" -ErrorAction Stop
+$cer = Get-Item "$scriptDir\SWETerminalDev.cer" -ErrorAction Stop
 $cerBytes = [System.IO.File]::ReadAllBytes($cer.FullName)
 $x509 = [System.Security.Cryptography.X509Certificates.X509Certificate2]::new($cerBytes)
 $store = [System.Security.Cryptography.X509Certificates.X509Store]::new('TrustedPeople', 'LocalMachine')
@@ -64,4 +64,4 @@ $msix = Get-Item "$scriptDir\CascadiaPackage_*.msix" -ErrorAction Stop | Select-
 Write-Host "Installing $($msix.Name)..."
 Add-AppxPackage -Path $msix.FullName
 
-Write-Host "Done. Launch 'Intelligent Terminal (Dev)' from the Start menu."
+Write-Host "Done. Launch 'SWE Terminal (Dev)' from the Start menu."

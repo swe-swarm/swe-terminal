@@ -1,7 +1,11 @@
 @echo off
+setlocal
 cd /d "%~dp0"
+set "PACKAGE_VERSION="
+for /f %%V in ('powershell.exe -NoProfile -Command "([version]([xml](Get-Content -Raw -LiteralPath 'src\cascadia\CascadiaPackage\Package-Dev.appxmanifest')).Package.Identity.Version).ToString(4)"') do set "PACKAGE_VERSION=%%V"
+if not defined PACKAGE_VERSION exit /b 1
 set SIGNTOOL="C:\Program Files (x86)\Windows Kits\10\bin\10.0.26100.0\x64\signtool.exe"
-%SIGNTOOL% sign /fd SHA256 /p "" /f cert\IntelligentTerminalDev.pfx "src\cascadia\CascadiaPackage\AppPackages\CascadiaPackage_0.7.0.16_x64_Test\CascadiaPackage_0.7.0.16_x64.msix"
-if %ERRORLEVEL% NEQ 0 exit /b %ERRORLEVEL%
-%SIGNTOOL% sign /fd SHA256 /p "" /f cert\IntelligentTerminalDev.pfx "src\cascadia\CascadiaPackage\AppPackages\CascadiaPackage_0.7.0.16_ARM64_Test\CascadiaPackage_0.7.0.16_ARM64.msix"
-echo Exit code: %ERRORLEVEL%
+for %%A in (x64 ARM64) do (
+    %SIGNTOOL% sign /fd SHA256 /p "" /f cert\SWETerminalDev.pfx "src\cascadia\CascadiaPackage\AppPackages\CascadiaPackage_%PACKAGE_VERSION%_%%A_Test\CascadiaPackage_%PACKAGE_VERSION%_%%A.msix"
+    if errorlevel 1 exit /b 1
+)

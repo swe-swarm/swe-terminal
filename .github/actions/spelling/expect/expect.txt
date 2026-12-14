@@ -822,7 +822,6 @@ Inputkeyinfo
 Inputreadhandledata
 INPUTSCOPE
 INSERTMODE
-intelligentterminal
 INTERACTIVITYBASE
 INTERCEPTCOPYPASTE
 internalevent
@@ -1660,6 +1659,8 @@ subkeys
 SUBLANG
 swapchain
 swapchainpanel
+sweswarm
+sweterminal
 SWMR
 SYMED
 sync'd

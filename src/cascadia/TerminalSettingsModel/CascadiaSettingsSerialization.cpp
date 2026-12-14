@@ -174,7 +174,7 @@ SettingsLoader::SettingsLoader(const std::string_view& userJSON, const std::stri
     {
         wchar_t buffer[512]; // "640K ought to be enough for anyone"
         DWORD bufferSize = sizeof(buffer);
-        if (RegGetValueW(key, LR"(Software\Policies\Microsoft\IntelligentTerminal)", L"DisabledProfileSources", RRF_RT_REG_MULTI_SZ, nullptr, buffer, &bufferSize) == 0)
+        if (RegGetValueW(key, LR"(Software\Policies\Microsoft\SWETerminal)", L"DisabledProfileSources", RRF_RT_REG_MULTI_SZ, nullptr, buffer, &bufferSize) == 0)
         {
             for (auto p = buffer; *p;)
             {
@@ -1281,7 +1281,7 @@ try
 
     // If it's the firstTimeSetup and a shipped build, then try to
     // read settings.json from the stable Microsoft Windows Terminal file
-    // path if it exists (GH#130: shipped Intelligent Terminal also migrates).
+    // path if it exists (GH#130: shipped SWE Terminal also migrates).
     // Otherwise use default settings file provided from original settings file
     bool releaseSettingExists = false;
     if (firstTimeSetup && !IsPortableMode())
@@ -1604,7 +1604,7 @@ winrt::hstring CascadiaSettings::_calculateHash(std::string_view settings, const
     return winrt::hstring{ hash };
 }
 
-// This returns something akin to %LOCALAPPDATA%\Packages\WindowsTerminalDev_8wekyb3d8bbwe\LocalState
+// This returns something akin to %LOCALAPPDATA%\Packages\SWETerminal_rjpbba99tt37e\LocalState
 // just like SettingsPath(), but without the trailing \settings.json.
 winrt::hstring CascadiaSettings::SettingsDirectory()
 {
@@ -1792,8 +1792,7 @@ Json::Value CascadiaSettings::ToJson() const
 {
     // top-level json object
     auto json{ _globals->ToJson() };
-    // TODO(IntelligentTerminal): register these URLs on the aka.ms portal.
-    json["$help"] = "https://aka.ms/intelligent-terminal-docs";
+    json["$help"] = "https://github.com/swe-swarm/swe-terminal#configuration";
     json["$schema"] =
 #if defined(WT_BRANDING_RELEASE)
         "https://aka.ms/terminal-profiles-schema"

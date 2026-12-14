@@ -2907,7 +2907,7 @@ namespace TerminalAppLocalTests
             }
 
             ::Microsoft::Terminal::RichTab::Provider::Presentation presentation;
-            presentation.text = L"C:\\Users\\haonantang\\Copilot\\intelligent-terminal\\splitPane";
+            presentation.text = L"C:\\Users\\haonantang\\Copilot\\swe-terminal\\splitPane";
             tab->SetRichTabPresentation(presentation);
             header.Width(180);
             header.Measure({ 180, 100 });
@@ -2929,7 +2929,7 @@ namespace TerminalAppLocalTests
             VERIFY_ARE_EQUAL(winrt::hstring{ L"splitPane" }, metadataText.Inlines().GetAt(metadataText.Inlines().Size() - 1).as<Documents::Run>().Text());
             VERIFY_ARE_EQUAL(FontWeights::Bold().Weight, metadataText.Inlines().GetAt(metadataText.Inlines().Size() - 1).as<Documents::Run>().FontWeight().Weight);
 
-            presentation.text = L"Active\nC:\\Users\\haonantang\\Copilot\\intelligent-terminal\\splitPane";
+            presentation.text = L"Active\nC:\\Users\\haonantang\\Copilot\\swe-terminal\\splitPane";
             presentation.agentStatus = "Working";
             presentation.agentStatusRanges = { { 0, 6 } };
             tab->SetRichTabPresentation(presentation);
@@ -2944,7 +2944,7 @@ namespace TerminalAppLocalTests
             VERIFY_ARE_EQUAL(0, metadataText.TextHighlighters().GetAt(0).Ranges().GetAt(0).StartIndex);
             VERIFY_ARE_EQUAL(6, metadataText.TextHighlighters().GetAt(0).Ranges().GetAt(0).Length);
 
-            presentation.text = L"C:\\Users\\haonantang\\Copilot\\intelligent-terminal\\splitPane\nActive";
+            presentation.text = L"C:\\Users\\haonantang\\Copilot\\swe-terminal\\splitPane\nActive";
             presentation.agentStatusRanges = { { presentation.text.size() - 6, 6 } };
             tab->SetRichTabPresentation(presentation);
             header.Measure({ 180, 100 });
@@ -10214,9 +10214,9 @@ namespace TerminalAppLocalTests
             const CascadiaSettings settings{
                 LR"({"defaultProfile":"{00000000-0000-0000-0000-000000000001}",
                      "profiles":[{"guid":"{00000000-0000-0000-0000-000000000001}","name":"Claude",
-                                  "source":"IntelligentTerminal.AgentProfiles","agentProfile.model":"chosen"}]})",
+                                  "source":"SWETerminal.AgentProfiles","agentProfile.model":"chosen"}]})",
                 LR"({"profiles":[{"guid":"{00000000-0000-0000-0000-000000000001}","name":"Claude",
-                                  "source":"IntelligentTerminal.AgentProfiles","agentProfile.id":"claude",
+                                  "source":"SWETerminal.AgentProfiles","agentProfile.id":"claude",
                                   "agentProfile.permissionMode":"plan","agentProfile.arguments":"--continue","agentProfile.resumeArguments":"--resume",
                                   "defaultSplitProfile":"Shell"}]})"
             };
@@ -10332,11 +10332,11 @@ namespace TerminalAppLocalTests
             const CascadiaSettings settings{
                 LR"({"defaultProfile":"{00000000-0000-0000-0000-000000000001}",
                      "profiles":[{"guid":"{00000000-0000-0000-0000-000000000001}","name":"Copilot",
-                                  "source":"IntelligentTerminal.AgentProfiles","agentProfile.model":"invalid\u0000model",
+                                  "source":"SWETerminal.AgentProfiles","agentProfile.model":"invalid\u0000model",
                                   "agentProfile.arguments":"--native-user-argument",
                                   "closeOnExit":"always"}]})",
                 LR"({"profiles":[{"guid":"{00000000-0000-0000-0000-000000000001}","name":"Copilot",
-                                  "source":"IntelligentTerminal.AgentProfiles","agentProfile.id":"copilot"}]})"
+                                  "source":"SWETerminal.AgentProfiles","agentProfile.id":"copilot"}]})"
             };
             const auto profile = settings.ActiveProfiles().GetAt(0);
             page->_settings = settings;
@@ -32824,7 +32824,7 @@ namespace TerminalAppLocalTests
                 const wchar_t* prefix;
                 const wchar_t* suffix;
             } cases[]{
-                { "repository", L"microsoft-intelligent-terminal-with-a-long-shared-prefix-tools", L"m", L"tools" },
+                { "repository", L"microsoft-swe-terminal-with-a-long-shared-prefix-tools", L"m", L"tools" },
                 { "branch", L"dev/very-long-owner-name/very-long-component/FIXINGrichTabsDisplay", L"dev/", L"/FIXINGrichTabsDisplay" },
                 { "branch", L"feature/very-long-description-with-shared-prefix-and-important-suffix", L"v", L"suffix" },
                 { "branch", L"very-long-description-with-shared-prefix-and-important-suffix", L"v", L"suffix" },

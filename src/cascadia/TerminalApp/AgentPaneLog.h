@@ -11,7 +11,7 @@
 // Output: the per-version WTA log directory + `terminal-agent-pane.log`, one
 // ISO8601 UTC line per call with millisecond precision so timestamps correlate
 // with `wta-main_*.log` down to the millisecond. The directory is resolved by
-// `_intelligentTerminalLogDir()` below (the per-version `logs\<pkgver>\` folder)
+// `_sweTerminalLogDir()` below (the per-version `logs\<pkgver>\` folder)
 // to match wta's Rust per-version logging.
 //
 // Header-only `inline` so each translation unit that includes this picks
@@ -28,18 +28,18 @@
 #include <string>
 #include <system_error>
 
-#include "../inc/IntelligentTerminalPaths.h"
+#include "../inc/SWETerminalPaths.h"
 
 namespace winrt::TerminalApp::implementation
 {
     // The per-version WTA log directory (`logs\<pkgver>\`), resolved by the
-    // shared `IntelligentTerminal::LogDirVersioned()` so this logger and the
+    // shared `SWETerminal::LogDirVersioned()` so this logger and the
     // Rust processes write into the same per-version folder. (The
     // bug-report-zip action uses `LogDir()` — the root — so it can archive
     // every version at once.)
-    inline std::filesystem::path _intelligentTerminalLogDir()
+    inline std::filesystem::path _sweTerminalLogDir()
     {
-        return ::IntelligentTerminal::LogDirVersioned();
+        return ::SWETerminal::LogDirVersioned();
     }
 
     enum class AgentPaneLogLevel
@@ -58,7 +58,7 @@ namespace winrt::TerminalApp::implementation
 #else
         (void)level;
 #endif
-        std::filesystem::path logDir = _intelligentTerminalLogDir();
+        std::filesystem::path logDir = _sweTerminalLogDir();
         if (logDir.empty())
         {
             return;

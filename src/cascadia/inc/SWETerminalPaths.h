@@ -1,16 +1,16 @@
 // Copyright (c) Microsoft Corporation.
 // Licensed under the MIT license.
 //
-// IntelligentTerminalPaths.h — shared resolver for the Intelligent Terminal /
+// SWETerminalPaths.h — shared resolver for the SWE Terminal /
 // WTA runtime log directory.
 //
-// Mirrors wta's Rust `runtime_paths::intelligent_terminal_local_root()` exactly
+// Mirrors wta's Rust `runtime_paths::swe_terminal_local_root()` exactly
 // so the Rust wta processes and the C++ agent-pane logger / bug-report-zip
 // action target the same folder.
 //
 // Header-only `inline` so each translation unit picks up its own copy without
 // ODR conflicts. Lives in `src/cascadia/inc/` so both TerminalApp and
-// TerminalConnection can include it via `../inc/IntelligentTerminalPaths.h`
+// TerminalConnection can include it via `../inc/SWETerminalPaths.h`
 // without creating a cross-project dependency.
 
 #pragma once
@@ -23,12 +23,12 @@
 #include <system_error>
 #include <vector>
 
-namespace IntelligentTerminal
+namespace SWETerminal
 {
     // Resolve the WTA log directory:
     //
-    //   * Packaged:   %LOCALAPPDATA%\Packages\<PackageFamilyName>\LocalCache\Local\IntelligentTerminal\logs
-    //   * Unpackaged: %LOCALAPPDATA%\IntelligentTerminal\logs
+    //   * Packaged:   %LOCALAPPDATA%\Packages\<PackageFamilyName>\LocalCache\Local\SWETerminal\logs
+    //   * Unpackaged: %LOCALAPPDATA%\SWETerminal\logs
     //
     // Logs are transient cache, hence `LocalCache\Local` (not `LocalState`,
     // which holds persistent state like the agent-pane session index). Mirrors
@@ -67,7 +67,7 @@ namespace IntelligentTerminal
             {
                 return {};
             }
-            return base / L"IntelligentTerminal" / L"logs";
+            return base / L"SWETerminal" / L"logs";
         }
 
         // Two-call pattern: query the family-name length first. A packaged
@@ -80,10 +80,10 @@ namespace IntelligentTerminal
             if (GetCurrentPackageFamilyName(&length, family.data()) == ERROR_SUCCESS)
             {
                 family.resize(::wcslen(family.c_str())); // drop trailing NUL(s)
-                return base / L"Packages" / family / L"LocalCache" / L"Local" / L"IntelligentTerminal" / L"logs";
+                return base / L"Packages" / family / L"LocalCache" / L"Local" / L"SWETerminal" / L"logs";
             }
         }
-        return base / L"IntelligentTerminal" / L"logs";
+        return base / L"SWETerminal" / L"logs";
     }
 
     // The current process's package version as `"Major.Minor.Build.Revision"`

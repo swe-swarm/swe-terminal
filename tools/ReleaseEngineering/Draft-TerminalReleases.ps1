@@ -133,11 +133,10 @@ Class Asset {
 		$this.VersionMoniker = "{0}.{1}" -f ($v.Major, $v.Minor)
 
 		$this.Branding = Switch($this.Name) {
-			"Microsoft.IntelligentTerminal" { [Branding]::Release }
-			"Microsoft.WindowsTerminal" { [Branding]::Release }
-			"Microsoft.WindowsTerminalPreview" { [Branding]::Preview }
-			"Microsoft.WindowsTerminalCanary" { [Branding]::Canary }
-			"WindowsTerminalDev" { [Branding]::Dev }
+			"SWESwarm.SWETerminal" { [Branding]::Release }
+			"SWESwarm.SWETerminalPreview" { [Branding]::Preview }
+			"SWESwarm.SWETerminalCanary" { [Branding]::Canary }
+			"SWETerminal" { [Branding]::Dev }
 			Default { [Branding]::Unknown }
 		}
 	}
@@ -163,7 +162,7 @@ Class Asset {
 	}
 
 	[string]IdealFilename() {
-		$local:bundleName = "{0}_{1}_8wekyb3d8bbwe.msixbundle" -f ($this.Name, $this.Version)
+		$local:bundleName = "{0}_{1}_rjpbba99tt37e.msixbundle" -f ($this.Name, $this.Version)
 
 		$local:filename = Switch($this.Type) {
 			PreinstallKit {
@@ -208,8 +207,8 @@ class Release {
 		$this.Assets = $a
 		$this.Branding = $a | Where-Object Branding -Ne ([Branding]::Unknown) | Select -Unique -First 1 -Expand Branding
 		$this.Name = Switch($this.Branding) {
-			Release { "Windows Terminal" }
-			Preview { "Windows Terminal Preview" }
+			Release { "SWE Terminal" }
+			Preview { "SWE Terminal Preview" }
 			Default { throw "Unknown Branding for release publication $_" }
 		}
 		$local:minVer = $a.Version | Measure -Minimum | Select-Object -Expand Minimum

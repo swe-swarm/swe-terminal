@@ -10,7 +10,7 @@
 #include "CTerminalHandoff.h"
 #include "../../types/inc/utils.hpp"
 #include "../inc/CmdShellIntegration.h"
-#include "../inc/IntelligentTerminalPaths.h"
+#include "../inc/SWETerminalPaths.h"
 #include "../inc/TerminalProtocolEnvironment.h"
 
 #include "ConptyConnection.g.cpp"
@@ -69,7 +69,7 @@ namespace winrt::Microsoft::Terminal::TerminalConnection::implementation
             // Shell integration is installed in user-wide profile files, so it
             // needs an explicit host marker to avoid emitting our OSC sequences
             // in other terminals that launch the same shell.
-            environment.as_map().insert_or_assign(L"INTELLIGENT_TERMINAL", L"1");
+            environment.as_map().insert_or_assign(L"SWE_TERMINAL", L"1");
 
             // Directory hook integrations may write diagnostics into.
             //
@@ -88,7 +88,7 @@ namespace winrt::Microsoft::Terminal::TerminalConnection::implementation
             // supported upgrade path can leave that bundle installed. The
             // variable itself must stay for the OpenCode plugin.
             {
-                const auto wtaLogDir = ::IntelligentTerminal::LogDirVersioned();
+                const auto wtaLogDir = ::SWETerminal::LogDirVersioned();
                 if (!wtaLogDir.empty())
                     environment.as_map().insert_or_assign(L"WTA_HOOK_LOG_DIR", wtaLogDir.wstring());
             }
@@ -108,7 +108,7 @@ namespace winrt::Microsoft::Terminal::TerminalConnection::implementation
             // directory open. Consumers fall back to plain `wtcli.exe` when the
             // variable is absent, which is what unpackaged dev builds want.
             {
-                const auto bridge = ::IntelligentTerminal::BridgeExecutable();
+                const auto bridge = ::SWETerminal::BridgeExecutable();
                 if (!bridge.empty())
                     environment.as_map().insert_or_assign(L"WTCLI_PATH", bridge.wstring());
             }
@@ -139,7 +139,7 @@ namespace winrt::Microsoft::Terminal::TerminalConnection::implementation
                 L"WT_SESSION",
                 L"WT_PROFILE_ID",
                 L"WT_COM_CLSID",
-                L"INTELLIGENT_TERMINAL",
+                L"SWE_TERMINAL",
             };
             // Misdiagnosis in MSVC 14.44.35207. No pointer arithmetic in sight.
 #pragma warning(suppress : 26481) // Don't use pointer arithmetic. Use span instead (bounds.1).

@@ -1,4 +1,4 @@
-name: Intelligent Terminal Security Review
+name: SWE Terminal Security Review
 run-name: Security Review after CI ${{ github.event.workflow_run.id }}
 
 on:
@@ -18,7 +18,7 @@ env:
 jobs:
   security-review:
     if: github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'pull_request' && github.event.workflow_run.head_repository.id == github.event.repository.id
-    name: Intelligent Terminal security review
+    name: SWE Terminal security review
     runs-on: ubuntu-latest
     timeout-minutes: 210
     continue-on-error: true
@@ -111,7 +111,7 @@ jobs:
                 !/^[1-9][0-9]*$/.test(process.env.PR_NUMBER || '')) throw Error('Invalid admitted review identity.');
             const check = (await github.rest.checks.create({
               ...context.repo, head_sha: sha, status: 'in_progress',
-              name: 'Intelligent Terminal security review',
+              name: 'SWE Terminal security review',
               external_id: `security-review-${context.runId}-${process.env.GITHUB_RUN_ATTEMPT}`,
               output: { title: 'Review in progress', summary: 'Reviewing the validated PR commit.' },
               details_url: `${context.serverUrl || 'https://github.com'}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`,
@@ -163,7 +163,7 @@ jobs:
           } >> "$GITHUB_OUTPUT"
           if [ "$applicable" != true ]; then
             {
-              echo '## Intelligent Terminal security review'
+              echo '## SWE Terminal security review'
               echo
               echo 'No security-relevant trust-boundary surface was detected by deterministic classification.'
               echo

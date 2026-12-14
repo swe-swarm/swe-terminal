@@ -73,9 +73,9 @@ namespace Microsoft::Terminal::ShellIntegration
     // both. The block BODY differs per shell (per-flavor ScriptBlock).
     // ───────────────────────────────────────────────────────────────────
     inline constexpr std::string_view kShellIntegrationBlockOpenMarker =
-        "# >>> intelligent-terminal shell-integration >>>";
+        "# >>> swe-terminal shell-integration >>>";
     inline constexpr std::string_view kShellIntegrationBlockCloseMarker =
-        "# <<< intelligent-terminal shell-integration <<<";
+        "# <<< swe-terminal shell-integration <<<";
 
     // ───────────────────────────────────────────────────────────────────
     // IShellFlavor — pure description of one shell-integration target.
@@ -101,7 +101,7 @@ namespace Microsoft::Terminal::ShellIntegration
 
         // Where the versioned script file is written. For PowerShell
         // this is the parent of $PROFILE; for bash it is a dedicated
-        // dir (~/.intelligent-terminal/); for WSL it is a UNC path
+        // dir (~/.swe-terminal/); for WSL it is a UNC path
         // into \\wsl$\<distro>\.
         virtual std::filesystem::path ScriptDir() const = 0;
 

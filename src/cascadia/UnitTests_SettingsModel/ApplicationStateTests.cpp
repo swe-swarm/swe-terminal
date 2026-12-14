@@ -168,8 +168,8 @@ namespace SettingsModelUnitTests
         const winrt::guid paneId{ L"{fd19208a-412b-4857-8a2d-9ca592b4b16e}" };
         state->GeneratedProfiles({ agentId, customId, shellId, paneId });
         static constexpr std::string_view generated{ R"({"profiles":[
-            {"guid":"{00000000-0000-0000-0000-000000000002}","name":"Claude","source":"IntelligentTerminal.AgentProfiles","agentProfile.id":"claude"},
-            {"guid":"{00000000-0000-0000-0000-000000000003}","name":"Custom","source":"IntelligentTerminal.AgentProfiles","agentProfile.id":"custom:fixture"},
+            {"guid":"{00000000-0000-0000-0000-000000000002}","name":"Claude","source":"SWETerminal.AgentProfiles","agentProfile.id":"claude"},
+            {"guid":"{00000000-0000-0000-0000-000000000003}","name":"Custom","source":"SWETerminal.AgentProfiles","agentProfile.id":"custom:fixture"},
             {"guid":"{00000000-0000-0000-0000-000000000004}","name":"Shell","source":"Windows.Terminal.Wsl"},
             {"guid":"{fd19208a-412b-4857-8a2d-9ca592b4b16e}","name":"Agent Pane","hidden":true}]})" };
         implementation::SettingsLoader loader{ R"({"profiles":[]})", generated };

@@ -6,9 +6,9 @@ $ErrorActionPreference = 'Stop'
 
 $buildOut = "src\cascadia\CascadiaPackage\AppPackages\CascadiaPackage_${Version}_${Arch}_Test"
 $archLower = $Arch.ToLower()
-$outDir = "artifacts\local-installer\intelligent-terminal-${Version}-${archLower}-msix"
+$outDir = "artifacts\local-installer\swe-terminal-${Version}-${archLower}-msix"
 $depSrc = "$buildOut\Dependencies\${archLower}\Microsoft.UI.Xaml.2.8.appx"
-$cerSrc = "artifacts\local-installer\IntelligentTerminalDev.cer"
+$cerSrc = "artifacts\local-installer\SWETerminalDev.cer"
 $installSrc = "installer\Install-Msix.ps1"
 $freResetSrc = "tools\fre-test-reset.ps1"
 
@@ -40,7 +40,7 @@ if (Test-Path $freResetSrc) {
     Write-Warning "FRE reset script not found at '$freResetSrc' - skipping."
 }
 
-$zip = "artifacts\local-installer\intelligent-terminal-${Version}-${archLower}-msix.zip"
+$zip = "artifacts\local-installer\swe-terminal-${Version}-${archLower}-msix.zip"
 if (Test-Path $zip) { Remove-Item $zip -Force }
 Compress-Archive -Path "$outDir\*" -DestinationPath $zip -Force
 

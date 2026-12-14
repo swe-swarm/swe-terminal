@@ -22,7 +22,7 @@
       "rebootAfterSetup": false,
       "oneFuzzJobs": [
         {
-          "projectName": "IntelligentTerminal.TerminalProtocol",
+          "projectName": "SWETerminal.TerminalProtocol",
           "targetName": "Protocol_Fuzzer"
         }
       ],

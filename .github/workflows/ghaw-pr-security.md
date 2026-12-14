@@ -1,5 +1,5 @@
 ---
-name: 'Intelligent Terminal Security Repair Analysis'
+name: 'SWE Terminal Security Repair Analysis'
 description: 'Successful exact-head PR CI-gated same-repository security review with independently source-reviewed fix proposals.'
 
 on:

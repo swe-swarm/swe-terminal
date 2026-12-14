@@ -6,7 +6,7 @@
 
   <MainBundle
     Name="$$NAME$$"
-    Publisher="CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US"
+    Publisher="CN=SWE SWARM"
     Version="$$VERSION$$"
     Uri="$$ROOT$$$$PACKAGE$$" />
 

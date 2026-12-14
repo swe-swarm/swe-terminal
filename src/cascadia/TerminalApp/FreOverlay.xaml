@@ -112,7 +112,7 @@
                                            TextAlignment="Center" TextWrapping="Wrap"
                                            LineHeight="22" MaxWidth="586">
                                     <Run x:Name="WelcomeSubtitlePrefix" Text="" />
-                                    <Hyperlink NavigateUri="https://aka.ms/intelligent-terminal"
+                                    <Hyperlink NavigateUri="https://github.com/swe-swarm/swe-terminal"
                                                Foreground="#FF99EBFF">
                                         <Run x:Name="WelcomeSubtitleLink" Text="" />
                                     </Hyperlink>
@@ -232,7 +232,7 @@
                                LineHeight="18"
                                Margin="0,4,0,0">
                         <Run x:Name="SettingsSubtitlePrefix" Text="" />
-                        <Hyperlink NavigateUri="https://aka.ms/intelligent-terminal-privacy"
+                        <Hyperlink NavigateUri="https://github.com/swe-swarm/swe-terminal/blob/HEAD/PRIVACY.md"
                                    Foreground="#FF99EBFF">
                             <Run x:Name="SettingsSubtitleLink" Text="" />
                         </Hyperlink>
@@ -283,7 +283,7 @@
                                                FontSize="12" Foreground="#99FFFFFF"
                                                TextWrapping="Wrap">
                                         <Run x:Name="AgentDescriptionBefore" />
-                                        <Hyperlink NavigateUri="https://aka.ms/intelligent-terminal-dependency#agent-clis"
+                                        <Hyperlink NavigateUri="https://github.com/swe-swarm/swe-terminal/blob/HEAD/doc/installing-dependencies.md#agent-clis"
                                                    Foreground="#FF99EBFF">
                                             <Run x:Name="AgentDescriptionAcpToken" />
                                         </Hyperlink>
@@ -673,7 +673,7 @@
                         </Grid>
                         <TextBlock FontSize="12" TextWrapping="Wrap">
                             <Hyperlink x:Name="ErrorHelpLink"
-                                       NavigateUri="https://aka.ms/intelligent-terminal-dependency"
+                                       NavigateUri="https://github.com/swe-swarm/swe-terminal/blob/HEAD/doc/installing-dependencies.md"
                                        Foreground="#FF99EBFF">
                                 <Run x:Name="ErrorHelpRun" Text="" />
                             </Hyperlink>

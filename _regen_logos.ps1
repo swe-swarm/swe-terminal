@@ -1,5 +1,5 @@
 param(
-    [string]$Source = 'C:\Users\kaitao\Downloads\intelligent terminal.png',
+    [string]$Source = 'C:\Users\kaitao\Downloads\swe terminal.png',
     [string]$Dir    = 'res\terminal\images-Dev',
     [int]$MaxBytes  = 204800
 )

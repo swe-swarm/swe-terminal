@@ -1,7 +1,7 @@
 @echo off
 cd /d "%~dp0"
 
-rem Wipe ARM64 Release intermediates so glob Content items (wt-agent-hooks\**)
+rem Wipe ARM64 Release intermediates so glob Content items (swe-hooks\**)
 rem get re-evaluated; otherwise an incremental MSIX build silently drops
 rem freshly-added files. See _build_msix_x64.cmd for the long-form note.
 if exist "src\cascadia\CascadiaPackage\obj\ARM64\Release" rmdir /s /q "src\cascadia\CascadiaPackage\obj\ARM64\Release"
