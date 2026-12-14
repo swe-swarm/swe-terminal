@@ -104,13 +104,9 @@ fn configured_filter(default_directives: &str) -> impl Layer<Registry> {
 
 /// Root of the WTA log tree: `<local_root>/logs` (or a temp-dir fallback).
 fn logs_root() -> std::path::PathBuf {
-    crate::runtime_paths::intelligent_terminal_local_root()
+    crate::runtime_paths::swe_terminal_local_root()
         .map(|r| r.join("logs"))
-        .unwrap_or_else(|| {
-            std::env::temp_dir()
-                .join("IntelligentTerminal")
-                .join("logs")
-        })
+        .unwrap_or_else(|| std::env::temp_dir().join("SWETerminal").join("logs"))
 }
 
 /// The directory log files are written to: `<root>/logs/<pkgver>` when
@@ -319,7 +315,7 @@ pub fn init(process: &str) {
 /// (unpackaged dev runs / tests).
 ///
 /// This is the shared per-version-dir key: the C++ side reads the same value
-/// via `GetCurrentPackageId` in `IntelligentTerminalPaths.h`, so the Rust
+/// via `GetCurrentPackageId` in `SWETerminalPaths.h`, so the Rust
 /// processes and the C++ agent-pane logger resolve to the same
 /// `logs\<pkgver>\` folder.
 pub(crate) fn package_version() -> Option<String> {

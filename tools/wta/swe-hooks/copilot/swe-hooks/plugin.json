@@ -1,0 +1,15 @@
+{
+  "name": "swe-hooks",
+  "description": "Forward CLI agent hook events to SWE Terminal for WTA display",
+  "version": "0.1.9",
+  "hooks": "hooks/hooks.json",
+  "author": {
+    "name": "SWE SWARM"
+  },
+  "license": "MIT",
+  "keywords": [
+    "windows-terminal",
+    "agent-hooks",
+    "wta"
+  ]
+}

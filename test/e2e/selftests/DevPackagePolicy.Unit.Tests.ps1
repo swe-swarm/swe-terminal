@@ -29,8 +29,8 @@ Describe 'Dev-only automatic cold start' -Tag 'Unit' {
             }
         }
         BeforeEach {
-            $script:devFamily = 'IntelligentTerminal_rd9vj3e6a2mbr'
-            $script:devFullName = 'IntelligentTerminal_0.8.0.3_x64__rd9vj3e6a2mbr'
+            $script:devFamily = 'SWETerminal_rjpbba99tt37e'
+            $script:devFullName = 'SWETerminal_0.8.0.3_x64__rjpbba99tt37e'
             $script:app = [pscustomobject]@{
                 Package = $script:devFamily
                 PackageFullName = $script:devFullName
@@ -70,11 +70,11 @@ Describe 'Dev-only automatic cold start' -Tag 'Unit' {
         }
 
         It 'protects private worktree processes without remapping ordinary Dev cleanup permission' {
-            $script:app.Package = 'IntelligentTerminal.Worktree.fixture_rd9vj3e6a2mbr'
-            $script:app.PackageFullName = 'IntelligentTerminal.Worktree.fixture_0.8.0.11_x64__rd9vj3e6a2mbr'
+            $script:app.Package = 'SWETerminal.Worktree.fixture_rjpbba99tt37e'
+            $script:app.PackageFullName = 'SWETerminal.Worktree.fixture_0.8.0.11_x64__rjpbba99tt37e'
             { Stop-StaleItInstances -App $script:app } | Should -Throw '*not test-owned*'
             $script:process.Closed | Should -BeFalse
-            $script:ItKnownFamilies.Dev | Should -BeExactly 'IntelligentTerminal_rd9vj3e6a2mbr'
+            $script:ItKnownFamilies.Dev | Should -BeExactly 'SWETerminal_rjpbba99tt37e'
             Should -Invoke Stop-Process -Times 0
         }
 
@@ -84,12 +84,12 @@ Describe 'Dev-only automatic cold start' -Tag 'Unit' {
                     $script:privateTemplate = Get-Content -LiteralPath (Join-Path $PSScriptRoot '..\..\..\build\templates\Package-DevWorktree.appxmanifest.template') -Raw
                 }
                 BeforeEach {
-                    $script:privatePfn = 'IntelligentTerminal.Worktree.fixture_rd9vj3e6a2mbr'
+                    $script:privatePfn = 'SWETerminal.Worktree.fixture_rjpbba99tt37e'
                     $script:privateClsid = '{12579AD4-2884-43B3-B558-2F5869730132}'
                     $script:registeredPrivate = [pscustomobject]@{
-                        Name = 'IntelligentTerminal.Worktree.fixture'; Publisher = 'CN=Intelligent Terminal Dev'
+                        Name = 'SWETerminal.Worktree.fixture'; Publisher = 'CN=SWE SWARM'
                         PackageFamilyName = $script:privatePfn
-                        PackageFullName = 'IntelligentTerminal.Worktree.fixture_0.8.0.11_x64__rd9vj3e6a2mbr'
+                        PackageFullName = 'SWETerminal.Worktree.fixture_0.8.0.11_x64__rjpbba99tt37e'
                         Version = '0.8.0.11'; InstallLocation = 'C:\private-测试\AppX'
                     }
                     $script:privateManifest = [xml]($script:privateTemplate.Replace('__WORKTREE_TOKEN__', 'fixture').
@@ -108,13 +108,13 @@ Describe 'Dev-only automatic cold start' -Tag 'Unit' {
                 }
                 It 'resolves the exact tokenized alias and manifest CLSID without changing ordinary descriptors' {
                     $app = Resolve-ItApp -Package $script:privatePfn
-                    $app.LaunchAlias | Should -BeLike '*\IntelligentTerminal.Worktree.fixture_rd9vj3e6a2mbr\wtai-fixture.exe'
+                    $app.LaunchAlias | Should -BeLike '*\SWETerminal.Worktree.fixture_rjpbba99tt37e\wtai-fixture.exe'
                     $app.PrivateProtocolClsid | Should -BeExactly $script:privateClsid
                     $app.ComClsid | Should -BeNullOrEmpty
                     $app.WtcliPath | Should -BeExactly 'C:\private-测试\AppX\wtcli.exe'
                 }
                 It 'rejects malformed private selectors before package discovery' {
-                    { Resolve-ItApp -Package 'IntelligentTerminal.Worktree.9bad_rd9vj3e6a2mbr' } | Should -Throw '*token*'
+                    { Resolve-ItApp -Package 'SWETerminal.Worktree.9bad_rjpbba99tt37e' } | Should -Throw '*token*'
                     Should -Invoke Get-AppxPackage -Times 0
                 }
                 It 'rejects a mismatched registered manifest publisher before backup or cleanup' {
@@ -395,9 +395,9 @@ Describe 'Dev-only automatic cold start' -Tag 'Unit' {
             Should -Invoke Stop-Process -Times 1 -ParameterFilter { $Id -eq 51001 }
         }
 
-        It 'preserves a running non-Dev Intelligent Terminal window' {
-            $script:app.Package = 'Microsoft.IntelligentTerminal_8wekyb3d8bbwe'
-            $script:app.PackageFullName = 'Microsoft.IntelligentTerminal_1.0.0.0_x64__8wekyb3d8bbwe'
+        It 'preserves a running non-Dev SWE Terminal window' {
+            $script:app.Package = 'SWESwarm.SWETerminal_rjpbba99tt37e'
+            $script:app.PackageFullName = 'SWESwarm.SWETerminal_1.0.0.0_x64__rjpbba99tt37e'
             $script:app.InstallLocation = 'C:\StorePackage\AppX'
             $script:process = New-FakeTerminalProcess -Root $script:app.InstallLocation
 
@@ -407,7 +407,7 @@ Describe 'Dev-only automatic cold start' -Tag 'Unit' {
         }
 
         It 'preserves a headless non-Dev package helper before a cold start' {
-            $script:app.Package = 'Microsoft.IntelligentTerminal_8wekyb3d8bbwe'
+            $script:app.Package = 'SWESwarm.SWETerminal_rjpbba99tt37e'
             $script:process = New-FakeTerminalProcess -Name wta -Root 'C:\StorePackage\AppX'
             $script:process.MainWindowHandle = [IntPtr]::Zero
             Mock Get-WtProcessesForApp {
@@ -421,7 +421,7 @@ Describe 'Dev-only automatic cold start' -Tag 'Unit' {
         }
 
         It 'waits for a protected package to remain idle throughout preflight' {
-            $script:app.Package = 'Microsoft.IntelligentTerminal_8wekyb3d8bbwe'
+            $script:app.Package = 'SWESwarm.SWETerminal_rjpbba99tt37e'
             $script:process.HasExited = $true
             Mock Get-WtProcessesForApp {}
 
@@ -431,7 +431,7 @@ Describe 'Dev-only automatic cold start' -Tag 'Unit' {
         }
 
         It 'refuses a protected package that appears during its quiet window' {
-            $script:app.Package = 'Microsoft.IntelligentTerminal_8wekyb3d8bbwe'
+            $script:app.Package = 'SWESwarm.SWETerminal_rjpbba99tt37e'
             $script:app.InstallLocation = 'C:\StorePackage\AppX'
             $script:process = New-FakeTerminalProcess -Root $script:app.InstallLocation
             $script:queries = 0
@@ -572,7 +572,7 @@ Describe 'Dev-only automatic cold start' -Tag 'Unit' {
         }
 
         It 'refuses a different package identity even under the Dev directory' {
-            Mock Get-ItCreatedProcessPackage { 'Microsoft.IntelligentTerminal_1.0.0.0_x64__8wekyb3d8bbwe' }
+            Mock Get-ItCreatedProcessPackage { 'SWESwarm.SWETerminal_1.0.0.0_x64__rjpbba99tt37e' }
             { Stop-StaleItInstances -App $script:app } | Should -Throw '*package identity*'
             $script:process.Closed | Should -BeFalse
             Should -Invoke Stop-Process -Times 0
@@ -629,7 +629,7 @@ Describe 'Dev-only automatic cold start' -Tag 'Unit' {
             Should -Invoke Stop-Process -Times 1 -ParameterFilter { $Id -eq 51001 }
         }
 
-        It 'cannot select ordinary Windows Terminal as an Intelligent Terminal package' {
+        It 'cannot select ordinary Windows Terminal as a SWE Terminal package' {
             Mock Get-AppxPackage {
                 [pscustomobject]@{
                     PackageFamilyName = 'Microsoft.WindowsTerminal_8wekyb3d8bbwe'
@@ -708,7 +708,7 @@ Describe 'Combined sidebar cold-start observation' -Tag Unit {
         $script:initialProcessCheckAt = $null
         $script:initialProcesses = $null
         Mock Get-ItTestPackage { 'Dev' }
-        Mock Resolve-ItApp { [pscustomobject]@{ Package = 'IntelligentTerminal_rd9vj3e6a2mbr' } }
+        Mock Resolve-ItApp { [pscustomobject]@{ Package = 'SWETerminal_rjpbba99tt37e' } }
         Mock Stop-StaleItInstances { $script:cleanupCompleted = $true }
         Mock Get-WtProcessesForApp {
             if (-not $script:cleanupCompleted) { throw 'Inactivity was observed before Dev preflight cleanup.' }
@@ -726,10 +726,10 @@ Describe 'Combined sidebar cold-start observation' -Tag Unit {
     }
 
     It 'passes the verified worktree identity to the existing protected-package preflight' {
-        Mock Get-ItTestPackage { 'IntelligentTerminal.Worktree.fixture_rd9vj3e6a2mbr' }
+        Mock Get-ItTestPackage { 'SWETerminal.Worktree.fixture_rjpbba99tt37e' }
         Mock Resolve-ItApp {
             [pscustomobject]@{
-                Package = 'IntelligentTerminal.Worktree.fixture_rd9vj3e6a2mbr'
+                Package = 'SWETerminal.Worktree.fixture_rjpbba99tt37e'
                 PrivateProtocolClsid = '{12579AD4-2884-43B3-B558-2F5869730132}'
             }
         }
@@ -738,16 +738,16 @@ Describe 'Combined sidebar cold-start observation' -Tag Unit {
 
         $script:initialProcesses | Should -HaveCount 0
         Should -Invoke Resolve-ItApp -Times 1 -Exactly -ParameterFilter {
-            $Package -eq 'IntelligentTerminal.Worktree.fixture_rd9vj3e6a2mbr'
+            $Package -eq 'SWETerminal.Worktree.fixture_rjpbba99tt37e'
         }
         Should -Invoke Stop-StaleItInstances -Times 1 -Exactly -ParameterFilter {
-            $App.Package -eq 'IntelligentTerminal.Worktree.fixture_rd9vj3e6a2mbr'
+            $App.Package -eq 'SWETerminal.Worktree.fixture_rjpbba99tt37e'
         }
     }
 
     It 'rejects non-Dev selections without verified worktree metadata before cleanup' -ForEach @(
         @{ Selector = 'Store' }
-        @{ Selector = 'IntelligentTerminal.Worktree.fixture_rd9vj3e6a2mbr' }
+        @{ Selector = 'SWETerminal.Worktree.fixture_rjpbba99tt37e' }
     ) {
         Mock Get-ItTestPackage { $Selector }
 

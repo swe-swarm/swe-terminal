@@ -15,7 +15,7 @@ Describe 'Feature: packaged OpenCode hook lifecycle' -Tag 'Feature', 'OpenCodeHo
         $script:fixtureDirectory = Join-Path $TestDrive 'opencode'
         New-Item -ItemType Directory -Path $script:fixtureDirectory | Out-Null
         $selected = Resolve-ItApp -Package (Get-ItTestPackage)
-        $selected.Package | Should -Not -Be 'Microsoft.IntelligentTerminal_8wekyb3d8bbwe' -Because 'this suite validates the feature-source Dev build, not production'
+        $selected.Package | Should -Not -Be 'SWESwarm.SWETerminal_rjpbba99tt37e' -Because 'this suite validates the feature-source Dev build, not production'
         foreach ($binary in @(
             @{ Path = (Join-Path $selected.InstallLocation 'TerminalApp.dll'); Hash = $env:ITE2E_EXPECTED_APP_SHA256 },
             @{ Path = $selected.WtaPath; Hash = $env:ITE2E_EXPECTED_WTA_SHA256 }
@@ -23,12 +23,12 @@ Describe 'Feature: packaged OpenCode hook lifecycle' -Tag 'Feature', 'OpenCodeHo
             $binary.Hash | Should -Not -BeNullOrEmpty -Because 'pin the exact feature-source Dev payload before running'
             (Get-FileHash -LiteralPath $binary.Path).Hash | Should -Be $binary.Hash
         }
-        $script:bundlePath = Join-Path $selected.InstallLocation 'wt-agent-hooks\opencode'
+        $script:bundlePath = Join-Path $selected.InstallLocation 'swe-hooks\opencode'
         foreach ($relative in @(
-            'v1\wt-agent-hooks.js', 'v2\wt-agent-hooks.js', 'v2\server.js',
+            'v1\swe-hooks.js', 'v2\swe-hooks.js', 'v2\server.js',
             'v2\rpc.js', 'v2\tui.js', 'v2\package.json', 'shared\bridge.js', 'plugin.json'
         )) {
-            $source = Join-Path $PSScriptRoot "..\..\..\tools\wta\wt-agent-hooks\opencode\$relative"
+            $source = Join-Path $PSScriptRoot "..\..\..\tools\wta\swe-hooks\opencode\$relative"
             (Get-FileHash -LiteralPath (Join-Path $script:bundlePath $relative)).Hash |
                 Should -Be (Get-FileHash -LiteralPath $source).Hash
         }
@@ -82,7 +82,7 @@ Describe 'Feature: packaged OpenCode hook lifecycle' -Tag 'Feature', 'OpenCodeHo
             $start.RedirectStandardInput = $true
             $start.RedirectStandardOutput = $true
             $start.RedirectStandardError = $true
-            $pluginPath = Join-Path $script:bundlePath "$Mode\wt-agent-hooks.js"
+            $pluginPath = Join-Path $script:bundlePath "$Mode\swe-hooks.js"
             foreach ($argument in @($script:driverPath, $pluginPath, $Mode, $script:fixtureDirectory, $script:tuiPluginPath)) {
                 $start.ArgumentList.Add($argument)
             }
@@ -270,15 +270,15 @@ Describe 'Feature: packaged OpenCode hook lifecycle' -Tag 'Feature', 'OpenCodeHo
         $v2 = [int]$major -ge 2
         $config = Join-Path $TestDrive 'upgrade-config'
         $plugins = Join-Path $config 'opencode\plugins'
-        $support = Join-Path $plugins 'wt-agent-hooks'
+        $support = Join-Path $plugins 'swe-hooks'
         New-Item -ItemType Directory -Path $support -Force | Out-Null
-        $installed = Join-Path $plugins 'wt-agent-hooks.js'
-        Set-Content -LiteralPath $installed -Value '// Managed by Intelligent Terminal: wt-agent-hooks; old copied fixture'
+        $installed = Join-Path $plugins 'swe-hooks.js'
+        Set-Content -LiteralPath $installed -Value '// Managed by SWE Terminal: swe-hooks; old copied fixture'
         $manifest = Join-Path $support 'plugin.json'
-        Set-Content -LiteralPath $manifest -Value '{"name":"wt-agent-hooks","version":"0.1.6","managed_by":"Intelligent Terminal: wt-agent-hooks"}'
+        Set-Content -LiteralPath $manifest -Value '{"name":"swe-hooks","version":"0.1.6","managed_by":"SWE Terminal: swe-hooks"}'
         $environment = @{
             XDG_CONFIG_HOME = $config
-            WTA_HOOKS_BUNDLE_DIR = (Join-Path $script:app.InstallLocation 'wt-agent-hooks')
+            WTA_HOOKS_BUNDLE_DIR = (Join-Path $script:app.InstallLocation 'swe-hooks')
             WT_COM_CLSID = $script:app.ComClsid
         }
         $arguments = @('--json', 'hooks', 'install', '--cli', 'opencode')
@@ -286,9 +286,9 @@ Describe 'Feature: packaged OpenCode hook lifecycle' -Tag 'Feature', 'OpenCodeHo
         $result.ExitCode | Should -Be 0 -Because "$($result.StdOut)`n$($result.StdErr)"
         $variant = (Get-Content -LiteralPath $manifest -Raw | ConvertFrom-Json).api_variant
         $variant | Should -Be $(if ($v2) { 'v2' } else { 'v1' })
-        $activeEntrypoint = if ($v2) { Join-Path $support 'wt-agent-hooks.js' } else { $installed }
+        $activeEntrypoint = if ($v2) { Join-Path $support 'swe-hooks.js' } else { $installed }
         (Get-FileHash -LiteralPath $activeEntrypoint).Hash |
-            Should -Be (Get-FileHash -LiteralPath (Join-Path $script:bundlePath "$variant\wt-agent-hooks.js")).Hash
+            Should -Be (Get-FileHash -LiteralPath (Join-Path $script:bundlePath "$variant\swe-hooks.js")).Hash
         (Get-FileHash -LiteralPath (Join-Path $support 'bridge.js')).Hash |
             Should -Be (Get-FileHash -LiteralPath (Join-Path $script:bundlePath 'shared\bridge.js')).Hash
         if ($v2) {
@@ -298,7 +298,7 @@ Describe 'Feature: packaged OpenCode hook lifecycle' -Tag 'Feature', 'OpenCodeHo
                     Should -Be (Get-FileHash -LiteralPath (Join-Path $script:bundlePath "v2\$file")).Hash
             }
         }
-        $bundledManifest = Get-Content -LiteralPath (Join-Path $script:app.InstallLocation 'wt-agent-hooks\opencode\plugin.json') -Raw | ConvertFrom-Json
+        $bundledManifest = Get-Content -LiteralPath (Join-Path $script:app.InstallLocation 'swe-hooks\opencode\plugin.json') -Raw | ConvertFrom-Json
         (Get-Content -LiteralPath $manifest -Raw | ConvertFrom-Json).version | Should -Be $bundledManifest.version
         $before = (Get-Item -LiteralPath $activeEntrypoint).LastWriteTimeUtc
         $readLease = [IO.File]::Open($activeEntrypoint, [IO.FileMode]::Open, [IO.FileAccess]::Read, [IO.FileShare]::Read)
@@ -336,25 +336,25 @@ Describe 'Feature: packaged OpenCode hook lifecycle' -Tag 'Feature', 'OpenCodeHo
         New-Item -ItemType Directory -Path $nativeWork -Force | Out-Null
         $config = Join-Path $nativeRoot 'config'
         $plugins = Join-Path $config 'opencode\plugins'
-        $support = Join-Path $plugins 'wt-agent-hooks'
+        $support = Join-Path $plugins 'swe-hooks'
         $v2 = [int]$majorVersion -ge 2
         New-Item -ItemType Directory -Path $support -Force | Out-Null
         $variant = if ($v2) { 'v2' } else { 'v1' }
         Copy-Item -LiteralPath (Join-Path $script:bundlePath 'shared\bridge.js') -Destination (Join-Path $support 'bridge.js')
         Copy-Item -LiteralPath (Join-Path $script:bundlePath 'plugin.json') -Destination (Join-Path $support 'plugin.json')
         if ($v2) {
-            foreach ($file in @('wt-agent-hooks.js', 'server.js', 'tui.js', 'rpc.js', 'package.json')) {
+            foreach ($file in @('swe-hooks.js', 'server.js', 'tui.js', 'rpc.js', 'package.json')) {
                 $source = Join-Path $script:bundlePath "v2\$file"
                 Copy-Item -LiteralPath $source -Destination (Join-Path $support $file)
                 (Get-FileHash -LiteralPath (Join-Path $support $file)).Hash | Should -Be (Get-FileHash -LiteralPath $source).Hash
             }
-            Test-Path -LiteralPath (Join-Path $plugins 'wt-agent-hooks.js') | Should -BeFalse `
+            Test-Path -LiteralPath (Join-Path $plugins 'swe-hooks.js') | Should -BeFalse `
                 -Because 'V2 must not activate both the standalone file and the directory'
         }
         else {
-            $source = Join-Path $script:bundlePath 'v1\wt-agent-hooks.js'
-            Copy-Item -LiteralPath $source -Destination (Join-Path $plugins 'wt-agent-hooks.js')
-            (Get-FileHash -LiteralPath (Join-Path $plugins 'wt-agent-hooks.js')).Hash | Should -Be (Get-FileHash -LiteralPath $source).Hash
+            $source = Join-Path $script:bundlePath 'v1\swe-hooks.js'
+            Copy-Item -LiteralPath $source -Destination (Join-Path $plugins 'swe-hooks.js')
+            (Get-FileHash -LiteralPath (Join-Path $plugins 'swe-hooks.js')).Hash | Should -Be (Get-FileHash -LiteralPath $source).Hash
             Test-Path -LiteralPath (Join-Path $support 'server.js') | Should -BeFalse
         }
         $password = [guid]::NewGuid().ToString('N')
@@ -430,7 +430,7 @@ Describe 'Feature: packaged OpenCode hook lifecycle' -Tag 'Feature', 'OpenCodeHo
                 $loaded = Wait-Until -TimeoutSec 45 -Because 'native V2 discovers and activates the copied server plugin' -Condition {
                     $inventory = Invoke-RestMethod -Uri "$base/api/plugin" -Headers $headers -TimeoutSec 15
                     $matches = @($inventory.data | Where-Object {
-                        $_.id -eq 'wt-agent-hooks' -and $_.source.type -eq 'local'
+                        $_.id -eq 'swe-hooks' -and $_.source.type -eq 'local'
                     })
                     if ($matches.Count -eq 1) { $matches[0] }
                 }
@@ -536,7 +536,7 @@ Describe 'Feature: packaged OpenCode hook lifecycle' -Tag 'Feature', 'OpenCodeHo
                 Write-ItLog -Message "OpenCode server stderr: $serverErr"
                 foreach ($log in Get-ChildItem -LiteralPath $nativeRoot -Recurse -File -Filter '*.log') {
                     $diagnostics = @(Get-Content -LiteralPath $log.FullName |
-                        Where-Object { $_ -match 'wt-agent-hooks|plugin|rpc|error|WT_SESSION|WT_COM_CLSID|WTCLI_PATH' }) -join "`n"
+                        Where-Object { $_ -match 'swe-hooks|plugin|rpc|error|WT_SESSION|WT_COM_CLSID|WTCLI_PATH' }) -join "`n"
                     if ($diagnostics) {
                         $diagnostics = $diagnostics.Replace($password, '[redacted]')
                         if ($v2) { $diagnostics = $diagnostics.Replace($token, '[redacted]') }

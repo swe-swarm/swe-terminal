@@ -5,7 +5,7 @@
 # type into the input, open the `/` command menu, move the selection with arrow keys, and dismiss
 # with Esc. Each step self-asserts, so a regression that breaks keyboard operability fails here.
 
-BeforeDiscovery { $script:Ready = [bool]((Get-AppxPackage | Where-Object { $_.Name -like '*IntelligentTerminal*' }) -and (Get-Command copilot -ErrorAction SilentlyContinue)) }
+BeforeDiscovery { $script:Ready = [bool]((Get-AppxPackage | Where-Object { $_.Name -like '*SWETerminal*' }) -and (Get-Command copilot -ErrorAction SilentlyContinue)) }
 
 Describe 'Feature §11 keyboard-only agent pane' -Tag 'Feature' -Skip:(-not $script:Ready) {
     BeforeAll {

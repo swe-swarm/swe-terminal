@@ -7,7 +7,7 @@
 BeforeDiscovery {
     $fixturePath = (Resolve-Path (Join-Path $PSScriptRoot '..\fixtures\Mock-AcpInteractionAgent.ps1')).Path
     $script:Ready = [bool](
-        (Get-AppxPackage | Where-Object { $_.Name -like '*IntelligentTerminal*' }) -and
+        (Get-AppxPackage | Where-Object { $_.Name -like '*SWETerminal*' }) -and
         (Get-Command pwsh -ErrorAction SilentlyContinue) -and
         (Get-Command winapp -ErrorAction SilentlyContinue) -and
         ($fixturePath -notmatch '\s') -and

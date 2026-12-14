@@ -295,7 +295,7 @@ function Stop-ItDevPackageProcesses {
     param([Parameter(Mandatory)]$App, [int]$GraceSec = 6)
     $separator = ([string]$App.Package).LastIndexOf('_')
     if ($separator -lt 1 -or -not $App.PackageFullName -or
-        $App.PackageFullName -cnotlike "$($App.Package.Substring(0, $separator))_*__rd9vj3e6a2mbr") {
+        $App.PackageFullName -cnotlike "$($App.Package.Substring(0, $separator))_*__rjpbba99tt37e") {
         throw 'The registered Dev package identity is missing or unexpected.'
     }
     $root = [IO.Path]::GetFullPath([string]$App.InstallLocation).TrimEnd('\') + '\'
@@ -492,7 +492,7 @@ function Get-ItCreatedProcessPackage {
 function Start-ItCreatedDevTerminal {
     param([Parameter(Mandatory)]$App, [int]$TimeoutSec = 60)
     $aliasName = 'wtai.exe'
-    if ($App.Package -like 'IntelligentTerminal.Worktree.*') {
+    if ($App.Package -like 'SWETerminal.Worktree.*') {
         $verified = Resolve-ItApp -Package $App.Package
         if ($verified.PackageFullName -cne $App.PackageFullName -or
             $verified.InstallLocation -cne $App.InstallLocation) {
@@ -500,7 +500,7 @@ function Start-ItCreatedDevTerminal {
         }
         $aliasName = Split-Path $verified.LaunchAlias -Leaf
     }
-    elseif ($App.Package -cne 'IntelligentTerminal_rd9vj3e6a2mbr') {
+    elseif ($App.Package -cne 'SWETerminal_rjpbba99tt37e') {
         throw 'This creation path is restricted to the explicitly registered Dev PFN.'
     }
     $alias = Join-Path $env:LOCALAPPDATA "Microsoft\WindowsApps\$($App.Package)\$aliasName"
@@ -624,7 +624,7 @@ function Get-ItTestPackage {
 function Start-Terminal {
     <#
     .SYNOPSIS
-        Resolve, (optionally) configure, launch, and attach to a deployed Intelligent
+        Resolve, (optionally) configure, launch, and attach to a deployed SWE
         Terminal. Returns the app context object used by every primitive.
     .PARAMETER Package   Store|Dev|<PackageFamilyName>. Auto is rejected for live tests.
     .PARAMETER Settings  Hashtable of top-level settings.json keys to apply.
@@ -698,7 +698,7 @@ function Start-Terminal {
     # shared + append-only under the single-instance monarch and accumulates across all runs, so
     # any pane_session_id already present here is NOT ours. Captured before activation, so the
     # pre-warm agent pane this launch creates is guaranteed to be a NEW id.
-    $agentJsonl = Join-Path $app.LocalStateDir 'IntelligentTerminal\agent-pane-sessions.jsonl'
+    $agentJsonl = Join-Path $app.LocalStateDir 'SWETerminal\agent-pane-sessions.jsonl'
     # Case-insensitive set: pane_session_id GUIDs can vary in casing between producer/serializer, so
     # an ordinal (case-sensitive) HashSet would miss a match and treat a pre-existing pane as new.
     $preIds = New-Object System.Collections.Generic.HashSet[string]([System.StringComparer]::OrdinalIgnoreCase)

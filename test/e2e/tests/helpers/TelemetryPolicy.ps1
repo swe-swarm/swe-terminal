@@ -1,4 +1,4 @@
-$script:telemetryPolicyPath = 'Software\Policies\Microsoft\IntelligentTerminal'
+$script:telemetryPolicyPath = 'Software\Policies\Microsoft\SWETerminal'
 $script:telemetryPolicyNames = @('AllowAutoFix', 'AllowedAgents', 'AllowCustomAgents')
 
 function Assert-TelemetryPolicyBrokerIdentity {

@@ -30,20 +30,20 @@ Describe 'Feature: OpenCode session tracking hooks' -Tag 'Feature' -Skip:(-not $
 
         $configRoot = if ($env:XDG_CONFIG_HOME) { $env:XDG_CONFIG_HOME } else { Join-Path $HOME '.config' }
         $script:pluginsDir = Join-Path $configRoot 'opencode\plugins'
-        $script:supportDir = Join-Path $script:pluginsDir 'wt-agent-hooks'
+        $script:supportDir = Join-Path $script:pluginsDir 'swe-hooks'
         $script:requiredPaths = @(
-            (Join-Path $script:pluginsDir 'wt-agent-hooks.js'),
+            (Join-Path $script:pluginsDir 'swe-hooks.js'),
             (Join-Path $script:supportDir 'bridge.js'),
             (Join-Path $script:supportDir 'plugin.json')
         )
         $script:managedPaths = $script:requiredPaths + @(
             (Join-Path $script:supportDir 'send-event.ps1'),
-            (Join-Path $script:supportDir 'wt-agent-hooks.js'),
+            (Join-Path $script:supportDir 'swe-hooks.js'),
             (Join-Path $script:supportDir 'server.js'),
             (Join-Path $script:supportDir 'rpc.js'),
             (Join-Path $script:supportDir 'tui.js'),
             (Join-Path $script:supportDir 'package.json'),
-            (Join-Path $script:supportDir 'wt-agent-hooks\rpc.js')
+            (Join-Path $script:supportDir 'swe-hooks\rpc.js')
         )
         $script:pluginsDirExisted = Test-Path $script:pluginsDir
         $script:supportDirExisted = Test-Path $script:supportDir

@@ -1112,7 +1112,7 @@ fn custom_provider_models_replace_agent_duplicates_and_use_byok_labels() {
 
     let merged = app.merge_custom_models(vec![
         AcpModelInfo {
-            id: "intelligent-terminal/deepseek/deepseek-v4-flash".into(),
+            id: "swe-terminal/deepseek/deepseek-v4-flash".into(),
             name: "deepseek/deepseek-v4-flash".into(),
             description: None,
         },

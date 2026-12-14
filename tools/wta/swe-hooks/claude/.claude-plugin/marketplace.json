@@ -1,0 +1,15 @@
+{
+  "name": "swe-local",
+  "description": "Local marketplace populated by wta",
+  "owner": {
+    "name": "SWE SWARM"
+  },
+  "plugins": [
+    {
+      "name": "swe-hooks",
+      "description": "Forward CLI agent hook events to SWE Terminal for WTA display",
+      "version": "0.1.9",
+      "source": "./swe-hooks"
+    }
+  ]
+}

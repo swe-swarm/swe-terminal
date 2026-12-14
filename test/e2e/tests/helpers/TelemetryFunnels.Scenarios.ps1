@@ -148,7 +148,7 @@ function Invoke-TelemetryAutoFixPolicy {
     $baseline = @(Select-String -LiteralPath $script:requestLog -Pattern '\|session/prompt\|').Count
     try {
         Set-TelemetryPolicy -Transaction $script:policyTransaction -Name AllowAutoFix -Value ([int]$Allowed)
-        $key = [Microsoft.Win32.Registry]::CurrentUser.OpenSubKey('Software\Policies\Microsoft\IntelligentTerminal')
+        $key = [Microsoft.Win32.Registry]::CurrentUser.OpenSubKey('Software\Policies\Microsoft\SWETerminal')
         try {
             if (-not $key) { throw 'The acknowledged policy write is absent from medium-client HKCU.' }
             $readback = Get-TelemetryPolicyValue -Key $key -Name AllowAutoFix

@@ -12,7 +12,7 @@
 # the case skips (honestly) only when none is installed+authenticated.
 #   Invoke-Pester test/e2e/tests -Tag Feature
 
-BeforeDiscovery { $script:Ready = [bool](Get-AppxPackage | Where-Object { $_.Name -like '*IntelligentTerminal*' }) }
+BeforeDiscovery { $script:Ready = [bool](Get-AppxPackage | Where-Object { $_.Name -like '*SWETerminal*' }) }
 
 Describe 'Feature §2 non-Copilot built-in agents connect through the ACP adapter' -Tag 'Feature' -Skip:(-not $script:Ready) {
     BeforeAll { Import-Module (Join-Path $PSScriptRoot '..\ItE2E\ItE2E.psd1') -Force }

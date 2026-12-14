@@ -153,10 +153,10 @@ Describe 'Unit: OpenCode hook live-test isolation' -Tag 'Unit' {
         $plugins = Join-Path $env:XDG_CONFIG_HOME 'opencode\plugins'
         $original = @{}
         foreach ($relative in @(
-            'wt-agent-hooks.js', 'wt-agent-hooks\bridge.js', 'wt-agent-hooks\plugin.json',
-            'wt-agent-hooks\send-event.ps1', 'wt-agent-hooks\wt-agent-hooks.js',
-            'wt-agent-hooks\server.js', 'wt-agent-hooks\rpc.js', 'wt-agent-hooks\tui.js',
-            'wt-agent-hooks\package.json', 'wt-agent-hooks\wt-agent-hooks\rpc.js'
+            'swe-hooks.js', 'swe-hooks\bridge.js', 'swe-hooks\plugin.json',
+            'swe-hooks\send-event.ps1', 'swe-hooks\swe-hooks.js',
+            'swe-hooks\server.js', 'swe-hooks\rpc.js', 'swe-hooks\tui.js',
+            'swe-hooks\package.json', 'swe-hooks\swe-hooks\rpc.js'
         )) {
             $path = Join-Path $plugins $relative
             New-Item -ItemType Directory -Path (Split-Path $path) -Force | Out-Null
@@ -297,15 +297,15 @@ Describe 'Unit: OpenCode hook component behavior' -Tag 'Unit' {
             $script:nativeRoots = [Collections.Generic.List[string]]::new()
             $oldBundle = $script:bundlePath
             $script:bundlePath = Join-Path $TestDrive 'bundle'
-            foreach ($relative in @('shared\bridge.js', 'plugin.json', 'v2\wt-agent-hooks.js', 'v2\server.js', 'v2\rpc.js', 'v2\tui.js', 'v2\package.json')) {
+            foreach ($relative in @('shared\bridge.js', 'plugin.json', 'v2\swe-hooks.js', 'v2\server.js', 'v2\rpc.js', 'v2\tui.js', 'v2\package.json')) {
                 $path = Join-Path $script:bundlePath $relative
                 New-Item -ItemType Directory -Path (Split-Path $path) -Force | Out-Null
                 Set-Content -LiteralPath $path -Value '// copied payload'
             }
             Mock Invoke-Native { [pscustomobject]@{ ExitCode = 0; StdOut = '2.0.0'; StdErr = '' } }
             Mock Get-FileHash {
-                $support = Join-Path $script:nativeRoots[0] 'config\opencode\plugins\wt-agent-hooks'
-                Test-Path -LiteralPath (Join-Path $support 'wt-agent-hooks.js') | Should -BeTrue
+                $support = Join-Path $script:nativeRoots[0] 'config\opencode\plugins\swe-hooks'
+                Test-Path -LiteralPath (Join-Path $support 'swe-hooks.js') | Should -BeTrue
                 throw 'Reached copied V2 payload'
             }
             { & $script:nativeCases[$script:nativeLoaderCase] } | Should -Throw '*Reached copied V2 payload*'

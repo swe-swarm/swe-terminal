@@ -34,11 +34,11 @@ Describe 'Feature: telemetry funnels' -Tag 'Feature', 'Telemetry' -Skip:($env:IT
         $script:root = [IO.Path]::GetFullPath((Join-Path $root ("telemetry-" + [guid]::NewGuid().ToString('N'))))
         New-Item -ItemType Directory -Path $script:root -Force | Out-Null
         foreach ($package in @(Get-AppxPackage | Where-Object {
-            $_.Name -like '*IntelligentTerminal*' -and $_.PackageFamilyName -ne $script:target.Package
+            $_.Name -like '*SWETerminal*' -and $_.PackageFamilyName -ne $script:target.Package
         })) {
             $other = Resolve-ItApp -Package $package.PackageFamilyName
             @(Get-WtProcessesForApp -App $other -IncludePackageExecutables) |
-                Should -HaveCount 0 -Because 'HKCU policy changes must not affect another running Intelligent Terminal package'
+                Should -HaveCount 0 -Because 'HKCU policy changes must not affect another running SWE Terminal package'
         }
         $script:policyTransaction = Initialize-TelemetryPolicyTransaction -Directory $script:root
         $script:requestLog = Join-Path $script:root 'fixture.log'

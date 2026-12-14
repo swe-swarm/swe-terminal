@@ -205,7 +205,7 @@ pub enum LivenessState {
 
 /// Where this session was first created from, used purely as UX metadata
 /// (e.g. a small badge on Historical rows so the user can tell which
-/// sessions were started by Intelligent Terminal's agent pane).
+/// sessions were started by SWE Terminal's agent pane).
 ///
 /// Populated authoritatively by `agent_pane_origin`: WTA appends a record
 /// to the on-disk index whenever it creates an ACP session for an agent
@@ -222,7 +222,7 @@ pub enum SessionOrigin {
     /// file was unavailable when we tried to look it up.
     #[default]
     Unknown,
-    /// Created by WTA on behalf of an Intelligent Terminal agent pane.
+    /// Created by WTA on behalf of an SWE Terminal agent pane.
     AgentPane,
 }
 
@@ -288,7 +288,7 @@ pub enum OriginFilter {
     /// Hide `AgentPane` rows.
     ShellOnly,
     /// Keep only `AgentPane` rows (sessions WTA spawned for an
-    /// Intelligent Terminal agent pane). Hide `Unknown` and untagged
+    /// SWE Terminal agent pane). Hide `Unknown` and untagged
     /// rows. Provided for symmetry / future un-MVP toggle; not used
     /// by the default UX today.
     AgentPaneOnly,

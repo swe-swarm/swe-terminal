@@ -1,0 +1,10 @@
+{
+  "name": "swe-hooks",
+  "version": "0.1.17",
+  "type": "module",
+  "managed_by": "SWE Terminal: swe-hooks",
+  "exports": {
+    ".": "./swe-hooks.js",
+    "./tui": "./tui.js"
+  }
+}

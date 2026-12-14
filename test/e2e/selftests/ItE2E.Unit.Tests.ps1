@@ -246,19 +246,19 @@ Describe 'Localized WTA text matching' -Tag 'Unit' {
             Case = 'English sign-in at a word boundary'
             Key = 'setup.auth.sign_in'
             OtherKey = 'setup.auth.select_method'
-            Text = "Your agent `"Agent`" requires authentication. Follow the steps below to sign`r`n      in. To switch agents, go to Intelligent Terminal Settings > Agent."
+            Text = "Your agent `"Agent`" requires authentication. Follow the steps below to sign`r`n      in. To switch agents, go to SWE Terminal Settings > Agent."
         }
         @{
             Case = 'English method selection with row padding'
             Key = 'setup.auth.select_method'
             OtherKey = 'setup.auth.sign_in'
-            Text = "Your agent `"Agent`" requires authentication. Select a sign-in method       `r`n    to continue here. To switch agents, go to Intelligent Terminal Settings > Agent."
+            Text = "Your agent `"Agent`" requires authentication. Select a sign-in method       `r`n    to continue here. To switch agents, go to SWE Terminal Settings > Agent."
         }
         @{
             Case = 'English sign-in within a long word'
             Key = 'setup.auth.sign_in'
             OtherKey = 'setup.auth.select_method'
-            Text = "Your agent `"Agent`" requires authentication. Fol`n    low the steps below to sign in. To switch agents, go to Intelligent Terminal Settings > Agent."
+            Text = "Your agent `"Agent`" requires authentication. Fol`n    low the steps below to sign in. To switch agents, go to SWE Terminal Settings > Agent."
         }
         @{
             Case = 'Simplified Chinese without a source space'
@@ -823,15 +823,15 @@ Describe 'Nested startup state verification' -Tag 'Unit' {
 Describe 'Resolve-ItApp' -Tag 'Unit' {
     It 'retains the packaged wta path when WindowsApps denies existence checks' {
         InModuleScope ItE2E {
-            $pfn = 'Microsoft.IntelligentTerminal_8wekyb3d8bbwe'
-            $install = 'C:\Program Files\WindowsApps\Microsoft.IntelligentTerminal_1.2.3.4_x64__8wekyb3d8bbwe'
+            $pfn = 'SWESwarm.SWETerminal_rjpbba99tt37e'
+            $install = 'C:\Program Files\WindowsApps\SWESwarm.SWETerminal_1.2.3.4_x64__rjpbba99tt37e'
             $expectedWta = Join-Path $install 'wta.exe'
             Mock Get-AppxPackage {
                 [pscustomobject]@{
-                    PackageFamilyName = 'Microsoft.IntelligentTerminal_8wekyb3d8bbwe'
-                    PackageFullName = 'Microsoft.IntelligentTerminal_1.2.3.4_x64__8wekyb3d8bbwe'
+                    PackageFamilyName = 'SWESwarm.SWETerminal_rjpbba99tt37e'
+                    PackageFullName = 'SWESwarm.SWETerminal_1.2.3.4_x64__rjpbba99tt37e'
                     Version = [version]'1.2.3.4'
-                    InstallLocation = 'C:\Program Files\WindowsApps\Microsoft.IntelligentTerminal_1.2.3.4_x64__8wekyb3d8bbwe'
+                    InstallLocation = 'C:\Program Files\WindowsApps\SWESwarm.SWETerminal_1.2.3.4_x64__rjpbba99tt37e'
                 }
             }
             Mock Get-StartApps { @() }
@@ -847,10 +847,10 @@ Describe 'Resolve-ItApp' -Tag 'Unit' {
     }
 
     It 'resolves a descriptor with the expected shape when a package is installed' {
-        $installed = @(Get-AppxPackage | Where-Object { $_.Name -like '*IntelligentTerminal*' })
+        $installed = @(Get-AppxPackage | Where-Object { $_.Name -like '*SWETerminal*' })
         if (-not $installed) { Set-ItResult -Skipped -Because 'no IT package installed'; return }
         $app = Resolve-ItApp -Package $installed[0].PackageFamilyName
-        $app.Package | Should -Match 'IntelligentTerminal'
+        $app.Package | Should -Match 'SWETerminal'
         $app.AppUserModelId | Should -Match '!'
         $app.SettingsPath | Should -Match 'LocalState\\settings\.json$'
         $app.WtcliPath | Should -Not -BeNullOrEmpty
@@ -902,7 +902,7 @@ Describe 'Package-scoped process cleanup' -Tag 'Unit' {
         InModuleScope ItE2E {
             $original = $script:ItKnownFamilies.Dev
             try {
-                $script:ItKnownFamilies.Dev = 'IntelligentTerminal.Worktree.fixture_rd9vj3e6a2mbr'
+                $script:ItKnownFamilies.Dev = 'SWETerminal.Worktree.fixture_rjpbba99tt37e'
                 Get-ItDevPackageFamilyName | Should -Be $script:ItKnownFamilies.Dev
             }
             finally { $script:ItKnownFamilies.Dev = $original }
@@ -919,7 +919,7 @@ Describe 'Package-scoped process cleanup' -Tag 'Unit' {
             Mock Get-Process {
                 @(
                     [pscustomobject]@{ Id = 101; Path = 'C:\DevPackage\AppX\WindowsTerminal.exe' }
-                    [pscustomobject]@{ Id = 202; Path = 'C:\Program Files\WindowsApps\Microsoft.IntelligentTerminal_1.0.0.0_x64__8wekyb3d8bbwe\WindowsTerminal.exe' }
+                    [pscustomobject]@{ Id = 202; Path = 'C:\Program Files\WindowsApps\SWESwarm.SWETerminal_1.0.0.0_x64__rjpbba99tt37e\WindowsTerminal.exe' }
                     [pscustomobject]@{ Id = 303; Path = 'C:\Program Files\WindowsApps\Microsoft.WindowsTerminal_1.0.0.0_x64__8wekyb3d8bbwe\WindowsTerminal.exe' }
                 )
             }
@@ -931,8 +931,8 @@ Describe 'Package-scoped process cleanup' -Tag 'Unit' {
     It 'scopes stale-instance discovery to the selected app descriptor' {
         InModuleScope ItE2E {
             $app = [pscustomobject]@{
-                Package = 'IntelligentTerminal_rd9vj3e6a2mbr'
-                PackageFullName = 'IntelligentTerminal_0.8.0.3_x64__rd9vj3e6a2mbr'
+                Package = 'SWETerminal_rjpbba99tt37e'
+                PackageFullName = 'SWETerminal_0.8.0.3_x64__rjpbba99tt37e'
                 InstallLocation = 'C:\DevPackage\AppX'
             }
             Mock Get-CimInstance { $null }
@@ -949,7 +949,7 @@ Describe 'Package-scoped process cleanup' -Tag 'Unit' {
     It 'refuses shutdown without a registered Dev package identity' {
         InModuleScope ItE2E {
             $app = [pscustomobject]@{
-                Package = 'IntelligentTerminal_rd9vj3e6a2mbr'
+                Package = 'SWETerminal_rjpbba99tt37e'
                 InstallLocation = 'C:\DevPackage\AppX'
             }
             Mock Get-CimInstance { $null }
@@ -973,7 +973,7 @@ Describe 'Package-scoped process cleanup' -Tag 'Unit' {
     It 'does not touch a remaining helper when the Dev descriptor lacks identity' {
         InModuleScope ItE2E {
             $app = [pscustomobject]@{
-                Package = 'IntelligentTerminal_rd9vj3e6a2mbr'
+                Package = 'SWETerminal_rjpbba99tt37e'
                 InstallLocation = 'C:\DevPackage\AppX'
             }
             Mock Get-CimInstance { $null }
@@ -997,7 +997,7 @@ Describe 'Package-scoped process cleanup' -Tag 'Unit' {
     It 'rejects an idle Dev descriptor before settings backup or launch' {
         InModuleScope ItE2E {
             $app = [pscustomobject]@{
-                Package = 'IntelligentTerminal_rd9vj3e6a2mbr'
+                Package = 'SWETerminal_rjpbba99tt37e'
                 Version = '0.8.0.3'
                 InstallLocation = 'C:\DevPackage\AppX'
                 WtcliPath = 'wtcli.exe'
@@ -1027,7 +1027,7 @@ Describe 'Package-scoped process cleanup' -Tag 'Unit' {
     It 'rejects an unverified Dev descriptor before settings backup or launch' {
         InModuleScope ItE2E {
             $app = [pscustomobject]@{
-                Package = 'IntelligentTerminal_rd9vj3e6a2mbr'
+                Package = 'SWETerminal_rjpbba99tt37e'
                 Version = '0.0.0.0'
                 WtcliPath = 'wtcli.exe'
                 InstallLocation = 'C:\DevPackage\AppX'
@@ -1102,7 +1102,7 @@ Describe 'Get-RunnableWtaPath staging' -Tag 'Unit' {
             $wta = Join-Path $root 'wta.exe'
             Set-Content -LiteralPath $wta -Value 'packaged-wta' -NoNewline
             $app = [pscustomobject]@{
-                Package = 'Microsoft.IntelligentTerminal_8wekyb3d8bbwe'
+                Package = 'SWESwarm.SWETerminal_rjpbba99tt37e'
                 Version = '1.2.3.4'
                 InstallLocation = $root
                 WtaPath = $wta
@@ -1112,7 +1112,7 @@ Describe 'Get-RunnableWtaPath staging' -Tag 'Unit' {
 
             {
                 Get-RunnableWtaPath -App $app
-            } | Should -Throw '*Could not stage packaged wta*ite2e-wta*Microsoft.IntelligentTerminal_8wekyb3d8bbwe*1.2.3.4*<sha256>*access denied*'
+            } | Should -Throw '*Could not stage packaged wta*ite2e-wta*SWESwarm.SWETerminal_rjpbba99tt37e*1.2.3.4*<sha256>*access denied*'
             $app.PSObject.Properties.Name | Should -Not -Contain 'WtaRunnable'
         }
     }
@@ -1123,7 +1123,7 @@ Describe 'Get-RunnableWtaPath staging' -Tag 'Unit' {
             $env:TEMP = $TestDrive
             InModuleScope ItE2E {
                 $install = Join-Path $TestDrive 'WindowsApps\Hooks'
-                $bundleSource = Join-Path $install 'wt-agent-hooks'
+                $bundleSource = Join-Path $install 'swe-hooks'
                 New-Item -ItemType Directory -Force -Path $bundleSource | Out-Null
                 Set-Content -LiteralPath (Join-Path $bundleSource 'marker.txt') -Value 'new-hooks' -NoNewline
                 $wta = Join-Path $install 'wta.exe'
@@ -1138,7 +1138,7 @@ Describe 'Get-RunnableWtaPath staging' -Tag 'Unit' {
                 $stageDir = Join-Path $TestDrive "ite2e-wta\$($app.Package)\$($app.Version)\$sourceHash"
                 New-Item -ItemType Directory -Force -Path $stageDir | Out-Null
                 Copy-Item -LiteralPath $wta -Destination (Join-Path $stageDir 'wta.exe')
-                $bundleDest = Join-Path $stageDir 'wt-agent-hooks'
+                $bundleDest = Join-Path $stageDir 'swe-hooks'
                 New-Item -ItemType Directory -Force -Path $bundleDest | Out-Null
                 Set-Content -LiteralPath (Join-Path $bundleDest 'marker.txt') -Value 'old-hooks' -NoNewline
                 $script:hookFixture = [pscustomobject]@{
@@ -1163,7 +1163,7 @@ Describe 'Get-RunnableWtaPath staging' -Tag 'Unit' {
                 Get-RunnableWtaPath -App $fixture.App | Should -Be (Join-Path $fixture.StageDir 'wta.exe')
 
                 Get-Content -LiteralPath (Join-Path $fixture.BundleDest 'marker.txt') -Raw | Should -Be 'old-hooks'
-                @(Get-ChildItem -LiteralPath $fixture.StageDir -Directory | Where-Object Name -Like 'wt-agent-hooks.*').Count | Should -Be 0
+                @(Get-ChildItem -LiteralPath $fixture.StageDir -Directory | Where-Object Name -Like 'swe-hooks.*').Count | Should -Be 0
                 Should -Invoke Write-ItLog -ParameterFilter { $Level -eq 'WARN' -and $Message -like '*transient copy failure*' }
             }
         }
@@ -1175,7 +1175,7 @@ Describe 'Get-RunnableWtaPath staging' -Tag 'Unit' {
                 Get-RunnableWtaPath -App $fixture.App | Should -Be (Join-Path $fixture.StageDir 'wta.exe')
 
                 Get-Content -LiteralPath (Join-Path $fixture.BundleDest 'marker.txt') -Raw | Should -Be 'new-hooks'
-                @(Get-ChildItem -LiteralPath $fixture.StageDir -Directory | Where-Object Name -Like 'wt-agent-hooks.*').Count | Should -Be 0
+                @(Get-ChildItem -LiteralPath $fixture.StageDir -Directory | Where-Object Name -Like 'swe-hooks.*').Count | Should -Be 0
             }
         }
 
@@ -1189,7 +1189,7 @@ Describe 'Get-RunnableWtaPath staging' -Tag 'Unit' {
                 Get-RunnableWtaPath -App $fixture.App | Should -Be (Join-Path $fixture.StageDir 'wta.exe')
 
                 Get-Content -LiteralPath (Join-Path $fixture.BundleDest 'marker.txt') -Raw | Should -Be 'old-hooks'
-                @(Get-ChildItem -LiteralPath $fixture.StageDir -Directory | Where-Object Name -Like 'wt-agent-hooks.*').Count | Should -Be 0
+                @(Get-ChildItem -LiteralPath $fixture.StageDir -Directory | Where-Object Name -Like 'swe-hooks.*').Count | Should -Be 0
             }
         }
     }
@@ -1506,13 +1506,13 @@ Describe 'Start-Terminal startup ordering' -Tag 'Unit' {
             $script:startupOrder = @()
             $root = Join-Path $env:TEMP "ite2e-startup-order-$PID"
             $fakeApp = [pscustomobject]@{
-                Package = 'IntelligentTerminal_rd9vj3e6a2mbr'
+                Package = 'SWETerminal_rjpbba99tt37e'
                 Version = '0.0.0.0'
                 WtcliPath = 'wtcli.exe'
                 LocalStateDir = $root
                 SettingsPath = Join-Path $root 'settings.json'
                 StatePath = Join-Path $root 'state.json'
-                AppUserModelId = 'IntelligentTerminal_rd9vj3e6a2mbr!App'
+                AppUserModelId = 'SWETerminal_rjpbba99tt37e!App'
                 LaunchAlias = $null
                 ComClsid = $null
                 Pid = $null

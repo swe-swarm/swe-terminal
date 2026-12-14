@@ -1,7 +1,7 @@
-# Policy.ps1 — Group Policy (GPO) test control for the Intelligent Terminal agent features.
+# Policy.ps1 — Group Policy (GPO) test control for the SWE Terminal agent features.
 #
 # The C++ policy reader (src/cascadia/inc/AgentPolicy.h) reads its values from
-#   Software\Policies\Microsoft\IntelligentTerminal
+#   Software\Policies\Microsoft\SWETerminal
 # under HKLM FIRST, then HKCU as a fallback (AgentPolicy.h _ReadDwordPolicy / _ReadMultiSzPolicy
 # iterate { HKEY_LOCAL_MACHINE, HKEY_CURRENT_USER } and return on the first hit). That HKCU
 # fallback lets the tests drive a real GPO via the CurrentUser policy hive — the exact same code
@@ -25,7 +25,7 @@
 #   AllowAgentSessionHooks REG_DWORD     0 = Blocked, non-zero = Allowed
 #   AllowAutomaticApproval REG_DWORD     0 = Blocked, non-zero = Allowed
 
-$script:WtAgentPolicyKey = 'HKCU:\SOFTWARE\Policies\Microsoft\IntelligentTerminal'
+$script:WtAgentPolicyKey = 'HKCU:\SOFTWARE\Policies\Microsoft\SWETerminal'
 
 # value name -> registry type used by Set/Restore.
 $script:WtAgentPolicyValues = [ordered]@{
@@ -51,7 +51,7 @@ function Get-WtAgentPolicyState {
 function Set-WtAgentPolicy {
     <#
     .SYNOPSIS
-        Force IntelligentTerminal agent GPO values via the CurrentUser policy hive. Returns the
+        Force SWETerminal agent GPO values via the CurrentUser policy hive. Returns the
         prior state object; pass it to Restore-WtAgentPolicy (ALWAYS restore in a finally). Values
         set while Terminal is running are observed through the production policy watcher. Requires
         the policy hive to be writable (see Enable-WtAgentPolicyTesting.ps1 — grant once, then
@@ -128,7 +128,7 @@ function Test-WtAgentPolicyControllable {
     #>
     [CmdletBinding()] param()
     # (a) no HKLM override.
-    $hklm = 'HKLM:\SOFTWARE\Policies\Microsoft\IntelligentTerminal'
+    $hklm = 'HKLM:\SOFTWARE\Policies\Microsoft\SWETerminal'
     if (Test-Path $hklm) {
         $p = Get-ItemProperty -Path $hklm -ErrorAction SilentlyContinue
         foreach ($name in $script:WtAgentPolicyValues.Keys) { if ($null -ne $p.$name) { return $false } }

@@ -2,7 +2,7 @@
 # Release checklist §0 FRE session management (and §1/§8 install parts) — the FRE hook-install
 # behaviour, driven end-to-end: the FRE "Session management" toggle on Save shells the in-package
 # wta to install agent hooks, and the result is observable on disk in ~/.copilot/config.json
-# (installedPlugins[] wt-agent-hooks). We snapshot/restore that config so the developer's real
+# (installedPlugins[] swe-hooks). We snapshot/restore that config so the developer's real
 # hook state is preserved, and use Remove-CopilotHooksEntry to get a deterministic "not installed"
 # baseline before each case.
 #
@@ -59,7 +59,7 @@ Describe 'Feature §0 FRE session-management hook install' -Tag 'Feature' -Skip:
             Test-Until -TimeoutSec 90 -IntervalSec 2 -Condition { -not (Test-FreShowing -App $app) } |
                 Should -BeTrue -Because 'successful hook setup must dismiss the FRE'
             $installed = Test-Until -TimeoutSec 20 -IntervalSec 2 -Condition { Get-CopilotHooksInstalled }
-            $installed | Should -BeTrue -Because 'enabling session management and saving the FRE must install the wt-agent-hooks plugin'
+            $installed | Should -BeTrue -Because 'enabling session management and saving the FRE must install the swe-hooks plugin'
 
             $freLog = Get-ItLogText -App $app -Name 'terminal-agent-pane.log' -SinceStart
             Test-FreProgressOrder -Log $freLog -Events @(

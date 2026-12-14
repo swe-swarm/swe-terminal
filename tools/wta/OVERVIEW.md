@@ -166,7 +166,7 @@ tools.
 | **ShellManager** | `src/shell/shell_manager.rs` | Terminal process manager: local child or WT pane |
 | **CliChannel** | `src/shell/wt_channel/cli_channel.rs` | Shells out to `wtcli.exe` (the only WT transport) |
 | **TUI views** | `src/ui/*.rs` | ratatui rendering: chat, input, permission, popups, agents view, status bar |
-| **Hooks installer** | `src/agent_hooks_installer.rs` | Install / upgrade the `wt-agent-hooks` bridge per CLI |
+| **Hooks installer** | `src/agent_hooks_installer.rs` | Install / upgrade the `swe-hooks` bridge per CLI |
 
 ---
 
@@ -235,7 +235,7 @@ wta sessions list --master <pipe>  # ask the owning master for its session regis
 
 ## Relationship to the Windows Terminal repo
 
-WTA lives under `tools/wta/` of the Windows Terminal (Intelligent Terminal) source
+WTA lives under `tools/wta/` of the Windows Terminal (SWE Terminal) source
 tree. It is an independent Rust project but a **companion** to Windows Terminal:
 
 - The C++ side ships `TerminalProtocolComServer`, exposing `IProtocolServer` via

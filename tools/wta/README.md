@@ -188,7 +188,7 @@ the wrapper and its descendants, reclaiming them when the pane/wrapper closes;
 WTA never terminates the terminal host or unrelated agent processes.
 
 Both commands read current policy at invocation under
-`Software\Policies\Microsoft\IntelligentTerminal`, preferring HKLM over HKCU
+`Software\Policies\Microsoft\SWETerminal`, preferring HKLM over HKCU
 independently for each value. `AllowedAgents` (`REG_MULTI_SZ`) is case-insensitive:
 absent means all built-ins, empty means none. Discovery filters disallowed IDs;
 `wta launch-agent` checks again. Invalid/unreadable policy fails explicitly rather
@@ -857,8 +857,8 @@ Press **F12** to open a side panel showing all JSON-RPC messages between WTA and
 ## Debug Logs
 
 WTA writes structured logs under the package log dir, in a per-version
-subfolder: `…\LocalCache\Local\IntelligentTerminal\logs\<pkgver>\` when
-packaged (or bare `%LOCALAPPDATA%\IntelligentTerminal\logs\` unpackaged):
+subfolder: `…\LocalCache\Local\SWETerminal\logs\<pkgver>\` when
+packaged (or bare `%LOCALAPPDATA%\SWETerminal\logs\` unpackaged):
 
 | File | Contents |
 |------|----------|

@@ -4,11 +4,11 @@
 
 Edit `agentCliPath` in the Terminal settings file you are using.
 
-Packaged IntelligentTerminal:
-- `%LOCALAPPDATA%\Packages\Microsoft.IntelligentTerminal_8wekyb3d8bbwe\LocalState\settings.json`
+Packaged SWETerminal:
+- `%LOCALAPPDATA%\Packages\SWESwarm.SWETerminal_rjpbba99tt37e\LocalState\settings.json`
 
-Portable/local IntelligentTerminal:
-- `%LOCALAPPDATA%\Programs\IntelligentTerminal\settings\settings.json`
+Portable/local SWETerminal:
+- `%LOCALAPPDATA%\Programs\SWETerminal\settings\settings.json`
 
 Example:
 
@@ -33,10 +33,10 @@ This is used for spawned delegate tabs and panels, separately from `agentCliPath
 ## Change Runtime Prompt
 
 Edit:
-- `%LOCALAPPDATA%\IntelligentTerminal\prompts\terminal-agent.md`
+- `%LOCALAPPDATA%\SWETerminal\prompts\terminal-agent.md`
 
 Reference copy:
-- `%LOCALAPPDATA%\IntelligentTerminal\prompts\terminal-agent.default.md`
+- `%LOCALAPPDATA%\SWETerminal\prompts\terminal-agent.default.md`
 
 WTA sends `terminal-agent.md` once on an ACP session's first prompt, including
 when that prompt is auto-fix. Later prompts send only current runtime context,

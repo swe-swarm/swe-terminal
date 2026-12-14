@@ -12,13 +12,13 @@ import { createInterface } from "node:readline"
 import { createContext, deferred, loadPlugin } from "../fixtures/OpenCodeHookContext.mjs"
 
 const pluginPath = process.env.ITE2E_OPENCODE_PLUGIN ??
-  fileURLToPath(new URL("../../../tools/wta/wt-agent-hooks/opencode/v2/wt-agent-hooks.js", import.meta.url))
+  fileURLToPath(new URL("../../../tools/wta/swe-hooks/opencode/v2/swe-hooks.js", import.meta.url))
 const plugin = await loadPlugin(pluginPath)
 const v1Plugin = await loadPlugin(fileURLToPath(new URL(
-  "../../../tools/wta/wt-agent-hooks/opencode/v1/wt-agent-hooks.js", import.meta.url,
+  "../../../tools/wta/swe-hooks/opencode/v1/swe-hooks.js", import.meta.url,
 )))
 const tuiPluginPath = fileURLToPath(new URL(
-  "../../../tools/wta/wt-agent-hooks/opencode/v2/tui.js", import.meta.url,
+  "../../../tools/wta/swe-hooks/opencode/v2/tui.js", import.meta.url,
 ))
 const tuiPlugin = await loadPlugin(tuiPluginPath)
 const environmentKeys = ["WT_COM_CLSID", "WT_SESSION", "WTCLI_PATH", "OPENCODE_CLIENT", "WTA_HOOK_LOG_DIR"]

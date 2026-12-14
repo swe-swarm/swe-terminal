@@ -9,7 +9,7 @@ Describe 'Feature: native Copilot hook recovery' -Tag @('Feature', 'CopilotHookR
         $script:listener = $null
         $script:fixtures = [Collections.Generic.List[object]]::new()
         $script:package = Get-ItTestPackage
-        if ($script:package -cnotmatch '^IntelligentTerminal\.Worktree\.[A-Za-z][A-Za-z0-9]{0,20}_rd9vj3e6a2mbr$') {
+        if ($script:package -cnotmatch '^SWETerminal\.Worktree\.[A-Za-z][A-Za-z0-9]{0,20}_rjpbba99tt37e$') {
             throw 'Select an inactive private Dev package explicitly; this suite never runs against Store or ordinary Dev.'
         }
         $script:target = Resolve-ItApp -Package $script:package

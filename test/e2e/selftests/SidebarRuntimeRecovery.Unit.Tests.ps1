@@ -196,7 +196,7 @@ Describe 'Actual sidebar startup snapshot: StrictMode <Strict>' -Tag Unit -ForEa
     BeforeEach {
         $script:evidence = 'Z:\fictitious-owned\evidence'
         $script:target = [pscustomobject]@{ LocalStateDir = 'Z:\fictitious-owned\state' }
-        $script:runtimePath = 'Z:\fictitious-owned\state\IntelligentTerminal'
+        $script:runtimePath = 'Z:\fictitious-owned\state\SWETerminal'
         $script:runtimeBackup = 'Z:\fictitious-owned\evidence\original-runtime'
         $script:runtimeBackedUp = $false
         $script:runtimeExisted = $false

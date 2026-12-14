@@ -77,7 +77,7 @@ async fn run_isolated_cli(scratch: &Scratch, args: &[&str]) -> std::process::Out
 }
 
 async fn wait_for_missing_pipe_retry(scratch: &Scratch) {
-    let logs = scratch.0.join("IntelligentTerminal").join("logs");
+    let logs = scratch.0.join("SWETerminal").join("logs");
     tokio::time::timeout(Duration::from_secs(5), async {
         loop {
             if let Ok(mut files) = tokio::fs::read_dir(&logs).await {
@@ -273,7 +273,7 @@ async fn session_activation_and_receipts_keep_their_owner_after_another_master_e
             .join("target")
             .join(format!("sessions-owner-{id}")),
     );
-    let state = scratch.0.join("IntelligentTerminal");
+    let state = scratch.0.join("SWETerminal");
     std::fs::create_dir_all(&state).unwrap();
     let normal_pipe = format!(r"\\.\pipe\wta-master-normal-{id}");
     let admin_pipe = format!(r"\\.\pipe\wta-master-admin-{id}");

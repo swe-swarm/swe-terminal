@@ -22,7 +22,7 @@ Describe 'Feature: Sidebar history hover' -Tag @('Feature', 'SidebarHistoryToolt
         $script:titleTipScreenshot = $false
         $script:missingTipScreenshot = $false
         $script:package = Get-ItTestPackage
-        if ($script:package -notmatch '^IntelligentTerminal\.Worktree\.[A-Za-z0-9]+_[A-Za-z0-9]+$') {
+        if ($script:package -notmatch '^SWETerminal\.Worktree\.[A-Za-z0-9]+_[A-Za-z0-9]+$') {
             throw 'Pin the explicitly selected private Dev package family, not Dev/Store/Auto.'
         }
         $script:target = Resolve-ItApp -Package $script:package

@@ -1,0 +1,5 @@
+{
+  "name": "swe-hooks",
+  "version": "0.1.7",
+  "description": "Forward Gemini CLI hook events to SWE Terminal for WTA display"
+}

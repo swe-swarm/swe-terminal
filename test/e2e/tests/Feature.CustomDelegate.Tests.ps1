@@ -8,7 +8,7 @@
 # configured custom command — not a built-in — was the one launched. Accelerators are driven with
 # Send-WtWindowKey (window-level OS keys reach WT's keybinding layer).
 
-BeforeDiscovery { $script:Ready = [bool]((Get-AppxPackage | Where-Object { $_.Name -like '*IntelligentTerminal*' }) -and (Get-Command copilot -ErrorAction SilentlyContinue) -and (Get-Command winapp -ErrorAction SilentlyContinue)) }
+BeforeDiscovery { $script:Ready = [bool]((Get-AppxPackage | Where-Object { $_.Name -like '*SWETerminal*' }) -and (Get-Command copilot -ErrorAction SilentlyContinue) -and (Get-Command winapp -ErrorAction SilentlyContinue)) }
 
 Describe 'Feature §6 custom delegate via accelerators (Alt+Shift+B / Alt+Shift+/)' -Tag 'Feature' -Skip:(-not $script:Ready) {
     BeforeAll {

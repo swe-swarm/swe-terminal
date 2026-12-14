@@ -1,6 +1,6 @@
 // tools/wta/src/agent_hooks_installer.rs
 //
-// Auto-install / status / uninstall the wt-agent-hooks bridge for supported
+// Auto-install / status / uninstall the swe-hooks bridge for supported
 // agent CLIs.
 //
 // Why this exists
@@ -15,18 +15,18 @@
 // Bundle = single source of truth (issue #20)
 // -------------------------------------------
 //
-// The installable plugin contents live entirely under `tools/wta/wt-agent-hooks/`
+// The installable plugin contents live entirely under `tools/wta/swe-hooks/`
 // in the repo, in four CLI-specific subtrees:
 //
-//   tools/wta/wt-agent-hooks/
+//   tools/wta/swe-hooks/
 //     claude/                              <- passed to `claude plugin marketplace add`
 //       .claude-plugin/marketplace.json
-//       wt-agent-hooks/                    <- the plugin folder Claude copies
+//       swe-hooks/                    <- the plugin folder Claude copies
 //         .claude-plugin/plugin.json
 //         hooks/hooks.json
 //     copilot/                             <- passed to `copilot plugin marketplace add`
 //       .github/plugin/marketplace.json
-//       wt-agent-hooks/
+//       swe-hooks/
 //         plugin.json                      <- Copilot-native root manifest
 //         hooks/hooks.json
 //     gemini-extension/                    <- passed to `gemini extensions install`
@@ -34,15 +34,15 @@
 //       hooks/hooks.json
 //     codex/                               <- passed to `codex plugin marketplace add`
 //       .agents/plugins/marketplace.json   <- Codex's mandatory sentinel location
-//       wt-agent-hooks/                    <- the plugin folder Codex copies
+//       swe-hooks/                    <- the plugin folder Codex copies
 //         .codex-plugin/plugin.json
 //         hooks/hooks.json
 //
 // The MSIX package ships this directory next to `wta.exe` (see
-// `CascadiaPackage.wapproj`'s `wt-agent-hooks` Content glob), so at runtime
+// `CascadiaPackage.wapproj`'s `swe-hooks` Content glob), so at runtime
 // the installer just hands the per-CLI subdirectory to each CLI's marketplace
 // command. No JSON is generated at runtime; no files are materialized into
-// `%LOCALAPPDATA%\IntelligentTerminal\<cli>-plugin-src\`; no copies of any
+// `%LOCALAPPDATA%\SWETerminal\<cli>-plugin-src\`; no copies of any
 // bundle file are embedded into `wta.exe` via `include_str!`. The bundle on
 // disk is the **only** source of truth.
 //
@@ -53,9 +53,9 @@
 //
 //   1. `WTA_HOOKS_BUNDLE_DIR` env var — explicit override (highest priority,
 //      e.g. for distributors patching the bundle without rebuilding wta).
-//   2. `<dir-of-current-exe>/wt-agent-hooks/` — where MSIX deposits the
+//   2. `<dir-of-current-exe>/swe-hooks/` — where MSIX deposits the
 //      bundle next to `wta.exe`.
-//   3. Walk parents of `current_exe()` looking for `tools/wta/wt-agent-hooks/` —
+//   3. Walk parents of `current_exe()` looking for `tools/wta/swe-hooks/` —
 //      dev-tree fallback for `cargo build` runs against a checked-out repo.
 //
 // If none resolve, the installer logs a warning and skips that CLI's install
@@ -74,9 +74,9 @@
 // Per-CLI install flow:
 //
 //   * Claude:  `claude plugin marketplace add <bundle>/claude`
-//              `claude plugin install wt-agent-hooks@wt-local`
+//              `claude plugin install swe-hooks@swe-local`
 //   * Copilot: `copilot plugin marketplace add <bundle>/copilot`
-//              `copilot plugin install wt-agent-hooks@wt-local`
+//              `copilot plugin install swe-hooks@swe-local`
 //   * Gemini:  `gemini extensions install <bundle>/gemini-extension`
 //
 // All spawns are best-effort: failures (e.g. `<cli>.exe` not on PATH, or
@@ -117,11 +117,11 @@ mod opencode;
 
 /// String used to tag every hook entry we manage so we can re-detect them
 /// across runs and avoid duplicating entries on each wta launch.
-const WTA_TAG: &str = "wt-agent-hooks";
+const WTA_TAG: &str = "swe-hooks";
 
 /// Plugin name used in the Claude/Copilot plugin manifest and the
 /// `enabledPlugins` map key. Must match `plugin.json`'s `name` field.
-const PLUGIN_NAME: &str = "wt-agent-hooks";
+const PLUGIN_NAME: &str = "swe-hooks";
 
 /// Marketplace identifier under which our plugin lives. Claude/Copilot CLI
 /// require marketplace names to be kebab-case (letters, numbers, hyphens —
@@ -133,17 +133,17 @@ const PLUGIN_NAME: &str = "wt-agent-hooks";
 /// Older wta builds used `_direct` here, which Copilot CLI silently rejected
 /// as a marketplace name (failing the kebab-case validator), causing the
 /// plugin to never load even when the folder existed on disk.
-const MARKETPLACE_NAME: &str = "wt-local";
+const MARKETPLACE_NAME: &str = "swe-local";
 
 /// Folder name installed under `~/.gemini/extensions/` for Gemini CLI.
-const GEMINI_EXTENSION_DIR_NAME: &str = "wt-agent-hooks";
+const GEMINI_EXTENSION_DIR_NAME: &str = "swe-hooks";
 
-const OPENCODE_PLUGIN_JS: &str = "wt-agent-hooks.js";
+const OPENCODE_PLUGIN_JS: &str = "swe-hooks.js";
 const OPENCODE_LEGACY_BRIDGE_PS1: &str = "send-event.ps1";
 const OPENCODE_MANIFEST: &str = "plugin.json";
-const OPENCODE_SUPPORT_DIR: &str = "wt-agent-hooks";
-const OPENCODE_MANAGED_MARKER: &str = "Managed by Intelligent Terminal: wt-agent-hooks";
-const OPENCODE_MANIFEST_MANAGED_BY: &str = "Intelligent Terminal: wt-agent-hooks";
+const OPENCODE_SUPPORT_DIR: &str = "swe-hooks";
+const OPENCODE_MANAGED_MARKER: &str = "Managed by SWE Terminal: swe-hooks";
+const OPENCODE_MANIFEST_MANAGED_BY: &str = "SWE Terminal: swe-hooks";
 
 /// Schema version of the JSON returned by [`status`]. Bumped when the shape
 /// or the set of possible string-enum values changes.
@@ -170,8 +170,8 @@ const STATUS_SCHEMA_VERSION: u32 = 5;
 ///
 /// v2 (this version): `staging_dir_removed` now describes the sweep of
 /// **legacy** staging directories (no longer maintained by current wta) —
-/// `%LOCALAPPDATA%\IntelligentTerminal\<cli>-plugin-src\<marketplace>\`
-/// from #17, and `%LOCALAPPDATA%\IntelligentTerminal\hook-bundle-fallback\`
+/// `%LOCALAPPDATA%\SWETerminal\<cli>-plugin-src\<marketplace>\`
+/// from #17, and `%LOCALAPPDATA%\SWETerminal\hook-bundle-fallback\`
 /// from the short-lived embedded-fallback materialization in #20. New wta
 /// installs never write to either path; uninstall sweeps them so users
 /// upgrading from older wta builds don't end up with orphan files.
@@ -280,7 +280,7 @@ impl CliKind {
         }
     }
 
-    /// Folder name under `tools/wta/wt-agent-hooks/` that holds this CLI's
+    /// Folder name under `tools/wta/swe-hooks/` that holds this CLI's
     /// installable subtree.
     fn dir_name(self) -> &'static str {
         match self {
@@ -327,7 +327,7 @@ impl CliScope {
 /// and we used filesystem heuristics instead.
 ///
 /// `marketplace_registered` only attests that the CLI knows about the
-/// `wt-local` marketplace by name; it says nothing about whether the
+/// `swe-local` marketplace by name; it says nothing about whether the
 /// registered source path still exists on disk. `marketplace_path` and
 /// `marketplace_path_valid` (added in schema v3 / #25) cover that:
 ///
@@ -424,7 +424,7 @@ pub struct StatusReport {
     pub bundle_source: BundleSourceInfo,
 }
 
-/// Resolved location of the `wt-agent-hooks/` bundle the running `wta`
+/// Resolved location of the `swe-hooks/` bundle the running `wta`
 /// is using. `kind` is one of `"env" | "exe-sibling" | "dev-tree" | "none"`.
 /// `"none"` means no on-disk bundle was resolvable through any of the
 /// candidate roots — the installer logs a warning and skips registration
@@ -523,11 +523,11 @@ mod bundle {
     //! Lookup chain (first hit wins):
     //!
     //!   1. `WTA_HOOKS_BUNDLE_DIR` env var — absolute path to a
-    //!      `wt-agent-hooks/`-shaped directory (highest priority).
-    //!   2. `<dir-of-current-exe>/wt-agent-hooks/` — where the MSIX
+    //!      `swe-hooks/`-shaped directory (highest priority).
+    //!   2. `<dir-of-current-exe>/swe-hooks/` — where the MSIX
     //!      package deposits the loose bundle next to `wta.exe`.
     //!   3. Walk parents of `current_exe()` looking for
-    //!      `tools/wta/wt-agent-hooks/` — dev-tree fallback that mirrors
+    //!      `tools/wta/swe-hooks/` — dev-tree fallback that mirrors
     //!      the walk in `_ResolveWtaExePath` (TerminalSettingsEditor).
     //!
     //! Returns `None` if no on-disk copy is resolvable. The caller is
@@ -582,7 +582,7 @@ mod bundle {
 
         let exe = std::env::current_exe().ok();
         if let Some(exe_dir) = exe.as_ref().and_then(|p| p.parent()) {
-            let sib = exe_dir.join("wt-agent-hooks");
+            let sib = exe_dir.join("swe-hooks");
             if any_subtree(&sib) {
                 return BundleSourceInfo {
                     kind: "exe-sibling",
@@ -594,7 +594,7 @@ mod bundle {
         if let Some(exe) = exe.as_ref() {
             let mut cursor = exe.parent().map(|p| p.to_path_buf());
             while let Some(dir) = cursor {
-                let candidate = dir.join("tools").join("wta").join("wt-agent-hooks");
+                let candidate = dir.join("tools").join("wta").join("swe-hooks");
                 if any_subtree(&candidate) {
                     return BundleSourceInfo {
                         kind: "dev-tree",
@@ -646,13 +646,13 @@ mod bundle {
 
         let exe = std::env::current_exe().ok();
         if let Some(exe_dir) = exe.as_ref().and_then(|p| p.parent()) {
-            out.push(exe_dir.join("wt-agent-hooks"));
+            out.push(exe_dir.join("swe-hooks"));
         }
 
         if let Some(exe) = exe.as_ref() {
             let mut cursor = exe.parent().map(|p| p.to_path_buf());
             while let Some(dir) = cursor {
-                let candidate = dir.join("tools").join("wta").join("wt-agent-hooks");
+                let candidate = dir.join("tools").join("wta").join("swe-hooks");
                 if candidate.is_dir() {
                     out.push(candidate);
                     break;
@@ -779,7 +779,7 @@ pub fn decide_install_action(
         return InstallAction::Install;
     }
     // A complete, current install can still be registered against the bundle
-    // a previous Intelligent Terminal build shipped. `marketplace_path_valid`
+    // a previous SWE Terminal build shipped. `marketplace_path_valid`
     // above misses it whenever that directory still exists — another worktree,
     // a package version not yet cleaned up — and the version comparison below
     // misses it always, because both trees carry the same hook version. Route
@@ -797,7 +797,7 @@ pub fn decide_install_action(
     }
 }
 
-/// True when the CLI's recorded `wt-local` registration names a directory
+/// True when the CLI's recorded `swe-local` registration names a directory
 /// outside the one this wta expects.
 ///
 /// Only Copilot, Claude and Codex record a marketplace source in
@@ -815,7 +815,7 @@ fn registration_moved(cli: CliKind, status: &CliStatus, expected_dir: Option<&Pa
     !path_under_dir(Path::new(recorded), expected)
 }
 
-/// The directory `cli`'s `wt-local` registration is expected to name, or
+/// The directory `cli`'s `swe-local` registration is expected to name, or
 /// `None` when no bundle is resolvable.
 ///
 /// Shared by the install planner and per-CLI upgrade flow so both judge a
@@ -1066,7 +1066,7 @@ fn cli_binary_on_path(cli: CliKind) -> bool {
 ///      pre-plugin-install wta builds (so duplicate entries don't fire).
 ///   2. Resolve the static `claude/` bundle directory.
 ///   3. Spawn `claude plugin marketplace add <bundle>/claude`.
-///   4. Spawn `claude plugin install wt-agent-hooks@wt-local`.
+///   4. Spawn `claude plugin install swe-hooks@swe-local`.
 fn install_for_claude(home: &Path) -> InstallOutcome {
     if !cli_binary_on_path(CliKind::Claude) {
         tracing::debug!(
@@ -1103,7 +1103,7 @@ fn install_for_claude(home: &Path) -> InstallOutcome {
         None => {
             tracing::warn!(
                 target: "agent_hooks",
-                "no wt-agent-hooks/ bundle found next to wta.exe or in dev tree; \
+                "no swe-hooks/ bundle found next to wta.exe or in dev tree; \
                  skipping Claude plugin install (set WTA_HOOKS_BUNDLE_DIR to override)",
             );
             return InstallOutcome::Skipped;
@@ -1125,7 +1125,7 @@ fn install_for_claude(home: &Path) -> InstallOutcome {
     //
     // To sidestep the issue: when the resolved bundle source lives
     // under `\WindowsApps\` (i.e. we're running from a packaged
-    // install), copy it into `%LOCALAPPDATA%\IntelligentTerminal\
+    // install), copy it into `%LOCALAPPDATA%\SWETerminal\
     // hook-bundle-staging\claude\` and hand the staged path to Claude
     // instead. Dev-tree builds and `WTA_HOOKS_BUNDLE_DIR` overrides are
     // unaffected because the heuristic only fires for WindowsApps
@@ -1195,7 +1195,7 @@ fn install_for_codex(_home: &Path) -> InstallOutcome {
         None => {
             tracing::warn!(
                 target: "agent_hooks",
-                "no wt-agent-hooks/codex bundle found next to wta.exe or in dev tree; \
+                "no swe-hooks/codex bundle found next to wta.exe or in dev tree; \
                  skipping Codex plugin install (set WTA_HOOKS_BUNDLE_DIR to override)",
             );
             return InstallOutcome::Skipped;
@@ -1233,14 +1233,14 @@ fn install_for_codex(_home: &Path) -> InstallOutcome {
     }
 }
 
-/// `codex plugin marketplace add`, dropping a conflicting `wt-local`
+/// `codex plugin marketplace add`, dropping a conflicting `swe-local`
 /// registration first.
 ///
-/// Codex refuses to repoint an existing marketplace — "marketplace 'wt-local'
+/// Codex refuses to repoint an existing marketplace — "marketplace 'swe-local'
 /// is already added from a different source; remove it before adding this
 /// source" — where Copilot's entry is rewritten in place beforehand and Claude
 /// simply overwrites its own. That refusal is reached through the ordinary
-/// install flow whenever an Intelligent Terminal upgrade has pruned the
+/// install flow whenever an SWE Terminal upgrade has pruned the
 /// package directory the old registration named: the status row reads
 /// incomplete, the plan says `Install`, and the add then fails, leaving Codex
 /// hooks broken with no path to recovery.
@@ -1282,7 +1282,7 @@ fn codex_marketplace_add(bundle_path: &str) -> Result<(), std::io::Error> {
     )
 }
 
-/// The directory Codex has `wt-local` registered against, per
+/// The directory Codex has `swe-local` registered against, per
 /// `codex plugin marketplace list`. `None` when the listing can't be read or
 /// carries no entry for us — both mean "nothing to repoint".
 fn codex_registered_marketplace_root() -> Option<String> {
@@ -1306,7 +1306,7 @@ fn maybe_stage_bundle_for_codex(source: &Path) -> Option<PathBuf> {
         return None;
     }
     // Staging copy is transient cache → the `LocalCache\Local` root.
-    let root = crate::runtime_paths::intelligent_terminal_local_root()?;
+    let root = crate::runtime_paths::swe_terminal_local_root()?;
     let staged = root.join(STAGING_SUBDIR).join(CliKind::Codex.dir_name());
     match restage_bundle_dir(source, &staged) {
         Ok(()) => {
@@ -1353,7 +1353,7 @@ fn install_for_copilot(home: &Path) -> InstallOutcome {
         None => {
             tracing::warn!(
                 target: "copilot_hooks",
-                "no wt-agent-hooks/ bundle found next to wta.exe or in dev tree; \
+                "no swe-hooks/ bundle found next to wta.exe or in dev tree; \
                  skipping Copilot plugin install (set WTA_HOOKS_BUNDLE_DIR to override)",
             );
             return InstallOutcome::Skipped;
@@ -1362,7 +1362,7 @@ fn install_for_copilot(home: &Path) -> InstallOutcome {
 
     // Cleanup (issue #21): pre-staging-refactor wta builds, moved/deleted
     // worktrees, renamed dev clones, or stale `WTA_HOOKS_BUNDLE_DIR` values
-    // can all leave an `extraKnownMarketplaces["wt-local"]` entry whose
+    // can all leave an `extraKnownMarketplaces["swe-local"]` entry whose
     // `source.path` no longer matches the bundle we resolved this run.
     // `copilot plugin marketplace add` is silently a no-op when the entry
     // already exists, so without this cleanup the stale path persists
@@ -1374,13 +1374,13 @@ fn install_for_copilot(home: &Path) -> InstallOutcome {
             target: "copilot_hooks",
             err = %e,
             path = %settings_path.display(),
-            "failed to clean up stale wt-local marketplace entry; non-fatal",
+            "failed to clean up stale swe-local marketplace entry; non-fatal",
         );
     }
 
     let bundle_path = bundle_dir.to_string_lossy().into_owned();
     // copilot plugin marketplace add exits 1 with stderr "Marketplace
-    // \"wt-local\" already registered" when re-run — match that
+    // \"swe-local\" already registered" when re-run — match that
     // substring (per #17's idempotency probe) to keep startup install
     // idempotent. copilot plugin install is already exit-0 idempotent.
     if let Err(e) = run_plugin_cli(
@@ -1455,7 +1455,7 @@ fn install_for_gemini(_home: &Path) -> InstallOutcome {
         None => {
             tracing::warn!(
                 target: "gemini_hooks",
-                "no wt-agent-hooks/ bundle found next to wta.exe or in dev tree; \
+                "no swe-hooks/ bundle found next to wta.exe or in dev tree; \
                  skipping Gemini extension install (set WTA_HOOKS_BUNDLE_DIR to override)",
             );
             return InstallOutcome::Skipped;
@@ -1482,11 +1482,11 @@ fn install_for_gemini(_home: &Path) -> InstallOutcome {
     // https://geminicli.com/docs/cli/trusted-folders/#headless-and-automated-environments
     //
     // Idempotency / libuv-crash tolerance: `gemini extensions install`
-    // exits 1 with stderr "Extension \"wt-agent-hooks\" is already
+    // exits 1 with stderr "Extension \"swe-hooks\" is already
     // installed. Please uninstall it first." when the extension is
     // already present — match on `already installed` to convert that
     // to success. Additionally, on a *fresh* install Gemini CLI 0.41.2
-    // prints `Extension "wt-agent-hooks" installed successfully and
+    // prints `Extension "swe-hooks" installed successfully and
     // enabled.` and then the Node/libuv runtime aborts with
     // `Assertion failed: !(handle->flags & UV_HANDLE_CLOSING)` and
     // exit code `0xC0000409`. The extension files are already on disk
@@ -1843,11 +1843,11 @@ fn copilot_fs_fallback(out: &mut CliStatus, home: Option<&Path>) {
 /// ```jsonc
 /// {
 ///   "installedPlugins": [
-///     { "name": "wt-agent-hooks", "marketplace": "wt-local",
+///     { "name": "swe-hooks", "marketplace": "swe-local",
 ///       "version": "0.1.0", "enabled": true,
 ///       "cache_path": "..." }
 ///   ],
-///   "extraKnownMarketplaces": { "wt-local": { ... } }
+///   "extraKnownMarketplaces": { "swe-local": { ... } }
 /// }
 /// ```
 ///
@@ -2002,7 +2002,7 @@ fn claude_fs_fallback(out: &mut CliStatus, home: Option<&Path>) {
         .join("plugins")
         .join("known_marketplaces.json");
     let marketplace_known = fs::read_to_string(&known_path)
-        .map(|t| t.contains("\"wt-local\""))
+        .map(|t| t.contains("\"swe-local\""))
         .unwrap_or(false);
     // Claude copies the plugin into ~/.claude/plugins/cache/<marketplace>/
     // <plugin>/<version>/ at install time; presence of any version dir is
@@ -2080,7 +2080,7 @@ fn gemini_fs_fallback(out: &mut CliStatus, home: Option<&Path>) {
 // ---- marketplace-path probe (#25) ------------------------------------------
 //
 // `marketplace_registered` only attests that the CLI knows about our
-// `wt-local` marketplace by name. Issue #25's symptom: when a user removes
+// `swe-local` marketplace by name. Issue #25's symptom: when a user removes
 // the worktree the Copilot/Claude marketplace was registered against,
 // `marketplace_registered` stays `true` (because the entry in
 // `extraKnownMarketplaces` / `known_marketplaces.json` is still there)
@@ -2099,7 +2099,7 @@ fn gemini_fs_fallback(out: &mut CliStatus, home: Option<&Path>) {
 // For Gemini, which has no marketplace concept, the equivalent location
 // is the per-extension install directory under `~/.gemini/extensions/`.
 
-/// Resolved marketplace registration info for our `wt-local` marketplace
+/// Resolved marketplace registration info for our `swe-local` marketplace
 /// on a given CLI. `path` is the registered local source path (only set
 /// for `directory`-shaped sources); `valid` is the path-validity bit
 /// described in [`CliStatus::marketplace_path_valid`].
@@ -2141,7 +2141,7 @@ fn populate_marketplace_path(out: &mut CliStatus, cli: CliKind, home: Option<&Pa
     out.marketplace_path_valid = info.valid;
 }
 
-/// Read `~/.copilot/settings.json` and locate the `wt-local` entry under
+/// Read `~/.copilot/settings.json` and locate the `swe-local` entry under
 /// `extraKnownMarketplaces`. Settings.json is JSONC-tolerant in older
 /// Copilot builds, so strip `//` line comments before parsing.
 fn copilot_marketplace_info(home: &Path) -> MarketplaceInfo {
@@ -2164,7 +2164,7 @@ fn copilot_marketplace_info(home: &Path) -> MarketplaceInfo {
 }
 
 /// Read `~/.claude/plugins/known_marketplaces.json` and locate the
-/// `wt-local` entry. The file is strict JSON in Claude Code 2.1.x, so
+/// `swe-local` entry. The file is strict JSON in Claude Code 2.1.x, so
 /// no JSONC normalization is needed.
 fn claude_marketplace_info(home: &Path) -> MarketplaceInfo {
     let known_path = home
@@ -2184,7 +2184,7 @@ fn claude_marketplace_info(home: &Path) -> MarketplaceInfo {
     }
 }
 
-/// Gemini has no marketplace registry — the `~/.gemini/extensions/wt-agent-hooks/`
+/// Gemini has no marketplace registry — the `~/.gemini/extensions/swe-hooks/`
 /// directory is the install location, the source path, and the validity
 /// signal all rolled into one. Report it as the marketplace path so the
 /// Diagnostics and the verify script can render a uniform row across all three
@@ -2243,7 +2243,7 @@ fn classify_marketplace_source(source: Option<&Value>) -> MarketplaceInfo {
 // ---- output parsers --------------------------------------------------------
 
 /// Search Copilot's `plugin list` output for our entry and enabled state.
-/// Looks for `wt-agent-hooks@wt-local` and honors the `[disabled]` suffix —
+/// Looks for `swe-hooks@swe-local` and honors the `[disabled]` suffix —
 /// deliberately ignores the leading bullet character because Node-based
 /// CLIs on Windows often emit UTF-8 bytes that get reinterpreted as
 /// cp850/cp1252 when stdout is not connected to a TTY (so the real `•`
@@ -2268,8 +2268,8 @@ fn parse_copilot_plugin_list(stdout: &str) -> PluginPresence {
 /// Pull the version out of a `copilot plugin list` entry line.
 ///
 /// Copilot renders it as a parenthesized `v`-prefixed token, both for copied
-/// entries (`• wt-agent-hooks@wt-local (v0.1.0)`) and live ones
-/// (`• wt-agent-hooks@wt-local (v0.1.6) (enabled)`). The line also carries
+/// entries (`• swe-hooks@swe-local (v0.1.0)`) and live ones
+/// (`• swe-hooks@swe-local (v0.1.6) (enabled)`). The line also carries
 /// `(enabled)` / `[disabled]` state markers, so match on the `v` prefix plus a
 /// successful semver parse rather than on "first parenthesized group".
 ///
@@ -2324,7 +2324,7 @@ struct PluginPresence {
 /// doesn't conform — caller falls back to fs heuristics.
 ///
 /// Sample (Claude 2.1.133):
-/// `[{"id":"wt-agent-hooks@wt-local","version":"0.1.0","scope":"user",
+/// `[{"id":"swe-hooks@swe-local","version":"0.1.0","scope":"user",
 ///    "enabled":true,"installPath":"...","installedAt":"...",...}]`
 fn parse_claude_plugin_list_json(stdout: &str) -> Option<PluginPresence> {
     let v: Value = serde_json::from_str(stdout.trim()).ok()?;
@@ -2355,7 +2355,7 @@ fn parse_claude_plugin_list_json(stdout: &str) -> Option<PluginPresence> {
 }
 
 /// Parse `claude plugin marketplace list --json`. Looks for any entry
-/// with `name == "wt-local"`.
+/// with `name == "swe-local"`.
 fn parse_claude_marketplace_list_json(stdout: &str) -> Option<bool> {
     let v: Value = serde_json::from_str(stdout.trim()).ok()?;
     let arr = v.as_array()?;
@@ -2397,7 +2397,7 @@ fn parse_gemini_extensions_list_json(stdout: &str) -> Option<PluginPresence> {
 
 /// Parse `codex plugin marketplace list` plain-text output.
 /// Returns `(registered, root_path)` where `registered` is true when a
-/// row whose first whitespace-delimited column equals `wt-local`
+/// row whose first whitespace-delimited column equals `swe-local`
 /// exists, and `root_path` is the remainder of that row trimmed.
 fn parse_codex_marketplace_list(stdout: &str) -> (bool, Option<String>) {
     for line in stdout.lines() {
@@ -2425,10 +2425,10 @@ fn parse_codex_marketplace_list(stdout: &str) -> (bool, Option<String>) {
 }
 
 /// Parse `codex plugin list` plain-text output. Returns true when a row
-/// for `wt-agent-hooks` exists AND its STATUS column starts with
+/// for `swe-hooks` exists AND its STATUS column starts with
 /// "installed" (not "not installed", "available", etc.).
 fn parse_codex_plugin_list(stdout: &str) -> bool {
-    // Real Codex output lists the plugin as "wt-agent-hooks@wt-local".
+    // Real Codex output lists the plugin as "swe-hooks@swe-local".
     // We accept either the qualified or bare form (forward-compat).
     let qualified = format!("{}@{}", PLUGIN_NAME, MARKETPLACE_NAME);
     for line in stdout.lines() {
@@ -2465,7 +2465,7 @@ fn parse_codex_plugin_list(stdout: &str) -> bool {
 }
 
 /// Parse `codex plugin list` for the reconciliation upgrade flow. Returns
-/// `Some(InstalledInfo)` only when the wt-agent-hooks row reports an
+/// `Some(InstalledInfo)` only when the swe-hooks row reports an
 /// `installed*` status, extracting the version (column 3), the enabled
 /// flag (`installed, enabled` vs `installed, disabled`), and the PATH
 /// column (which lives under the marketplace directory Codex is
@@ -2793,7 +2793,7 @@ fn gemini_uninstall(home: Option<&Path>) -> CliUninstallResult {
         // `extensions uninstall` that we want reported as `ok`:
         //
         // 1. Libuv shutdown crash. The extension is removed and
-        //    `Extension "wt-agent-hooks" successfully uninstalled.`
+        //    `Extension "swe-hooks" successfully uninstalled.`
         //    is printed; then Node aborts with
         //    `Assertion failed: !(handle->flags & UV_HANDLE_CLOSING)`
         //    and exit code `0xC0000409` (-1073740791).
@@ -2802,7 +2802,7 @@ fn gemini_uninstall(home: Option<&Path>) -> CliUninstallResult {
         //    is already gone (e.g. user ran uninstall twice, or a
         //    previous run only left the on-disk dir behind),
         //    Gemini exits 1 with stderr
-        //    `Failed to uninstall "wt-agent-hooks": Extension not found.`
+        //    `Failed to uninstall "swe-hooks": Extension not found.`
         //    The desired state (extension absent) is achieved either
         //    way.
         //
@@ -2943,7 +2943,7 @@ fn opencode_uninstall(home: Option<&Path>) -> CliUninstallResult {
     out.plugin_uninstalled = Some(removed);
     if removed {
         out.messages
-            .push("removed Intelligent Terminal OpenCode plugin".into());
+            .push("removed SWE Terminal OpenCode plugin".into());
     }
     out
 }
@@ -2956,7 +2956,7 @@ fn opencode_uninstall(home: Option<&Path>) -> CliUninstallResult {
 /// "the CLI actually finished its work even if the process exited
 /// non-zero". Used for CLIs that print a clear success line and then
 /// crash on shutdown — e.g., Gemini CLI 0.41.2 prints
-/// `Extension "wt-agent-hooks" successfully uninstalled.` and then
+/// `Extension "swe-hooks" successfully uninstalled.` and then
 /// the underlying Node/libuv runtime aborts with exit code
 /// `0xC0000409` and `Assertion failed: !(handle->flags & UV_HANDLE_CLOSING)`.
 /// In that scenario the on-disk extension was already removed and the
@@ -3023,26 +3023,26 @@ fn gemini_extension_dir(home: &Path) -> PathBuf {
 /// purely so users upgrading from those builds end up with a clean
 /// disk after `wta hooks uninstall`.
 ///
-///   * `<localappdata>\IntelligentTerminal\<cli>-plugin-src\<marketplace>\`
+///   * `<localappdata>\SWETerminal\<cli>-plugin-src\<marketplace>\`
 ///     was the staging dir #17 wrote into before invoking
 ///     `<cli> plugin marketplace add` (Copilot, Claude).
-///   * `<localappdata>\IntelligentTerminal\gemini-plugin-src\wt-agent-hooks\`
+///   * `<localappdata>\SWETerminal\gemini-plugin-src\swe-hooks\`
 ///     was the equivalent Gemini staging dir added by #17's Gemini
 ///     plugin-CLI flow.
-///   * `<localappdata>\IntelligentTerminal\hook-bundle-fallback\<dir>\`
+///   * `<localappdata>\SWETerminal\hook-bundle-fallback\<dir>\`
 ///     was the embedded-fallback materialization location used in the
 ///     short-lived first commit of #20 before the embedded fallback
 ///     was removed entirely.
 ///
 /// One entry is *active*: Claude's MSIX WindowsApps-workaround staging
-/// at `<localappdata>\IntelligentTerminal\hook-bundle-staging\claude\`
+/// at `<localappdata>\SWETerminal\hook-bundle-staging\claude\`
 /// (see [`maybe_stage_bundle_for_claude`]). Current wta builds rewrite
 /// it on every startup when running from a packaged install. Uninstall
 /// sweeps it so a clean uninstall doesn't leave the materialized copy
 /// behind.
 fn legacy_staging_dirs(cli: CliKind) -> Vec<PathBuf> {
     // Staging copies are transient cache → the `LocalCache\Local` root.
-    let Some(root) = crate::runtime_paths::intelligent_terminal_local_root() else {
+    let Some(root) = crate::runtime_paths::swe_terminal_local_root() else {
         return Vec::new();
     };
     let mut dirs = Vec::new();
@@ -3067,7 +3067,7 @@ fn legacy_staging_dirs(cli: CliKind) -> Vec<PathBuf> {
         // was reclassified as cache. Codex kept writing there until the root
         // fix, so an install predating it leaves a copy behind that the cache
         // root alone never sweeps.
-        if let Some(state_root) = crate::runtime_paths::intelligent_terminal_root() {
+        if let Some(state_root) = crate::runtime_paths::swe_terminal_root() {
             let legacy = state_root.join(STAGING_SUBDIR).join(cli.dir_name());
             if !dirs.iter().any(|d| paths_equivalent(d, &legacy)) {
                 dirs.push(legacy);
@@ -3388,8 +3388,8 @@ fn home_dir() -> Option<PathBuf> {
         .map(PathBuf::from)
 }
 
-/// Directory name (under `%LOCALAPPDATA%\IntelligentTerminal\`) used to
-/// hold per-CLI staging copies of the wt-agent-hooks bundle. We only
+/// Directory name (under `%LOCALAPPDATA%\SWETerminal\`) used to
+/// hold per-CLI staging copies of the swe-hooks bundle. We only
 /// materialize into it when the resolved source lives under WindowsApps
 /// (see [`maybe_stage_bundle_for_claude`]); dev-tree and
 /// `WTA_HOOKS_BUNDLE_DIR` runs skip staging and hand the source path
@@ -3410,7 +3410,7 @@ fn is_under_windows_apps(path: &Path) -> bool {
 }
 
 /// If `source` is under WindowsApps, stage a copy into
-/// `%LOCALAPPDATA%\IntelligentTerminal\hook-bundle-staging\claude\`
+/// `%LOCALAPPDATA%\SWETerminal\hook-bundle-staging\claude\`
 /// and return the staged path. Returns `None` when staging is unnecessary
 /// or fails (the caller falls back to `source`).
 ///
@@ -3422,7 +3422,7 @@ fn maybe_stage_bundle_for_claude(source: &Path) -> Option<PathBuf> {
         return None;
     }
     // Staging copy is transient cache → the `LocalCache\Local` root.
-    let root = crate::runtime_paths::intelligent_terminal_local_root()?;
+    let root = crate::runtime_paths::swe_terminal_local_root()?;
     let staged = root.join(STAGING_SUBDIR).join(CliKind::Claude.dir_name());
     match restage_bundle_dir(source, &staged) {
         Ok(()) => {
@@ -3461,7 +3461,7 @@ fn restage_bundle_dir(src: &Path, dst: &Path) -> std::io::Result<()> {
     copy_dir_recursive(src, dst)
 }
 
-/// Minimal recursive directory copy. Sufficient for the wt-agent-hooks
+/// Minimal recursive directory copy. Sufficient for the swe-hooks
 /// bundle, which is a handful of small JSON/PowerShell files and contains
 /// no symlinks. Skips `is_symlink` entries defensively rather than trying
 /// to recreate them.
@@ -3591,7 +3591,7 @@ fn entry_is_wta_tagged(entry: &Value) -> bool {
 // Copilot stale-marketplace cleanup (issue #21)
 // ---------------------------------------------------------------------------
 
-/// Rewrite a stale `extraKnownMarketplaces["wt-local"].source.path` in
+/// Rewrite a stale `extraKnownMarketplaces["swe-local"].source.path` in
 /// `~/.copilot/settings.json` so it points at the bundle we resolved on
 /// this run. Idempotent and best-effort: no-op when the file is missing,
 /// the entry is absent, the path already matches, or the JSON is
@@ -3600,11 +3600,11 @@ fn entry_is_wta_tagged(entry: &Value) -> bool {
 /// Why this exists
 /// ===============
 ///
-/// `copilot plugin marketplace add wt-local <path>` is silently a no-op
-/// when an entry named `wt-local` already exists; it does **not**
+/// `copilot plugin marketplace add swe-local <path>` is silently a no-op
+/// when an entry named `swe-local` already exists; it does **not**
 /// overwrite the `path` field. So if any earlier wta build (or a
 /// since-deleted worktree, or a stale `WTA_HOOKS_BUNDLE_DIR`) registered
-/// `wt-local` with a now-wrong path, every subsequent `wta install-hooks`
+/// `swe-local` with a now-wrong path, every subsequent `wta install-hooks`
 /// will leave the stale path in place and the new bundle never takes
 /// effect. This function detects the mismatch and rewrites the path in
 /// place. Copilot's loader uses whatever string lives in `source.path`
@@ -3615,14 +3615,14 @@ fn entry_is_wta_tagged(entry: &Value) -> bool {
 /// ----------------------------------------------------------------
 ///
 /// We touch only entries whose `source.source == "directory"` (the local
-/// bundle case). GitHub-source entries and non-`wt-local` user-managed
+/// bundle case). GitHub-source entries and non-`swe-local` user-managed
 /// marketplaces are left alone unconditionally.
 ///
 /// Concrete `~/.copilot/settings.json` shape we care about:
 /// ```jsonc
 /// {
 ///   "extraKnownMarketplaces": {
-///     "wt-local": {
+///     "swe-local": {
 ///       "source": {
 ///         "source": "directory",
 ///         "path": "C:\\old\\stale\\path\\copilot"
@@ -3679,7 +3679,7 @@ fn cleanup_stale_copilot_marketplace(
         };
 
         // Only rewrite local-directory entries; never touch a user-managed
-        // GitHub-sourced wt-local override.
+        // GitHub-sourced swe-local override.
         if source.get("source").and_then(|v| v.as_str()) != Some("directory") {
             return Ok(());
         }
@@ -3705,7 +3705,7 @@ fn cleanup_stale_copilot_marketplace(
         path = %settings_path.display(),
         old = %old_path,
         new = %expected_str,
-        "rewrote stale wt-local marketplace path",
+        "rewrote stale swe-local marketplace path",
     );
     Ok(())
 }
@@ -3779,7 +3779,7 @@ fn codex_status(on_path: bool, bin_path: Option<String>, home: Option<&Path>) ->
         return out;
     }
 
-    // Spawn both read-only queries on threads. `--marketplace wt-local`
+    // Spawn both read-only queries on threads. `--marketplace swe-local`
     // on the plugin list scopes it to our marketplace only — without
     // that flag Codex dumps every plugin from every registered
     // marketplace (e.g. the ~150-entry `openai-curated` snapshot),
@@ -3975,7 +3975,7 @@ fn uninstall_for_codex(home: Option<&Path>) -> CliUninstallResult {
 // `cleanup_stale_copilot_marketplace`; Claude needs the analogous
 // `cleanup_stale_claude_marketplace`), then invoke the CLI's `plugin update`.
 //
-// Gemini: peek at `~/.gemini/extensions/wt-agent-hooks/.gemini-extension-install.json`
+// Gemini: peek at `~/.gemini/extensions/swe-hooks/.gemini-extension-install.json`
 // for the recorded `{type, source}`. If `source` is under the current bundle
 // dir AND still a directory, `gemini extensions update` re-pulls from there
 // cleanly. Otherwise, (post-MSIX-version-dir-bump symptom — Gemini's
@@ -3987,10 +3987,10 @@ fn uninstall_for_codex(home: Option<&Path>) -> CliUninstallResult {
 // Moved registrations
 // -------------------
 //
-// The version comparison above is blind to the failure an Intelligent
+// The version comparison above is blind to the failure an SWE
 // Terminal upgrade actually causes. The package directory is versioned, so a
 // new build lands the same hook version at a new path while each CLI's
-// `wt-local` registration still names the old one. Copilot loads that
+// `swe-local` registration still names the old one. Copilot loads that
 // directory live and silently drops the plugin once it is gone; Claude and
 // Codex keep running their cached copy but have no path back to a bundle for
 // any later update. So `decide_upgrade` also compares the registered path
@@ -4061,13 +4061,13 @@ fn read_bundled_version(cli: CliKind) -> Option<Version> {
 /// copy reached the end rather than the shell of one that failed partway.
 fn bundle_manifest_path(cli: CliKind, dir: &Path) -> PathBuf {
     match cli {
-        CliKind::Copilot => dir.join("wt-agent-hooks").join("plugin.json"),
+        CliKind::Copilot => dir.join("swe-hooks").join("plugin.json"),
         CliKind::Claude => dir
-            .join("wt-agent-hooks")
+            .join("swe-hooks")
             .join(".claude-plugin")
             .join("plugin.json"),
         CliKind::Codex => dir
-            .join("wt-agent-hooks")
+            .join("swe-hooks")
             .join(".codex-plugin")
             .join("plugin.json"),
         CliKind::Gemini => dir.join("gemini-extension.json"),
@@ -4104,7 +4104,7 @@ struct InstalledInfo {
     /// already what runs and there is nothing to push an upgrade into.
     /// Copilot-only today; every other CLI copies.
     loads_live: bool,
-    /// The directory the CLI's `wt-local` registration names, or a path
+    /// The directory the CLI's `swe-local` registration names, or a path
     /// underneath it. Carried so the decision can tell "registered against
     /// the bundle we ship" from "registered against some other tree", which
     /// is a repoint, not an upgrade — and which version comparison cannot
@@ -4130,7 +4130,7 @@ type InstalledProbe = Result<Option<InstalledInfo>, String>;
 
 /// Copilot's installed-plugin state as its own on-disk records describe it.
 ///
-/// A `wt-local` registration that still resolves to a readable plugin
+/// A `swe-local` registration that still resolves to a readable plugin
 /// directory wins over `config.json`'s `installedPlugins`. Copilot loads a
 /// directory marketplace *live* and ignores any copied record for the same
 /// plugin: Copilot CLI 1.0.81-9 lists only the live entry even when
@@ -4149,10 +4149,10 @@ fn read_installed_copilot_any(home: &Path) -> InstalledProbe {
     Ok(read_stale_live_copilot(home))
 }
 
-/// A `wt-local` registration that no longer resolves to a readable plugin
+/// A `swe-local` registration that no longer resolves to a readable plugin
 /// directory.
 ///
-/// This is what an Intelligent Terminal upgrade leaves behind. The package
+/// This is what an SWE Terminal upgrade leaves behind. The package
 /// directory is versioned, so a new build lands beside `wta.exe` at a new
 /// path while the registration still names the old one, and the moment the
 /// old package is removed Copilot silently drops the plugin: `copilot plugin
@@ -4284,7 +4284,7 @@ fn read_installed_claude(home: &Path) -> InstalledProbe {
     Ok(None)
 }
 
-/// Spawn `codex plugin list` and parse the wt-agent-hooks row to
+/// Spawn `codex plugin list` and parse the swe-hooks row to
 /// determine installed version + enabled state. Codex is a Rust
 /// binary so the list call is fast (~10ms); no PATH probe needed.
 /// Returns `None` when the spawn fails, the plugin row is missing,
@@ -4413,7 +4413,7 @@ enum UpgradeAction {
     UpdatePlugin,
     /// Codex: no `plugin update` subcommand exists and
     /// `marketplace upgrade` only refreshes Git marketplaces (not the
-    /// local `wt-local` marketplace), so we uninstall + reinstall via
+    /// local `swe-local` marketplace), so we uninstall + reinstall via
     /// the same flow as the first-run installer. Trust hashes in
     /// `~/.codex/config.toml` survive because they hash the hook
     /// *command string* (with the literal `${PLUGIN_ROOT}` token, not
@@ -4433,7 +4433,7 @@ enum UpgradeAction {
 /// installed state. Pure function — no IO. All branches covered by
 /// `upgrade_decision_*` tests.
 ///
-/// `expected_dir` is the directory a `wt-local` registration should name
+/// `expected_dir` is the directory a `swe-local` registration should name
 /// for this CLI on this machine — the resolved bundle, or the staging copy
 /// when the bundle lives under WindowsApps (see
 /// [`expected_registration_dir`]). It is consulted to tell a registration
@@ -4454,7 +4454,7 @@ fn decide_upgrade(
     if !installed.enabled {
         return UpgradeAction::Skip(SkipReason::Disabled);
     }
-    // Whether the CLI's `wt-local` registration still names the directory we
+    // Whether the CLI's `swe-local` registration still names the directory we
     // expect. `None` when either side is unknown: an unresolvable bundle
     // couldn't be repointed to even if we wanted to, and a probe that can't
     // read the registration has produced no evidence of staleness.
@@ -4479,7 +4479,7 @@ fn decide_upgrade(
     // A copied install keeps running out of its own cache, so a moved
     // registration doesn't break it today — but the marketplace it was
     // installed from is what every later update resolves against, and an
-    // Intelligent Terminal upgrade lands the new bundle at a new versioned
+    // SWE Terminal upgrade lands the new bundle at a new versioned
     // path. Once the old path is gone the CLI has no way back to a bundle,
     // and the version comparison below can't see any of this because both
     // trees carry the same hook version. Repair it the same way a version
@@ -4530,7 +4530,7 @@ fn decide_upgrade(
     }
 }
 
-/// The directory a CLI's `wt-local` registration is expected to name.
+/// The directory a CLI's `swe-local` registration is expected to name.
 ///
 /// Usually the resolved bundle itself. Claude and Codex re-stage a bundle
 /// that lives under WindowsApps before handing it to the CLI
@@ -4549,7 +4549,7 @@ fn expected_registration_dir(cli: CliKind, bundle_dir: &Path) -> PathBuf {
     if !matches!(cli, CliKind::Claude | CliKind::Codex) || !is_under_windows_apps(bundle_dir) {
         return bundle_dir.to_path_buf();
     }
-    match crate::runtime_paths::intelligent_terminal_local_root() {
+    match crate::runtime_paths::swe_terminal_local_root() {
         Some(root) => {
             let staged = root.join(STAGING_SUBDIR).join(cli.dir_name());
             if staged_bundle_is_usable(cli, &staged) {
@@ -4585,7 +4585,7 @@ fn path_under_dir(path: &Path, dir: &Path) -> bool {
 // ---- Claude marketplace cleanup ------------------------------------------
 
 /// Mirror of `cleanup_stale_copilot_marketplace` for Claude. Rewrites
-/// the `wt-local` entry in `~/.claude/plugins/known_marketplaces.json`
+/// the `swe-local` entry in `~/.claude/plugins/known_marketplaces.json`
 /// when its registered `source.path` (and the parallel `installLocation`,
 /// if present) no longer points at the current bundle. Idempotent: when
 /// the file or entry is missing, or the path already matches, no-op.
@@ -4673,7 +4673,7 @@ fn cleanup_stale_claude_marketplace(
         path = %known_path.display(),
         old = %old_path,
         new = %expected_str,
-        "rewrote stale wt-local marketplace path (claude)",
+        "rewrote stale swe-local marketplace path (claude)",
     );
     Ok(())
 }
@@ -4909,7 +4909,7 @@ fn upgrade_claude(home: &Path) -> bool {
 
 /// Codex reconciliation upgrade: reinstall the plugin in place. Codex has no
 /// `plugin update` subcommand and `marketplace upgrade` only refreshes
-/// Git marketplaces (not the local `wt-local` marketplace), so we
+/// Git marketplaces (not the local `swe-local` marketplace), so we
 /// re-run the same uninstall + install flow used at first-run.
 ///
 /// Trust hashes recorded in `~/.codex/config.toml` normally survive the

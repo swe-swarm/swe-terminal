@@ -8,7 +8,7 @@ Describe 'Feature: simplified agent Markdown' -Tag 'Feature', 'SimplifiedMarkdow
         Import-Module (Join-Path $PSScriptRoot '..\ItE2E\ItE2E.psd1') -Force
         Add-Type -AssemblyName UIAutomationClient, UIAutomationTypes
         $package = Get-ItTestPackage
-        if ($package -ne 'Dev' -and $package -notmatch '^IntelligentTerminal\.Worktree\.[A-Za-z][A-Za-z0-9]{0,20}_rd9vj3e6a2mbr$') {
+        if ($package -ne 'Dev' -and $package -notmatch '^SWETerminal\.Worktree\.[A-Za-z][A-Za-z0-9]{0,20}_rjpbba99tt37e$') {
             throw 'Select the intended Dev or isolated worktree package explicitly.'
         }
         $script:target = Resolve-ItApp -Package $package
@@ -279,7 +279,7 @@ Describe 'Feature: simplified agent Markdown' -Tag 'Feature', 'SimplifiedMarkdow
         $script:controlDirectory = Join-Path $script:evidenceDirectory 'control'
         $script:recordDirectory = Join-Path $script:evidenceDirectory 'records'
         New-Item -ItemType Directory -Path $script:controlDirectory, $script:recordDirectory | Out-Null
-        $script:runtimePath = Join-Path $script:target.LocalStateDir 'IntelligentTerminal'
+        $script:runtimePath = Join-Path $script:target.LocalStateDir 'SWETerminal'
         $script:runtimeBackup = Join-Path $script:evidenceDirectory 'original-runtime'
         $script:runtimeHashes = @{}
         $script:runtimeExisted = Test-Path -LiteralPath $script:runtimePath -ErrorAction Stop

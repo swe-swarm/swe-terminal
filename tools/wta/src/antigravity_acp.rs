@@ -14,7 +14,7 @@ use sha2::{Digest, Sha256};
 use tokio::io::AsyncWriteExt;
 
 pub(crate) const VERSION: &str = "1.4.0";
-const OWNER_FILE: &str = ".intelligent-terminal-acp.json";
+const OWNER_FILE: &str = ".swe-terminal-acp.json";
 const MAX_ARCHIVE_BYTES: u64 = 1024 * 1024 * 1024;
 const MAX_EXPANDED_BYTES: u64 = 1200 * 1024 * 1024;
 const DOWNLOAD_TIMEOUT: Duration = Duration::from_secs(180);
@@ -82,7 +82,7 @@ pub(crate) fn host_platform() -> Result<Platform> {
 }
 
 fn installation_root() -> Result<PathBuf> {
-    crate::runtime_paths::intelligent_terminal_local_root()
+    crate::runtime_paths::swe_terminal_local_root()
         .map(|root| root.join("agents").join("antigravity-acp"))
         .context("the Antigravity ACP installation cache is unavailable")
 }
@@ -509,8 +509,8 @@ pub(crate) fn wsl_cache_setup() -> String {
         "case $(uname -m) in x86_64) wta_platform=linux-x86_64; \
          wta_digest={} ;; aarch64|arm64) wta_platform=linux-aarch64; \
          wta_digest={} ;; *) wta_platform=unsupported; wta_digest= ;; esac; \
-         wta_acp_root=\"${{XDG_DATA_HOME:-$HOME/.local/share}}/intelligent-terminal/acp/{}/antigravity-acp/{VERSION}/$wta_platform\"; \
-         wta_acp_owner=\"IntelligentTerminal Antigravity ACP {VERSION} $wta_platform $wta_digest\"",
+         wta_acp_root=\"${{XDG_DATA_HOME:-$HOME/.local/share}}/swe-terminal/acp/{}/antigravity-acp/{VERSION}/$wta_platform\"; \
+         wta_acp_owner=\"SWETerminal Antigravity ACP {VERSION} $wta_platform $wta_digest\"",
         Platform::LinuxX64.archive_sha256(),
         Platform::LinuxArm64.archive_sha256(),
         &namespace[..namespace.len().min(16)]

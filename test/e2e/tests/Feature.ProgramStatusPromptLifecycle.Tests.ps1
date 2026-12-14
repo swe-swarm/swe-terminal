@@ -1,7 +1,7 @@
 #Requires -Modules @{ ModuleName='Pester'; ModuleVersion='5.0.0' }
 
 BeforeDiscovery {
-    $script:Ready = [bool](Get-AppxPackage | Where-Object { $_.Name -like '*IntelligentTerminal*' })
+    $script:Ready = [bool](Get-AppxPackage | Where-Object { $_.Name -like '*SWETerminal*' })
 }
 
 Describe 'Feature: OSC 7501 shell prompt lifecycle' -Tag @('Feature', 'ProgramStatus') -Skip:(-not $script:Ready) {

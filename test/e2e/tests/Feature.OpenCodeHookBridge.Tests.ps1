@@ -19,7 +19,7 @@
 #
 #   Invoke-Pester test/e2e/tests/Feature.OpenCodeHookBridge.Tests.ps1 -Tag Feature
 
-BeforeDiscovery { $script:Ready = [bool](Get-AppxPackage | Where-Object { $_.Name -like '*IntelligentTerminal*' }) }
+BeforeDiscovery { $script:Ready = [bool](Get-AppxPackage | Where-Object { $_.Name -like '*SWETerminal*' }) }
 
 Describe 'Feature §8 OpenCode hook bridge' -Tag 'Feature' -Skip:(-not $script:Ready) {
     BeforeAll {
@@ -40,13 +40,13 @@ Describe 'Feature §8 OpenCode hook bridge' -Tag 'Feature' -Skip:(-not $script:R
         # Same guard as the Copilot suite: a plugin left over from an earlier
         # build satisfies "installed" just as well as the one under test, and
         # would quietly turn this into a test of code that is not in this branch.
-        $shipped = Join-Path $script:app.InstallLocation "wt-agent-hooks\opencode\$script:apiVariant\wt-agent-hooks.js"
+        $shipped = Join-Path $script:app.InstallLocation "swe-hooks\opencode\$script:apiVariant\swe-hooks.js"
         $configRoot = if ($env:XDG_CONFIG_HOME) { $env:XDG_CONFIG_HOME } else { Join-Path $HOME '.config' }
         $plugins = Join-Path $configRoot 'opencode\plugins'
         $active = if ($script:apiVariant -eq 'v1') {
-            Join-Path $plugins 'wt-agent-hooks.js'
+            Join-Path $plugins 'swe-hooks.js'
         } else {
-            Join-Path $plugins 'wt-agent-hooks\wt-agent-hooks.js'
+            Join-Path $plugins 'swe-hooks\swe-hooks.js'
         }
         if (-not (Test-Path $shipped)) { $script:SkipReason = "packaged OpenCode plugin not found at $shipped"; return }
         if (-not (Test-Path $active)) { $script:SkipReason = "OpenCode plugin is not installed at $active"; return }
@@ -57,15 +57,15 @@ Describe 'Feature §8 OpenCode hook bridge' -Tag 'Feature' -Skip:(-not $script:R
             "(installed=$($activeHash.Substring(0,12)) shipped=$($shippedHash.Substring(0,12))). Run ``wta hooks install --cli opencode``."
             Write-ItLog -Level WARN -Message $script:SkipReason
         }
-        $shippedBridge = Join-Path $script:app.InstallLocation 'wt-agent-hooks\opencode\shared\bridge.js'
-        $activeBridge = Join-Path $plugins 'wt-agent-hooks\bridge.js'
+        $shippedBridge = Join-Path $script:app.InstallLocation 'swe-hooks\opencode\shared\bridge.js'
+        $activeBridge = Join-Path $plugins 'swe-hooks\bridge.js'
         if (-not (Test-Path $activeBridge) -or (Get-FileHash $shippedBridge).Hash -ne (Get-FileHash $activeBridge).Hash) {
             $script:SkipReason = 'The installed OpenCode bridge helper does not match the selected package'
         }
         if ($script:apiVariant -eq 'v2') {
             foreach ($name in @('server.js', 'tui.js', 'rpc.js', 'package.json')) {
-                $expected = Join-Path $script:app.InstallLocation "wt-agent-hooks\opencode\v2\$name"
-                $installed = Join-Path $plugins "wt-agent-hooks\$name"
+                $expected = Join-Path $script:app.InstallLocation "swe-hooks\opencode\v2\$name"
+                $installed = Join-Path $plugins "swe-hooks\$name"
                 if (-not (Test-Path $installed) -or (Get-FileHash $expected).Hash -ne (Get-FileHash $installed).Hash) {
                     $script:SkipReason = "The installed V2 $name does not match the selected package"
                 }

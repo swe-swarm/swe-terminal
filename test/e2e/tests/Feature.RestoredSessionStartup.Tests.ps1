@@ -6,7 +6,7 @@ Describe 'Feature: restored session startup' -Tag 'Feature', 'RestoredSessionSta
         Add-Type -AssemblyName UIAutomationClient
         Add-Type -AssemblyName UIAutomationTypes
         $script:package = Get-ItTestPackage
-        if ($script:package -cnotmatch '^IntelligentTerminal\.Worktree\.[A-Za-z][A-Za-z0-9]{0,20}_rd9vj3e6a2mbr$') {
+        if ($script:package -cnotmatch '^SWETerminal\.Worktree\.[A-Za-z][A-Za-z0-9]{0,20}_rjpbba99tt37e$') {
             throw 'Startup validation requires an explicitly selected inactive private Dev package.'
         }
         $script:target = Resolve-ItApp -Package $script:package
@@ -204,7 +204,7 @@ Describe 'Feature: restored session startup' -Tag 'Feature', 'RestoredSessionSta
                 $agentEnvironment.userprofile | Should -Be $sandboxHome
                 $agentEnvironment.home | Should -Be $sandboxHome
                 $agentEnvironment.copilot_home | Should -Be (Join-Path $sandboxHome '.copilot')
-                $script:pipe = (Get-Content -LiteralPath (Join-Path $script:app.LocalStateDir 'IntelligentTerminal\master-pipe.txt') -Raw).Trim()
+                $script:pipe = (Get-Content -LiteralPath (Join-Path $script:app.LocalStateDir 'SWETerminal\master-pipe.txt') -Raw).Trim()
                 $masters = @(Get-CimInstance Win32_Process -Filter "Name='wta.exe'" | Where-Object {
                     $_.ExecutablePath -eq $script:app.WtaPath -and $_.CommandLine.Contains('--master') -and $_.CommandLine.Contains($script:pipe)
                 })

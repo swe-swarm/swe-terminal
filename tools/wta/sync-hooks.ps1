@@ -2,24 +2,24 @@
 # the live Copilot/Gemini plugin install locations under the user's profile.
 #
 # Run this from a normal PowerShell prompt (not the agent session) any time
-# the files under tools/wta/wt-agent-hooks/copilot/wt-agent-hooks/hooks/ or
-# tools/wta/wt-agent-hooks/gemini-extension/hooks/ change. Restart the agent CLIs
+# the files under tools/wta/swe-hooks/copilot/swe-hooks/hooks/ or
+# tools/wta/swe-hooks/gemini-extension/hooks/ change. Restart the agent CLIs
 # (or close+reopen WT) for the new hooks to take effect.
 
 $ErrorActionPreference = 'Stop'
 # Script lives at <repo>/tools/wta/sync-hooks.ps1 — repo root is two levels up.
 $repo = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
 $wta  = Join-Path $repo 'tools\wta'
-$hooksRoot = Join-Path $wta 'wt-agent-hooks'
+$hooksRoot = Join-Path $wta 'swe-hooks'
 
 $pairs = @(
     @{
-        Src = (Join-Path $hooksRoot 'copilot\wt-agent-hooks\hooks\hooks.json')
-        Dst = (Join-Path $env:USERPROFILE '.copilot\installed-plugins\wt-local\wt-agent-hooks\hooks\hooks.json')
+        Src = (Join-Path $hooksRoot 'copilot\swe-hooks\hooks\hooks.json')
+        Dst = (Join-Path $env:USERPROFILE '.copilot\installed-plugins\swe-local\swe-hooks\hooks\hooks.json')
     },
     @{
         Src = (Join-Path $hooksRoot 'gemini-extension\hooks\hooks.json')
-        Dst = (Join-Path $env:USERPROFILE '.gemini\extensions\wt-agent-hooks\hooks\hooks.json')
+        Dst = (Join-Path $env:USERPROFILE '.gemini\extensions\swe-hooks\hooks\hooks.json')
     }
 )
 

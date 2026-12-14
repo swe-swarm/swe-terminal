@@ -14417,7 +14417,7 @@ fn render_connecting_input_has_no_queue_hint() {
 }
 
 /// Render (C134 "Hooks off behavior is safe"): with session management OFF — no tracked
-/// sessions, exactly as when wt-agent-hooks are not installed — the session-management (Agents)
+/// sessions, exactly as when swe-hooks are not installed — the session-management (Agents)
 /// view must still paint a STABLE empty state (the draw does not panic and the navigation footer
 /// hint is drawn) rather than a broken/blank surface.
 #[test]
@@ -14425,7 +14425,7 @@ fn render_agents_view_empty_when_no_sessions_is_stable() {
     let mut app = test_app();
     let key = app.active_tab_key().to_string();
     // No SessionStarted events applied => the registry is empty, exactly as when session
-    // management is off (no wt-agent-hooks tracking any sessions).
+    // management is off (no swe-hooks tracking any sessions).
     assert!(
         app.agents_rows_for_tab(&key).is_empty(),
         "precondition: no tracked sessions (hooks off)"
@@ -15235,7 +15235,7 @@ fn authentication_setup_subtitle_matches_selected_actions() {
                     agent = crate::agent_registry::lookup_profile_by_id(agent_id).display_name
                 ),
                 t!("setup.auth.external_sign_in"),
-                "To switch agents, go to Intelligent Terminal Settings > Agent.",
+                "To switch agents, go to SWE Terminal Settings > Agent.",
             ),
             "{agent_id} must describe external sign-in when only external retry is offered"
         );
@@ -15289,7 +15289,7 @@ fn authentication_setup_shares_sign_in_content_for_device_and_protocol_flows() {
                         agent = crate::agent_registry::lookup_profile_by_id(agent_id).display_name
                     ),
                     t!("setup.auth.sign_in"),
-                    "To switch agents, go to Intelligent Terminal Settings > Agent.",
+                    "To switch agents, go to SWE Terminal Settings > Agent.",
                 )
             );
             assert_eq!(app.current_agent_source, source);
@@ -15328,7 +15328,7 @@ fn authentication_setup_requires_usable_methods_before_offering_protocol_sign_in
                         "setup.subtitle.authentication_required",
                         agent = crate::agent_registry::lookup_profile_by_id(agent_id).display_name
                     ),
-                    "To switch agents, go to Intelligent Terminal Settings > Agent.",
+                    "To switch agents, go to SWE Terminal Settings > Agent.",
                 ),
                 "no instructions for an unavailable authentication action"
             );
@@ -15582,7 +15582,7 @@ fn protocol_auth_onboarding_selects_advertised_method_and_cancels_without_quitti
                 agent = "Google Antigravity"
             ),
             t!("setup.auth.select_method"),
-            "To switch agents, go to Intelligent Terminal Settings > Agent.",
+            "To switch agents, go to SWE Terminal Settings > Agent.",
         )
     );
 }
@@ -15609,7 +15609,7 @@ fn authentication_setup_connection_failure_only_offers_supported_recovery() {
             assert!(setup.subtitle.contains(t!("setup.auth.sign_in").as_ref()));
             assert!(setup
                 .subtitle
-                .ends_with("To switch agents, go to Intelligent Terminal Settings > Agent."));
+                .ends_with("To switch agents, go to SWE Terminal Settings > Agent."));
             assert!(setup.subtitle.starts_with(
                 t!(
                     "setup.subtitle.connection_failed",
@@ -15713,7 +15713,7 @@ fn authentication_setup_picker_keeps_only_usable_methods_and_shared_guidance() {
             "{} {} {}",
             t!("setup.subtitle.authentication_required", agent = "Agent"),
             t!("setup.auth.select_method"),
-            "To switch agents, go to Intelligent Terminal Settings > Agent.",
+            "To switch agents, go to SWE Terminal Settings > Agent.",
         )
     );
     let text = render_to_text(&mut app, 140, 20);
@@ -15721,7 +15721,7 @@ fn authentication_setup_picker_keeps_only_usable_methods_and_shared_guidance() {
     assert!(!text.contains("Invalid method"));
     assert!(!text.contains(t!("setup.auth.sign_in").as_ref()));
     let wrapped_text = text.split_whitespace().collect::<Vec<_>>().join(" ");
-    assert!(wrapped_text.contains("To switch agents, go to Intelligent Terminal Settings > Agent."));
+    assert!(wrapped_text.contains("To switch agents, go to SWE Terminal Settings > Agent."));
 }
 
 #[test]

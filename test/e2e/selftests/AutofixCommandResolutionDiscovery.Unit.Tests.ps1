@@ -37,7 +37,7 @@ Describe 'Autofix command-resolution suite package discovery' -Tag 'Unit' {
 
     It 'skips all diagnostics cases for <Selector> without setup' -TestCases @(
         @{ Selector = 'Store' },
-        @{ Selector = 'Microsoft.IntelligentTerminal_8wekyb3d8bbwe' }
+        @{ Selector = 'SWESwarm.SWETerminal_rjpbba99tt37e' }
     ) {
         $result = Invoke-DiscoveryProbe -Selector $Selector
         $result.total | Should -BeGreaterThan 0

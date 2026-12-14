@@ -11,7 +11,7 @@ Describe 'Feature: native agent profile resume' -Tag @('Feature', 'AgentProfileR
     BeforeAll {
         Import-Module (Join-Path $PSScriptRoot '..\ItE2E\ItE2E.psd1') -Force
         $script:package = Get-ItTestPackage
-        if ($script:package -notlike 'IntelligentTerminal.Worktree.*') {
+        if ($script:package -notlike 'SWETerminal.Worktree.*') {
             throw 'This suite requires an explicit inactive isolated Dev package family.'
         }
         $target = Resolve-ItApp -Package $script:package
@@ -377,7 +377,7 @@ public static class NativeProfileResumeMasterGate {
         $settings = Get-WtSettingsObject -App $script:app
         $others = @($settings.profiles.list | Where-Object { ([string]$_.guid).Trim('{}') -ne $guid.Trim('{}') })
         $profile = @{
-            guid = $guid; source = 'IntelligentTerminal.AgentProfiles'; name = 'fixture-adapter configured'
+            guid = $guid; source = 'SWETerminal.AgentProfiles'; name = 'fixture-adapter configured'
             commandline = "`"$script:fixture`""; 'agentProfile.model' = 'master-model'
             'agentProfile.arguments' = '--master-startup'; 'agentProfile.resumeArguments' = '--load-master'
             startingDirectory = $env:SystemRoot; closeOnExit = 'never'
@@ -438,7 +438,7 @@ public static class NativeProfileResumeMasterGate {
         # A retained-source JSON copy is deliberately first in AllProfiles.
         $retainedCopy = @{
             guid = '{' + [guid]::NewGuid().ToString() + '}'
-            source = 'IntelligentTerminal.AgentProfiles'; name = 'fixture-adapter retained-source copy'
+            source = 'SWETerminal.AgentProfiles'; name = 'fixture-adapter retained-source copy'
             'agentProfile.id' = $provider; commandline = "`"$script:fixture`""
             'agentProfile.model' = 'retained-copy-model'; 'agentProfile.arguments' = '--retained-copy-startup'
             'agentProfile.resumeArguments' = '--load-retained-copy'

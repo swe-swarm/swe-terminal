@@ -36,7 +36,7 @@ function Invoke-CombinedCheckedCleanup {
     }
 }
 function Initialize-CombinedRuntimeBackup {
-    $script:runtimeStatePath = Join-Path $script:target.LocalStateDir 'IntelligentTerminal'
+    $script:runtimeStatePath = Join-Path $script:target.LocalStateDir 'SWETerminal'
     $script:runtimeStateBackup = Join-Path $script:evidence 'original-runtime-state'
     $script:runtimeStateExisted = Test-Path -LiteralPath $script:runtimeStatePath
     $script:runtimeStateHashes = @{}

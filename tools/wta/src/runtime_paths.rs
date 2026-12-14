@@ -3,50 +3,50 @@ use std::sync::OnceLock;
 
 // WTA runtime data lives under two package-private roots, split by lifetime:
 //
-//   * **State** (`intelligent_terminal_root`) — persistent data that must
+//   * **State** (`swe_terminal_root`) — persistent data that must
 //     survive and stay private to the package: the prompt-override directory
 //     and agent-pane session index (`agent-pane-sessions.jsonl`).
 //     Stored in the package's `LocalState`,
 //     alongside the WT app's own `settings.json` / `state.json`.
 //
-//   * **Local / cache** (`intelligent_terminal_local_root`) — transient,
+//   * **Local / cache** (`swe_terminal_local_root`) — transient,
 //     regenerable diagnostics: log files and hook-bundle staging copies.
 //     Stored in the package's `LocalCache\Local`, the cache store that
 //     doesn't roam / back up.
 //
 // Both roots are package-private (cleaned up on uninstall, isolated between
-// the dev-sideload family `IntelligentTerminal_rd9vj3e6a2mbr` and the store
-// family `Microsoft.IntelligentTerminal_8wekyb3d8bbwe`). Both fall back to
-// the same legacy bare `%LOCALAPPDATA%\IntelligentTerminal\` when the process
+// the dev-sideload family `SWETerminal_rjpbba99tt37e` and the store
+// family `SWESwarm.SWETerminal_rjpbba99tt37e`). Both fall back to
+// the same legacy bare `%LOCALAPPDATA%\SWETerminal\` when the process
 // has no package identity (dev builds run straight out of the Cargo target
 // dir, tests) — such processes already fail COM activation (0x80073D54), so
 // the fallback exists only so logging / tests keep working out of package.
 
-/// Persistent, package-private **state** root: `…\LocalState\IntelligentTerminal\`
-/// (or bare `%LOCALAPPDATA%\IntelligentTerminal\` when unpackaged). Backs
+/// Persistent, package-private **state** root: `…\LocalState\SWETerminal\`
+/// (or bare `%LOCALAPPDATA%\SWETerminal\` when unpackaged). Backs
 /// prompts and the agent-pane session index.
 ///
 /// Cached: queried on the hot path and package-identity lookup is a syscall.
-pub fn intelligent_terminal_root() -> Option<PathBuf> {
+pub fn swe_terminal_root() -> Option<PathBuf> {
     static ROOT: OnceLock<Option<PathBuf>> = OnceLock::new();
     ROOT.get_or_init(|| resolve_root(&["LocalState"])).clone()
 }
 
 /// Transient, package-private **cache** root:
-/// `…\LocalCache\Local\IntelligentTerminal\` (or bare
-/// `%LOCALAPPDATA%\IntelligentTerminal\` when unpackaged). Backs log files
+/// `…\LocalCache\Local\SWETerminal\` (or bare
+/// `%LOCALAPPDATA%\SWETerminal\` when unpackaged). Backs log files
 /// and hook-bundle staging.
 ///
-/// Cached for the same reason as [`intelligent_terminal_root`].
-pub fn intelligent_terminal_local_root() -> Option<PathBuf> {
+/// Cached for the same reason as [`swe_terminal_root`].
+pub fn swe_terminal_local_root() -> Option<PathBuf> {
     static ROOT: OnceLock<Option<PathBuf>> = OnceLock::new();
     ROOT.get_or_init(|| resolve_root(&["LocalCache", "Local"]))
         .clone()
 }
 
 /// Resolve a root under `%LOCALAPPDATA%`. When the process is packaged the
-/// data lands under `Packages\<PackageFamilyName>\<package_subdir…>\IntelligentTerminal`;
-/// otherwise it falls back to the bare `%LOCALAPPDATA%\IntelligentTerminal`
+/// data lands under `Packages\<PackageFamilyName>\<package_subdir…>\SWETerminal`;
+/// otherwise it falls back to the bare `%LOCALAPPDATA%\SWETerminal`
 /// (the `package_subdir` is ignored, since there is no package store to
 /// nest under).
 fn resolve_root(package_subdir: &[&str]) -> Option<PathBuf> {
@@ -60,15 +60,15 @@ fn resolve_root(package_subdir: &[&str]) -> Option<PathBuf> {
             for segment in package_subdir {
                 path.push(segment);
             }
-            Some(path.join("IntelligentTerminal"))
+            Some(path.join("SWETerminal"))
         }
-        None => Some(local.join("IntelligentTerminal")),
+        None => Some(local.join("SWETerminal")),
     }
 }
 
 /// Returns the current process's package family name (e.g.
-/// `IntelligentTerminal_rd9vj3e6a2mbr` for dev-sideload, or
-/// `Microsoft.IntelligentTerminal_8wekyb3d8bbwe` for the store family), or
+/// `SWETerminal_rjpbba99tt37e` for dev-sideload, or
+/// `SWESwarm.SWETerminal_rjpbba99tt37e` for the store family), or
 /// `None` when the process has no package identity (unpackaged) or the OS
 /// call fails for any other reason.
 pub(crate) fn current_package_family_name() -> Option<std::ffi::OsString> {
@@ -101,11 +101,11 @@ pub(crate) fn current_package_family_name() -> Option<std::ffi::OsString> {
 }
 
 pub fn runtime_prompt_root() -> Option<PathBuf> {
-    intelligent_terminal_root().map(|root| root.join("prompts"))
+    swe_terminal_root().map(|root| root.join("prompts"))
 }
 
 pub fn runtime_log_path(file_name: &str) -> PathBuf {
-    if let Some(root) = intelligent_terminal_local_root() {
+    if let Some(root) = swe_terminal_local_root() {
         let log_dir = root.join("logs");
         let _ = std::fs::create_dir_all(&log_dir);
         return log_dir.join(file_name);
@@ -128,8 +128,8 @@ pub fn runtime_log_path(file_name: &str) -> PathBuf {
 ///    the `Packages` subdirectory under `%LOCALAPPDATA%` (or `%APPDATA%`
 ///    when `%LOCALAPPDATA%` is unset — mirrors `resolve_root`'s env-var
 ///    fallback) for any directory whose name matches a *known* WT
-///    package family: `IntelligentTerminal_*` (dev sideload — suffix
-///    varies per signing cert) or `Microsoft.IntelligentTerminal_*`
+///    package family: `SWETerminal_*` (dev sideload — suffix
+///    varies per signing cert) or `SWESwarm.SWETerminal_*`
 ///    (store). Return the first one whose `state.json` exists.
 ///
 /// Returns `None` when neither `%LOCALAPPDATA%` nor `%APPDATA%` is set or
@@ -150,8 +150,8 @@ pub fn wt_state_json_path() -> Option<PathBuf> {
 
     let packages = local.join("Packages");
     // Collect matches, then pick deterministically by family priority:
-    // dev-sideload first (`IntelligentTerminal_*`), then store
-    // (`Microsoft.IntelligentTerminal_*`). `read_dir` enumeration order is
+    // dev-sideload first (`SWETerminal_*`), then store
+    // (`SWESwarm.SWETerminal_*`). `read_dir` enumeration order is
     // unspecified, so without an explicit priority the choice between
     // two installed families would non-deterministically vary across
     // machines and runs. Dev wins because unpackaged wta is itself a
@@ -166,9 +166,9 @@ pub fn wt_state_json_path() -> Option<PathBuf> {
         if !candidate.exists() {
             continue;
         }
-        if dev_match.is_none() && name.starts_with("IntelligentTerminal_") {
+        if dev_match.is_none() && name.starts_with("SWETerminal_") {
             dev_match = Some(candidate);
-        } else if store_match.is_none() && name.starts_with("Microsoft.IntelligentTerminal_") {
+        } else if store_match.is_none() && name.starts_with("SWESwarm.SWETerminal_") {
             store_match = Some(candidate);
         }
         if dev_match.is_some() && store_match.is_some() {
@@ -191,9 +191,9 @@ mod tests {
     }
 
     #[test]
-    fn unpackaged_roots_fall_back_to_bare_intelligent_terminal() {
+    fn unpackaged_roots_fall_back_to_bare_swe_terminal() {
         // With no package identity (test context), BOTH roots collapse to the
-        // legacy bare `…\IntelligentTerminal` — there is no package store to
+        // legacy bare `…\SWETerminal` — there is no package store to
         // nest the LocalState / LocalCache split under. Guard that neither
         // leaks a package-relative segment, so a regression that always emits
         // the packaged layout is caught.
@@ -203,7 +203,7 @@ mod tests {
         ] {
             let root = root.expect("LOCALAPPDATA/APPDATA set in CI/dev");
             assert!(
-                root.ends_with("IntelligentTerminal"),
+                root.ends_with("SWETerminal"),
                 "unexpected root: {}",
                 root.display(),
             );
@@ -221,9 +221,6 @@ mod tests {
         // The state (LocalState) and local (LocalCache\Local) roots only
         // diverge under package identity; unpackaged they must resolve to the
         // same bare directory so dev runs keep a single on-disk root.
-        assert_eq!(
-            intelligent_terminal_root(),
-            intelligent_terminal_local_root(),
-        );
+        assert_eq!(swe_terminal_root(), swe_terminal_local_root(),);
     }
 }

@@ -1,6 +1,6 @@
 #Requires -Modules @{ ModuleName='Pester'; ModuleVersion='5.0.0' }
 # Release checklist §10 (C193) — the "Report a bug (collect logs)" command palette entry
-# (bugReport / Terminal.BugReport action) bundles the IntelligentTerminal logs directory into a
+# (bugReport / Terminal.BugReport action) bundles the SWETerminal logs directory into a
 # timestamped zip on the Desktop (AppActionHandlers.cpp _CreateBugReportZipAsync). This drives that
 # command via the command palette and asserts the produced zip actually contains agent logs
 # (wta-*.log / terminal-agent-pane.log), so a bug report is useful for diagnosing agent issues.
@@ -10,7 +10,7 @@
 # terminal can steal foreground; when it can't be taken the case SKIPS (a foreground precondition)
 # rather than failing flakily.
 
-BeforeDiscovery { $script:Ready = [bool]((Get-AppxPackage | Where-Object { $_.Name -like '*IntelligentTerminal*' }) -and (Get-Command copilot -ErrorAction SilentlyContinue) -and (Get-Command winapp -ErrorAction SilentlyContinue)) }
+BeforeDiscovery { $script:Ready = [bool]((Get-AppxPackage | Where-Object { $_.Name -like '*SWETerminal*' }) -and (Get-Command copilot -ErrorAction SilentlyContinue) -and (Get-Command winapp -ErrorAction SilentlyContinue)) }
 
 Describe 'Feature §10 bug report zip (collect logs)' -Tag 'Feature' -Skip:(-not $script:Ready) {
     BeforeAll {
@@ -25,7 +25,7 @@ Describe 'Feature §10 bug report zip (collect logs)' -Tag 'Feature' -Skip:(-not
 
     It 'Bug report zip includes agent logs (Report a bug collects wta/agent-pane logs into a Desktop zip)' {
         if (-not (Test-WtWindowKeyFocusable -App $script:app)) { Set-ItResult -Skipped -Because 'WT window cannot take foreground for the Ctrl+Shift+P command palette (competing foreground app)'; return }
-        $before = @(Get-ChildItem $script:desktop -Filter 'intelligent-terminal-logs-*.zip' -ErrorAction SilentlyContinue | ForEach-Object FullName)
+        $before = @(Get-ChildItem $script:desktop -Filter 'swe-terminal-logs-*.zip' -ErrorAction SilentlyContinue | ForEach-Object FullName)
 
         # Open the command palette (Ctrl+Shift+P), run "Report a bug (collect logs)".
         $zip = $null
@@ -39,7 +39,7 @@ Describe 'Feature §10 bug report zip (collect logs)' -Tag 'Feature' -Skip:(-not
             $zip = $null
             for ($i = 0; $i -lt 20 -and -not $zip; $i++) {
                 Start-Sleep -Seconds 1
-                $zip = Get-ChildItem $script:desktop -Filter 'intelligent-terminal-logs-*.zip' -ErrorAction SilentlyContinue |
+                $zip = Get-ChildItem $script:desktop -Filter 'swe-terminal-logs-*.zip' -ErrorAction SilentlyContinue |
                     Where-Object { $_.FullName -notin $before } | Select-Object -First 1 -ExpandProperty FullName
             }
         }

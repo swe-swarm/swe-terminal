@@ -163,7 +163,7 @@ where
                 "protocolVersion": version,
                 "capabilities": { "tools": {} },
                 "serverInfo": {
-                    "name": "intelligent-terminal",
+                    "name": "swe-terminal",
                     "version": env!("CARGO_PKG_VERSION")
                 }
             })
@@ -182,7 +182,7 @@ where
                 .collect();
             tools.push(json!({
                 "name": USER_INPUT_TOOL_NAME,
-                "description": "Ask the user a blocking clarification question in Intelligent Terminal. Supply up to 8 choices, set allow_freeform to true, or both; a call with neither is rejected. Use only when the answer is required to continue the current task.",
+                "description": "Ask the user a blocking clarification question in SWE Terminal. Supply up to 8 choices, set allow_freeform to true, or both; a call with neither is rejected. Use only when the answer is required to continue the current task.",
                 "inputSchema": {
                     "type": "object",
                     "additionalProperties": false,

@@ -11,7 +11,7 @@ param(
     [Parameter(Mandatory)][ValidatePattern('^[a-fA-F0-9]{40}$')][string]$ExpectedHead,
     [Parameter(Mandatory)][string]$RecipePath,
     [Parameter(Mandatory)][string]$MsixPath,
-    [string]$PackageFamilyName = 'IntelligentTerminal_rd9vj3e6a2mbr',
+    [string]$PackageFamilyName = 'SWETerminal_rjpbba99tt37e',
     [Parameter(DontShow)]$InstalledPackage
 )
 

@@ -36,10 +36,10 @@ if (-not $Check) {
     }
 }
 
-# Confirm at least one Intelligent Terminal package is installed.
-$pkgs = Get-AppxPackage | Where-Object { $_.Name -like '*IntelligentTerminal*' }
+# Confirm at least one SWE Terminal package is installed.
+$pkgs = Get-AppxPackage | Where-Object { $_.Name -like '*SWETerminal*' }
 if ($pkgs) { $pkgs | ForEach-Object { Write-Host "[ok]   package $($_.PackageFamilyName) v$($_.Version)" -ForegroundColor Green } }
-else { Write-Host "[miss] No Intelligent Terminal package installed (deploy one to run E2E tests)." -ForegroundColor Yellow }
+else { Write-Host "[miss] No SWE Terminal package installed (deploy one to run E2E tests)." -ForegroundColor Yellow }
 
 # Import the module.
 Import-Module (Join-Path $here 'ItE2E\ItE2E.psd1') -Force

@@ -9,7 +9,7 @@
 
 BeforeDiscovery {
     $script:nonCopilot = @('claude', 'gemini') | Where-Object { Get-Command $_ -ErrorAction SilentlyContinue } | Select-Object -First 1
-    $script:Ready = [bool]((Get-AppxPackage | Where-Object { $_.Name -like '*IntelligentTerminal*' }) -and (Get-Command copilot -ErrorAction SilentlyContinue) -and $script:nonCopilot)
+    $script:Ready = [bool]((Get-AppxPackage | Where-Object { $_.Name -like '*SWETerminal*' }) -and (Get-Command copilot -ErrorAction SilentlyContinue) -and $script:nonCopilot)
 }
 
 Describe 'Feature §5 delegate with non-Copilot agent' -Tag 'Feature' -Skip:(-not $script:Ready) {

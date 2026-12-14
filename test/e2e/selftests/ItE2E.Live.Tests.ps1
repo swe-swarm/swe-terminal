@@ -1,10 +1,10 @@
 #Requires -Modules @{ ModuleName='Pester'; ModuleVersion='5.0.0' }
-# Live self-tests: prove each primitive against a DEPLOYED Intelligent Terminal.
+# Live self-tests: prove each primitive against a DEPLOYED SWE Terminal.
 #   Invoke-Pester test/e2e/selftests -Tag Live
 # Backs up and restores settings.json/state.json; launches and closes the terminal.
 
 BeforeDiscovery {
-    $script:HasPackage = [bool](Get-AppxPackage | Where-Object { $_.Name -like '*IntelligentTerminal*' })
+    $script:HasPackage = [bool](Get-AppxPackage | Where-Object { $_.Name -like '*SWETerminal*' })
 }
 
 Describe 'ItE2E live primitives' -Tag 'Live' -Skip:(-not $script:HasPackage) {

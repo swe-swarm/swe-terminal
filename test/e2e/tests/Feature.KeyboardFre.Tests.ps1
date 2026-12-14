@@ -8,7 +8,7 @@
 # Activation requires the WT window to hold foreground (Send-WtWindowKey). When it can't be taken the
 # case SKIPS (a foreground precondition) rather than failing flakily.
 
-BeforeDiscovery { $script:Ready = [bool]((Get-AppxPackage | Where-Object { $_.Name -like '*IntelligentTerminal*' }) -and (Get-Command winapp -ErrorAction SilentlyContinue)) }
+BeforeDiscovery { $script:Ready = [bool]((Get-AppxPackage | Where-Object { $_.Name -like '*SWETerminal*' }) -and (Get-Command winapp -ErrorAction SilentlyContinue)) }
 
 Describe 'Feature §11 keyboard-only FRE' -Tag 'Feature' -Skip:(-not $script:Ready) {
     BeforeAll { Import-Module (Join-Path $PSScriptRoot '..\ItE2E\ItE2E.psd1') -Force }

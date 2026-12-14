@@ -46,7 +46,7 @@ BeforeAll {
             'external-fixture' | Set-Content -LiteralPath $extraSource -NoNewline
             Copy-Item -LiteralPath $extraSource -Destination (Join-Path $installed $extraPackagePath)
         }
-        $manifestText = '<Package><Identity Name="IntelligentTerminal" Publisher="CN=Test" Version="0.8.0.2"/></Package>'
+        $manifestText = '<Package><Identity Name="SWETerminal" Publisher="CN=Test" Version="0.8.0.2"/></Package>'
         $staleManifestText = if ($StaleManifest) {
             $manifestText.Replace('</Package>', '<Capabilities><Capability Name="privateNetworkClientServer"/></Capabilities></Package>')
         } else { $manifestText }
@@ -174,9 +174,9 @@ BeforeAll {
             SourceDll = $sourceDll
             InstalledDll = $installedDll
             Package = [pscustomobject]@{
-                Name = 'IntelligentTerminal'
-                PackageFamilyName = if ($WrongFamily) { 'Microsoft.IntelligentTerminal_8wekyb3d8bbwe' } else { 'IntelligentTerminal_rd9vj3e6a2mbr' }
-                PackageFullName = 'IntelligentTerminal_0.8.0.2_x64__rd9vj3e6a2mbr'
+                Name = 'SWETerminal'
+                PackageFamilyName = if ($WrongFamily) { 'SWESwarm.SWETerminal_rjpbba99tt37e' } else { 'SWETerminal_rjpbba99tt37e' }
+                PackageFullName = 'SWETerminal_0.8.0.2_x64__rjpbba99tt37e'
                 Version = [version]'0.8.0.2'
                 InstallLocation = $installed
             }
@@ -247,7 +247,7 @@ Describe 'Offline package provenance' -Tag 'Unit' {
 
     It 'rejects a stale package full name even when its Version property is current' {
         $f = New-ProvenanceFixture
-        $f.Package.PackageFullName = 'IntelligentTerminal_0.8.0.3_x64__rd9vj3e6a2mbr'
+        $f.Package.PackageFullName = 'SWETerminal_0.8.0.3_x64__rjpbba99tt37e'
         { & $script:verifier -SourceRoot $f.SourceRoot -ExpectedHead $f.Head `
                 -RecipePath $f.Recipe -MsixPath $f.Msix -InstalledPackage $f.Package } |
             Should -Throw '*Registered package version*'

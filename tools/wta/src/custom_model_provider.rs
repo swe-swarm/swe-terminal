@@ -22,8 +22,8 @@ const COPILOT_MODEL: &str = "COPILOT_MODEL";
 const COPILOT_OFFLINE: &str = "COPILOT_OFFLINE";
 
 const OPENCODE_CONFIG_CONTENT: &str = "OPENCODE_CONFIG_CONTENT";
-const PROVIDER_API_KEY: &str = "INTELLIGENT_TERMINAL_MODEL_API_KEY";
-const PROVIDER_ID: &str = "intelligent-terminal";
+const PROVIDER_API_KEY: &str = "SWE_TERMINAL_MODEL_API_KEY";
+const PROVIDER_ID: &str = "swe-terminal";
 
 const SHARED_METADATA_ENV_KEYS: &[&str] = &[
     SHARED_BASE_URL,
@@ -90,7 +90,7 @@ impl Config {
             model: trimmed_env(SHARED_MODEL).unwrap_or_default(),
             credential_id: trimmed_env(SHARED_CREDENTIAL_ID),
             api_key_required: bool_env(SHARED_API_KEY_REQUIRED),
-            credential_resource: "IntelligentTerminal.LocalModelProvider",
+            credential_resource: "SWETerminal.LocalModelProvider",
         }
     }
 
@@ -159,7 +159,7 @@ impl Config {
             model: model_id.to_string(),
             credential_id,
             api_key_required,
-            credential_resource: "IntelligentTerminal.LocalModelProvider",
+            credential_resource: "SWETerminal.LocalModelProvider",
         })
     }
 
@@ -238,7 +238,7 @@ pub(crate) fn configure_child_with_config(
     }
 }
 
-/// Remove every Intelligent Terminal shared-provider input and every
+/// Remove every SWE Terminal shared-provider input and every
 /// agent-specific provider override so a discovery process sees only the
 /// agent's native cloud configuration.
 pub(crate) fn scrub_child_for_cloud_discovery(cmd: &mut Command) {
@@ -311,7 +311,7 @@ fn render_opencode_config(config: &Config, has_api_key: bool) -> Result<String> 
         PROVIDER_ID.to_string(),
         serde_json::json!({
             "npm": "@ai-sdk/openai-compatible",
-            "name": "Intelligent Terminal BYOK",
+            "name": "SWE Terminal BYOK",
             "options": options,
             "models": models,
         }),
@@ -416,14 +416,14 @@ mod tests {
         let parsed: serde_json::Value =
             serde_json::from_str(&rendered).expect("OpenCode config should be valid JSON");
 
-        assert_eq!(parsed["model"], "intelligent-terminal/qwen/qwen3.5-9b");
+        assert_eq!(parsed["model"], "swe-terminal/qwen/qwen3.5-9b");
         assert_eq!(
-            parsed["provider"]["intelligent-terminal"]["options"]["baseURL"],
+            parsed["provider"]["swe-terminal"]["options"]["baseURL"],
             "https://openrouter.ai/api/v1"
         );
         assert_eq!(
-            parsed["provider"]["intelligent-terminal"]["options"]["apiKey"],
-            "{env:INTELLIGENT_TERMINAL_MODEL_API_KEY}"
+            parsed["provider"]["swe-terminal"]["options"]["apiKey"],
+            "{env:SWE_TERMINAL_MODEL_API_KEY}"
         );
         assert!(!rendered.contains("opaque-id"));
     }
@@ -683,7 +683,7 @@ mod tests {
             model: "qwen/qwen3.5-9b".to_string(),
             credential_id: Some("{79000049-9af3-4ea8-b773-wta-missing-test}".to_string()),
             api_key_required: true,
-            credential_resource: "IntelligentTerminal.TestMissingModelProviderCredential",
+            credential_resource: "SWETerminal.TestMissingModelProviderCredential",
         };
 
         let error = config
@@ -693,7 +693,7 @@ mod tests {
         let message = error.to_string();
         assert!(message.contains("BYOK API key missing"));
         assert!(message.contains(
-            "IntelligentTerminal.TestMissingModelProviderCredential/{79000049-9af3-4ea8-b773-wta-missing-test}"
+            "SWETerminal.TestMissingModelProviderCredential/{79000049-9af3-4ea8-b773-wta-missing-test}"
         ));
         assert!(message.contains("Re-add the provider in Settings"));
     }

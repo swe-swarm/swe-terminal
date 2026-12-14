@@ -7,7 +7,7 @@
 #
 # Activation requires the WT window to hold foreground; when it can't be taken the case SKIPS.
 
-BeforeDiscovery { $script:Ready = [bool]((Get-AppxPackage | Where-Object { $_.Name -like '*IntelligentTerminal*' }) -and (Get-Command winapp -ErrorAction SilentlyContinue)) }
+BeforeDiscovery { $script:Ready = [bool]((Get-AppxPackage | Where-Object { $_.Name -like '*SWETerminal*' }) -and (Get-Command winapp -ErrorAction SilentlyContinue)) }
 
 Describe 'Feature §11 keyboard-only Settings' -Tag 'Feature' -Skip:(-not $script:Ready) {
     BeforeAll {

@@ -1,0 +1,8 @@
+{
+  "name": "swe-hooks",
+  "version": "0.1.9",
+  "description": "Forward Codex hook events to SWE Terminal for session-management UI.",
+  "author": {
+    "name": "SWE SWARM"
+  }
+}
