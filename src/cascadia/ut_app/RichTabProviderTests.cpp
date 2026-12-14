@@ -465,7 +465,7 @@ namespace TerminalAppUnitTests
     {
         ProviderBroker broker{ std::nullopt };
         Registration trusted;
-        trusted.manifest.id = "com.microsoft.swe-terminal.git-status";
+        trusted.manifest.id = "org.sweswarm.swe-terminal.git-status";
         trusted.manifest.activationEvents = { ActivationEvent::WorkingDirectoryChanged, ActivationEvent::ManualRefresh };
         trusted.manifest.fields = { FieldDeclaration{ "workingDirectory", "Directory" },
                                     FieldDeclaration{ "branch", "Branch" } };
@@ -567,7 +567,7 @@ namespace TerminalAppUnitTests
     {
         ProviderBroker broker{ std::nullopt };
         Registration gitProvider;
-        gitProvider.manifest.id = "com.microsoft.swe-terminal.git-status";
+        gitProvider.manifest.id = "org.sweswarm.swe-terminal.git-status";
         gitProvider.manifest.fields = { FieldDeclaration{ "agentStatus", "Status" },
                                         FieldDeclaration{ "workingDirectory", "Directory" },
                                         FieldDeclaration{ "repository", "Repository" },
@@ -681,7 +681,7 @@ namespace TerminalAppUnitTests
         _WriteFile(repositoryRoot / L"\u6587\u4EF6.txt", "content\n");
 
         Manifest manifest;
-        manifest.id = "com.microsoft.swe-terminal.git-status";
+        manifest.id = "org.sweswarm.swe-terminal.git-status";
         manifest.runtime.kind = RuntimeKind::PowerShellV1;
         manifest.runtime.entrypoint = L"provider.ps1";
         manifest.extensionRoot = providerRoot;
@@ -1116,7 +1116,7 @@ namespace TerminalAppUnitTests
     {
         ProviderBroker broker{ std::nullopt };
         Registration provider;
-        provider.manifest.id = "com.microsoft.swe-terminal.git-status";
+        provider.manifest.id = "org.sweswarm.swe-terminal.git-status";
         provider.manifest.activationEvents = { ActivationEvent::ManualRefresh };
         provider.manifest.fields = { { "agentStatus", "Status", FieldType::String, true },
                                      { "workingDirectory", "Directory", FieldType::String, true },
@@ -1364,7 +1364,7 @@ namespace TerminalAppUnitTests
             "} } | ConvertTo-Json -Depth 4 -Compress\n");
 
         Registration provider;
-        provider.manifest.id = "com.microsoft.swe-terminal.git-status";
+        provider.manifest.id = "org.sweswarm.swe-terminal.git-status";
         provider.kind = RegistrationKind::Managed;
         provider.origin = RegistrationOrigin::BuiltInCatalog;
         provider.root = BuiltInProviderCatalog::PackageRoot() / L"RichTabProviders" / L"GitStatus";
@@ -1486,7 +1486,7 @@ namespace TerminalAppUnitTests
             "ref: refs/heads/main\n");
 
         Manifest manifest;
-        manifest.id = "com.microsoft.swe-terminal.git-status";
+        manifest.id = "org.sweswarm.swe-terminal.git-status";
         manifest.runtime.kind = RuntimeKind::PowerShellV1;
         manifest.runtime.entrypoint = L"provider.ps1";
         manifest.extensionRoot = providerRoot;
@@ -1575,7 +1575,7 @@ else {
 )");
 
         Manifest manifest;
-        manifest.id = "com.microsoft.swe-terminal.git-status";
+        manifest.id = "org.sweswarm.swe-terminal.git-status";
         manifest.runtime.kind = RuntimeKind::PowerShellV1;
         manifest.runtime.entrypoint = L"provider.ps1";
         manifest.extensionRoot = _TestModuleDirectory() / L"RichTabProviders" / L"GitStatus";
@@ -1675,7 +1675,7 @@ else {
         _WriteFile(linked / L"change.txt", "change\n");
 
         Manifest manifest;
-        manifest.id = "com.microsoft.swe-terminal.git-status";
+        manifest.id = "org.sweswarm.swe-terminal.git-status";
         manifest.runtime.kind = RuntimeKind::PowerShellV1;
         manifest.runtime.entrypoint = L"provider.ps1";
         manifest.extensionRoot = _TestModuleDirectory() / L"RichTabProviders" / L"GitStatus";
@@ -1847,7 +1847,7 @@ function Get-Command {
 )");
 
         Manifest manifest;
-        manifest.id = "com.microsoft.swe-terminal.git-status";
+        manifest.id = "org.sweswarm.swe-terminal.git-status";
         manifest.runtime.kind = RuntimeKind::PowerShellV1;
         manifest.runtime.entrypoint = L"provider.ps1";
         manifest.extensionRoot = repositoryRoot;
@@ -1941,7 +1941,7 @@ function Get-Command {
 )");
 
         Manifest manifest;
-        manifest.id = "com.microsoft.swe-terminal.git-status";
+        manifest.id = "org.sweswarm.swe-terminal.git-status";
         manifest.runtime.kind = RuntimeKind::PowerShellV1;
         manifest.runtime.entrypoint = L"provider.ps1";
         manifest.extensionRoot = repositoryRoot;
@@ -2061,7 +2061,7 @@ function Get-Command {
             "ref: refs/heads/main\n");
 
         Manifest manifest;
-        manifest.id = "com.microsoft.swe-terminal.git-status";
+        manifest.id = "org.sweswarm.swe-terminal.git-status";
         manifest.runtime.kind = RuntimeKind::PowerShellV1;
         manifest.runtime.entrypoint = L"provider.ps1";
         manifest.extensionRoot = providerRoot;
@@ -2171,7 +2171,7 @@ function Get-Command {
             "ref: refs/heads/main\n");
 
         Manifest manifest;
-        manifest.id = "com.microsoft.swe-terminal.git-status";
+        manifest.id = "org.sweswarm.swe-terminal.git-status";
         manifest.runtime.kind = RuntimeKind::PowerShellV1;
         manifest.runtime.entrypoint = L"provider.ps1";
         manifest.extensionRoot = providerRoot;
@@ -2256,7 +2256,7 @@ function Get-Command {
             "ref: refs/heads/main\n");
 
         Manifest manifest;
-        manifest.id = "com.microsoft.swe-terminal.git-status";
+        manifest.id = "org.sweswarm.swe-terminal.git-status";
         manifest.runtime.kind = RuntimeKind::PowerShellV1;
         manifest.runtime.entrypoint = L"provider.ps1";
         manifest.extensionRoot = providerRoot;

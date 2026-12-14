@@ -2,7 +2,7 @@
 <!--  (c) 2024 Microsoft Corporation  -->
 <policyDefinitions xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" revision="1.0" schemaVersion="1.0" xmlns="http://schemas.microsoft.com/GroupPolicy/2006/07/PolicyDefinitions">
   <policyNamespaces>
-    <target prefix="terminal" namespace="Microsoft.Policies.SWETerminal" />
+    <target prefix="terminal" namespace="SWESwarm.Policies.SWETerminal" />
     <using prefix="windows" namespace="Microsoft.Policies.Windows" />
   </policyNamespaces>
   <resources minRequiredRevision="1.0" />
@@ -17,7 +17,7 @@
     </category>
   </categories>
   <policies>
-    <policy name="DisabledProfileSources" class="Both" displayName="$(string.DisabledProfileSources)" explainText="$(string.DisabledProfileSourcesText)" presentation="$(presentation.DisabledProfileSources)" key="Software\Policies\Microsoft\SWETerminal">
+    <policy name="DisabledProfileSources" class="Both" displayName="$(string.DisabledProfileSources)" explainText="$(string.DisabledProfileSourcesText)" presentation="$(presentation.DisabledProfileSources)" key="Software\Policies\SWESwarm\SWETerminal">
       <parentCategory ref="SWETerminal" />
       <supportedOn ref="SUPPORTED_SWETerminal_1_21" />
       <elements>
@@ -29,14 +29,14 @@
          (Console\%%Startup\DelegationTerminal), so duplicating it here would surface two
          identical "Default Terminal" entries in the Group Policy Editor. See issue #212. -->
     <!-- Agent GPO policies -->
-    <policy name="AllowedAgents" class="Both" displayName="$(string.AllowedAgents)" explainText="$(string.AllowedAgentsText)" presentation="$(presentation.AllowedAgents)" key="Software\Policies\Microsoft\SWETerminal">
+    <policy name="AllowedAgents" class="Both" displayName="$(string.AllowedAgents)" explainText="$(string.AllowedAgentsText)" presentation="$(presentation.AllowedAgents)" key="Software\Policies\SWESwarm\SWETerminal">
       <parentCategory ref="SWETerminal" />
       <supportedOn ref="SUPPORTED_SWETerminal_AgentPolicy" />
       <elements>
         <multiText id="AllowedAgents" valueName="AllowedAgents" required="true" />
       </elements>
     </policy>
-    <policy name="AllowCustomAgents" class="Both" displayName="$(string.AllowCustomAgents)" explainText="$(string.AllowCustomAgentsText)" key="Software\Policies\Microsoft\SWETerminal" valueName="AllowCustomAgents">
+    <policy name="AllowCustomAgents" class="Both" displayName="$(string.AllowCustomAgents)" explainText="$(string.AllowCustomAgentsText)" key="Software\Policies\SWESwarm\SWETerminal" valueName="AllowCustomAgents">
       <parentCategory ref="SWETerminal" />
       <supportedOn ref="SUPPORTED_SWETerminal_AgentPolicy" />
       <enabledValue>
@@ -46,7 +46,7 @@
         <decimal value="0" />
       </disabledValue>
     </policy>
-    <policy name="AllowAutoFix" class="Both" displayName="$(string.AllowAutoFix)" explainText="$(string.AllowAutoFixText)" key="Software\Policies\Microsoft\SWETerminal" valueName="AllowAutoFix">
+    <policy name="AllowAutoFix" class="Both" displayName="$(string.AllowAutoFix)" explainText="$(string.AllowAutoFixText)" key="Software\Policies\SWESwarm\SWETerminal" valueName="AllowAutoFix">
       <parentCategory ref="SWETerminal" />
       <supportedOn ref="SUPPORTED_SWETerminal_AgentPolicy" />
       <enabledValue>
@@ -56,7 +56,7 @@
         <decimal value="0" />
       </disabledValue>
     </policy>
-    <policy name="AllowAutomaticApproval" class="Both" displayName="$(string.AllowAutomaticApproval)" explainText="$(string.AllowAutomaticApprovalText)" key="Software\Policies\Microsoft\SWETerminal" valueName="AllowAutomaticApproval">
+    <policy name="AllowAutomaticApproval" class="Both" displayName="$(string.AllowAutomaticApproval)" explainText="$(string.AllowAutomaticApprovalText)" key="Software\Policies\SWESwarm\SWETerminal" valueName="AllowAutomaticApproval">
       <parentCategory ref="SWETerminal" />
       <supportedOn ref="SUPPORTED_SWETerminal_AgentPolicy" />
       <enabledValue>
@@ -66,7 +66,7 @@
         <decimal value="0" />
       </disabledValue>
     </policy>
-    <policy name="AllowAgentSessionHooks" class="Both" displayName="$(string.AllowAgentSessionHooks)" explainText="$(string.AllowAgentSessionHooksText)" key="Software\Policies\Microsoft\SWETerminal" valueName="AllowAgentSessionHooks">
+    <policy name="AllowAgentSessionHooks" class="Both" displayName="$(string.AllowAgentSessionHooks)" explainText="$(string.AllowAgentSessionHooksText)" key="Software\Policies\SWESwarm\SWETerminal" valueName="AllowAgentSessionHooks">
       <parentCategory ref="SWETerminal" />
       <supportedOn ref="SUPPORTED_SWETerminal_AgentPolicy" />
       <enabledValue>

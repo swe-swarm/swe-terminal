@@ -5,7 +5,7 @@
 
 .DESCRIPTION
     The SWETerminal agent GPO values live under
-        HKCU\Software\Policies\Microsoft\SWETerminal
+        HKCU\Software\Policies\SWESwarm\SWETerminal
     and the `Software\Policies` subtree is ACL-restricted to administrators, so a standard user
     cannot write it. Rather than run the whole test session elevated (which would also elevate
     the terminal under test and could mask real behavior), this script grants the CURRENT user
@@ -52,7 +52,7 @@ if (-not (Test-IsAdmin)) {
 }
 
 # ── Elevated half: operate on the ORIGINAL user's hive (HKU\<sid>), not the admin's HKCU. ──
-$path = "Registry::HKEY_USERS\$UserSid\SOFTWARE\Policies\Microsoft\SWETerminal"
+$path = "Registry::HKEY_USERS\$UserSid\SOFTWARE\Policies\SWESwarm\SWETerminal"
 # Capture whether the key already existed BEFORE we create it. Only a key WE create may later be
 # deleted wholesale by Disable-WtAgentPolicyTesting; a pre-existing key may hold real policy values.
 $preExisted = Test-Path $path

@@ -188,7 +188,7 @@ the wrapper and its descendants, reclaiming them when the pane/wrapper closes;
 WTA never terminates the terminal host or unrelated agent processes.
 
 Both commands read current policy at invocation under
-`Software\Policies\Microsoft\SWETerminal`, preferring HKLM over HKCU
+`Software\Policies\SWESwarm\SWETerminal`, preferring HKLM over HKCU
 independently for each value. `AllowedAgents` (`REG_MULTI_SZ`) is case-insensitive:
 absent means all built-ins, empty means none. Discovery filters disallowed IDs;
 `wta launch-agent` checks again. Invalid/unreadable policy fails explicitly rather

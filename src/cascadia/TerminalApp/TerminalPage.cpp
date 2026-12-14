@@ -934,7 +934,7 @@ namespace winrt::TerminalApp::implementation
         });
         if constexpr (Feature_RichTabProviders::IsEnabled())
         {
-            constexpr std::string_view gitStatusProviderId{ "com.microsoft.swe-terminal.git-status" };
+            constexpr std::string_view gitStatusProviderId{ "org.sweswarm.swe-terminal.git-status" };
             auto& richTabBroker = ::Microsoft::Terminal::RichTab::Provider::ProviderBroker::Instance();
             richTabBroker.SetFieldDisplayNames(
                 gitStatusProviderId,
@@ -976,7 +976,7 @@ namespace winrt::TerminalApp::implementation
                     }
                     for (const auto attachment : attachments)
                     {
-                        broker.SetVisibleFields(attachment, "com.microsoft.swe-terminal.git-status", fields);
+                        broker.SetVisibleFields(attachment, "org.sweswarm.swe-terminal.git-status", fields);
                     }
                     if (changed)
                     {
@@ -2510,7 +2510,7 @@ namespace winrt::TerminalApp::implementation
         if constexpr (Feature_RichTabProviders::IsEnabled())
         {
             if (!::Microsoft::Terminal::RichTab::Provider::ProviderBroker::Instance().VisibleFields(
-                    "com.microsoft.swe-terminal.git-status"))
+                    "org.sweswarm.swe-terminal.git-status"))
             {
                 _agentPaneLog("SidebarRowFieldsChanged: Rich Tab provider selection unavailable");
                 return;
@@ -13269,7 +13269,7 @@ namespace winrt::TerminalApp::implementation
 
         auto firstPartyFields = _BuildRichTabFirstPartyFields(control);
         ::Microsoft::Terminal::RichTab::Provider::ProviderBroker::VisibleFieldMap visibleFields;
-        visibleFields.emplace("com.microsoft.swe-terminal.git-status",
+        visibleFields.emplace("org.sweswarm.swe-terminal.git-status",
                               std::unordered_set<std::string>{ _richTabVisibleFields.begin(), _richTabVisibleFields.end() });
         const auto attachment = broker.Attach(
             {

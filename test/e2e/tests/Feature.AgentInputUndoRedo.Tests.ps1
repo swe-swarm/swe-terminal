@@ -64,7 +64,7 @@ Describe 'Feature: agent input undo and redo' -Tag 'Feature', 'AgentInputUndoRed
             else { $null }
         }
         foreach ($hive in @('HKLM:', 'HKCU:')) {
-            $policyPath = "$hive\SOFTWARE\Policies\Microsoft\SWETerminal"
+            $policyPath = "$hive\SOFTWARE\Policies\SWESwarm\SWETerminal"
             $allowCustom = if (Test-Path -LiteralPath $policyPath) {
                 $property = (Get-ItemProperty -LiteralPath $policyPath -ErrorAction Stop).PSObject.Properties['AllowCustomAgents']
                 if ($property) { $property.Value }

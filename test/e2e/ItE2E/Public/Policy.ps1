@@ -1,7 +1,7 @@
 # Policy.ps1 — Group Policy (GPO) test control for the SWE Terminal agent features.
 #
 # The C++ policy reader (src/cascadia/inc/AgentPolicy.h) reads its values from
-#   Software\Policies\Microsoft\SWETerminal
+#   Software\Policies\SWESwarm\SWETerminal
 # under HKLM FIRST, then HKCU as a fallback (AgentPolicy.h _ReadDwordPolicy / _ReadMultiSzPolicy
 # iterate { HKEY_LOCAL_MACHINE, HKEY_CURRENT_USER } and return on the first hit). That HKCU
 # fallback lets the tests drive a real GPO via the CurrentUser policy hive — the exact same code
@@ -25,7 +25,7 @@
 #   AllowAgentSessionHooks REG_DWORD     0 = Blocked, non-zero = Allowed
 #   AllowAutomaticApproval REG_DWORD     0 = Blocked, non-zero = Allowed
 
-$script:WtAgentPolicyKey = 'HKCU:\SOFTWARE\Policies\Microsoft\SWETerminal'
+$script:WtAgentPolicyKey = 'HKCU:\SOFTWARE\Policies\SWESwarm\SWETerminal'
 
 # value name -> registry type used by Set/Restore.
 $script:WtAgentPolicyValues = [ordered]@{
@@ -128,7 +128,7 @@ function Test-WtAgentPolicyControllable {
     #>
     [CmdletBinding()] param()
     # (a) no HKLM override.
-    $hklm = 'HKLM:\SOFTWARE\Policies\Microsoft\SWETerminal'
+    $hklm = 'HKLM:\SOFTWARE\Policies\SWESwarm\SWETerminal'
     if (Test-Path $hklm) {
         $p = Get-ItemProperty -Path $hklm -ErrorAction SilentlyContinue
         foreach ($name in $script:WtAgentPolicyValues.Keys) { if ($null -ne $p.$name) { return $false } }

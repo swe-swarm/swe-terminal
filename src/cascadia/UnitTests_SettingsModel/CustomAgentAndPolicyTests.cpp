@@ -2065,7 +2065,7 @@ namespace SettingsModelUnitTests
         const auto arm = [&] {
             watcher = AgentPolicy::details::CreatePolicyChangeWatcher(
                 root.get(),
-                L"Policies\\Microsoft",
+                L"Policies\\SWESwarm",
                 [&](wil::RegistryChangeKind) {
                     changed.SetEvent();
                 });
@@ -2092,8 +2092,8 @@ namespace SettingsModelUnitTests
         };
 
         createAndObserve(L"Policies");
-        createAndObserve(L"Policies\\Microsoft");
-        auto policyKey = createAndObserve(L"Policies\\Microsoft\\SWETerminal");
+        createAndObserve(L"Policies\\SWESwarm");
+        auto policyKey = createAndObserve(L"Policies\\SWESwarm\\SWETerminal");
 
         VERIFY_WIN32_BOOL_SUCCEEDED(ResetEvent(changed.get()));
         arm();

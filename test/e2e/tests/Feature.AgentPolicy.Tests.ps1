@@ -1,7 +1,7 @@
 #Requires -Modules @{ ModuleName='Pester'; ModuleVersion='5.0.0' }
 # Release checklist: §1 "Policy lock UI works" / §0 "FRE respects policy locks" — the agent
 # Group-Policy gates (AgentPolicy.h). Driven by the CurrentUser policy hive
-# (Software\Policies\Microsoft\SWETerminal), which the C++ reader honors as a fallback
+# (Software\Policies\SWESwarm\SWETerminal), which the C++ reader honors as a fallback
 # after HKLM — the same code path and value semantics as a machine GPO, without touching HKLM.
 # Same approach as the WinPS execution-policy suite (Feature.FreExecutionPolicy.Tests.ps1).
 #

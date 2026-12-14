@@ -107,7 +107,7 @@ fn read_value(hive: Hive, name: &str, kind: u32) -> Result<Option<Vec<u8>>> {
         Hive::Machine => HKEY_LOCAL_MACHINE,
         Hive::User => HKEY_CURRENT_USER,
     };
-    let key: Vec<_> = r"Software\Policies\Microsoft\SWETerminal"
+    let key: Vec<_> = r"Software\Policies\SWESwarm\SWETerminal"
         .encode_utf16()
         .chain(Some(0))
         .collect();
