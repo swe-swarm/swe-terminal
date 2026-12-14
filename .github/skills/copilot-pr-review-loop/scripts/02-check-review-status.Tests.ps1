@@ -48,7 +48,7 @@ Describe 'Copilot review status summary parsing' -Tag 'Unit' {
             $script:reviewSha = $ReviewSha
             $script:lastAuthor = $LastAuthor
             $script:pending = $Pending.IsPresent
-            & $script:statusScript -Owner microsoft -Repo intelligent-terminal -PrNumber 1070 | ConvertFrom-Json
+            & $script:statusScript -Owner microsoft -Repo swe-terminal -PrNumber 1070 | ConvertFrom-Json
         }
 
         $script:resolvedBody = @'

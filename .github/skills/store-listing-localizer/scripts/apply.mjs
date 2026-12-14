@@ -21,7 +21,7 @@
 //       [--changed-fields <Field1,Field2>] [--no-localize-product-name] \
 //       [--out <out.csv>]
 //
-// --appnames defaults to the bundled references/intelligent-terminal-translations.md.
+// --appnames defaults to the bundled references/swe-terminal-translations.md.
 // Output defaults to "<export-stem>-localized.csv" next to the source.
 // Exits non-zero if any ReleaseNotes/Description/ShortDescription exceeds the
 // Store's per-locale character limit (see the length guard at the end).
@@ -40,13 +40,13 @@ function arg(name, def) {
 // The AppName table ships with the skill; default to the bundled copy so the
 // script is runnable without an external file. Override with --appnames.
 const scriptDir = path.dirname(fileURLToPath(import.meta.url));
-const defaultAppNames = path.join(scriptDir, '..', 'references', 'intelligent-terminal-translations.md');
+const defaultAppNames = path.join(scriptDir, '..', 'references', 'swe-terminal-translations.md');
 
 if (process.argv.includes('--help') || !arg('--csv')) {
   console.log('Usage: node apply.mjs --csv <export.csv> [--appnames <translations.md>] ' +
               '[--translations <translations.json>] [--enus <overrides.json>] ' +
               '[--changed-fields <Field1,Field2>] [--no-localize-product-name] [--out <out.csv>]');
-  console.log('  --appnames defaults to the bundled references/intelligent-terminal-translations.md');
+  console.log('  --appnames defaults to the bundled references/swe-terminal-translations.md');
   process.exit(process.argv.includes('--help') ? 0 : 1);
 }
 
@@ -57,7 +57,7 @@ const outPath = arg('--out') ||
 const appNamesPath = arg('--appnames', defaultAppNames);
 if (!fs.existsSync(appNamesPath)) {
   throw new Error(`AppName table not found: ${appNamesPath}. Pass --appnames <translations.md> ` +
-                  `or restore references/intelligent-terminal-translations.md.`);
+                  `or restore references/swe-terminal-translations.md.`);
 }
 
 const records = readCsv(csvPath);
@@ -126,11 +126,10 @@ function transFor(locale, field) {
 const stats = { appname: 0, translate: 0, verbatim: 0, enusOverridden: 0, cellsWritten: 0, versionDrift: 0 };
 
 // Product-name localization: inside translatable text the product name should
-// read as the locale's AppName (matching the localized Title), e.g. de-DE
-// "Intelligentes Terminal", zh-CN "智能终端". We replace the en-US product name
+// read as the locale's AppName (matching the Title). We replace the en-US product name
 // (the en-US Title) with the locale's AppName. This is URL-safe: the en-US
-// Title is "Intelligent Terminal" (spaced, capitalized) while the GitHub URL
-// uses "intelligent-terminal" (hyphenated, lowercase), so the URL is never
+// Title is "SWE Terminal" (spaced, capitalized) while the GitHub URL
+// uses "swe-terminal" (hyphenated, lowercase), so the URL is never
 // touched. Disable with --no-localize-product-name.
 const localizeProductName = !process.argv.includes('--no-localize-product-name');
 // Use the --enus Title override when present (it's the source of truth); fall
@@ -140,7 +139,7 @@ const enUsProductName = ('Title' in enusOverrides
   ? enusOverrides['Title']
   : (records[fieldRows['Title']] ? records[fieldRows['Title']][enCol] : '')) || '';
 // Precompute the matcher once (it depends only on the constant en-US product
-// name): matches the standalone spaced/capitalized "Intelligent Terminal", not
+// name): matches the standalone spaced/capitalized "SWE Terminal", not
 // the hyphenated URL form. null when there's no product name to localize.
 const productNameRe = enUsProductName
   ? new RegExp(`(^|[^/\\w])${enUsProductName.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![\\w-])`, 'g')

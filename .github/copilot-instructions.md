@@ -1,6 +1,22 @@
-# Copilot Instructions for Windows Terminal
+# Copilot instructions for SWE Terminal
 
-This is the source repository for **Windows Terminal**, **Windows Console Host** (`conhost.exe`), and shared components between them. It is a large C++ codebase built with MSBuild/Visual Studio targeting Windows.
+SWE Terminal is SWE SWARM's independent research fork of Windows Terminal.
+Read [AGENTS.md](../AGENTS.md) for the tab, confirmation and session boundaries
+and [the runbook](../doc/swe-terminal-runbook.md) before building or deploying.
+Preserve upstream copyright notices and Windows API names. Never publish a
+package, register a signing key or modify a user's agent configuration as a test.
+
+For agent work, read [WTA instructions](../tools/wta/AGENTS.md). Trace the
+change from the native tab through its helper to the shared Rust master. Build
+WTA with the explicit Windows MSVC target before packaging changes to `swe-hooks`
+or its `swe-local` marketplace. GitHub Copilot CLI is a runtime provider;
+repository Copilot instructions do not install it or grant it access.
+The [Agent Plugin 1.0 design](../doc/specs/agent-plugin-1.0.md) is proposed,
+not a list of available tools. Report actual commands, outcomes and skipped
+Windows checks separately. Never include prompts, credentials or raw logs.
+
+The inherited Windows Terminal and Windows Console Host (`conhost.exe`)
+components use C++ and MSBuild/Visual Studio targeting Windows.
 
 ## Creating or updating pull requests
 

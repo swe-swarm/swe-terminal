@@ -2,7 +2,7 @@
 //
 // Each field row in the CSV is classified into one of three handling modes:
 //   - 'appname'  : the localized product name (Title). Filled from the
-//                  intelligent-terminal-translations.md table.
+//                  swe-terminal-translations.md table.
 //   - 'translate': free user-visible text that must be localized per locale
 //                  (Description, ReleaseNotes, captions, features, ...).
 //   - 'verbatim' : non-translatable values copied from en-US to every locale

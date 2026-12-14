@@ -1,6 +1,6 @@
 ---
 name: add-acp-agent-support
-description: 'Add first-class support for an ACP-compatible agent CLI to Intelligent Terminal. Use when integrating a new built-in AI agent, ACP server command, authentication flow, model selection, interactive delegation, session hooks, onboarding, Settings, branding, GPO policy, documentation, tests, build, deployment, or live ACP and hook log verification.'
+description: 'Add first-class support for an ACP-compatible agent CLI to SWE Terminal. Use when integrating a new built-in AI agent, ACP server command, authentication flow, model selection, interactive delegation, session hooks, onboarding, Settings, branding, GPO policy, documentation, tests, build, deployment, or live ACP and hook log verification.'
 ---
 
 # Add ACP Agent Support
@@ -11,7 +11,7 @@ behavior inconsistent between layers.
 
 ## When to Use This Skill
 
-- Add a native ACP-speaking agent CLI to Intelligent Terminal.
+- Add a native ACP-speaking agent CLI to SWE Terminal.
 - Add an ACP adapter for a CLI that does not speak ACP itself.
 - Promote a custom ACP command into a first-class built-in agent.
 - Add or repair ACP authentication, model probing, delegate, icon, or policy

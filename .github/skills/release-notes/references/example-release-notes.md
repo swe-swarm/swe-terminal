@@ -1,4 +1,4 @@
-# Intelligent Terminal v0.1.1
+# SWE Terminal v0.1.1
 
 > Base = **v0.1.0** release tag (`<base-commit>`, build `0.1.1502.0`) → **latest `main`** (`<head-commit>`).
 > ~30 new PRs. The exact build number (`0.1.xxxx.0`) is injected by CI at release time.
@@ -17,7 +17,7 @@ and a batch of important stability fixes.
 3. **Extended autofix to Bash and WSL** so automatic error detection and fix suggestions now work beyond PowerShell, no matter which shell you use. #222
 4. **Added the `safeUriSchemes` setting** to control which link types are clickable from the terminal, protecting you from opening risky links. #20207
 5. **Redesigned the new-tab menu into a fast dropdown** so launching the profile you want is quicker than the old full-page menu. #20203
-6. **Enabled winget installation** as `Microsoft.IntelligentTerminal` for simple command-line install and updates. #235
+6. **Enabled winget installation** as `SWESwarm.SWETerminal` for simple command-line install and updates. #235
 
 ## 🔧 Improvements
 
@@ -57,10 +57,10 @@ A huge thank you to the external contributors who helped make this release:
 2. **Autofix now speaks Bash, PowerShell, and WSL** — automatic error help for every shell you use. #222
 3. **Pick the perfect AI model per pane with `/model`** — and hot-reload model settings live, with zero restarts. #219
 4. **Rebuilt AI engine squashes the startup crashes** — no more `0x80010105` / `0xc0000005` errors when the agent pane starts. #237
-5. **Install with one command** — `winget install Microsoft.IntelligentTerminal` and you're ready to go. #235
+5. **Install with one command** — `winget install SWESwarm.SWETerminal` and you're ready to go. #235
 
 ---
 
-We'll keep iterating on bugs and feature requests rapidly while Intelligent Terminal is in this
-experimental stage. Please [file issues](https://github.com/microsoft/intelligent-terminal/issues)
+We'll keep iterating on bugs and feature requests rapidly while SWE Terminal is in this
+experimental stage. Please [file issues](https://github.com/swe-swarm/swe-terminal/issues)
 to help us make this product better!

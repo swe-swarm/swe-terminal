@@ -172,7 +172,7 @@ flowchart TB
 > a `LocalSet`.
 >
 > **Class A vs Class B.** *Class A* (`SessionOrigin::AgentPane`) = a session WTA
-> created for an Intelligent Terminal **agent pane** . *Class B*
+> created for an SWE Terminal **agent pane** . *Class B*
 > (`SessionOrigin::Unknown`) = the user ran a CLI (`copilot`/`claude`/`codex`)
 > **directly in a normal shell pane**.
 

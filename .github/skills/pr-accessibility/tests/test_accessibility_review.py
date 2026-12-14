@@ -1059,7 +1059,7 @@ class ValidationTests(unittest.TestCase):
         resource = self.root / "src/cascadia/TerminalApp/Resources/en-GB/Resources.resw"
         resource.parent.mkdir(parents=True)
         resource.write_text('<root><data name="FreOverlay_WelcomeSubtitleLink">'
-                            '<value>Learn more about Intelligent Terminal</value></data></root>\n', encoding="utf-8")
+                            '<value>Learn more about SWE Terminal</value></data></root>\n', encoding="utf-8")
         subprocess.run(["git", "add", str(resource.relative_to(self.root))], cwd=self.root, check=True)
         self.commit_text(path, original, "Named documentation link")
         base = MODULE._git(self.root, "rev-parse", "HEAD").strip()
@@ -1816,7 +1816,7 @@ class WorkflowContractTests(unittest.TestCase):
         harness = (root / "test/accessibility/Invoke-AxeWindowsTestHost.ps1").read_text(encoding="utf-8")
         scan = (root / "test/accessibility/Invoke-AxeWindowsScan.ps1").read_text(encoding="utf-8")
         self.assertIn("WindowsTerminal.TestHost", harness)
-        self.assertNotIn("Microsoft.IntelligentTerminal", harness)
+        self.assertNotIn("SWESwarm.SWETerminal", harness)
         self.assertIn("SourceSha", harness)
         self.assertIn("failed before producing results", harness)
         self.assertIn("Failed to restore the previous WindowsTerminal.TestHost registration", harness)

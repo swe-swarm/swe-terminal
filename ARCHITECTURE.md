@@ -1,6 +1,6 @@
 # Architecture
 
-For an up-to-date architectural overview of Intelligent Terminal, see:
+For an up-to-date architectural overview of SWE Terminal, see:
 
 - [`AGENTS.md`](./AGENTS.md) — concise overview of the shipped architecture:
   WTA helper+master, the COM `IProtocolServer` integration surface, `wtcli`,
@@ -17,4 +17,4 @@ For an up-to-date architectural overview of Intelligent Terminal, see:
 Inherited Windows Terminal / OpenConsole architecture documents live under
 [`doc/`](./doc/) (ORGANIZATION.md, terminal-v2-roadmap.md, the process model
 spec, etc.). Those describe the underlying Windows Terminal codebase that
-Intelligent Terminal forks from.
+SWE Terminal forks from.

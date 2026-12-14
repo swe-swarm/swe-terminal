@@ -250,11 +250,11 @@ infer native pane identity when Sessions is OFF.
 
 ## Abstract
 
-Intelligent Terminal (IT) surfaces a live list of agent-CLI sessions
+SWE Terminal (IT) surfaces a live list of agent-CLI sessions
 (Copilot / Claude / Codex / Gemini) in the `/sessions` view. On `main`, the
 data that powers that list — *which* sessions exist, *which* pane each one runs
 in, and *what* each one is doing (Working / Idle / Attention) — comes from the
-PowerShell `wt-agent-hooks` bridge that every supported CLI loads, plus the
+PowerShell `swe-hooks` bridge that every supported CLI loads, plus the
 *born-bound* registration for sessions IT launches itself (see
 [wta-launched-cli-session-binding.md](./wta-launched-cli-session-binding.md)).
 
@@ -284,7 +284,7 @@ IT classifies every session by `SessionOrigin` (`agent_sessions.rs`):
   `main`, Class B is tracked by:
   - **born-bound** when IT launched it (`?<prompt>` delegation, recommended
     opens, `/sessions` resume) — see the companion spec; or
-  - **hooks** when the user typed it *and* the CLI has `wt-agent-hooks`.
+  - **hooks** when the user typed it *and* the CLI has `swe-hooks`.
 
 ## Goals
 
@@ -482,7 +482,7 @@ for the *same* key claims it, so the protection needs no timer.
 
 ### User-typed PowerShell resume: binding before the first conversation
 
-When Intelligent Terminal's shell integration is loaded in PowerShell, accepting
+When SWE Terminal's shell integration is loaded in PowerShell, accepting
 a literal resume command emits `OSC 9001;Resume;<agent>;<session-id>` before the
 CLI starts. `TerminalPage` binds the emitting pane's connection GUID directly to
 that session and publishes `session_born_bound`; neither a hook nor a first

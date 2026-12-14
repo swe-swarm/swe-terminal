@@ -3,8 +3,8 @@
 Last researched: 2026-07-27
 
 This document records the upstream, vendor-documented BYOK behavior of
-the agent CLIs built into Intelligent Terminal. It intentionally starts from
-upstream documentation rather than from Intelligent Terminal's implementation.
+the agent CLIs built into SWE Terminal. It intentionally starts from
+upstream documentation rather than from SWE Terminal's implementation.
 
 ## Terminology and scope
 
@@ -21,7 +21,7 @@ other.
 
 ## Summary matrix
 
-| Agent | Upstream BYOK support | Primary configuration surfaces | Provider protocol used by custom endpoints | Fit for Intelligent Terminal's current shared provider |
+| Agent | Upstream BYOK support | Primary configuration surfaces | Provider protocol used by custom endpoints | Fit for SWE Terminal's current shared provider |
 |---|---|---|---|---|
 | GitHub Copilot CLI | Yes | Environment variables; `--model` | OpenAI Chat Completions, Azure OpenAI, or Anthropic | Supported for the OpenAI Chat Completions subset |
 | Claude Code | Yes | Login/setup commands, environment variables, settings files, `--model`, `/model` | Anthropic Messages API, Bedrock, Vertex AI, Microsoft Foundry | Not compatible with a generic OpenAI endpoint without an Anthropic-format gateway |
@@ -54,7 +54,7 @@ The provider is configured before process startup:
 
 The selected model must support streaming and tool/function calling.
 
-### Intelligent Terminal mapping
+### SWE Terminal mapping
 
 The implementation sets:
 
@@ -130,7 +130,7 @@ Claude Code uses:
   default credential chain
 - model deployment names through the Anthropic model-selection variables
 
-### Intelligent Terminal mapping
+### SWE Terminal mapping
 
 The shared provider currently marks Claude as unsupported. That is correct for
 the current **generic OpenAI-compatible** provider shape, but it must not be
@@ -193,9 +193,9 @@ The ACP adapter adds its own process-level configuration contract:
 | `CODEX_API_KEY` / `OPENAI_API_KEY` | Adapter API-key authentication |
 | `CODEX_PATH` | Override the bundled Codex executable |
 
-### Intelligent Terminal mapping
+### SWE Terminal mapping
 
-Intelligent Terminal does not map the shared provider into Codex. The current
+SWE Terminal does not map the shared provider into Codex. The current
 shared provider contract is deliberately limited to OpenAI-compatible Chat
 Completions endpoints, while Codex custom providers require the Responses API.
 Saved providers remain available for Copilot and OpenCode when the user
@@ -238,7 +238,7 @@ authentication method. Its ACP metadata fixes the gateway protocol to
 `google`; the client can provide a base URL and headers, but cannot select an
 OpenAI protocol.
 
-### Intelligent Terminal mapping
+### SWE Terminal mapping
 
 The shared provider currently marks Gemini as unsupported. That is correct for
 the current generic OpenAI-compatible provider contract. A future Gemini
@@ -293,7 +293,7 @@ The underlying `@ai-sdk/openai-compatible` language model is a chat model and
 sends requests to the Chat Completions-compatible API. Upstream OpenCode can
 instead use `@ai-sdk/openai` for a Responses-shaped custom endpoint.
 
-### Intelligent Terminal mapping
+### SWE Terminal mapping
 
 The implementation injects an inline `OPENCODE_CONFIG_CONTENT` provider using
 `@ai-sdk/openai-compatible`, references the API key through an environment
@@ -313,7 +313,7 @@ There is no universal BYOK mechanism for a custom ACP command. A custom agent
 may use environment variables, CLI flags, a config file, an ACP authentication
 method, or no configurable provider at all.
 
-Intelligent Terminal should not inject the shared provider into a custom
+SWE Terminal should not inject the shared provider into a custom
 command. The persisted shared-provider contract is the canonical
 `openai-compatible` value, but custom ACP commands have no defined adapter
 mapping for it.
@@ -365,7 +365,7 @@ BYOK support."
 
 #### 3. Copilot provider coverage is intentionally narrower than upstream
 
-Copilot CLI also supports `azure` and `anthropic`, while Intelligent Terminal
+Copilot CLI also supports `azure` and `anthropic`, while SWE Terminal
 always sets `COPILOT_PROVIDER_TYPE=openai`.
 
 **Recommended fix:** document the current scope as OpenAI Chat Completions. Add

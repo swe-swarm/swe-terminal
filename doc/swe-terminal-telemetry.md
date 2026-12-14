@@ -1,6 +1,6 @@
-# Intelligent Terminal telemetry reference
+# SWE Terminal telemetry reference
 
-This is the complete catalog of Intelligent Terminal's **AI/Agent telemetry**:
+This is the complete catalog of SWE Terminal's **AI/Agent telemetry**:
 each current event, its trigger, typed business fields, and measurement
 meaning. It describes implemented source behavior, not proposed events,
 test results, or deployment history.
@@ -87,7 +87,7 @@ Business-field counts exclude the common `PartA_PrivTags` field.
 ## Usage report requirements and queries
 
 The following tables map **all 29 rows, 1.1 through 7.3**, in the
-*Intelligent Terminal Usage Report* to current event names and query logic.
+*SWE Terminal Usage Report* to current event names and query logic.
 They describe how to build the requested views, not validation results.
 An available event does not necessarily support the exact funnel implied by
 the original wording; the last column identifies those limits.

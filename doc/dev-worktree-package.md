@@ -18,7 +18,7 @@ Keep these stable for this worktree and save them in session artifacts:
 | `WORKTREE_TOKEN` | 1-21 ASCII letters/digits, starting with a letter; for example `wt8e31a94d0c22` |
 | `PROTOCOL_CLSID` | A GUID from `[guid]::NewGuid().ToString('D')` |
 
-The package name is `IntelligentTerminal.Worktree.<WORKTREE_TOKEN>`.
+The package name is `SWETerminal.Worktree.<WORKTREE_TOKEN>`.
 Its 29-character prefix leaves 21 characters within Windows' 50-character limit.
 The package family name (PFN) is `<package name>_rd9vj3e6a2mbr`.
 If that PFN is already registered elsewhere, choose a different token.

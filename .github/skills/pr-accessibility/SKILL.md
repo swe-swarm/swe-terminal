@@ -1,6 +1,6 @@
 ---
 name: pr-accessibility
-description: 'Review and repair native Windows WinUI, XAML, C++, UI Automation, keyboard, focus, screen-reader, high-contrast, scaling, settings, tab, pane, and agent-card accessibility changes. Use for accessibility analysis of Intelligent Terminal UI pull requests and focused local accessibility checks.'
+description: 'Review and repair native Windows WinUI, XAML, C++, UI Automation, keyboard, focus, screen-reader, high-contrast, scaling, settings, tab, pane, and agent-card accessibility changes. Use for accessibility analysis of SWE Terminal UI pull requests and focused local accessibility checks.'
 ---
 
 # Native Windows Accessibility Review

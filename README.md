@@ -1,19 +1,24 @@
 <p align="center">
     <picture>
-      <img src="./images/intelligent-terminal-logo.png" alt="Intelligent Terminal logo" width="128">
+      <img src="./images/swe-terminal-logo.png" alt="SWE Terminal logo" width="128">
     </picture>
 </p>
 
-# Welcome to the Intelligent Terminal repo
+# SWE Terminal
+
+SWE Terminal is the SWE agent-first terminal from **SWE SWARM**. This independent
+open source fork is for research and exploration, not production. It is not
+part of Microsoft. See the [MIT license and fork notice](LICENSE).
+
+Start with the [build and Copilot runbook](doc/swe-terminal-runbook.md).
+The [Agent Plugin 1.0 and self-hosted MCP specification](doc/specs/agent-plugin-1.0.md)
+describes proposed capabilities, not shipped integrations.
 
 <details>
   <summary><strong>Table of Contents</strong></summary>
 
-- [What is Intelligent Terminal?](#what-is-intelligent-terminal)
-- [Installing and running Intelligent Terminal](#installing-and-running-intelligent-terminal)
-  - [Microsoft Store](#microsoft-store-recommended)
-  - [WinGet](#winget)
-  - [Downloads](#downloads)
+- [What is SWE Terminal?](#what-is-swe-terminal)
+- [Installing and running SWE Terminal](#installing-and-running-swe-terminal)
 - [Get Started](#get-started)
 - [Keyboard Shortcuts](#keyboard-shortcuts)
 - [Configuration](#configuration)
@@ -37,56 +42,35 @@
 
 <br />
 
-## What is Intelligent Terminal?
+## What is SWE Terminal?
 
-Intelligent Terminal is an experimental fork of [Windows Terminal](https://github.com/microsoft/terminal) with native agent integration.
+SWE Terminal is an experimental fork of [Windows Terminal](https://github.com/microsoft/terminal) with native agent integration.
 
-Intelligent Terminal works with any [Agent Client Protocol (ACP)-compatible](https://agentclientprotocol.com/get-started/agents) agent CLI. All you need is to install your preferred agent CLI on your PC. If you don't have a preferred agent, we'll get you setup with [GitHub Copilot CLI](https://github.com/features/copilot/cli/).
+SWE Terminal works with any [Agent Client Protocol (ACP)-compatible](https://agentclientprotocol.com/get-started/agents) agent CLI. All you need is to install your preferred agent CLI on your PC. If you don't have a preferred agent, we'll get you setup with [GitHub Copilot CLI](https://github.com/features/copilot/cli/).
 
-Intelligent Terminal takes all the features you love in Windows Terminal such as:  tabs, profiles, themes, settings, shells, and keyboard shortcuts, which all work the way you expect.
-
-Read the [announcement blog post](https://devblogs.microsoft.com/commandline/announcing-intelligent-terminal-version-0-1/) for more details.
+SWE Terminal takes all the features you love in Windows Terminal such as:  tabs, profiles, themes, settings, shells, and keyboard shortcuts, which all work the way you expect.
 
 ---
 
-## Installing and running Intelligent Terminal
+## Installing and running SWE Terminal
 
 > [!NOTE]
-> Intelligent Terminal requires Windows 10 2004 (19041) or later and a supported agent CLI. [GitHub Copilot](https://github.com/features/copilot/cli/) is the default. Account, subscription, and API-key requirements depend on your agent and model provider. Local models are also supported through compatible agents.
+> SWE Terminal requires Windows 10 2004 (19041) or later and a supported agent CLI. [GitHub Copilot](https://github.com/features/copilot/cli/) is the default. Account, subscription, and API-key requirements depend on your agent and model provider. Local models are also supported through compatible agents.
 
-### Microsoft Store (recommended)
-
-Install the [Intelligent Terminal from the Microsoft Store](https://apps.microsoft.com/detail/9NMQC2SSJX24).
-This allows you to always be on the latest version when we release new builds
-with automatic upgrades.
-
-### WinGet
-
-[winget](https://github.com/microsoft/winget-cli) users can download and install
-the latest Intelligent Terminal release by installing the `Microsoft.IntelligentTerminal`
-package:
-
-```powershell
-winget install --id Microsoft.IntelligentTerminal -e
-```
-
-### Downloads
-
-| Distribution | Architecture | Link |
-|--------------|:------------:|------|
-| App Installer | x64, arm64, x86 | [Download](https://github.com/microsoft/intelligent-terminal/releases/latest) |
+Build this checkout using the [research build runbook](doc/swe-terminal-runbook.md).
+Microsoft Store and WinGet listings for upstream products do not install this fork.
 
 
 ---
 
 ## Get Started
 
-1. On first launch, choose your agent. Intelligent Terminal auto-detects several [ACP-compatible](https://agentclientprotocol.com/get-started/agents) agents on your machine (Copilot/Claude/Codex/Gemini/OpenCode/Antigravity). If no agents are found, it defaults to GitHub Copilot CLI and installs it for you via WinGet.
+1. On first launch, choose your agent. SWE Terminal auto-detects several [ACP-compatible](https://agentclientprotocol.com/get-started/agents) agents on your machine (Copilot/Claude/Codex/Gemini/OpenCode/Antigravity). If no agents are found, it defaults to GitHub Copilot CLI and installs it for you via WinGet.
 2. If you aren't already authenticated, the agent pane walks you through sign-in. For GitHub Copilot Enterprise, press <kbd>E</kbd> at the sign-in prompt and enter your enterprise host (for example, `your-org.ghe.com`); the last host you used is remembered.
 3. Start asking questions and using the agent pane for assistance. The agent has context on your shell output, no copy-pasting needed. The agent pane does not run commands in your shell without your explicit approval: you choose whether to run its suggested command, copy it into your shell to run yourself, or dismiss it.
 
 > [!TIP]
-> If you see "running scripts is disabled on this system" or an `UnauthorizedAccess` error in PowerShell, your execution policy is blocking your profile and Intelligent Terminal can't initialize shell integration. Run:
+> If you see "running scripts is disabled on this system" or an `UnauthorizedAccess` error in PowerShell, your execution policy is blocking your profile and SWE Terminal can't initialize shell integration. Run:
 > ```powershell
 > Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned
 > ```
@@ -96,7 +80,7 @@ winget install --id Microsoft.IntelligentTerminal -e
 
 ## Keyboard Shortcuts
 
-All shortcuts are customizable through Intelligent Terminal settings.
+All shortcuts are customizable through SWE Terminal settings.
 
 | Shortcut | Action |
 |----------|--------|
@@ -136,7 +120,7 @@ You can also pin a specific agent to a profile. Open a profile in Settings (for 
 Installed Windows agent CLIs also appear as individual profiles in the new-tab dropdown, alongside shells and with their own agent icons. These launch the agent's native interactive interface, independently of the built-in agent pane. Configure their working directory, appearance, and supported agent options in the profile editor. To change the default split target, edit the profile's `defaultSplitProfile` in `settings.json`; this setting is not available in the profile editor. See [Native agent profiles](doc/agent-profiles.md).
 
 Google Antigravity is supported in the agent pane on Windows and inside WSL.
-With the `agy` CLI installed in the selected source, Intelligent Terminal automatically
+With the `agy` CLI installed in the selected source, SWE Terminal automatically
 downloads and prepares the supported ACP server when you connect or load its models
 in Settings. You can also install ACP manually.
 See [Antigravity setup](./doc/installing-dependencies.md#google-antigravity-acp-windows-and-wsl).
@@ -155,7 +139,7 @@ When **Settings > Agents > Sessions** is off, session management shows a subtle 
 ### Sidebar
 
 <p align="center">
-  <img src="./images/intelligent-terminal-sidebar.png" alt="Screenshot of the sidebar showing terminal tabs, agent status, and recent agent sessions">
+  <img src="./images/swe-terminal-sidebar.png" alt="Screenshot of the sidebar showing terminal tabs, agent status, and recent agent sessions">
 </p>
 
 Manage terminal tabs and agent sessions from the sidebar. Press <kbd>Ctrl+Shift+S</kbd>
@@ -171,7 +155,7 @@ To return to horizontal tabs, right-click a tab and change the tab layout.
 ### Agent Status Bar
 
 <p align="center">
-  <img src="./images/intelligent-terminal-status-bar.png" alt="Screenshot of the agent status bar at the bottom of the terminal window">
+  <img src="./images/swe-terminal-status-bar.png" alt="Screenshot of the agent status bar at the bottom of the terminal window">
 </p>
 
 The agent status bar sits at the bottom of the window. On the left are the agent pane toggle (<kbd>Ctrl+Shift+.</kbd>) and the error detection icon (<kbd>Ctrl+Alt+.</kbd>), which lights up when a fixable error is detected.
@@ -183,13 +167,13 @@ The status bar can also display your remaining context and session cost when ava
 ### Agent Pane
 
 <p align="center">
-  <img src="./images/intelligent-terminal-agent-pane.png" alt="Screenshot of the agent pane with a development conversation">
+  <img src="./images/swe-terminal-agent-pane.png" alt="Screenshot of the agent pane with a development conversation">
 </p>
 
 A context-aware, docked pane with your agent CLI of choice. The pane has context on your shell output across all your shells (PowerShell, Bash/WSL). Toggle with <kbd>Ctrl+Shift+.</kbd>, switch focus with <kbd>Ctrl+Shift+I</kbd>. If the agent needs to do multiple or complex tasks, it spins up background tasks in new tabs so your active shell stays focused. When the agent suggests a shell command, the pane gives you the option to run or copy it rather than running it automatically. Paste a clipboard image straight into the chat with <kbd>Alt+V</kbd> to show the agent a screenshot, diagram, or mockup (acting on the image depends on your agent's image support).
 
 <p align="center">
-  <img src="./images/intelligent-terminal-agent-focus.png" alt="Screenshot of the agent pane with focus, showing multiple panes">
+  <img src="./images/swe-terminal-agent-focus.png" alt="Screenshot of the agent pane with focus, showing multiple panes">
 </p>
 
 When you have multiple panes active, a small "Agent" indicator will appear on the pane that your agent has "focus" on.
@@ -227,7 +211,7 @@ API key:   <optional>
 ### Agent Management
 
 <p align="center">
-  <img src="./images/intelligent-terminal-agent-management.png" alt="Screenshot of agent management panel showing active agents and past sessions">
+  <img src="./images/swe-terminal-agent-management.png" alt="Screenshot of agent management panel showing active agents and past sessions">
 </p>
 
 View all active agents, their status, and past sessions. Pick up a workflow where you left off or check on a long-running task. In horizontal tab mode, click the sessions icon at the bottom right or press <kbd>Ctrl+Shift+/</kbd> to open agent management. In sidebar mode, use **Recent agent sessions**.
@@ -239,7 +223,7 @@ Sidebar tab metadata, including Agent status, follows the same terminal source. 
 ### Error Detection
 
 <p align="center">
-  <img src="./images/intelligent-terminal-error-detection.png" alt="Screenshot of automatic error detection with a suggested fix">
+  <img src="./images/swe-terminal-error-detection.png" alt="Screenshot of automatic error detection with a suggested fix">
 </p>
 
 When a command fails, an indicator appears in the agent status bar. Click it or press <kbd>Ctrl+Alt+.</kbd> to open the agent pane with the error context already loaded. The agent can explain what happened and suggest or run a fix. Configure your settings to auto-detect errors only, or to also auto-suggest fixes. You can also trigger a fix at any time from the agent pane with the `/fix` slash command.
@@ -247,16 +231,16 @@ When a command fails, an indicator appears in the agent status bar. Click it or 
 ### Command Palette
 
 <p align="center">
-  <img src="./images/intelligent-terminal-command-palette.png" alt="Screenshot of Command Palette with an agent prompt">
+  <img src="./images/swe-terminal-command-palette.png" alt="Screenshot of Command Palette with an agent prompt">
 </p>
 
-Type `?` followed by your prompt in the Command Palette to kick off an agent task. Intelligent Terminal injects context from the active pane and starts the agent in a background tab. Use <kbd>Alt+Shift+/</kbd> to jump directly into prompt mode.
+Type `?` followed by your prompt in the Command Palette to kick off an agent task. SWE Terminal injects context from the active pane and starts the agent in a background tab. Use <kbd>Alt+Shift+/</kbd> to jump directly into prompt mode.
 
 ---
 
 ## Data & Privacy
 
-Intelligent Terminal is a **local transport layer**. It passes your prompts and shell context to your selected agent CLI over stdio/ACP. Intelligent Terminal does not call any cloud APIs itself and does not persist conversation history, however, diagnostic logs may be written to disk and telemetry may be emitted as described below.
+SWE Terminal is a **local transport layer**. It passes your prompts and shell context to your selected agent CLI over stdio/ACP. SWE Terminal does not call any cloud APIs itself and does not persist conversation history, however, diagnostic logs may be written to disk and telemetry may be emitted as described below.
 
 ### What data flows through Terminal
 
@@ -280,25 +264,24 @@ All of this is held in memory for the active session only and discarded when the
 
 - Choose your agent CLI at any time in Settings > Agent
 - Disable auto error detection to prevent shell output from being detected automatically
-- Intelligent Terminal always asks before running commands on your behalf in your shell
-
-Intelligent Terminal only collects usage data and sends it to Microsoft to help improve our products and services. Read our [privacy statement](https://go.microsoft.com/fwlink/?LinkID=824704) to learn more. See [PRIVACY.md](./PRIVACY.md) for details and instructions on how to disable telemetry.
+- SWE Terminal always asks before running commands on your behalf in your shell
 
 ### Data Collection
 
-The software may collect information about you and your use of the software and send it to Microsoft. Microsoft may use this information to provide services and improve our products and services. You may turn off the telemetry as described in the repository. There are also some features in the software that may enable you and Microsoft to collect data from users of your applications. If you use these features, you must comply with applicable law, including providing appropriate notices to users of your applications together with a copy of Microsoft's privacy statement. Our privacy statement is located at https://go.microsoft.com/fwlink/?LinkID=824704. You can learn more about data collection and use in the help documentation and our privacy statement. Your use of the software operates as your consent to these practices.
+Inherited diagnostics may send usage information to Microsoft. Review
+[privacy and telemetry controls](PRIVACY.md) before using sensitive data.
 
 ---
 
 ## Building the Code
 
-Building Intelligent Terminal is the same as building Windows Terminal. See the [Developer Guidance](https://github.com/microsoft/terminal#developer-guidance) section of the Windows Terminal README for prerequisites, build instructions, and debugging steps.
+Follow the [SWE Terminal runbook](doc/swe-terminal-runbook.md) to build WTA and the Windows package in order.
 
 ---
 
 ## Feedback
 
-Intelligent Terminal is in an experimental stage. If you have a feature request or find a bug, [submit an issue](https://github.com/microsoft/intelligent-terminal/issues) on the GitHub repository.
+SWE Terminal is in an experimental stage. If you have a feature request or find a bug, [submit an issue](https://github.com/swe-swarm/swe-terminal/issues) on the GitHub repository.
 
 ### Collecting Logs
 
@@ -308,21 +291,21 @@ To help us investigate bugs, please collect and attach diagnostic logs when fili
 2. Search for **Report a bug (collect logs)**
 
 <p align="center">
-  <img src="./images/intelligent-terminal-collect-logs.png" alt="Screenshot of Command Palette showing 'Report a bug (collect logs)' command">
+  <img src="./images/swe-terminal-collect-logs.png" alt="Screenshot of Command Palette showing 'Report a bug (collect logs)' command">
 </p>
 
 3. A ZIP file containing your error logs will be generated and opened in File Explorer
-4. Attach the ZIP to your issue so we can investigate with full context
+4. Review the archive locally and share only relevant excerpts with private data removed.
 
-Intelligent Terminal ships as a separate app and installs next to your existing Windows Terminal. If you don't want agents in your terminal, nothing changes for you. With this model, we can learn, experiment, and iterate with you, the community, on what this evolution might look like without breaking your existing Windows Terminal flows.
+SWE Terminal ships as a separate app and installs next to your existing Windows Terminal. If you don't want agents in your terminal, nothing changes for you. With this model, we can learn, experiment, and iterate with you, the community, on what this evolution might look like without breaking your existing Windows Terminal flows.
 
 ---
 
 ## Contributing
 
-We are excited to work alongside you, our amazing community, to build and enhance Intelligent Terminal!
+We are excited to work alongside you, our amazing community, to build and enhance SWE Terminal!
 
-**Before you start work on a feature/fix**, please read & follow the [Windows Terminal Contributor's Guide](https://github.com/microsoft/terminal/blob/main/CONTRIBUTING.md). The contribution process is the same.
+Before starting a change, read the [contributor's guide](CONTRIBUTING.md).
 
 For local dev/build of this repo, see:
 [quick-start-local-dev](doc/quick-start-local-dev.md)

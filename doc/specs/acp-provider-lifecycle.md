@@ -8,7 +8,7 @@ For example, an enterprise Application Control policy can reject DLLs extracted
 by Antigravity's standalone ACP distribution. The native error dialog can hold a
 descendant alive after its launcher is terminated.
 
-Intelligent Terminal must contain such failures regardless of provider or cause.
+SWE Terminal must contain such failures regardless of provider or cause.
 Neither an unknown failure nor a failed diagnostic is permission to retry
 indefinitely, reinstall an already-present dependency, or leave child processes.
 

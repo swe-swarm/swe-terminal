@@ -6,8 +6,8 @@ The downstream pipeline (autofix detection, classification, VT-event forwarding)
 
 - **PowerShell 7+** (`pwsh.exe`) — written to `Documents\PowerShell\Microsoft.PowerShell_profile.ps1`
 - **Windows PowerShell 5.1** (`powershell.exe`) — written to `Documents\WindowsPowerShell\Microsoft.PowerShell_profile.ps1`
-- **Bash** (Git Bash on Windows) — block written to `~/.bashrc`; the block sources `$HOME/.intelligent-terminal/shell-integration_v1.sh` (which is `%USERPROFILE%\.intelligent-terminal\shell-integration_v1.sh` on Git Bash, where `$HOME` resolves to `%USERPROFILE%`)
-- **WSL** (one install per WSL distro you have a Windows Terminal profile for) — block written to the distro's `~/.bashrc`; the block sources `$HOME/.intelligent-terminal/shell-integration_v1.sh` inside the distro filesystem. We write both via the `\\wsl$\<distName>\` UNC mount from the Windows side
+- **Bash** (Git Bash on Windows) — block written to `~/.bashrc`; the block sources `$HOME/.swe-terminal/shell-integration_v1.sh` (which is `%USERPROFILE%\.swe-terminal\shell-integration_v1.sh` on Git Bash, where `$HOME` resolves to `%USERPROFILE%`)
+- **WSL** (one install per WSL distro you have a Windows Terminal profile for) — block written to the distro's `~/.bashrc`; the block sources `$HOME/.swe-terminal/shell-integration_v1.sh` inside the distro filesystem. We write both via the `\\wsl$\<distName>\` UNC mount from the Windows side
 
 > **Distro discovery.** The installer iterates `_settings.AllProfiles()` and picks every profile whose `Source` is `Windows.Terminal.Wsl` (the dynamic-profile namespace used by the legacy `WslDistroGenerator`) **or** `Microsoft.WSL` (the namespace used by the newer Store WSL package generator). Both work; the installer extracts the distro name from the commandline's `-d`/`--distribution` flag, or — for `Microsoft.WSL` profiles whose commandline is resolved at runtime — from the profile name. Add a distro to WT (Settings → "+ Add a new profile" picks up new WSL distros automatically; or `wsl --install <Distro>` followed by relaunching WT) and the next FRE save or Settings install will cover it.
 
@@ -22,12 +22,12 @@ The downstream pipeline (autofix detection, classification, VT-event forwarding)
 
 ## Requirements
 
-- **Windows Terminal** with the Intelligent Terminal build (handles event forwarding)
+- **Windows Terminal** with the SWE Terminal build (handles event forwarding)
 - A supported shell with integration enabled (FRE / Settings UI installs both PowerShell flavors, Bash, and per-distro WSL bash automatically)
 
 ## Enabling Shell Integration
 
-The FRE wizard and the Settings UI "Install" button handle this for you. The snippets below are a simplified manual-install reference — useful for auditing what shell integration looks like or for installing by hand. The installer writes a slightly more careful version (preserving any existing `PROMPT_COMMAND`, guarding on `$BASH_VERSION` so the block silently no-ops in non-bash shells, and using the sentinel-bracketed `# >>> intelligent-terminal shell-integration >>>` markers so a later Uninstall finds the block byte-precisely).
+The FRE wizard and the Settings UI "Install" button handle this for you. The snippets below are a simplified manual-install reference — useful for auditing what shell integration looks like or for installing by hand. The installer writes a slightly more careful version (preserving any existing `PROMPT_COMMAND`, guarding on `$BASH_VERSION` so the block silently no-ops in non-bash shells, and using the sentinel-bracketed `# >>> swe-terminal shell-integration >>>` markers so a later Uninstall finds the block byte-precisely).
 
 ### PowerShell (manual)
 
@@ -71,7 +71,7 @@ For Git Bash users on Windows, the FRE / Settings installer takes care of all of
 
 ### Verifying It Works
 
-1. Open a pane in Intelligent Terminal
+1. Open a pane in SWE Terminal
 2. Run a command that fails, e.g.: `Get-Item "C:\nonexistent-path"` (pwsh) or `ls /nonexistent` (bash)
 3. The WTA agent pane should show a notification and automatically suggest a fix
 
@@ -81,11 +81,11 @@ Autofix events are logged by the shared host process. Find the log directory:
 
 ```powershell
 # Packaged install (F5 / MSIX):
-$pkg = Get-AppxPackage | Where-Object { $_.Name -like '*IntelligentTerminal*' } | Select-Object -First 1
-$logDir = "$env:LOCALAPPDATA\Packages\$($pkg.PackageFamilyName)\LocalCache\Local\IntelligentTerminal\logs"
+$pkg = Get-AppxPackage | Where-Object { $_.Name -like '*SWETerminal*' } | Select-Object -First 1
+$logDir = "$env:LOCALAPPDATA\Packages\$($pkg.PackageFamilyName)\LocalCache\Local\SWETerminal\logs"
 
 # Unpackaged:
-$logDir = "$env:LOCALAPPDATA\IntelligentTerminal\logs"
+$logDir = "$env:LOCALAPPDATA\SWETerminal\logs"
 
 Get-Content "$logDir\wta-ensure-host.log" -Tail 20
 ```
@@ -109,24 +109,24 @@ Every block written by the installer is bracketed with sentinel markers, so you 
 # PowerShell 7+ and Windows PowerShell
 Select-String -Path "$env:USERPROFILE\Documents\PowerShell\Microsoft.PowerShell_profile.ps1",
                     "$env:USERPROFILE\Documents\WindowsPowerShell\Microsoft.PowerShell_profile.ps1" `
-              -Pattern 'intelligent-terminal shell-integration' -ErrorAction SilentlyContinue
+              -Pattern 'swe-terminal shell-integration' -ErrorAction SilentlyContinue
 
 # Bash on Git Bash (Git Bash uses %USERPROFILE% as $HOME, so its ~/.bashrc IS %USERPROFILE%\.bashrc)
 Get-Content "$env:USERPROFILE\.bashrc" -ErrorAction SilentlyContinue |
-    Select-String 'intelligent-terminal shell-integration'
+    Select-String 'swe-terminal shell-integration'
 
 # Every WSL distro you have a Windows Terminal profile for — each distro has its OWN ~/.bashrc
 # inside the distro filesystem (NOT %USERPROFILE%\.bashrc), so check each one individually:
-wsl.exe -d <DistroName> -e bash -c "grep 'intelligent-terminal shell-integration' ~/.bashrc"
+wsl.exe -d <DistroName> -e bash -c "grep 'swe-terminal shell-integration' ~/.bashrc"
 ```
 
 If the markers aren't present, the installer didn't run for that shell — re-run FRE or use Settings → Install.
 
 ### Removing the integration manually
 
-Each block is self-contained between the open marker (`# >>> intelligent-terminal shell-integration >>>`) and the close marker (`# <<< intelligent-terminal shell-integration <<<`). Delete everything between (and including) those two lines, save the file, and restart the shell. The Settings UI "Uninstall" button does the same thing — including for every WSL distro it can find.
+Each block is self-contained between the open marker (`# >>> swe-terminal shell-integration >>>`) and the close marker (`# <<< swe-terminal shell-integration <<<`). Delete everything between (and including) those two lines, save the file, and restart the shell. The Settings UI "Uninstall" button does the same thing — including for every WSL distro it can find.
 
-The sourced helper script (`~/.intelligent-terminal/shell-integration_v1.sh` for bash; equivalent versioned files for the other shells) is also safe to delete by hand. The installer leaves stale versions in place to support side-by-side rollback; remove them after you've confirmed the latest version works.
+The sourced helper script (`~/.swe-terminal/shell-integration_v1.sh` for bash; equivalent versioned files for the other shells) is also safe to delete by hand. The installer leaves stale versions in place to support side-by-side rollback; remove them after you've confirmed the latest version works.
 
 ### WSL: distro not detected
 

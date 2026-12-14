@@ -1,10 +1,10 @@
 ---
 name: upstream-sync
-description: 'Periodically sync new commits from microsoft/terminal into this manually-forked intelligent-terminal repo by cherry-picking commit-by-commit onto a dated sync branch, auto-skipping revert pairs and empty commits, auto-resolving known take-upstream files, and stopping cleanly on genuine conflicts. The agent (you, reading this file) is the orchestrator — the PowerShell scripts are atomic operations you invoke one at a time. Use when the user asks to "sync upstream", "pull from microsoft/terminal", "run upstream sync", "catch up to upstream", or wires this into a scheduler (weekly/daily). Designed to be safe under repeated unattended runs.'
+description: 'Periodically sync new commits from microsoft/terminal into this manually-forked swe-terminal repo by cherry-picking commit-by-commit onto a dated sync branch, auto-skipping revert pairs and empty commits, auto-resolving known take-upstream files, and stopping cleanly on genuine conflicts. The agent (you, reading this file) is the orchestrator — the PowerShell scripts are atomic operations you invoke one at a time. Use when the user asks to "sync upstream", "pull from microsoft/terminal", "run upstream sync", "catch up to upstream", or wires this into a scheduler (weekly/daily). Designed to be safe under repeated unattended runs.'
 license: MIT
 ---
 
-# Upstream Sync (microsoft/terminal → intelligent-terminal)
+# Upstream Sync (microsoft/terminal → swe-terminal)
 
 Cherry-pick commit-by-commit from `https://github.com/microsoft/terminal`
 into this fork, preserving per-commit attribution, auto-skipping picks
@@ -26,12 +26,12 @@ dry-run) wants LLM judgment the operator can audit in your transcript.
 ## When NOT to Use This Skill
 
 - User wants a **one-shot rebase** of a single feature branch onto upstream — that's a normal `git rebase`, not this skill.
-- An `upstream-sync-stuck` labeled issue is open on `microsoft/intelligent-terminal` — do not re-run; resolve the conflict on the stuck branch first, then close the issue.
+- An `upstream-sync-stuck` labeled issue is open on `swe-swarm/swe-terminal` — do not re-run; resolve the conflict on the stuck branch first, then close the issue.
 
 ## Prerequisites
 
-- `git` 2.38+ (for `cherry-pick --keep-redundant-commits`), `gh` CLI authenticated against `microsoft/intelligent-terminal` (needs push to `upstream-sync/*` topic branches + issue/label create), PowerShell 7+ (`pwsh`) on PATH.
-- **`origin` MUST point at `microsoft/intelligent-terminal`.** All scripts push to `origin` and pass `-R microsoft/intelligent-terminal` explicitly. Verify with `git remote -v` before running.
+- `git` 2.38+ (for `cherry-pick --keep-redundant-commits`), `gh` CLI authenticated against `swe-swarm/swe-terminal` (needs push to `upstream-sync/*` topic branches + issue/label create), PowerShell 7+ (`pwsh`) on PATH.
+- **`origin` MUST point at `swe-swarm/swe-terminal`.** All scripts push to `origin` and pass `-R swe-swarm/swe-terminal` explicitly. Verify with `git remote -v` before running.
 - **Full git history on `origin/main`** (no shallow clone). Watermark discovery walks up to 5000 commits scanning for `cherry picked from commit <sha>` trailers. In CI, use `actions/checkout@v4` with `fetch-depth: 0`.
 - Windows build host with Visual Studio 2022, Windows SDK, `vswhere`, and `tools\razzle.cmd` / `bz`. Build is a hard gate before finalize.
 - **No `state.json` to bootstrap.** Watermark = newest `(cherry picked from commit <sha>)` trailer on `origin/main`. If the fork has never used `cherry-pick -x`, run the one-time [First-time sync](./references/recovery-procedures.md#first-time-sync-seeding-the-watermark).
@@ -44,7 +44,7 @@ Every persistent fact lives in the source that owns it:
 |---|---|
 | Last-synced upstream commit? | Newest `(cherry picked from commit <sha>)` trailer on `origin/main` whose target is reachable from `upstream/main`. Derived by [`02-compute-pending.ps1`](./scripts/02-compute-pending.ps1). |
 | What's pending? | `git log --cherry-pick --right-only --no-merges origin/main...upstream/main`, drop SHAs at/before the watermark. Patch-id based, so a picked-then-reverted commit correctly re-appears. |
-| Is the scheduler locked? | Any open issue with the `upstream-sync-stuck` label on `microsoft/intelligent-terminal`. Closing it IS the lock-clear signal. |
+| Is the scheduler locked? | Any open issue with the `upstream-sync-stuck` label on `swe-swarm/swe-terminal`. Closing it IS the lock-clear signal. |
 | Where do build logs go? | `Generated Files/upstream-sync/<YYYY-MM-DD>/` — gitignored by the repo root's `**/Generated Files/`. Never committed. |
 
 ### Why cherry-pick (not rebase or merge)

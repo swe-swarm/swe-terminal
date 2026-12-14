@@ -1,6 +1,6 @@
 # Native agent profiles
 
-Intelligent Terminal discovers supported native agent CLIs installed on the
+SWE Terminal discovers supported native agent CLIs installed on the
 Windows host and exposes them as individual entries in the new-tab dropdown,
 alongside shell profiles, with each provider's own icon. No agent folder is
 created. These profiles can be edited, copied, hidden, launched in tabs

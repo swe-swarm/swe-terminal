@@ -1,6 +1,6 @@
 ---
 name: store-listing-localizer
-description: 'Localize Microsoft Store release notes, descriptions, screenshot captions, and features for Intelligent Terminal. Export/import listingData across Store locales using Playwright MCP with the Edge extension and verify the saved draft.'
+description: 'Localize Microsoft Store release notes, descriptions, screenshot captions, and features for SWE Terminal. Export/import listingData across Store locales using Playwright MCP with the Edge extension and verify the saved draft.'
 license: Complete terms in LICENSE.txt
 ---
 
@@ -16,7 +16,7 @@ Examples assume PowerShell on Windows; the current browser workflow uses Edge on
 - Playwright MCP configured with `--extension --browser msedge` and the
   Playwright extension in Edge.
 - Node.js; the bundled scripts use built-ins only.
-- The bundled [AppName table](./references/intelligent-terminal-translations.md),
+- The bundled [AppName table](./references/swe-terminal-translations.md),
   used by `apply.mjs` for localized product names.
 
 ## Workflow

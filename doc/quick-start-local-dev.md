@@ -1,7 +1,7 @@
 # Quick start for local development
 
 
-The fast path for local development. Intelligent Terminal is a dual-stack project: the Rust
+The fast path for local development. SWE Terminal is a dual-stack project: the Rust
 **WTA** agent (`tools/wta/`) plus the C++ **Windows Terminal** app (`src/`). For command-line
 builds, CI, packaging, and troubleshooting, see [building.md](./building.md).
 

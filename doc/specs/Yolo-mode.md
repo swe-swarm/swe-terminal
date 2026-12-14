@@ -3,7 +3,7 @@
 Yolo mode asks a supported agent provider to apply its advertised ACP session
 capability for reduced or bypassed confirmations. The provider defines the
 resulting permission, sandbox, file-access, and network-access behavior.
-Intelligent Terminal does not answer ordinary ACP permission requests on the
+SWE Terminal does not answer ordinary ACP permission requests on the
 user's behalf.
 
 The product exposes a persistent preference for the provider selected as the
@@ -32,7 +32,7 @@ per-agent-pane status badge.
 - WTA does not persist a per-session Yolo override.
 - The agent-pane header does not display Yolo on/off, pending, unavailable, or
   unknown status.
-- Yolo mode is not a general bypass for Intelligent Terminal confirmation
+- Yolo mode is not a general bypass for SWE Terminal confirmation
   surfaces.
 - WTA does not synthesize support for an unsupported or look-alike provider.
 - `ToolKind` is display metadata, not an authorization boundary.
@@ -151,7 +151,7 @@ operation sequencing, timeout, and prompt gate as global reconciliation.
 Ordinary config options remain unaffected.
 
 Gemini currently advertises its `yolo` capability through ACP modes rather than
-a config option. Without a WTA-owned command, Intelligent Terminal has no
+a config option. Without a WTA-owned command, SWE Terminal has no
 per-session control for that mode. The default-provider preference reconciles
 Gemini sessions when provider workspace trust and policy allow it.
 

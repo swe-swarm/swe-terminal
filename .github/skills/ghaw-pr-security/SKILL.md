@@ -1,9 +1,9 @@
 ---
 name: ghaw-pr-security
-description: 'Review Intelligent Terminal pull requests for C++/WinRT, COM, WTA, ACP, session MCP, hooks, terminal mutation, path, diagnostic, packaging, and GitHub Actions security regressions. Use for evidence-based immutable-diff review and structured HIGH/medium/low findings.'
+description: 'Review SWE Terminal pull requests for C++/WinRT, COM, WTA, ACP, session MCP, hooks, terminal mutation, path, diagnostic, packaging, and GitHub Actions security regressions. Use for evidence-based immutable-diff review and structured HIGH/medium/low findings.'
 ---
 
-# Intelligent Terminal PR Security Review
+# SWE Terminal PR Security Review
 
 Use this procedure to review one immutable pull request diff against Intelligent
 Terminal's actual trust boundaries. The caller owns PR identity, immutable Git
@@ -363,7 +363,7 @@ The summary is a sentence, not another table. Add one finding row per finding
 and one check row per check; include an explicit No findings row when empty.
 
 ```markdown
-# Intelligent Terminal Security Review
+# SWE Terminal Security Review
 
 [Concise summary sentence.]
 

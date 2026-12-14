@@ -1,11 +1,11 @@
 ---
-description: 'Create or update Intelligent Terminal pull requests with a concise reviewer story and relevant, truthful evidence.'
+description: 'Create or update SWE Terminal pull requests with a concise reviewer story and relevant, truthful evidence.'
 applyTo: '.github/instructions/pull-requests.instructions.md'
 ---
 
 # Pull request authoring
 
-Follow this contract when creating or updating an Intelligent Terminal PR title,
+Follow this contract when creating or updating an SWE Terminal PR title,
 body, comment, or supporting evidence. The file glob covers maintenance of this
 contract; the task trigger in [the root instructions](../copilot-instructions.md)
 requires reading it for PR work, not unrelated code changes.

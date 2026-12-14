@@ -1,6 +1,7 @@
 # Core Team Members
 
-These are the core Intelligent Terminal team members. Do NOT thank them as community contributors in release notes.
+This is the historical upstream team, not a SWE SWARM roster. Confirm current
+maintainers with the release owner before classifying contributors.
 
 | GitHub Username | Display Name | Role |
 |-----------------|-------------|------|
@@ -11,4 +12,4 @@ These are the core Intelligent Terminal team members. Do NOT thank them as commu
 | vanzue | Kai Tao | Developer |
 | yeelam-gordon | Gordon Lam | Lead |
 
-Anyone not on this list who authored a PR is a **community contributor** and should be thanked in the 💜 Community section.
+Thank community contributors in the Community section.
