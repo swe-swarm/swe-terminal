@@ -5,7 +5,7 @@
 # Compatible with Windows PowerShell 5.1+ and PowerShell 7+.
 # Safe to source multiple times (idempotent guard).
 
-if ($env:INTELLIGENT_TERMINAL -ne '1') {
+if ($env:SWE_TERMINAL -ne '1') {
     return
 }
 

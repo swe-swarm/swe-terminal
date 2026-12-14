@@ -87,7 +87,7 @@ pub(crate) struct Cli {
     #[arg(long, hide = true)]
     pub(crate) follows_global_acp_model: bool,
 
-    /// Model configured through an Intelligent Terminal custom provider.
+    /// Model configured through an SWE Terminal custom provider.
     /// Bounded helper bootstrap metadata; provider credentials remain
     /// master-only and the full catalog arrives over the protocol.
     #[arg(long, hide = true)]
@@ -432,7 +432,7 @@ pub(crate) enum Command {
         #[arg(long, default_value_t = 0.5)]
         split_size: f64,
     },
-    /// Manage the wt-agent-hooks bridge for supported CLI agents
+    /// Manage the swe-hooks bridge for supported CLI agents
     /// (Copilot / Claude / Gemini). See `agent_hooks_installer` for
     /// what each action does.
     Hooks {
@@ -570,7 +570,7 @@ pub(crate) enum SessionsAction {
         /// every row — that matches the historical debug behavior.
         /// `shell` shows only user-started shell-pane sessions (the
         /// MVP sessions default). `agent-pane` shows only sessions that
-        /// WTA spawned for an Intelligent Terminal agent pane.
+        /// WTA spawned for an SWE Terminal agent pane.
         #[arg(long, value_enum, default_value_t = SessionsOriginArg::All)]
         origin: SessionsOriginArg,
         /// With --json, return a snapshot object including history loading status
@@ -641,7 +641,7 @@ impl SessionsOriginArg {
 /// Subcommands for `wta hooks`.
 #[derive(Subcommand, Debug)]
 pub(crate) enum HooksAction {
-    /// Ensure the wt-agent-hooks bridge is installed and current. Reconciles
+    /// Ensure the swe-hooks bridge is installed and current. Reconciles
     /// all supported CLIs by default, or a single CLI with `--cli`. Use
     /// `--force` to rerun the first-install flow unconditionally. With
     /// `--json` returns a structured per-CLI outcome report.

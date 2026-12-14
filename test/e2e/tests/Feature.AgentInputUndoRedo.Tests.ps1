@@ -6,7 +6,7 @@
 BeforeDiscovery {
     $script:Ready = [bool](
         (Get-Command Get-AppxPackage -ErrorAction SilentlyContinue) -and
-        (Get-AppxPackage | Where-Object { $_.Name -like '*IntelligentTerminal*' }) -and
+        (Get-AppxPackage | Where-Object { $_.Name -like '*SWETerminal*' }) -and
         (Get-Command pwsh -ErrorAction SilentlyContinue) -and
         (Get-Command winapp -ErrorAction SilentlyContinue)
     )
@@ -64,7 +64,7 @@ Describe 'Feature: agent input undo and redo' -Tag 'Feature', 'AgentInputUndoRed
             else { $null }
         }
         foreach ($hive in @('HKLM:', 'HKCU:')) {
-            $policyPath = "$hive\SOFTWARE\Policies\Microsoft\IntelligentTerminal"
+            $policyPath = "$hive\SOFTWARE\Policies\SWESwarm\SWETerminal"
             $allowCustom = if (Test-Path -LiteralPath $policyPath) {
                 $property = (Get-ItemProperty -LiteralPath $policyPath -ErrorAction Stop).PSObject.Properties['AllowCustomAgents']
                 if ($property) { $property.Value }

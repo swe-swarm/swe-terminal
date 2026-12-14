@@ -10,7 +10,7 @@
 # window-agnostic). Reading via the jsonl newest-alive resolver would instead pick a different tab's
 # pre-warmed pane, so we pin the id.
 
-BeforeDiscovery { $script:Ready = [bool]((Get-AppxPackage | Where-Object { $_.Name -like '*IntelligentTerminal*' }) -and (Get-Command copilot -ErrorAction SilentlyContinue) -and (Get-Command winapp -ErrorAction SilentlyContinue)) }
+BeforeDiscovery { $script:Ready = [bool]((Get-AppxPackage | Where-Object { $_.Name -like '*SWETerminal*' }) -and (Get-Command copilot -ErrorAction SilentlyContinue) -and (Get-Command winapp -ErrorAction SilentlyContinue)) }
 
 BeforeAll {
     function Wait-MultiWindowSeedTurn {

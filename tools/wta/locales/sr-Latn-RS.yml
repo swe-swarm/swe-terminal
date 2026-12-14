@@ -6,13 +6,13 @@ setup.title.not_available: "Agent nije dostupan"
 setup.title.sign_in: "Potrebna je prijava"
 
 # %{agent} is replaced with the agent display name at runtime.
-setup.subtitle.copilot_missing: "Vaš agent \"%{agent}\" nije instaliran. Pratite korake ispod da biste ga instalirali. Za promenu agenta idite u Inteligentni Terminal Settings > Agent."
-setup.subtitle.agent_missing: "Vaš agent \"%{agent}\" nije instaliran. Ponovo ga ručno instalirajte, pa pokušajte ponovo. Za promenu agenta idite u Inteligentni Terminal Settings > Agent."
+setup.subtitle.copilot_missing: "Vaš agent \"%{agent}\" nije instaliran. Pratite korake ispod da biste ga instalirali. Za promenu agenta idite u SWE Terminal Settings > Agent."
+setup.subtitle.agent_missing: "Vaš agent \"%{agent}\" nije instaliran. Ponovo ga ručno instalirajte, pa pokušajte ponovo. Za promenu agenta idite u SWE Terminal Settings > Agent."
 setup.subtitle.authentication_required: "Vaš agent \"%{agent}\" zahteva autentifikaciju."  # Shared AI-agent auth intro; %{agent} is the display name. May stand alone; when available, a space and flow-specific guidance follow.
 setup.auth.sign_in: "Pratite korake ispod da biste se prijavili."  # Shared guidance for device login and initial protocol SignIn; follows the auth intro.
 setup.auth.external_sign_in: "Prijavite se preko agenta, pa izaberite \"Prijavio/la sam se\" ispod."  # External-agent sign-in, then the setup.option.retry_auth confirmation; follows the auth intro.
 setup.auth.select_method: "Izaberite način prijavljivanja da biste nastavili ovde."  # Shown only inside the actual sign-in method picker; follows the auth intro.
-setup.auth.switch_agent: "Za promenu agenta idite u Inteligentni Terminal Settings > Agent."  # Shared auth guidance; "Agent" names the selector on the Settings "Agents" page, not the navigation label. {Locked="Settings","Agent"}
+setup.auth.switch_agent: "Za promenu agenta idite u SWE Terminal Settings > Agent."  # Shared auth guidance; "Agent" names the selector on the Settings "Agents" page, not the navigation label. {Locked="Settings","Agent"}
 setup.subtitle.connection_failed: "Nismo mogli da pokrenemo %{agent}."
 setup.subtitle.acp_missing: "ACP server za %{agent} nije instaliran. Biće automatski instaliran."  # Shown when the ordinary CLI exists but its separate ACP server is missing. %{agent} is the AI agent display name. {Locked="ACP"}
 
@@ -57,8 +57,8 @@ auth.failure_wait_timeout: "Prijavljivanje nije završeno na vreme. Pokušajte p
 # ── Chat view (src/ui/chat.rs) ──────────────────────────────────────────────
 chat.activity_thinking: "Razmišljam…"
 # {Locked=qps-ploc,qps-ploca,qps-plocm}
-chat.welcome_title: "Dobrodošli u Inteligentni Terminal!"
-chat.welcome_disclaimer: "Inteligentni Terminal koristi AI."
+chat.welcome_title: "Dobrodošli u SWE Terminal!"
+chat.welcome_disclaimer: "SWE Terminal koristi AI."
 chat.plan_header: "Plan:"
 chat.plan_marker_completed: "[x]"  # {Locked}
 chat.plan_marker_in_progress: "[>]"  # {Locked}
@@ -148,7 +148,7 @@ agents.status.error: "Greška"
 agents.status.idle: "Neaktivan"
 # Program status: a terminal program has completed work. This is not process exit or connection closure.
 agents.status.completed: "Završeno"
-# Status badge for a session in use outside Intelligent Terminal's live registrations; detailed activity is not shown.
+# Status badge for a session in use outside SWE Terminal's live registrations; detailed activity is not shown.
 agents.status.in_use: "U upotrebi"
 
 # ── Layout welcome hint (src/ui/layout.rs) ──────────────────────────────────
@@ -257,7 +257,7 @@ error.wtcli_wait_for_parse: "Raščlanjivanje izlaza wtcli wait-for nije uspelo"
 error.wtcli_wait_for_failed: "wtcli wait-for nije uspeo: %{stderr}"
 
 # ── Hooks status output (src/main.rs) ───────────────────────────────────────
-# {Locked="CLI","PATH","wt-agent-hooks","wta","wta hooks status","%LOCALAPPDATA%","IntelligentTerminal","wta-install-hooks.log"} - tool/CLI names, env vars, log file names
+# {Locked="CLI","PATH","swe-hooks","wta","wta hooks status","%LOCALAPPDATA%","SWETerminal","wta-install-hooks.log"} - tool/CLI names, env vars, log file names
 hooks.bundle_source: "izvor paketa: %{source}%{path_suffix}"
 hooks.cli_not_on_path: "✗ CLI nije u PATH"
 hooks.installed: "✓ instaliran"
@@ -265,7 +265,7 @@ hooks.marketplace_path_stale: "⚠ marketplace putanja je zastarela"
 hooks.installed_but_disabled: "⚠ instaliran ali onemogućen"
 hooks.not_installed: "✗ nije instaliran"
 hooks.uninstall_skipped: "preskočeno (CLI nije u PATH)"
-hooks.install_succeeded: "✓ wt-agent-hooks instaliran za %{clis}"
+hooks.install_succeeded: "✓ swe-hooks instaliran za %{clis}"
 
 # ── Relative time + date formatting (src/ui/agents_view.rs) ─────────────────
 # rust-i18n has no CLDR plural support; Rust selects singular vs. other.

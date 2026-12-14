@@ -24,7 +24,7 @@ Ctrl+Shift+S controls the sidebar rather than opening search.
 - The upper-left toggle continues to display the effective Ctrl+Shift+S binding,
   but the shortcut does not focus that button.
 
-Ctrl+F is an Intelligent Terminal application shortcut for search, not a
+Ctrl+F is an SWE Terminal application shortcut for search, not a
 sidebar-focus-only shortcut. It must work when terminal input owns focus.
 
 ### Search entry follows the selected layout

@@ -358,7 +358,7 @@
     <comment>This text is shown next to a list of choices.</comment>
   </data>
   <data name="Globals_TextMeasurement.HelpText" xml:space="preserve">
-    <value>Atharraichidh seo mar a thèid teacsa a tha a’ tighinn a-steach a chur ann an ceallan. ’S e “Buidhnean ghrafaimean” an dòigh as ùire agus as cearta a thaobh Unicode, ach tha “wcswidth” cumanta air UNIX agus nì “Consoil Windows” atharrais air mar a bha e ag obair air Windows. Feumaidh tu Tèirmineal Glic ath-thòiseachadh gus seo atharrachadh agus cha bhi buaidh aige ach air aplacaidean a thòisicheas tu na bhroinn.</value>
+    <value>Atharraichidh seo mar a thèid teacsa a tha a’ tighinn a-steach a chur ann an ceallan. ’S e “Buidhnean ghrafaimean” an dòigh as ùire agus as cearta a thaobh Unicode, ach tha “wcswidth” cumanta air UNIX agus nì “Consoil Windows” atharrais air mar a bha e ag obair air Windows. Feumaidh tu SWE Terminal ath-thòiseachadh gus seo atharrachadh agus cha bhi buaidh aige ach air aplacaidean a thòisicheas tu na bhroinn.</value>
   </data>
   <data name="Globals_TextMeasurement_Graphemes.Text" xml:space="preserve">
     <value>Buidhnean ghrafaimean</value>
@@ -376,7 +376,7 @@
     <comment>A label for a drop down selector, referring to the East Asian Ambiguous Width Unicode specification.</comment>
   </data>
   <data name="Globals_AmbiguousWidth.HelpText" xml:space="preserve">
-    <value>Suidhichidh seo leud nan caractaran Àisianach an Ear a tha dà-sheaghach. Bheir “Cumhang” (a’ bhun-roghainn) prìomhachas do cho-chòrdalachd, agus bheir “Leathann” prìomhachas do sho-leughaidh le mòran chruthan-clò CJK. Sa mhodh “Leathann”, dh’fhaodadh nach obraich cuid a dh’aplacaidean mar bu chòir agus gun gluais an cùrsair gu mì-riaghailteach. Feumaidh tu Tèirmineal Glic ath-thòiseachadh gus seo atharrachadh agus cha bhi buaidh aige ach air aplacaidean a thòisicheas tu na bhroinn.</value>
+    <value>Suidhichidh seo leud nan caractaran Àisianach an Ear a tha dà-sheaghach. Bheir “Cumhang” (a’ bhun-roghainn) prìomhachas do cho-chòrdalachd, agus bheir “Leathann” prìomhachas do sho-leughaidh le mòran chruthan-clò CJK. Sa mhodh “Leathann”, dh’fhaodadh nach obraich cuid a dh’aplacaidean mar bu chòir agus gun gluais an cùrsair gu mì-riaghailteach. Feumaidh tu SWE Terminal ath-thòiseachadh gus seo atharrachadh agus cha bhi buaidh aige ach air aplacaidean a thòisicheas tu na bhroinn.</value>
   </data>
   <data name="Globals_AmbiguousWidth_Narrow.Text" xml:space="preserve">
     <value>Cumhang</value>
@@ -582,8 +582,8 @@
     <comment>{Locked="OSC 777"}Help text for the OSC 777 desktop notification toggle.</comment>
   </data>
   <data name="Globals_AllowHeadless.Header" xml:space="preserve">
-    <value>Ceadaich do Thèirmineal Glic ruith sa chùlaibh</value>
-    <comment>Header for a control to toggle support for Intelligent Terminal to run in the background.</comment>
+    <value>Ceadaich do SWE Terminal ruith sa chùlaibh</value>
+    <comment>Header for a control to toggle support for SWE Terminal to run in the background.</comment>
   </data>
   <data name="Globals_DebugFeaturesEnabled.Header" xml:space="preserve">
     <value>Cuir feartan dì-bhugachaidh an comas</value>
@@ -2459,8 +2459,8 @@ In this context, "agent" refers to an AI agent (e.g. Copilot, Claude, Gemini), n
     <comment>As in: Always VS Never</comment>
   </data>
   <data name="Settings_PortableModeNote.Text" xml:space="preserve">
-    <value>Tha Tèirmineal Glic a’ ruith ann am modh so-ghiùlain.</value>
-    <comment>A disclaimer that indicates that Intelligent Terminal is running in a mode that saves settings to a different folder.</comment>
+    <value>Tha SWE Terminal a’ ruith ann am modh so-ghiùlain.</value>
+    <comment>A disclaimer that indicates that SWE Terminal is running in a mode that saves settings to a different folder.</comment>
   </data>
   <data name="Settings_PortableModeInfoLink.NavigateUri" xml:space="preserve">
     <value>https://go.microsoft.com/fwlink/?linkid=2229086</value>
@@ -2818,7 +2818,7 @@ In this context, "agent" refers to an AI agent (e.g. Copilot, Claude, Gemini), n
     <comment>Header for a control to toggle allowing unfocused windows to have an acrylic background.</comment>
   </data>
   <data name="Globals_ShowAdminShield.Header" xml:space="preserve">
-    <value>Seall sgiath ann am bàr an tiotail nuair a bhios Tèirmineal Glic a’ ruith mar rianaire</value>
+    <value>Seall sgiath ann am bàr an tiotail nuair a bhios SWE Terminal a’ ruith mar rianaire</value>
     <comment>Header for a control to toggle displaying a shield in the title bar of the app. "Admin" refers to elevated sessions like "run as Admin"</comment>
   </data>
   <data name="Globals_ShowTabsFullscreen.Header" xml:space="preserve">
@@ -3143,7 +3143,7 @@ In this context, "agent" refers to an AI agent (e.g. Copilot, Claude, Gemini), n
   </data>
   <data name="AIAgents_ComplianceHosting" xml:space="preserve">
     <value>Tha e an urra riut fhèin dè na luchd-gnìomha is modailean AI a dh’òstas tu agus a roghnaicheas tu ceangal riutha. Ma thaghas tu neach-gnìomha no modail treas-phàrtaidh, dh’fhaodadh nach bi Microsoft gan solarachadh, gan òstadh, gan obrachadh no a’ cumail sùil orra. Ma chleachdas tu {0} gus eadar-obrachadh le neach-gnìomha no modail a tha thu ag òstadh, nì thu sin air do chunnart fhèin.</value>
-    <comment>First dialog paragraph. {0} is the application product display name from its existing resource, such as Intelligent Terminal, not an agent or model name. Agent means AI software. {Locked="Microsoft"} Compliance-approved wording: preserve the existing value in every locale verbatim, including agent terminology.</comment>
+    <comment>First dialog paragraph. {0} is the application product display name from its existing resource, such as SWE Terminal, not an agent or model name. Agent means AI software. {Locked="Microsoft"} Compliance-approved wording: preserve the existing value in every locale verbatim, including agent terminology.</comment>
   </data>
   <data name="AIAgents_ComplianceModels.Text" xml:space="preserve">
     <value>Ma thaghas tu modail treas-phàrtaidh, cha dèan Microsoft criathradh, modarataireachd no dearbhadh air freagairtean a’ mhodail. Tha e mar dhleastanas ort na fuasglaidhean agad fhèin airson tùs susbaint a lorg agus ceumannan lasachaidh AI cunntachail a chur an gnìomh, leithid promtaichean siostaim, criathragan susbaint no siostaman sàbhailteachd eile, agus às-chur ath-sgrùdadh mus cleachd thu e; no dearbhadh gu bheil am modail a thagh thu a’ cur nam fuasglaidhean seo an gnìomh às do leth.</value>

@@ -54,7 +54,7 @@ fn post_login_authenticate_error(method_id: &str, e: &acp::Error) -> anyhow::Err
         detail: format!(
             "authenticate({}) failed: {} (code {}). \
              The agent returned an error during authentication. \
-             Try restarting Intelligent Terminal.",
+             Try restarting SWE Terminal.",
             method_id,
             e.message,
             Into::<i32>::into(e.code),
@@ -3062,7 +3062,7 @@ pub async fn run_acp_client_over_pipe(
         pipe_name, acp_model_override, wt_connected
     ));
 
-    // Whether this WTA process is hosting an Intelligent Terminal agent
+    // Whether this WTA process is hosting an SWE Terminal agent
     // pane: `--owner-tab-id` is the
     // load-bearing signal. Helper mode is always spawned by WT with an
     // owner-tab-id, but we keep the same defensive default.
@@ -3585,7 +3585,7 @@ pub async fn run_acp_client_over_pipe(
                         stage: crate::protocol::acp::failure::HandshakeStage::Authenticate,
                         detail: format!(
                             "authenticate({}) timed out after 10s — agent unresponsive. \
-                             Try restarting Intelligent Terminal.",
+                             Try restarting SWE Terminal.",
                             method_id.0,
                         ),
                     }));
@@ -3743,7 +3743,7 @@ pub async fn run_acp_client_over_pipe(
                         detail: format!(
                             "Agent still requires authentication after successful authenticate. \
                              This may indicate a Copilot subscription or organization access issue. \
-                             Try restarting Intelligent Terminal or check https://github.com/settings/copilot"
+                             Try restarting SWE Terminal or check https://github.com/settings/copilot"
                         ),
                     });
                 }
@@ -7132,7 +7132,7 @@ mod tests {
         for title in [
             "run_command_in_current_shell",
             "request_user_input",
-            "intelligent_terminal/run_command_in_current_shell",
+            "swe_terminal/run_command_in_current_shell",
             "Use MCP tool: other/run_command_in_current_shell",
             "mcp__other__request_user_input",
             "intellterm_0123456789abcde/run_command_in_current_shell",
@@ -7668,15 +7668,15 @@ mod tests {
             "intellterm_0123456789abcdef__run_command_in_current_shell",
             "intellterm_0123456789abcdef_request_terminal_actions",
             "Use MCP tool: other/run_command_in_current_shell",
-            "Use MCP tool: intelligent_terminal/terminal_send",
-            "Use MCP tool: intelligent_terminal/terminal_open",
-            "Use MCP tool: intelligent_terminal/terminal_open_and_send",
-            "Use MCP tool: intelligent_terminal/run_command",
-            "Use MCP tool: intelligent_terminal/open_workspace",
-            "Use MCP tool: intelligent_terminal/run_command_in_workspace",
-            "Use MCP tool: intelligent_terminal/delegate_task",
+            "Use MCP tool: swe_terminal/terminal_send",
+            "Use MCP tool: swe_terminal/terminal_open",
+            "Use MCP tool: swe_terminal/terminal_open_and_send",
+            "Use MCP tool: swe_terminal/run_command",
+            "Use MCP tool: swe_terminal/open_workspace",
+            "Use MCP tool: swe_terminal/run_command_in_workspace",
+            "Use MCP tool: swe_terminal/delegate_task",
             // The superseded single-tool name is no longer a tool.
-            "Use MCP tool: intelligent_terminal/request_terminal_actions",
+            "Use MCP tool: swe_terminal/request_terminal_actions",
             "mcp__intellterm_0123456789abcdef__request_terminal_actions",
         ] {
             assert_eq!(
@@ -7781,7 +7781,7 @@ mod tests {
                 acp::schema::v1::SessionId::new("provider-session"),
                 acp::schema::v1::SessionUpdate::ToolCall(acp::schema::v1::ToolCall::new(
                     acp::schema::v1::ToolCallId::new("stable-tool"),
-                    "intelligent_terminal/run_command_in_current_shell",
+                    "swe_terminal/run_command_in_current_shell",
                 )),
             ))
             .await
@@ -7798,7 +7798,7 @@ mod tests {
                     acp::schema::v1::ToolCallUpdate::new(
                         acp::schema::v1::ToolCallId::new("stable-update"),
                         acp::schema::v1::ToolCallUpdateFields::new()
-                            .title("intelligent_terminal-run_command_in_current_shell"),
+                            .title("swe_terminal-run_command_in_current_shell"),
                     ),
                 ),
             ))

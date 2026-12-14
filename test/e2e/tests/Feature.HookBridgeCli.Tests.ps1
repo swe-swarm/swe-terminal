@@ -13,7 +13,7 @@
 # lines in each CLI's shell, but they cannot prove that the CLI accepts the bundle or that a
 # broken hook does not take the agent down with it. That is what these three cases add:
 # a working bundle, a bridge that cannot reach Terminal, and a bridge that is gone from PATH
-# entirely — the state an Intelligent Terminal uninstall leaves behind.
+# entirely — the state a SWE Terminal uninstall leaves behind.
 #
 # The oracle is deliberately LLM-independent: SessionStart/UserPromptSubmit fire on every prompt
 # regardless of what the model decides to do, so a model that answers without calling a tool
@@ -21,7 +21,7 @@
 #
 #   Invoke-Pester test/e2e/tests/Feature.HookBridgeCli.Tests.ps1 -Tag Feature
 
-BeforeDiscovery { $script:Ready = [bool](Get-AppxPackage | Where-Object { $_.Name -like '*IntelligentTerminal*' }) }
+BeforeDiscovery { $script:Ready = [bool](Get-AppxPackage | Where-Object { $_.Name -like '*SWETerminal*' }) }
 
 Describe 'Feature §8 hook bundle runs inside a real agent CLI' -Tag 'Feature' -Skip:(-not $script:Ready) {
     BeforeAll {
@@ -119,11 +119,11 @@ Describe 'Feature §8 hook bundle runs inside a real agent CLI' -Tag 'Feature' -
         }
 
         if (-not (script:Get-HookInstallState)) {
-            $script:SkipReason = "wt-agent-hooks is not reported installed for $($script:Cli) after install"
+            $script:SkipReason = "swe-hooks is not reported installed for $($script:Cli) after install"
             return
         }
 
-        # `plugin_installed` only says SOME wt-agent-hooks is registered, which a
+        # `plugin_installed` only says SOME swe-hooks is registered, which a
         # plugin left over from an earlier build satisfies just as well as the one
         # we meant to install. `<cli> plugin install` replaces the whole plugin
         # directory and Windows denies that while a CLI process holds it open, so
@@ -135,8 +135,8 @@ Describe 'Feature §8 hook bundle runs inside a real agent CLI' -Tag 'Feature' -
         # Compare what the CLI actually has against what the package ships. A
         # mismatch is reported as a skip rather than a pass, because the honest
         # answer is "not tested", not "works".
-        $shipped = Join-Path $script:app.InstallLocation 'wt-agent-hooks\copilot\wt-agent-hooks\hooks\hooks.json'
-        $active = Join-Path $HOME '.copilot\installed-plugins\wt-local\wt-agent-hooks\hooks\hooks.json'
+        $shipped = Join-Path $script:app.InstallLocation 'swe-hooks\copilot\swe-hooks\hooks\hooks.json'
+        $active = Join-Path $HOME '.copilot\installed-plugins\swe-local\swe-hooks\hooks\hooks.json'
         if (-not (Test-Path $shipped)) {
             $script:SkipReason = "packaged $($script:Cli) bundle not found at $shipped"
             return

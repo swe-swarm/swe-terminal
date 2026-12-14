@@ -401,7 +401,7 @@ fn spawn_host_agent_process(
     // cached on disk for one agent lifetime after an IT upgrade.
     //
     // RETIREMENT (#620): delete once no supported upgrade path can leave a
-    // pre-0.1.5 `wt-agent-hooks` bundle installed.
+    // pre-0.1.5 `swe-hooks` bundle installed.
     cmd.env("WTA_HOOK_LOG_DIR", crate::logging::log_dir());
 
     // Forward the user's locale to the agent process via standard POSIX
@@ -1138,7 +1138,7 @@ mod tests {
             assert!(script.contains("--uid="));
             assert!(script.contains("localharness_external"));
             assert!(script.contains("readlink -f"));
-            assert!(script.contains(".intelligent-terminal-acp.json"));
+            assert!(script.contains(".swe-terminal-acp.json"));
             assert!(script.contains("unset CLAUDECODE"));
             for key in crate::custom_model_provider::cloud_discovery_environment_keys() {
                 assert_eq!(
@@ -1260,7 +1260,7 @@ mod tests {
     #[test]
     fn packaged_wta_cli_uses_package_specific_execution_alias() {
         let directory = wta_cli_directory_for(
-            Some(std::ffi::OsStr::new("IntelligentTerminal_test")),
+            Some(std::ffi::OsStr::new("SWETerminal_test")),
             Some(std::ffi::OsStr::new(r"C:\Users\test\AppData\Local")),
             Path::new(r"C:\Program Files\WindowsApps\package\wta.exe"),
         )
@@ -1268,9 +1268,7 @@ mod tests {
 
         assert_eq!(
             directory,
-            PathBuf::from(
-                r"C:\Users\test\AppData\Local\Microsoft\WindowsApps\IntelligentTerminal_test"
-            )
+            PathBuf::from(r"C:\Users\test\AppData\Local\Microsoft\WindowsApps\SWETerminal_test")
         );
     }
 
@@ -1328,10 +1326,7 @@ mod tests {
             ),
             (
                 ByokMode::OpenCodeConfigContent,
-                vec![
-                    "OPENCODE_CONFIG_CONTENT",
-                    "INTELLIGENT_TERMINAL_MODEL_API_KEY",
-                ],
+                vec!["OPENCODE_CONFIG_CONTENT", "SWE_TERMINAL_MODEL_API_KEY"],
             ),
             (ByokMode::Unsupported, Vec::new()),
         ];
@@ -1347,7 +1342,7 @@ mod tests {
     #[test]
     fn wslenv_host_isolation_removes_shared_provider_forwarding() {
         let current = "PATH/p:copilot_provider_base_url:\
-                       INTELLIGENT_TERMINAL_MODEL_API_KEY:KEEP/u";
+                       SWE_TERMINAL_MODEL_API_KEY:KEEP/u";
         let isolated = remove_wslenv_names(
             current,
             crate::custom_model_provider::cloud_discovery_environment_keys(),

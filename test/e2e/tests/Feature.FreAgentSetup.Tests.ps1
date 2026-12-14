@@ -10,7 +10,7 @@
 #     CLI state to induce.
 
 BeforeDiscovery {
-    $script:Ready = [bool]((Get-AppxPackage | Where-Object { $_.Name -like '*IntelligentTerminal*' }) -and (Get-Command winapp -ErrorAction SilentlyContinue))
+    $script:Ready = [bool]((Get-AppxPackage | Where-Object { $_.Name -like '*SWETerminal*' }) -and (Get-Command winapp -ErrorAction SilentlyContinue))
     $script:CopilotReady = [bool](Get-Command copilot -ErrorAction SilentlyContinue)
     $script:OpenCodeReady = [bool](Get-Command opencode -ErrorAction SilentlyContinue)
     # Non-Copilot built-ins surface in the FRE picker only when their CLI is installed.

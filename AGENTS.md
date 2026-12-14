@@ -1,6 +1,6 @@
-# Intelligent Terminal
+# SWE Terminal
 
-Intelligent Terminal is a Windows Terminal fork that adds first-class AI agent
+SWE Terminal is a Windows Terminal fork that adds first-class AI agent
 workflows. The inherited Windows Terminal build, architecture, and C++ conventions
 are documented in `.github/copilot-instructions.md`; this file contains only the
 fork-specific context.
@@ -145,12 +145,12 @@ the project directory in the same razzle CMD session and use `bx`.
 After C++, XAML, IDL, packaging, resource, or mixed Debug changes, deploy with:
 
 ```powershell
-.\build\scripts\Invoke-IntelligentTerminalDebugDeployment.ps1 `
+.\build\scripts\Invoke-SWETerminalDebugDeployment.ps1 `
     -AppxRecipePath src\cascadia\CascadiaPackage\bin\x64\Debug\CascadiaPackage.build.appxrecipe
 ```
 
 Do not perform a full package deployment for a `wta.exe`-only change. Static
-assets such as `wt-agent-hooks` do require packaging.
+assets such as `swe-hooks` do require packaging.
 
 When parallel worktrees need their own Dev deployments, follow
 [`doc/dev-worktree-package.md`](doc/dev-worktree-package.md) and the separate
@@ -163,12 +163,12 @@ make foreground keyboard/mouse or other desktop-global tests parallel-safe.
 
 Packaged state and cache data are package-private:
 
-- State: `Packages\<PFN>\LocalState\IntelligentTerminal`
-- Cache/logs: `Packages\<PFN>\LocalCache\Local\IntelligentTerminal`
+- State: `Packages\<PFN>\LocalState\SWETerminal`
+- Cache/logs: `Packages\<PFN>\LocalCache\Local\SWETerminal`
 - Logs: `logs\<package-version>\`
 
 Unpackaged development falls back to
-`%LOCALAPPDATA%\IntelligentTerminal`. Resolve paths through the shared runtime
+`%LOCALAPPDATA%\SWETerminal`. Resolve paths through the shared runtime
 path helpers; do not hard-code `%TEMP%` or a bare LocalAppData path.
 
 Primary logs are:

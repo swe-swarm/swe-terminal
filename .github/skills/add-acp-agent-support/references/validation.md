@@ -182,7 +182,7 @@ normal action confirmation, and the actual side effect occurs in the owning
 terminal/source rather than an agent-owned shell.
 
 Packaged logs live under the app package's
-`LocalCache\Local\IntelligentTerminal\logs\<package-version>` directory.
+`LocalCache\Local\SWETerminal\logs\<package-version>` directory.
 Relevant files include `terminal-agent-pane.log`,
 `wta-main_master.<UTC-date>.log` or fallback `wta-main_master.log`,
 `wta-main_helper-<pid>.<UTC-date>.log` or fallback

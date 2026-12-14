@@ -59,7 +59,7 @@ namespace ItE2E {
         public static void RestoreFromTray(uint pid) {
             IntPtr target = IntPtr.Zero;
             int matches = 0;
-            var brands = new[] { "Intelligent Terminal", "Windows Terminal Dev", "Windows Terminal Preview", "Windows Terminal Canary" };
+            var brands = new[] { "SWE Terminal", "Windows Terminal Dev", "Windows Terminal Preview", "Windows Terminal Canary" };
             EnumWindows((window, parameter) => {
                 uint owner;
                 GetWindowThreadProcessId(window, out owner);

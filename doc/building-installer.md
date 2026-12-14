@@ -1,6 +1,6 @@
 # Building Installers
 
-There are two installer types for distributing Intelligent Terminal.
+There are two installer types for distributing SWE Terminal.
 
 ## 1. MSIX ZIP Installer (Packaged)
 
@@ -9,8 +9,8 @@ A ZIP containing a dev certificate, signed MSIX package, XAML dependency, instal
 ### Output structure
 
 ```
-intelligent-terminal-<version>-<arch>-msix.zip
-├── IntelligentTerminalDev.cer                    # Dev signing certificate
+swe-terminal-<version>-<arch>-msix.zip
+├── SWETerminalDev.cer                    # Dev signing certificate
 ├── CascadiaPackage_<version>_<arch>.msix         # Signed Terminal MSIX
 ├── Dependencies/
 │   └── Microsoft.UI.Xaml.2.8.appx                # XAML framework dependency
@@ -35,7 +35,7 @@ intelligent-terminal-<version>-<arch>-msix.zip
 Five lines, in order. Step details below.
 
 ```powershell
-# 0. Bump manifest + _sign_msix.cmd to the new version
+# 0. Set the Dev manifest version for the build
 # 1. (skipped — cert is committed)
 # 2. cargo build --release --target {x86_64,aarch64}-pc-windows-msvc --manifest-path tools/wta/Cargo.toml
 # 3. .\_build_msix_x64.cmd   AND THEN   .\_build_msix_arm64.cmd      # serial — see note
@@ -50,27 +50,22 @@ The driver scripts ([`_build_msix_x64.cmd`](../_build_msix_x64.cmd), [`_build_ms
 
 ### Step 0: Bump the version
 
-**Edit two files**, both with the same version string:
-
-1. `src\cascadia\CascadiaPackage\Package-Dev.appxmanifest`:
-   ```xml
-   <Identity Name="IntelligentTerminal" Publisher="CN=Intelligent Terminal Dev" Version="0.7.0.X" />
-   ```
-2. [`_sign_msix.cmd`](../_sign_msix.cmd) — the version is hardcoded in two signtool path lines. Search-replace the old version → new.
-
-> The script doesn't read the manifest. If you forget to bump it, signtool will look for a nonexistent MSIX path and fail.
+Set the four-part `Identity` version in
+`src\cascadia\CascadiaPackage\Package-Dev.appxmanifest` before building.
+[`_sign_msix.cmd`](../_sign_msix.cmd) reads that version for both architectures.
+Use the same value in place of `0.7.0.X` in the ZIP examples.
 
 ### Step 1: Dev signing certificate
 
-We use [`cert\IntelligentTerminalDev.pfx`](../cert/IntelligentTerminalDev.pfx), committed in the repo. **Skip this step unless that file is missing.**
-
-To regenerate from scratch (e.g., cert expired — they're valid 3 years):
+For local MSIX testing only, create a private developer key if you do not
+already have one matching the manifest subject. Never commit or share the PFX.
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File build\scripts\New-DevSigningCert.ps1
 ```
 
-That script produces `CascadiaPackage_TemporaryKey.pfx` (gitignored) — you'd then need to update [`_sign_msix.cmd`](../_sign_msix.cmd) to point at it, or copy/rename into `cert\IntelligentTerminalDev.pfx`. Keeping the cert committed is the simpler convention here.
+The script writes the private key to `cert\SWETerminalDev.pfx` and exports
+the public certificate separately. Check its subject is `CN=SWE SWARM`.
 
 ### Step 2: Build `wta.exe`
 
@@ -105,7 +100,7 @@ Use the wrapper scripts — **not** the bare MSBuild command:
 
 [`_build_msix_x64.cmd`](../_build_msix_x64.cmd) and [`_build_msix_arm64.cmd`](../_build_msix_arm64.cmd) do four things the bare MSBuild invocation doesn't:
 
-1. **Wipe `obj\<Platform>\Release\` and `bin\<Platform>\Release\AppX\`** before building. The wapproj has a glob-based `<Content Include="...\wt-agent-hooks\**">` rule (for the agent hook bundle); incremental MSBuild caches the resolved file list and silently drops freshly-added files. 0.7.0.5 and 0.7.0.6 shipped without `wt-agent-hooks\` because of this — every "Install hooks" click failed until we figured it out.
+1. **Wipe `obj\<Platform>\Release\` and `bin\<Platform>\Release\AppX\`** before building. The wapproj has a glob-based `<Content Include="...\swe-hooks\**">` rule (for the agent hook bundle); incremental MSBuild caches the resolved file list and silently drops freshly-added files. 0.7.0.5 and 0.7.0.6 shipped without `swe-hooks\` because of this — every "Install hooks" click failed until we figured it out.
 2. **Pre-build `Microsoft.Terminal.Settings.ModelLib.vcxproj`** so its `Microsoft.Terminal.Settings.Model.winmd` is the source of truth before any consumer (`TerminalSettingsAppAdapterLib`, etc.) calls `cppwinrt` to regenerate its WinRT projection headers. Without this, `cppwinrt` can scan a stale winmd from `bin\<Platform>\Release\<OtherProject>\` and emit projections missing newer members (e.g. `DragDropDelimiter` → `C2039` in `TerminalSettings.cpp`).
 3. **Pre-build `Microsoft.Terminal.Settings.Editor.vcxproj`** to generate XBF files. Otherwise, `TerminalAppLib` starts before `AIAgents.xaml.g.h` exists and fails with `MSB3030: file not found`.
 4. **`exit /b %BUILD_EXIT%`** at the end. The previous `echo Exit code: %ERRORLEVEL%` made the shell return 0 even when MSBuild failed, masking real errors as silent "successful" runs. 0.7.0.10 wasted a round on this.
@@ -150,7 +145,7 @@ You will hit the issues listed above. Use the wrappers.
 .\_sign_msix.cmd
 ```
 
-[`_sign_msix.cmd`](../_sign_msix.cmd) signs both x64 and ARM64 with `cert\IntelligentTerminalDev.pfx` (SHA256, empty password). Use this even if MSBuild's auto-sign succeeded — it's idempotent and ensures both arches end up with our cert specifically.
+[`_sign_msix.cmd`](../_sign_msix.cmd) signs both x64 and ARM64 with `cert\SWETerminalDev.pfx` (SHA256, empty password). Use this even if MSBuild's auto-sign succeeded — it's idempotent and ensures both arches end up with our cert specifically.
 
 ### Step 5: Assemble the ZIPs
 
@@ -159,12 +154,12 @@ powershell -File build\scripts\assemble-msix-zip.ps1 -Version 0.7.0.X -Arch x64
 powershell -File build\scripts\assemble-msix-zip.ps1 -Version 0.7.0.X -Arch ARM64
 ```
 
-Output: `artifacts\local-installer\intelligent-terminal-<version>-<arch>-msix.zip`
+Output: `artifacts\local-installer\swe-terminal-<version>-<arch>-msix.zip`
 
 The script ([`build\scripts\assemble-msix-zip.ps1`](../build/scripts/assemble-msix-zip.ps1)) copies five things into each ZIP:
 - Signed MSIX from `src\cascadia\CascadiaPackage\AppPackages\CascadiaPackage_<version>_<arch>_Test\`
 - `Dependencies\<arch>\Microsoft.UI.Xaml.2.8.appx`
-- `artifacts\local-installer\IntelligentTerminalDev.cer`
+- `artifacts\local-installer\SWETerminalDev.cer`
 - [`installer\Install-Msix.ps1`](../installer/Install-Msix.ps1)
 - [`tools\fre-test-reset.ps1`](../tools/fre-test-reset.ps1) — FRE reset helper for repeat testing
 
@@ -176,17 +171,17 @@ powershell -ExecutionPolicy Bypass -File .\Install-Msix.ps1
 ```
 
 `Install-Msix.ps1` does three things:
-1. Removes any old unpackaged install (`%LOCALAPPDATA%\Programs\IntelligentTerminal`)
-2. Imports `IntelligentTerminalDev.cer` into the Trusted People store — **only if not already trusted** (this step requires admin; subsequent installs skip it)
+1. Removes any old unpackaged install (`%LOCALAPPDATA%\Programs\SWETerminal`)
+2. Imports `SWETerminalDev.cer` into the Trusted People store — **only if not already trusted** (this step requires admin; subsequent installs skip it)
 3. Installs the XAML dependency and the Terminal MSIX via `Add-AppxPackage` (per-user, no elevation needed)
 
 To repeat-test the FRE, run [`fre-test-reset.ps1`](../tools/fre-test-reset.ps1) from the same extracted ZIP and pick `[1]` (just the FRE flag) or `[A]` (full reset including Copilot CLI uninstall).
 
 ### Certificate notes
 
-- `cert\IntelligentTerminalDev.pfx` is **committed** in this repo. Don't rotate it casually — installed builds on every dev machine trust this specific cert.
+- Keep the development key local. Verify the public certificate fingerprint before trusting it on a test machine.
 - The same cert signs both x64 and ARM64 MSIXs; no need to regenerate per-arch.
-- Valid for 3 years from creation. Regenerate with [`build\scripts\New-DevSigningCert.ps1`](../build/scripts/New-DevSigningCert.ps1) when it expires and re-commit.
+- Regenerate with [`build\scripts\New-DevSigningCert.ps1`](../build/scripts/New-DevSigningCert.ps1) when it expires and update local trust.
 
 ---
 
@@ -240,14 +235,14 @@ Built by [`build\scripts\New-WtaLocalInstaller.ps1`](../build/scripts/New-WtaLoc
 ### Output
 
 ```
-artifacts\local-installer\intelligent-terminal-<version>-<arch>-<config>-setup.exe
+artifacts\local-installer\swe-terminal-<version>-<arch>-<config>-setup.exe
 ```
 
 ### Install on target machine
 
 Just run the `.exe`. It self-extracts and launches `install.cmd`, which calls `install-local-terminal.ps1`.
 
-Install location: `%LOCALAPPDATA%\Programs\IntelligentTerminal`
+Install location: `%LOCALAPPDATA%\Programs\SWETerminal`
 
 Options (pass to `install.cmd`): `/quiet`, `/nopath`, `/noshortcuts`
 
@@ -272,8 +267,7 @@ Options (pass to `install.cmd`): `/quiet`, `/nopath`, `/noshortcuts`
 |------|---------|
 | [`_build_msix_x64.cmd`](../_build_msix_x64.cmd) | Wrapper around MSBuild for x64 with all the workarounds |
 | [`_build_msix_arm64.cmd`](../_build_msix_arm64.cmd) | Same for ARM64 |
-| [`_sign_msix.cmd`](../_sign_msix.cmd) | Signs both arches with the committed `cert\IntelligentTerminalDev.pfx` |
-| [`cert\IntelligentTerminalDev.pfx`](../cert/) | Committed dev signing cert (3-year validity) |
+| [`_sign_msix.cmd`](../_sign_msix.cmd) | Signs both arches with the local `cert\SWETerminalDev.pfx` |
 | [`build\scripts\New-DevSigningCert.ps1`](../build/scripts/New-DevSigningCert.ps1) | Generates PFX + CER for dev signing (only when expired) |
 | [`build\scripts\assemble-msix-zip.ps1`](../build/scripts/assemble-msix-zip.ps1) | Assembles the MSIX ZIP from build outputs |
 | [`installer\Install-Msix.ps1`](../installer/Install-Msix.ps1) | Install script included in the MSIX ZIP |

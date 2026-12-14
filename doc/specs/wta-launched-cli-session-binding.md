@@ -2,7 +2,7 @@
 
 ## Context & problem
 
-Intelligent Terminal classifies agent sessions by `SessionOrigin`
+SWE Terminal classifies agent sessions by `SessionOrigin`
 (`agent_sessions.rs`):
 
 - **Class A — `AgentPane`**: an ACP session WTA created for an agent pane. Bound
@@ -10,7 +10,7 @@ Intelligent Terminal classifies agent sessions by `SessionOrigin`
   these in `agent_pane_origin.rs` (v2 index).
 - **Class B — `Unknown`**: an agent CLI (`copilot` / `claude` / `gemini` /
   `codex`) running in a normal shell pane. **On `main`, Class B is tracked by
-  hooks**: each CLI's `wt-agent-hooks` plugin reports `agent_session_id` plus
+  hooks**: each CLI's `swe-hooks` plugin reports `agent_session_id` plus
   `WT_SESSION` (the pane GUID), so today's binding is exact — but it depends on
   hooks.
 
@@ -48,7 +48,7 @@ directly into the `wta-master` registry. Independently mergeable on `main`.
   change to `OriginFilter`, `/sessions` rendering or Enter/Resume routing,
   registry serialization, or `history_loader`.
 - **Codex is out of scope.** It cannot pin `--session-id`, so it stays on the
-  hook-based tracking path (`wt-agent-hooks/codex/.../hooks.json`) rather than
+  hook-based tracking path (`swe-hooks/codex/.../hooks.json`) rather than
   becoming born-bound. That hook's *implementation* is not frozen — PR #571
   moves every CLI, Codex included, from the PowerShell bridge to the native
   `wtcli agent-hook` command; what is unchanged here is which tracking path

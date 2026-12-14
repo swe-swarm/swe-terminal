@@ -3,7 +3,7 @@
 
 #include "ProviderDiagnosticLog.h"
 
-#include <IntelligentTerminalPaths.h>
+#include <SWETerminalPaths.h>
 #include <wil/resource.h>
 
 #include <charconv>
@@ -317,7 +317,7 @@ namespace Microsoft::Terminal::RichTab::Provider
         try
         {
             auto logger = std::unique_ptr<ProviderDiagnosticLog>{
-                new (std::nothrow) ProviderDiagnosticLog{ processEpoch, ::IntelligentTerminal::LogDirVersioned(), true }
+                new (std::nothrow) ProviderDiagnosticLog{ processEpoch, ::SWETerminal::LogDirVersioned(), true }
             };
             if (!logger)
             {

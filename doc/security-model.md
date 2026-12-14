@@ -1,4 +1,4 @@
-# Intelligent Terminal - Security Model & Threat Analysis
+# SWE Terminal - Security Model & Threat Analysis
 
 | Field | Value |
 |---|---|
@@ -13,7 +13,7 @@
 
 ## 0. Review Scope and Security Boundary
 
-This document reviews Intelligent Terminal against **application-level abuse by untrusted code running as the user**, especially code running inside a terminal pane or inside a semi-trusted Agent CLI. In scope are normal product surfaces and data flows: COM activation and method calls, `wtcli` / WTA helper commands, the `wt-agent-hooks` bridge, inherited environment variables, `settings.json`, diagnostic logs, VT / OSC output from pane processes, prompt injection, and Agent CLI behavior.
+This document reviews SWE Terminal against **application-level abuse by untrusted code running as the user**, especially code running inside a terminal pane or inside a semi-trusted Agent CLI. In scope are normal product surfaces and data flows: COM activation and method calls, `wtcli` / WTA helper commands, the `swe-hooks` bridge, inherited environment variables, `settings.json`, diagnostic logs, VT / OSC output from pane processes, prompt injection, and Agent CLI behavior.
 
 Post-revert (see top of document), there is no longer a separate capability transport for shell input: `send_input` is exposed on COM `IProtocolServer` and is gated only by whatever observed platform COM activation behavior gates the rest of the COM surface. Same-user OS process introspection and handle-table attacks against WTA remain out of scope for this review.
 
@@ -23,7 +23,7 @@ All residual-risk and mitigation statements below should be read against that bo
 
 ## 1. Executive Summary
 
-Intelligent Terminal embeds AI agents into Windows Terminal. The security-sensitive capability is that agents can drive the user's terminal workflow: read pane output, create tabs or panes, and send input into shells.
+SWE Terminal embeds AI agents into Windows Terminal. The security-sensitive capability is that agents can drive the user's terminal workflow: read pane output, create tabs or panes, and send input into shells.
 
 The current model has a single WT control plane: terminal-scoped COM (`IProtocolServer`), used by `wtcli.exe`, WTA's `CliChannel`, and any direct COM client in an allowed activation context. After the 2026-05-21 revert, `send_input` is back on this interface as `SendInput(sessionId, text)`.
 
@@ -55,7 +55,7 @@ Key security claim post-revert: shell input is **not** held behind a separate ca
 | **WTA helper CLI** (`wta.exe`) | One-shot helper commands | Invoked by panes, agents, users, Settings UI, or support scripts. It routes through COM / filesystem / third-party plugin managers depending on the subcommand. |
 | **Agent-pane ACP Agent CLI / adapter** | `copilot`, `claude`, `gemini`, `codex`, custom; adapter packages launched through tools such as `npx` | Third-party child process spawned by agent-pane WTA and connected over ACP stdio. Treated as semi-trusted. It inherits normal process environment unless scrubbed, including `WT_COM_CLSID`, so a compromised Agent CLI or adapter can also attempt COM access. Claude/Codex ACP paths currently launch `npx -y` adapter packages, which adds package-manager supply-chain risk beyond local binary resolution. |
 | **Delegate / in-pane Agent CLI** | Agent CLI launched in a WT / ConPTY pane, including delegate tabs created by `wta delegate` | Runs as a pane process, not as hidden delegate WTA's ACP stdio child. It can still inherit terminal metadata such as `WT_COM_CLSID`, emit VT / OSC output, and participate in hook bridges if that CLI supports hooks and hooks are installed. |
-| **wt-agent-hooks bridge** | Agent CLI plugin/extension invoking `wtcli agent-hook` | Installed into supported Agent CLIs through their own plugin or extension managers. The launcher enforces a fast environment gate and the native command wraps hook JSON and publishes it through COM; it is an event/status bridge, not a shell-input capability. |
+| **swe-hooks bridge** | Agent CLI plugin/extension invoking `wtcli agent-hook` | Installed into supported Agent CLIs through their own plugin or extension managers. The launcher enforces a fast environment gate and the native command wraps hook JSON and publishes it through COM; it is an event/status bridge, not a shell-input capability. |
 | **WTCLI** (`wtcli.exe`) | CLI client to WT protocol | Package-private binary. Observed WindowsApps / packaged-COM behavior denied direct launch or activation from ordinary external callers in local testing, but pane-launched processes can call COM directly. |
 | **TerminalProtocolComServer** | COM server inside WT | Registered as a local server class; exposes reads and several mutations, including `SendInput`. |
 
@@ -63,7 +63,7 @@ Key security claim post-revert: shell input is **not** held behind a separate ca
 
 | Channel | Endpoints | Transport | Security control today |
 |---|---|---|---|
-| **C-COM** | `wtcli` / direct COM caller <-> WT | COM `IProtocolServer` (`CLSCTX_LOCAL_SERVER`) | Observed Windows packaged-COM / terminal activation behavior before method execution. Local testing denied ordinary external callers and arbitrary same-package callers while allowing Intelligent Terminal pane children. This is a platform dependency, not an application-level authorization check implemented by `IProtocolServer`. `WT_COM_CLSID` is a branding-routing hint only, not a secret or gate. Carries all WT control, including `SendInput`. |
+| **C-COM** | `wtcli` / direct COM caller <-> WT | COM `IProtocolServer` (`CLSCTX_LOCAL_SERVER`) | Observed Windows packaged-COM / terminal activation behavior before method execution. Local testing denied ordinary external callers and arbitrary same-package callers while allowing SWE Terminal pane children. This is a platform dependency, not an application-level authorization check implemented by `IProtocolServer`. `WT_COM_CLSID` is a branding-routing hint only, not a secret or gate. Carries all WT control, including `SendInput`. |
 | **C-ACP** | Agent-pane WTA <-> ACP Agent CLI | JSON-RPC over parent-created stdio pipes | No separate auth. The Agent CLI is intentionally trusted with its stdio handles and inherits normal environment unless WTA explicitly removes variables. |
 | **C-MCP** | Agent CLI -> WTA proposal MCP | Stateless Streamable HTTP. Host Agents connect to Windows loopback directly. WSL Agents connect to a distro-local loopback relay, which byte-forwards through a fixed encoded Windows PowerShell interop process to master's Windows-loopback listener. | Per-ACP-session capability, presented by its holder and hashed master-side; independent non-sensitive server names prevent cross-session Agent configuration overwrite but grant no authority; capability-to-SessionId-to-Helper routing; loopback-only listeners; Host/Origin, framing, size, timeout, and concurrency validation. The relay forwards the capability in request bytes, never in its command line, limits pre-forward connections, and exits when its master-owned stdin pipe closes. Capabilities survive Helper orphan/rebind only while their exact Agent CLI instance remains alive. |
 | **C-HOOK** | Agent CLI hook bridge -> `wtcli` / COM -> WTA subscribers | Third-party CLI hook system launches `wtcli agent-hook` directly, which reads stdin and calls COM `SendEvent`; WTA receives events through `wtcli --json listen` / COM callbacks | Plugin-manager installation plus observed COM activation behavior. Hook payloads are untrusted and legacy `agent_event` broadcasts are not source-bound or subscriber-filtered today. This channel does not carry `send_input`. |
@@ -206,7 +206,7 @@ flowchart TB
     WTCLI(["wtcli.exe<br/>(COM protocol gateway)"])
     Settings[("settings.json<br/>(filesystem)")]
     HookCfg[("Agent CLI plugin / extension config<br/>~/.claude / ~/.copilot / ~/.gemini")]
-    HookBundle[("wt-agent-hooks bundle<br/>packaged / env override / dev tree")]
+    HookBundle[("swe-hooks bundle<br/>packaged / env override / dev tree")]
     Logs[("Diagnostic logs<br/>(filesystem)")]
 
     User -- "terminal I/O<br/>key events" --> WT
@@ -315,7 +315,7 @@ None of these helper categories grants a new authorization boundary. Direct shel
 
 ### 2.7 Agent hook bridge
 
-`wt-agent-hooks` is a persistent event bridge for interactive Claude / Copilot / Gemini CLI sessions running in terminal panes. FRE explicitly installs hooks for its selected agent. When session management is enabled, automatic reconciliation installs missing hooks or upgrades stale hooks at `wta-master` startup, when the setting changes from off to on, and when the selected built-in agent changes. Manual repair remains available through `wta hooks install`. The installer resolves the static bundle from `WTA_HOOKS_BUNDLE_DIR`, the `wta.exe` sibling `wt-agent-hooks\` directory, or a development-tree fallback, then asks each CLI's own plugin / extension manager to install it.
+`swe-hooks` is a persistent event bridge for interactive Claude / Copilot / Gemini CLI sessions running in terminal panes. FRE explicitly installs hooks for its selected agent. When session management is enabled, automatic reconciliation installs missing hooks or upgrades stale hooks at `wta-master` startup, when the setting changes from off to on, and when the selected built-in agent changes. Manual repair remains available through `wta hooks install`. The installer resolves the static bundle from `WTA_HOOKS_BUNDLE_DIR`, the `wta.exe` sibling `swe-hooks\` directory, or a development-tree fallback, then asks each CLI's own plugin / extension manager to install it.
 
 For supported CLI sessions where hooks are installed, manifest-driven hook systems launch `wtcli agent-hook` for lifecycle, prompt, tool, notification, and error events. The launcher requires both `WT_COM_CLSID` and `WT_SESSION`, so shared ACP processes without a pane identity return before starting `wtcli.exe`; it also forces exit code 0 if the native binary is unavailable. OpenCode performs the same environment checks in its managed JavaScript plugin and spawns the native command directly. `wtcli agent-hook` reads hook JSON from stdin, wraps it with `cli_source`, `agent_session_id`, and `payload`, and publishes directly through COM `SendEvent`. WT normalizes accepted messages to legacy `agent_event` and broadcasts them to all subscribers. WTA consumes the broadcast through `wtcli --json listen` and updates its `AgentSessionRegistry` / agent session view. This path is useful telemetry and state synchronization; it is not an authorization path for shell input.
 
@@ -330,7 +330,7 @@ For supported CLI sessions where hooks are installed, manifest-driven hook syste
 | **WT <-> pane shell** | ConPTY stdin/stdout | ConPTY process isolation. WT injects terminal metadata such as `WT_SESSION`, `WT_PROFILE_ID`, and sometimes `WT_COM_CLSID`. |
 | **Agent-pane WTA <-> ACP Agent CLI** | ACP stdio | Parent-created pipes. The Agent CLI is semi-trusted and inherits normal environment unless scrubbed; COM exposure from a compromised Agent CLI is therefore in scope. |
 | **Agent CLI hook bridge** | Hook JSON -> `wtcli agent-hook` -> COM `SendEvent` -> WTA event listener | Third-party CLI plugin / extension registration plus observed COM activation behavior. Hook payloads are untrusted input, can be spoofed by any COM-allowed sender today, and must not be treated as proof of agent identity or user approval. |
-| **WT <-> COM callers** | `IProtocolServer` calls | Observed platform COM activation behavior. `IProtocolServer` itself does not implement meaningful caller authorization today; the practical allowed attacker context observed so far is a process launched inside an Intelligent Terminal pane. |
+| **WT <-> COM callers** | `IProtocolServer` calls | Observed platform COM activation behavior. `IProtocolServer` itself does not implement meaningful caller authorization today; the practical allowed attacker context observed so far is a process launched inside an SWE Terminal pane. |
 | **All <-> filesystem** | settings, logs, and Agent CLI hook configuration / bundles | NTFS ACLs. Package-local storage affects location, not privilege isolation. |
 
 COM caller restriction in this document means the observed Windows packaged-COM activation behavior for the current package and registration, not a security decision made by `IProtocolServer` methods. Keep regression coverage for ordinary external callers, arbitrary same-package callers, pane children, and cross-integrity callers.
@@ -343,8 +343,8 @@ COM caller restriction in this document means the observed Windows packaged-COM 
 | `settings.json` | Critical | Can change agent binaries, delegate behavior, Autofix behavior, and confirmation setting knobs. |
 | Pane scrollback | Sensitive | May include secrets, command output, source, or copied file contents. |
 | Process environment | Sensitive | May include customer secrets. `WT_COM_CLSID` itself is non-secret routing metadata. |
-| Agent hook configuration / bundle | Sensitive | Persistent third-party CLI plugin or extension config under user-writable CLI directories, plus the `wt-agent-hooks` bundle resolved from packaged, env-override, or dev-tree locations. Controls what native hook command future Agent CLI sessions execute. |
-| Diagnostic logs | Sensitive | Known examples under the per-version log dir `…\LocalCache\Local\IntelligentTerminal\logs\<pkgver>\` include `wta-main_*.log`, `wta-delegate.<UTC-date>.log` or fallback `wta-delegate.log`, `terminal-agent-pane.log`, `rich-tab-provider-*.jsonl`, and `wta-install-hooks.<UTC-date>.log` or fallback `wta-install-hooks.log`. The Rich Tab stream is content-minimized and records provider outcomes and CWD pipeline stages using process-local opaque correlation and directory-equality tokens; it excludes raw paths, session IDs, metadata values, process output, and raw diagnostic text. These tokens still reveal coarse per-process pane and directory activity. At the helper's WT event receipt boundary, Release builds emit one `info` record with the method only; internal Debug builds instead emit one `debug` record with the method and full envelope. Separate routing diagnostics may still record metadata at `trace`. Other raw user/agent content (prompts, responses, terminal output, typed input) remains gated to `trace`. Retention: only the current version's log dir is kept, UTC-dated Rust WTA streams retain up to three files, per-PID helper logs prune after 3 days, and each Rich Tab provider process stops writing at its fixed file-size cap. |
+| Agent hook configuration / bundle | Sensitive | Persistent third-party CLI plugin or extension config under user-writable CLI directories, plus the `swe-hooks` bundle resolved from packaged, env-override, or dev-tree locations. Controls what native hook command future Agent CLI sessions execute. |
+| Diagnostic logs | Sensitive | Known examples under the per-version log dir `…\LocalCache\Local\SWETerminal\logs\<pkgver>\` include `wta-main_*.log`, `wta-delegate.<UTC-date>.log` or fallback `wta-delegate.log`, `terminal-agent-pane.log`, `rich-tab-provider-*.jsonl`, and `wta-install-hooks.<UTC-date>.log` or fallback `wta-install-hooks.log`. The Rich Tab stream is content-minimized and records provider outcomes and CWD pipeline stages using process-local opaque correlation and directory-equality tokens; it excludes raw paths, session IDs, metadata values, process output, and raw diagnostic text. These tokens still reveal coarse per-process pane and directory activity. At the helper's WT event receipt boundary, Release builds emit one `info` record with the method only; internal Debug builds instead emit one `debug` record with the method and full envelope. Separate routing diagnostics may still record metadata at `trace`. Other raw user/agent content (prompts, responses, terminal output, typed input) remains gated to `trace`. Retention: only the current version's log dir is kept, UTC-dated Rust WTA streams retain up to three files, per-PID helper logs prune after 3 days, and each Rich Tab provider process stops writing at its fixed file-size cap. |
 
 ---
 
@@ -405,7 +405,7 @@ Install path:
 ```text
 FRE / automatic reconciliation / wta hooks install
   -> agent_hooks_installer::reconcile_agent_hooks() or apply_install_plan()
-  -> resolve wt-agent-hooks bundle
+  -> resolve swe-hooks bundle
   -> Claude / Copilot plugin manager or Gemini extension manager
   -> persistent CLI hook registration
 ```
@@ -563,8 +563,8 @@ Same-user OS process introspection and handle-table attacks against WTA are inte
 - `tools/wta/src/shell/wt_channel/cli_channel.rs` - WTA's COM transport (shells out to `wtcli.exe`)
 - `tools/wta/src/main.rs`, `tools/wta/src/coordinator.rs` - delegation context collection and delegate command-line construction
 - `tools/wta/src/agent_registry.rs`, `tools/wta/src/protocol/acp/client.rs` - Agent CLI / ACP adapter command construction and launch
-- `tools/wta/src/agent_hooks_installer.rs` - `wt-agent-hooks` install / status / uninstall logic
-- `tools/wta/wt-agent-hooks/` - Agent CLI hook bridge bundle
+- `tools/wta/src/agent_hooks_installer.rs` - `swe-hooks` install / status / uninstall logic
+- `tools/wta/swe-hooks/` - Agent CLI hook bridge bundle
 - `tools/wta/src/app.rs`, `tools/wta/src/agent_sessions.rs` - hook event routing into WTA session state
 - `src/tools/wtcli/main.cpp` - CLI surface
 - STRIDE methodology

@@ -179,7 +179,7 @@ silently rewriting shell configuration.
 Implement hooks only when the CLI exposes a documented hook or plugin API that
 can observe normal interactive sessions. Inventory the complete lifecycle:
 
-- bundle files under `tools/wta/wt-agent-hooks/<agent>`;
+- bundle files under `tools/wta/swe-hooks/<agent>`;
 - canonical CLI filtering for `wta hooks install/status/uninstall`;
 - startup auto-upgrade and its per-bundle version cache;
 - ownership markers, partial-install recovery, and user-file protection;
@@ -223,7 +223,7 @@ installer; a surviving managed marker does not authorize replacing a conflicting
 descriptor. Missing managed files may still be repaired.
 
 Follow the current implementations in `agent_hooks_installer.rs`,
-`wt-agent-hooks`, and the session registry rather than assuming every CLI has a
+`swe-hooks`, and the session registry rather than assuming every CLI has a
 marketplace. Some CLIs require a command-driven plugin install, while others
 require a managed copy into a global plugin directory. Install ownership
 metadata last so it proves a complete install, and remove it last so failed
@@ -321,9 +321,9 @@ packaging asset area when appropriate. Ensure:
 
 ## Policy and Documentation
 
-`policies/IntelligentTerminal.admx` defines the generic `AllowedAgents`
+`policies/SWETerminal.admx` defines the generic `AllowedAgents`
 `REG_MULTI_SZ`. Runtime filtering normally needs no per-agent schema change,
-but update `policies/en-US/IntelligentTerminal.adml`:
+but update `policies/en-US/SWETerminal.adml`:
 
 - valid identifier list;
 - displayed built-in count;
@@ -343,7 +343,7 @@ rg 'BuiltinAcpAgents|BuiltinDelegateAgents' src\cascadia
 rg 'copilot|claude|codex|gemini' tools\wta\src src\cascadia policies README.md doc\faq.md
 rg 'sanitizeProviderId|probe-models|build_login_cmd|delegate_prompt' tools\wta\src src\cascadia
 rg 'enum CliSource|known_cli_id|SessionHookCliSource|clis_to_scan' tools\wta\src
-rg 'hooks install|hooks status|hooks uninstall|agent_hooks_installer|wt-agent-hooks' tools\wta src\cascadia
+rg 'hooks install|hooks status|hooks uninstall|agent_hooks_installer|swe-hooks' tools\wta src\cascadia
 rg 'AgentLogoKind|AgentName_' src\cascadia
 rg 'AllowedAgents|built-in AI agents' policies
 ```

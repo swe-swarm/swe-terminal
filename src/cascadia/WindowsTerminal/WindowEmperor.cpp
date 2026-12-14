@@ -556,17 +556,17 @@ void WindowEmperor::HandleCommandlineArgs(int nCmdShow)
     std::wstring windowClassName;
     windowClassName.reserve(64); // "Windows Terminal Preview Admin 0123456789012345 0123456789012345"
 #if defined(WT_BRANDING_RELEASE)
-    windowClassName.append(L"Intelligent Terminal");
-    unpackagedAumid = L"Microsoft.IntelligentTerminal";
+    windowClassName.append(L"SWE Terminal");
+    unpackagedAumid = L"SWESwarm.SWETerminal";
 #elif defined(WT_BRANDING_PREVIEW)
     windowClassName.append(L"Windows Terminal Preview");
-    unpackagedAumid = L"Microsoft.WindowsTerminalPreview";
+    unpackagedAumid = L"SWESwarm.SWETerminalPreview";
 #elif defined(WT_BRANDING_CANARY)
     windowClassName.append(L"Windows Terminal Canary");
-    unpackagedAumid = L"Microsoft.WindowsTerminalCanary";
+    unpackagedAumid = L"SWESwarm.SWETerminalCanary";
 #else
     windowClassName.append(L"Windows Terminal Dev");
-    unpackagedAumid = L"WindowsTerminalDev";
+    unpackagedAumid = L"SWETerminal";
 #endif
     if (Utils::IsRunningElevated())
     {

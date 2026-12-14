@@ -1,7 +1,7 @@
 // tools/wta/src/agent_pane_origin.rs
 //
 // On-disk index of ACP sessions that WTA created on behalf of an
-// Intelligent Terminal agent pane.
+// SWE Terminal agent pane.
 //
 // Why a sidecar file (instead of ACP `_meta` or CLI-specific rename):
 //   * ACP `_meta` reaches the agent but agent CLIs (Copilot/Claude/Gemini)
@@ -138,7 +138,7 @@ impl OriginIndex {
 /// only if neither `%LOCALAPPDATA%` nor `%APPDATA%` is set, which is
 /// extremely unusual on Windows but matches the rest of `runtime_paths`.
 pub fn default_index_path() -> Option<PathBuf> {
-    crate::runtime_paths::intelligent_terminal_root().map(|root| root.join(INDEX_FILENAME))
+    crate::runtime_paths::swe_terminal_root().map(|root| root.join(INDEX_FILENAME))
 }
 
 /// Append an `agent_pane` record for `session_id` to the default index.
@@ -315,14 +315,14 @@ fn installed_package_index_paths_uncached() -> Vec<PathBuf> {
         let path = entry
             .path()
             .join("LocalState")
-            .join("IntelligentTerminal")
+            .join("SWETerminal")
             .join(INDEX_FILENAME);
         if !path.exists() {
             continue;
         }
-        if name.starts_with("IntelligentTerminal_") {
+        if name.starts_with("SWETerminal_") {
             dev.push(path);
-        } else if name.starts_with("Microsoft.IntelligentTerminal_") {
+        } else if name.starts_with("SWESwarm.SWETerminal_") {
             store.push(path);
         }
     }

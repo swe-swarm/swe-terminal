@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--  (c) 2024 Microsoft Corporation  -->
+<policyDefinitionResources xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" revision="1.0" schemaVersion="1.0" xmlns="http://schemas.microsoft.com/GroupPolicy/2006/07/PolicyDefinitions">
+  <displayName>SWE Terminal</displayName>
+  <description>SWE Terminal</description>
+  <resources>
+    <stringTable>
+      <string id="SWETerminal">SWE Terminal</string>
+      <string id="SUPPORTED_SWETerminal_1_21">At least SWE Terminal 1.21</string>
+      <string id="SUPPORTED_SWETerminal_AgentPolicy">SWE Terminal with agent support</string>
+      <string id="DisabledProfileSources">Disabled Profile Sources</string>
+      <string id="DisabledProfileSourcesText">Profiles will not be generated from any sources listed here. Source names can be arbitrary strings. Potential candidates can be found as the "source" property on profile definitions in SWE Terminal's settings.json file.
+
+Common sources are:
+- Windows.Terminal.Azure
+- Windows.Terminal.PowershellCore
+- Windows.Terminal.Wsl
+
+For instance, setting this policy to Windows.Terminal.Wsl will disable the builtin WSL integration of SWE Terminal.
+
+Note: Existing profiles will disappear from SWE Terminal after adding their source to this policy.</string>
+      <!-- Agent GPO policies -->
+      <string id="AllowedAgents">Allowed AI Agents</string>
+      <string id="AllowedAgentsText">Specifies which built-in AI agents are allowed for the agent pane and command palette delegation. Enter one agent identifier per line.
+
+Valid agent identifiers:
+  copilot   — GitHub Copilot
+  claude    — Claude (Anthropic)
+  codex     — Codex (OpenAI)
+  gemini    — Gemini (Google)
+  opencode  — OpenCode
+  antigravity — Google Antigravity
+
+These are the only recognized values. Identifiers are case-insensitive.
+
+If this policy is configured, only the listed agents will be available. Agents not in the list are hidden from the UI and blocked at runtime. Unrecognized identifiers (e.g. typos) are silently ignored — if all entries are invalid, the user will see no available agents. If not configured (default), all six agents are permitted for their supported roles.
+
+To control custom agent commands (custom:&lt;command&gt;), use the "Allow Custom AI Agents" policy instead.</string>
+      <string id="AllowCustomAgents">Allow Custom AI Agents</string>
+      <string id="AllowCustomAgentsText">Controls whether end users can configure custom AI agent commands (custom:&lt;command&gt;) in SWE Terminal.
+
+If you enable this policy or do not configure it, users can add custom agent commands. If you disable this policy, the "Add New" option is hidden and existing custom agent configurations are ignored at runtime.</string>
+      <string id="AllowAutoFix">Allow Auto-Fix</string>
+      <string id="AllowAutoFixText">Controls whether the automatic error-fix feature (auto-fix) is available in SWE Terminal. When enabled, the agent automatically suggests fixes for failed commands.
+
+If you enable this policy or do not configure it, users can toggle auto-fix in settings. If you disable this policy, auto-fix is forced off regardless of the user setting.</string>
+      <string id="AllowAutomaticApproval">Allow Automatic Approval</string>
+      <string id="AllowAutomaticApprovalText">Controls whether users can configure their own AI agent provider to enable its advertised allow-all mode. Each provider defines the resulting confirmation behavior, permissions, sandboxing, file access, and network access.
+
+Disabling this policy prevents users from configuring, and the feature is disabled.</string>
+      <string id="AllowAgentSessionHooks">Allow Agent Session Hooks</string>
+      <string id="AllowAgentSessionHooksText">Controls whether agent session tracking hooks can be installed in SWE Terminal.       Hooks integrate with supported agent CLIs, including Antigravity, to track sessions across tools.
+
+If you enable this policy or do not configure it, users can install and manage agent hooks from the Settings UI. If you disable this policy, the Install hooks button is disabled and users cannot install or modify hooks.</string>
+    </stringTable>
+    <presentationTable>
+      <presentation id="DisabledProfileSources">
+        <multiTextBox refId="DisabledProfileSources">List of disabled sources (one per line)</multiTextBox>
+      </presentation>
+      <presentation id="AllowedAgents">
+        <multiTextBox refId="AllowedAgents">Allowed agent identifiers, one per line (copilot, claude, codex, gemini, opencode, antigravity)</multiTextBox>
+      </presentation>
+    </presentationTable>
+  </resources>
+</policyDefinitionResources>

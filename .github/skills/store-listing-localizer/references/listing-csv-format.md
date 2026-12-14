@@ -7,7 +7,7 @@ each **column** is one locale. Values legitimately contain embedded newlines
 (ReleaseNotes, Description), so always parse with a quote-aware parser —
 `scripts/csvlib.mjs` does this; never split on `\n` or use a naive CSV reader.
 
-## Shape (Intelligent Terminal, Store ID `9NMQC2SSJX24`)
+## Example export shape (verify against the authorized listing)
 
 - **93 columns**: `Field`, `ID`, `Type (Type)`, `default`, then **89 locale
   columns** starting at `en-us`, `en-gb`, … `zh-tw`.
@@ -21,7 +21,7 @@ each **column** is one locale. Values legitimately contain embedded newlines
 
 | Class | Fields | Behavior |
 |-------|--------|----------|
-| **appname** | `Title` | Filled from the per-locale AppName table (`intelligent-terminal-translations.md`). Falls back to en-US if a locale is missing. |
+| **appname** | `Title` | Filled from the per-locale AppName table (`swe-terminal-translations.md`). Falls back to en-US if a locale is missing. |
 | **translate** | `Description`, `ReleaseNotes`, `ShortTitle`/`SortTitle`/`VoiceTitle`, `ShortDescription`, `Feature1..20`, `*ScreenshotCaption*`, `SearchTerm*`, `MinimumHardwareReq*`, `RecommendedHardwareReq*`, `TrailerTitle*` | Localized per locale. Uses provided translation → else (if field unchanged) keeps existing → else falls back to en-US. |
 | **verbatim** | everything else: `*Screenshot\d+` (URLs), `*Logo*`, `*Promo*`, `Trailer\d+`/`TrailerThumbnail*`, `OverrideLogosForWin10`, `DevStudio`, `PublisherName`, `CopyrightTrademarkInformation`, `AdditionalLicenseTerms` | Copied from en-US into **empty** locale cells only; existing values left untouched. Never translated. |
 

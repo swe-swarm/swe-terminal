@@ -358,7 +358,7 @@
     <comment>This text is shown next to a list of choices.</comment>
   </data>
   <data name="Globals_TextMeasurement.HelpText" xml:space="preserve">
-    <value>ਇਹ ਆਉਂਦੇ ਪਾਠ ਨੂੰ ਸੈੱਲਾਂ ਵਿੱਚ ਗਰੁੱਪ ਕਰਨ ਦਾ ਤਰੀਕਾ ਬਦਲਦਾ ਹੈ। "ਗ੍ਰੈਫੀਮ ਸਮੂਹ" ਸਭ ਤੋਂ ਆਧੁਨਿਕ ਅਤੇ Unicode ਮੁਤਾਬਕ ਸਹੀ ਤਰੀਕਾ ਹੈ, ਜਦਕਿ "wcswidth" UNIX 'ਤੇ ਆਮ ਤਰੀਕਾ ਹੈ ਅਤੇ "Windows ਕੰਸੋਲ" Windows ਦੇ ਪੁਰਾਣੇ ਵਿਹਾਰ ਦੀ ਨਕਲ ਕਰਦਾ ਹੈ। ਇਹ ਸੈਟਿੰਗ ਬਦਲਣ ਲਈ ਇੰਟੈਲੀਜੈਂਟ ਟਰਮੀਨਲ ਮੁੜ-ਚਾਲੂ ਕਰਨਾ ਪਵੇਗਾ ਅਤੇ ਇਹ ਸਿਰਫ਼ ਇਸਦੇ ਅੰਦਰੋਂ ਸ਼ੁਰੂ ਕੀਤੀਆਂ ਐਪਲੀਕੇਸ਼ਨਾਂ 'ਤੇ ਲਾਗੂ ਹੁੰਦੀ ਹੈ।</value>
+    <value>ਇਹ ਆਉਂਦੇ ਪਾਠ ਨੂੰ ਸੈੱਲਾਂ ਵਿੱਚ ਗਰੁੱਪ ਕਰਨ ਦਾ ਤਰੀਕਾ ਬਦਲਦਾ ਹੈ। "ਗ੍ਰੈਫੀਮ ਸਮੂਹ" ਸਭ ਤੋਂ ਆਧੁਨਿਕ ਅਤੇ Unicode ਮੁਤਾਬਕ ਸਹੀ ਤਰੀਕਾ ਹੈ, ਜਦਕਿ "wcswidth" UNIX 'ਤੇ ਆਮ ਤਰੀਕਾ ਹੈ ਅਤੇ "Windows ਕੰਸੋਲ" Windows ਦੇ ਪੁਰਾਣੇ ਵਿਹਾਰ ਦੀ ਨਕਲ ਕਰਦਾ ਹੈ। ਇਹ ਸੈਟਿੰਗ ਬਦਲਣ ਲਈ SWE Terminal ਮੁੜ-ਚਾਲੂ ਕਰਨਾ ਪਵੇਗਾ ਅਤੇ ਇਹ ਸਿਰਫ਼ ਇਸਦੇ ਅੰਦਰੋਂ ਸ਼ੁਰੂ ਕੀਤੀਆਂ ਐਪਲੀਕੇਸ਼ਨਾਂ 'ਤੇ ਲਾਗੂ ਹੁੰਦੀ ਹੈ।</value>
   </data>
   <data name="Globals_TextMeasurement_Graphemes.Text" xml:space="preserve">
     <value>ਗ੍ਰੈਫੀਮ ਸਮੂਹ</value>
@@ -376,7 +376,7 @@
     <comment>A label for a drop down selector, referring to the East Asian Ambiguous Width Unicode specification.</comment>
   </data>
   <data name="Globals_AmbiguousWidth.HelpText" xml:space="preserve">
-    <value>ਪੂਰਬੀ ਏਸ਼ੀਆਈ ਅਸਪਸ਼ਟ ਚੌੜਾਈ ਵਾਲੇ ਅੱਖਰਾਂ ਲਈ ਚੌੜਾਈ ਸੈੱਟ ਕਰਦਾ ਹੈ। "ਤੰਗ" (ਮੂਲ) ਅਨੁਕੂਲਤਾ ਨੂੰ ਪਹਿਲ ਦਿੰਦਾ ਹੈ, ਜਦਕਿ "ਚੌੜਾ" ਕਈ CJK ਫੌਂਟਾਂ ਨਾਲ ਪੜ੍ਹਨਯੋਗਤਾ ਨੂੰ ਪਹਿਲ ਦਿੰਦਾ ਹੈ। "ਚੌੜਾ" ਮੋਡ ਵਿੱਚ ਕੁਝ ਐਪਲੀਕੇਸ਼ਨਾਂ ਠੀਕ ਤਰ੍ਹਾਂ ਕੰਮ ਨਾ ਕਰਨ ਅਤੇ ਕਰਸਰ ਬੇਤਰਤੀਬ ਹਿਲ ਸਕਦਾ ਹੈ। ਇਹ ਸੈਟਿੰਗ ਬਦਲਣ ਲਈ ਇੰਟੈਲੀਜੈਂਟ ਟਰਮੀਨਲ ਮੁੜ-ਚਾਲੂ ਕਰਨਾ ਪਵੇਗਾ ਅਤੇ ਇਹ ਸਿਰਫ਼ ਇਸਦੇ ਅੰਦਰੋਂ ਸ਼ੁਰੂ ਕੀਤੀਆਂ ਐਪਲੀਕੇਸ਼ਨਾਂ 'ਤੇ ਲਾਗੂ ਹੁੰਦੀ ਹੈ।</value>
+    <value>ਪੂਰਬੀ ਏਸ਼ੀਆਈ ਅਸਪਸ਼ਟ ਚੌੜਾਈ ਵਾਲੇ ਅੱਖਰਾਂ ਲਈ ਚੌੜਾਈ ਸੈੱਟ ਕਰਦਾ ਹੈ। "ਤੰਗ" (ਮੂਲ) ਅਨੁਕੂਲਤਾ ਨੂੰ ਪਹਿਲ ਦਿੰਦਾ ਹੈ, ਜਦਕਿ "ਚੌੜਾ" ਕਈ CJK ਫੌਂਟਾਂ ਨਾਲ ਪੜ੍ਹਨਯੋਗਤਾ ਨੂੰ ਪਹਿਲ ਦਿੰਦਾ ਹੈ। "ਚੌੜਾ" ਮੋਡ ਵਿੱਚ ਕੁਝ ਐਪਲੀਕੇਸ਼ਨਾਂ ਠੀਕ ਤਰ੍ਹਾਂ ਕੰਮ ਨਾ ਕਰਨ ਅਤੇ ਕਰਸਰ ਬੇਤਰਤੀਬ ਹਿਲ ਸਕਦਾ ਹੈ। ਇਹ ਸੈਟਿੰਗ ਬਦਲਣ ਲਈ SWE Terminal ਮੁੜ-ਚਾਲੂ ਕਰਨਾ ਪਵੇਗਾ ਅਤੇ ਇਹ ਸਿਰਫ਼ ਇਸਦੇ ਅੰਦਰੋਂ ਸ਼ੁਰੂ ਕੀਤੀਆਂ ਐਪਲੀਕੇਸ਼ਨਾਂ 'ਤੇ ਲਾਗੂ ਹੁੰਦੀ ਹੈ।</value>
   </data>
   <data name="Globals_AmbiguousWidth_Narrow.Text" xml:space="preserve">
     <value>ਤੰਗ</value>
@@ -582,8 +582,8 @@
     <comment>{Locked="OSC 777"}Help text for the OSC 777 desktop notification toggle.</comment>
   </data>
   <data name="Globals_AllowHeadless.Header" xml:space="preserve">
-    <value>ਇੰਟੈਲੀਜੈਂਟ ਟਰਮੀਨਲ ਨੂੰ ਪਿਛੋਕੜ ਵਿੱਚ ਚੱਲਣ ਦੀ ਇਜਾਜ਼ਤ ਦਿਓ</value>
-    <comment>Header for a control to toggle support for Intelligent Terminal to run in the background.</comment>
+    <value>SWE Terminal ਨੂੰ ਪਿਛੋਕੜ ਵਿੱਚ ਚੱਲਣ ਦੀ ਇਜਾਜ਼ਤ ਦਿਓ</value>
+    <comment>Header for a control to toggle support for SWE Terminal to run in the background.</comment>
   </data>
   <data name="Globals_DebugFeaturesEnabled.Header" xml:space="preserve">
     <value>ਡੀਬੱਗਿੰਗ ਵਿਸ਼ੇਸ਼ਤਾਵਾਂ ਸਮਰੱਥ ਕਰੋ</value>
@@ -2459,8 +2459,8 @@ In this context, "agent" refers to an AI agent (e.g. Copilot, Claude, Gemini), n
     <comment>As in: Always VS Never</comment>
   </data>
   <data name="Settings_PortableModeNote.Text" xml:space="preserve">
-    <value>ਇੰਟੈਲੀਜੈਂਟ ਟਰਮੀਨਲ ਪੋਰਟੇਬਲ ਮੋਡ ਵਿੱਚ ਚੱਲ ਰਿਹਾ ਹੈ।</value>
-    <comment>A disclaimer that indicates that Intelligent Terminal is running in a mode that saves settings to a different folder.</comment>
+    <value>SWE Terminal ਪੋਰਟੇਬਲ ਮੋਡ ਵਿੱਚ ਚੱਲ ਰਿਹਾ ਹੈ।</value>
+    <comment>A disclaimer that indicates that SWE Terminal is running in a mode that saves settings to a different folder.</comment>
   </data>
   <data name="Settings_PortableModeInfoLink.NavigateUri" xml:space="preserve">
     <value>https://go.microsoft.com/fwlink/?linkid=2229086</value>
@@ -2818,7 +2818,7 @@ In this context, "agent" refers to an AI agent (e.g. Copilot, Claude, Gemini), n
     <comment>Header for a control to toggle allowing unfocused windows to have an acrylic background.</comment>
   </data>
   <data name="Globals_ShowAdminShield.Header" xml:space="preserve">
-    <value>ਇੰਟੈਲੀਜੈਂਟ ਟਰਮੀਨਲ ਪ੍ਰਬੰਧਕ ਵਜੋਂ ਚੱਲਣ ਵੇਲੇ ਸਿਰਲੇਖ ਪੱਟੀ ਵਿੱਚ ਢਾਲ ਦਿਖਾਓ</value>
+    <value>SWE Terminal ਪ੍ਰਬੰਧਕ ਵਜੋਂ ਚੱਲਣ ਵੇਲੇ ਸਿਰਲੇਖ ਪੱਟੀ ਵਿੱਚ ਢਾਲ ਦਿਖਾਓ</value>
     <comment>Header for a control to toggle displaying a shield in the title bar of the app. "Admin" refers to elevated sessions like "run as Admin"</comment>
   </data>
   <data name="Globals_ShowTabsFullscreen.Header" xml:space="preserve">
@@ -3143,7 +3143,7 @@ In this context, "agent" refers to an AI agent (e.g. Copilot, Claude, Gemini), n
   </data>
   <data name="AIAgents_ComplianceHosting" xml:space="preserve">
     <value>ਤੁਸੀਂ ਕਿਹੜੇ AI ਏਜੰਟ ਅਤੇ ਮਾਡਲ ਹੋਸਟ ਕਰਦੇ ਹੋ ਅਤੇ ਉਹਨਾਂ ਨਾਲ ਜੁੜਨਾ ਚੁਣਦੇ ਹੋ, ਇਹ ਤੁਹਾਡੀ ਚੋਣ ਹੈ। ਜੇ ਤੁਸੀਂ ਤੀਜੀ ਧਿਰ ਦਾ ਏਜੰਟ ਜਾਂ ਮਾਡਲ ਚੁਣਦੇ ਹੋ, ਤਾਂ ਹੋ ਸਕਦਾ ਹੈ ਕਿ Microsoft ਉਹਨਾਂ ਨੂੰ ਮੁਹੱਈਆ ਨਾ ਕਰਦਾ ਹੋਵੇ, ਹੋਸਟ ਨਾ ਕਰਦਾ ਹੋਵੇ, ਚਲਾਉਂਦਾ ਨਾ ਹੋਵੇ ਜਾਂ ਉਹਨਾਂ ਦੀ ਨਿਗਰਾਨੀ ਨਾ ਕਰਦਾ ਹੋਵੇ। ਜੇ ਤੁਸੀਂ ਆਪਣੇ ਹੋਸਟ ਕੀਤੇ ਏਜੰਟ ਜਾਂ ਮਾਡਲ ਨਾਲ ਅੰਤਰਕਿਰਿਆ ਲਈ {0} ਵਰਤਦੇ ਹੋ, ਤਾਂ ਤੁਸੀਂ ਇਹ ਆਪਣੇ ਜੋਖਮ 'ਤੇ ਕਰਦੇ ਹੋ।</value>
-    <comment>First dialog paragraph. {0} is the application product display name from its existing resource, such as Intelligent Terminal, not an agent or model name. Agent means AI software. {Locked="Microsoft"} Compliance-approved wording: preserve the existing value in every locale verbatim, including agent terminology.</comment>
+    <comment>First dialog paragraph. {0} is the application product display name from its existing resource, such as SWE Terminal, not an agent or model name. Agent means AI software. {Locked="Microsoft"} Compliance-approved wording: preserve the existing value in every locale verbatim, including agent terminology.</comment>
   </data>
   <data name="AIAgents_ComplianceModels.Text" xml:space="preserve">
     <value>ਜੇ ਤੁਸੀਂ ਤੀਜੀ ਧਿਰ ਦਾ ਮਾਡਲ ਚੁਣਦੇ ਹੋ, ਤਾਂ Microsoft ਮਾਡਲ ਦੇ ਜਵਾਬਾਂ ਨੂੰ ਫਿਲਟਰ, ਸੰਚਾਲਿਤ ਜਾਂ ਪ੍ਰਮਾਣਿਤ ਨਹੀਂ ਕਰਦਾ। ਆਪਣੀ ਸਮੱਗਰੀ ਦੇ ਮੂਲ ਦਾ ਪਤਾ ਲਗਾਉਣ ਵਾਲੇ ਹੱਲ ਅਤੇ ਜ਼ਿੰਮੇਵਾਰ AI ਦੇ ਸੁਰੱਖਿਆ ਉਪਾਅ, ਜਿਵੇਂ ਕਿ ਸਿਸਟਮ ਪ੍ਰਾਂਪਟ, ਸਮੱਗਰੀ ਫਿਲਟਰ ਜਾਂ ਹੋਰ ਸੁਰੱਖਿਆ ਪ੍ਰਣਾਲੀਆਂ ਲਾਗੂ ਕਰਨਾ ਅਤੇ ਆਉਟਪੁਟ ਵਰਤਣ ਤੋਂ ਪਹਿਲਾਂ ਉਸਦੀ ਸਮੀਖਿਆ ਕਰਨਾ ਤੁਹਾਡੀ ਜ਼ਿੰਮੇਵਾਰੀ ਹੈ; ਜਾਂ ਇਹ ਨਿਰਧਾਰਤ ਕਰਨਾ ਕਿ ਤੁਹਾਡਾ ਚੁਣਿਆ ਮਾਡਲ ਤੁਹਾਡੇ ਵੱਲੋਂ ਇਹ ਹੱਲ ਲਾਗੂ ਕਰਦਾ ਹੈ।</value>

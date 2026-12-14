@@ -469,11 +469,11 @@ namespace SettingsModelUnitTests
                         "list":[{"guid":"{00000000-0000-0000-0000-000000000001}","name":"Copied config",
                                  "agentProfile.id":"claude","agentProfile.permissionMode":"plan"},
                                 {"guid":"{4fc4edb5-f738-5641-939c-d899c0eb54f4}","name":"Generated",
-                                 "source":"IntelligentTerminal.AgentProfiles"}]}
+                                 "source":"SWETerminal.AgentProfiles"}]}
         })");
         auto generated = VerifyParseSucceeded(R"({"profiles":[{
             "guid":"{4fc4edb5-f738-5641-939c-d899c0eb54f4}","name":"Claude",
-            "source":"IntelligentTerminal.AgentProfiles","agentProfile.id":"claude",
+            "source":"SWETerminal.AgentProfiles","agentProfile.id":"claude",
             "agentProfile.permissionMode":"bypassPermissions"}]})");
         const auto verifySettings = [&](const auto& settings) {
             for (const auto& id : { L"{00000000-0000-0000-0000-000000000001}", L"{4fc4edb5-f738-5641-939c-d899c0eb54f4}" })
@@ -600,12 +600,12 @@ namespace SettingsModelUnitTests
         const auto guid = Agents::GeneratedGuid(L"custom:Sample");
         const auto guidText = winrt::to_string(Utils::GuidToString(guid));
         const auto generated = std::string{ R"({"profiles":[{"guid":")" } + guidText +
-                               R"(","name":"Sample","source":"IntelligentTerminal.AgentProfiles","agentProfile.id":"custom:Sample"}]})";
+                               R"(","name":"Sample","source":"SWETerminal.AgentProfiles","agentProfile.id":"custom:Sample"}]})";
         const auto user = std::string{ R"({"profiles":[{"guid":")" } + guidText +
-                          R"(","name":"Saved original","source":"IntelligentTerminal.AgentProfiles","agentProfile.id":"custom:sample",
+                          R"(","name":"Saved original","source":"SWETerminal.AgentProfiles","agentProfile.id":"custom:sample",
                           "commandline":"Sample.exe --interactive","icon":"C:\\art\\custom.svg","agentProfile.resumeArguments":"--load"},
                           {"guid":"{00000000-0000-0000-0000-000000000002}","name":"Copy",
-                          "source":"IntelligentTerminal.AgentProfiles","agentProfile.id":"custom:sample"}]})";
+                          "source":"SWETerminal.AgentProfiles","agentProfile.id":"custom:sample"}]})";
         const auto settings = winrt::make_self<implementation::CascadiaSettings>(user, generated);
         const auto reloaded = winrt::make_self<implementation::CascadiaSettings>(toString(settings->ToJson()), generated);
         const auto original = Agents::FindOriginal(reloaded->AllProfiles(), L"custom:sample");
@@ -637,12 +637,12 @@ namespace SettingsModelUnitTests
             const auto guid = Agents::GeneratedGuid(agent.id);
             const auto guidText = winrt::to_string(Utils::GuidToString(guid));
             const auto generated = std::string{ R"({"profiles":[{"guid":")" } + guidText +
-                                   R"(","name":"Builtin","source":"IntelligentTerminal.AgentProfiles","agentProfile.id":")" +
+                                   R"(","name":"Builtin","source":"SWETerminal.AgentProfiles","agentProfile.id":")" +
                                    winrt::to_string(agent.id) + R"("}]})";
             const auto user = std::string{ R"({"defaultProfile":"{00000000-0000-0000-0000-000000000001}",
                 "profiles":[{"guid":"{00000000-0000-0000-0000-000000000001}","name":"Shell","commandline":"cmd.exe"},{"guid":")" } +
                               guidText +
-                              R"(","name":"Saved builtin","source":"IntelligentTerminal.AgentProfiles","agentProfile.model":"chosen"}]})";
+                              R"(","name":"Saved builtin","source":"SWETerminal.AgentProfiles","agentProfile.model":"chosen"}]})";
             const auto installed = winrt::make_self<implementation::CascadiaSettings>(user, generated);
             VERIFY_IS_FALSE(installed->FindProfile(guid).HasAgentProfileId());
             VERIFY_ARE_EQUAL(winrt::hstring{ agent.id }, installed->FindProfile(guid).AgentProfileId());
@@ -699,7 +699,7 @@ namespace SettingsModelUnitTests
                 {"guid":"{00000000-0000-0000-0000-000000000001}","name":"Shell","commandline":"cmd.exe"},
                 {"guid":")" } +
                           winrt::to_string(Utils::GuidToString(guid)) + R"(","name":"Native",
-                 "source":"IntelligentTerminal.AgentProfiles","agentProfile.id":"custom:native"}]})";
+                 "source":"SWETerminal.AgentProfiles","agentProfile.id":"custom:native"}]})";
         const auto blocked = winrt::make_self<implementation::CascadiaSettings>(user, std::string_view{ R"({"profiles":[]})" });
         SetPolicy(MakePolicy(std::nullopt, AgentPolicy::PolicyState::Blocked));
         const auto original = blocked->FindProfile(guid);
@@ -768,7 +768,7 @@ namespace SettingsModelUnitTests
                 {"guid":"{00000000-0000-0000-0000-000000000003}","name":"Custom","agentProfile.id":"custom:native","commandline":"native.exe"},
                 {"guid":"{00000000-0000-0000-0000-000000000004}","name":"Project","agentProfile.id":"copilot","startingDirectory":"C:\\Project"},
                 {"guid":"{00000000-0000-0000-0000-000000000005}","name":"Parent directory","agentProfile.id":"codex","startingDirectory":"."},
-                {"guid":"{00000000-0000-0000-0000-000000000006}","name":"Unavailable","source":"IntelligentTerminal.AgentProfiles","startingDirectory":""}]
+                {"guid":"{00000000-0000-0000-0000-000000000006}","name":"Unavailable","source":"SWETerminal.AgentProfiles","startingDirectory":""}]
         })" };
         const winrt::guid shellId{ L"{00000000-0000-0000-0000-000000000001}" };
         const winrt::guid agentId{ L"{00000000-0000-0000-0000-000000000002}" };
@@ -1061,11 +1061,11 @@ namespace SettingsModelUnitTests
             "profiles":[
                 {"guid":"{00000000-0000-0000-0000-000000000001}","name":"Shell","commandline":"cmd.exe"},
                 {"guid":"{00000000-0000-0000-0000-000000000002}","name":"My Claude",
-                 "source":"IntelligentTerminal.AgentProfiles","agentProfile.model":"chosen-model",
+                 "source":"SWETerminal.AgentProfiles","agentProfile.model":"chosen-model",
                  "startingDirectory":"C:\\Project"}]})" };
         static constexpr std::string_view generated{ R"({"profiles":[
             {"guid":"{00000000-0000-0000-0000-000000000002}","name":"Claude",
-             "source":"IntelligentTerminal.AgentProfiles","agentProfile.id":"claude",
+             "source":"SWETerminal.AgentProfiles","agentProfile.id":"claude",
              "commandline":"C:\\Native\\claude.exe"}]})" };
         const winrt::guid agentGuid{ L"{00000000-0000-0000-0000-000000000002}" };
         const auto installed = winrt::make_self<implementation::CascadiaSettings>(user, generated);
@@ -1970,7 +1970,7 @@ namespace SettingsModelUnitTests
 
     void CustomAgentAndPolicyTests::PolicyChangeWatcherObservesRecursiveMutation()
     {
-        const auto keyPath = L"Software\\IntelligentTerminal\\Tests\\PolicyWatcher-" +
+        const auto keyPath = L"Software\\SWETerminal\\Tests\\PolicyWatcher-" +
                              std::to_wstring(GetCurrentProcessId()) + L"-" +
                              std::to_wstring(GetTickCount64());
         const auto cleanup = wil::scope_exit([&] {
@@ -2002,7 +2002,7 @@ namespace SettingsModelUnitTests
         VERIFY_IS_TRUE(static_cast<bool>(watcher));
 
         wil::unique_hkey policyKey;
-        const auto policyPath = keyPath + L"\\IntelligentTerminal";
+        const auto policyPath = keyPath + L"\\SWETerminal";
         VERIFY_ARE_EQUAL(
             static_cast<LSTATUS>(ERROR_SUCCESS),
             RegCreateKeyExW(
@@ -2039,7 +2039,7 @@ namespace SettingsModelUnitTests
 
     void CustomAgentAndPolicyTests::PolicyChangeWatcherTracksPolicyCreatedFromMissingAncestors()
     {
-        const auto keyPath = L"Software\\IntelligentTerminal\\Tests\\PolicyWatcherAncestors-" +
+        const auto keyPath = L"Software\\SWETerminal\\Tests\\PolicyWatcherAncestors-" +
                              std::to_wstring(GetCurrentProcessId()) + L"-" +
                              std::to_wstring(GetTickCount64());
         const auto cleanup = wil::scope_exit([&] {
@@ -2065,7 +2065,7 @@ namespace SettingsModelUnitTests
         const auto arm = [&] {
             watcher = AgentPolicy::details::CreatePolicyChangeWatcher(
                 root.get(),
-                L"Policies\\Microsoft",
+                L"Policies\\SWESwarm",
                 [&](wil::RegistryChangeKind) {
                     changed.SetEvent();
                 });
@@ -2092,8 +2092,8 @@ namespace SettingsModelUnitTests
         };
 
         createAndObserve(L"Policies");
-        createAndObserve(L"Policies\\Microsoft");
-        auto policyKey = createAndObserve(L"Policies\\Microsoft\\IntelligentTerminal");
+        createAndObserve(L"Policies\\SWESwarm");
+        auto policyKey = createAndObserve(L"Policies\\SWESwarm\\SWETerminal");
 
         VERIFY_WIN32_BOOL_SUCCEEDED(ResetEvent(changed.get()));
         arm();

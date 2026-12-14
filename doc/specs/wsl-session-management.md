@@ -8,7 +8,7 @@
 
 ## Abstract
 
-Intelligent Terminal (IT) surfaces a list of agent-CLI sessions (Copilot /
+SWE Terminal (IT) surfaces a list of agent-CLI sessions (Copilot /
 Claude / Codex / Gemini) in the `/sessions` view. Today every producer of that
 list — the on-disk history scanner (`history_loader::load_all`) and the live
 file/process watcher (`session_watcher`) — looks **only under the Windows user

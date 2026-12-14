@@ -1,7 +1,7 @@
-# ItE2E — Intelligent Terminal End-to-End Test Framework
+# ItE2E — SWE Terminal End-to-End Test Framework
 
 A robust, CLI-composition test framework that drives and verifies a **deployed
-(MSIX-packaged)** Intelligent Terminal. Tests are authored in **PowerShell + Pester 5**.
+(MSIX-packaged)** SWE Terminal. Tests are authored in **PowerShell + Pester 5**.
 Design rationale is captured in the inline notes below and in each suite's header comments.
 
 ## Parallel worktree Dev verification
@@ -68,7 +68,7 @@ coverage. Use `Run.SkipRun = $true` for non-live discovery only.
 `Stop-AppInstances` and `Stop-StaleItInstances` prepare a cold start by
 automatically closing **only** processes verified against the exact Dev package
 family, installation path and package identity. The current chat ancestry is
-never a target, even if it belongs to Dev. An active non-Dev Intelligent Terminal
+never a target, even if it belongs to Dev. An active non-Dev SWE Terminal
 package remains protected, and ordinary Windows Terminal is not an ItE2E target.
 Unknown live process identities fail closed. Exited transient clients are not
 shutdown targets and cannot make the chat-ancestry check fail because their
@@ -642,7 +642,7 @@ Use `Run.SkipRun = $true` for non-live discovery.
 the build receipt's `ITE2E_EXPECTED_WTA_SHA256` and `ITE2E_EXPECTED_APP_SHA256`
 (`TerminalApp.dll`), explicit UAC approval, and permission for temporary HKCU policy
 changes (`ITE2E_TELEMETRY_POLICY_APPROVED=1`). Its preflight closes existing
-verified Dev processes before the policy transaction; other installed Intelligent
+verified Dev processes before the policy transaction; other installed SWE
 Terminal packages (including headless helpers) must remain inactive because HKCU
 policy affects them too.
 Set `ITE2E_TELEMETRY=1` and
@@ -699,7 +699,7 @@ after those fields and controls pass; event names alone are insufficient.
 
 The required policy contract is next-process-start effectiveness, not hot refresh.
 Set `ITE2E_TELEMETRY_HOT_POLICY=1` only to add the two strict diagnostic cases for
-[issue #991](https://github.com/microsoft/intelligent-terminal/issues/991).
+[issue #991](https://github.com/swe-swarm/swe-terminal/issues/991).
 Without this opt-in neither their registry writes nor their assertions run.
 Their historical failures remain evidence; startup acceptance does not establish
 hot-refresh behavior. The release checklist maps policy segmentation to the two
@@ -782,8 +782,8 @@ conversations and evidence; deletion requires the separate reviewed cleanup.
 - Windows, **PowerShell 7+**
 - **Windows App CLI**: `winget install Microsoft.WinAppCli` (gives `winapp ui`)
 - **Pester 5**: `Install-Module Pester -MinimumVersion 5.5.0 -Scope CurrentUser`
-- A deployed Intelligent Terminal package (Store `Microsoft.IntelligentTerminal_8wekyb3d8bbwe`
-  or Dev `IntelligentTerminal_rd9vj3e6a2mbr`).
+- A deployed SWE Terminal package (Store `SWESwarm.SWETerminal_rjpbba99tt37e`
+  or Dev `SWETerminal_rjpbba99tt37e`).
 - `Feature.AgentSelectAll` and `Feature.AgentInputNavigation` physical letter-key cases require
   an already loaded English (US) keyboard layout. Each suite activates it only for its own
   verified window/thread and restores the previous layout before closing, so an active IME
@@ -807,8 +807,8 @@ either the production build or the build you're developing:
 
 | `-Package` | Resolves to | When to use |
 |---|---|---|
-| `Store` | `Microsoft.IntelligentTerminal_8wekyb3d8bbwe` | The shipped/production package — real user environment. |
-| `Dev` | `IntelligentTerminal_rd9vj3e6a2mbr` | A locally **sideloaded** build (e.g. your F5 / `bx` output). Use this to validate a change before it ships. |
+| `Store` | `SWESwarm.SWETerminal_rjpbba99tt37e` | The shipped/production package — real user environment. |
+| `Dev` | `SWETerminal_rjpbba99tt37e` | A locally **sideloaded** build (e.g. your F5 / `bx` output). Use this to validate a change before it ships. |
 | *(explicit PFN)* | the family name you pass | Any other package. |
 
 ```powershell

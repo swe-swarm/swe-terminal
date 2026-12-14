@@ -1,7 +1,7 @@
 #Requires -Modules @{ ModuleName='Pester'; ModuleVersion='5.0.0' }
 # Release checklist: §1 "Policy lock UI works" / §0 "FRE respects policy locks" — the agent
 # Group-Policy gates (AgentPolicy.h). Driven by the CurrentUser policy hive
-# (Software\Policies\Microsoft\IntelligentTerminal), which the C++ reader honors as a fallback
+# (Software\Policies\SWESwarm\SWETerminal), which the C++ reader honors as a fallback
 # after HKLM — the same code path and value semantics as a machine GPO, without touching HKLM.
 # Same approach as the WinPS execution-policy suite (Feature.FreExecutionPolicy.Tests.ps1).
 #
@@ -26,7 +26,7 @@ BeforeDiscovery {
     # Needs the package + copilot (agent pane) + winapp (Open-AgentPane), AND the HKCU policy
     # hive must be the effective one (no machine GPO overriding it) for a deterministic verdict.
     Import-Module (Join-Path $PSScriptRoot '..\ItE2E\ItE2E.psd1') -Force
-    $script:Ready = [bool]((Get-AppxPackage | Where-Object { $_.Name -like '*IntelligentTerminal*' }) -and (Get-Command copilot -ErrorAction SilentlyContinue) -and (Get-Command winapp -ErrorAction SilentlyContinue))
+    $script:Ready = [bool]((Get-AppxPackage | Where-Object { $_.Name -like '*SWETerminal*' }) -and (Get-Command copilot -ErrorAction SilentlyContinue) -and (Get-Command winapp -ErrorAction SilentlyContinue))
     $script:PolicyControllable = Test-WtAgentPolicyControllable
 }
 

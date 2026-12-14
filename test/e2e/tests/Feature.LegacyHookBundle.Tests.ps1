@@ -1,5 +1,5 @@
 #Requires -Modules @{ ModuleName='Pester'; ModuleVersion='5.0.0' }
-# Release checklist §8 (C270, C271) — hooks installed by an OLDER Intelligent
+# Release checklist §8 (C270, C271) — hooks installed by an OLDER SWE
 # Terminal must keep working against a newer one.
 #
 # PR #571 replaced the PowerShell hook bridge with `wtcli agent-hook`, but that
@@ -16,12 +16,12 @@
 # every un-refreshed user with no other test going red. That is the silent
 # dependency these two cases exist to make loud.
 #
-# The fixture under test/e2e/fixtures/legacy-hook-bundle is a verbatim copy of
-# the pre-#571 bundle and must never be edited. See its README.
+# The fixture under test/e2e/fixtures/legacy-hook-bundle preserves the
+# pre-#571 bridge and must never be edited. See its README.
 #
 #   Invoke-Pester test/e2e/tests/Feature.LegacyHookBundle.Tests.ps1 -Tag Feature
 
-BeforeDiscovery { $script:Ready = [bool](Get-AppxPackage | Where-Object { $_.Name -like '*IntelligentTerminal*' }) }
+BeforeDiscovery { $script:Ready = [bool](Get-AppxPackage | Where-Object { $_.Name -like '*SWETerminal*' }) }
 
 Describe 'Feature §8 legacy hook bundle compatibility' -Tag 'Feature' -Skip:(-not $script:Ready) {
     BeforeAll {

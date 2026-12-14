@@ -1239,16 +1239,16 @@
   </data>
   <!-- ═══ FRE Welcome Page ═══ -->
   <data name="FreOverlay_WelcomeTitle.Text" xml:space="preserve">
-    <value>欢迎使用智能终端</value>
-    <comment>{Locked=qps-ploc,qps-ploca,qps-plocm} "Intelligent Terminal" is the product name.</comment>
+    <value>欢迎使用 SWE Terminal</value>
+    <comment>{Locked=qps-ploc,qps-ploca,qps-plocm} "SWE Terminal" is the product name.</comment>
   </data>
   <data name="FreOverlay_WelcomeSubtitlePrefix" xml:space="preserve">
     <value>设置内置助手，帮助你在工作中直接解释错误、起草命令并扫清任务阻碍。</value>
     <comment>Text shown immediately before the FreOverlay_WelcomeSubtitleLink hyperlink. Include any spacing needed to separate the prefix from the link in the target language.</comment>
   </data>
   <data name="FreOverlay_WelcomeSubtitleLink" xml:space="preserve">
-    <value>详细了解智能终端</value>
-    <comment>{Locked=qps-ploc,qps-ploca,qps-plocm} "Intelligent Terminal" is the product name.</comment>
+    <value>详细了解 SWE Terminal</value>
+    <comment>{Locked=qps-ploc,qps-ploca,qps-plocm} "SWE Terminal" is the product name.</comment>
   </data>
   <data name="FreOverlay_Card1Title.Text" xml:space="preserve">
     <value>借助内置智能体保持工作节奏</value>
@@ -1415,8 +1415,8 @@
     <comment>{Locked="winget"} FRE setup error. {0} is the package display name (appears twice). Shown when no manifest with the requested package ID was returned from the catalog search.</comment>
   </data>
   <data name="FreOverlay_InstallError_Timeout" xml:space="preserve">
-    <value>安装 {0} 花费的时间超过 20 分钟。Intelligent Terminal 已停止等待，但安装程序可能仍在后台运行。请查看 Task Manager，或稍后重试。</value>
-    <comment>{Locked="Intelligent Terminal","Task Manager"} FRE setup error. {0} is the package display name. Shown when our 20-minute hard timeout expired before the install completed.</comment>
+    <value>安装 {0} 花费的时间超过 20 分钟。SWE Terminal 已停止等待，但安装程序可能仍在后台运行。请查看 Task Manager，或稍后重试。</value>
+    <comment>{Locked="SWE Terminal","Task Manager"} FRE setup error. {0} is the package display name. Shown when our 20-minute hard timeout expired before the install completed.</comment>
   </data>
   <data name="FreOverlay_InstallErrorWingetMissing" xml:space="preserve">
     <value>Windows 程序包管理器 (winget) 未安装或不可用。请先安装它，然后重试。</value>
@@ -1629,11 +1629,11 @@
   </data>
   <data name="VerticalTabsHistoryStatusInUse" xml:space="preserve">
     <value>使用中</value>
-    <comment>Agent History session status: another application is using the session, which is not registered as live in Intelligent Terminal. Its detailed activity is not shown.</comment>
+    <comment>Agent History session status: another application is using the session, which is not registered as live in SWE Terminal. Its detailed activity is not shown.</comment>
   </data>
   <data name="VerticalTabsHistoryInUseToolTip" xml:space="preserve">
     <value>此会话已在其他应用中打开。</value>
-    <comment>Tooltip for a recent AI-agent session currently in use without a live Intelligent Terminal registration. Another application, rather than this terminal, has the session open.</comment>
+    <comment>Tooltip for a recent AI-agent session currently in use without a live SWE Terminal registration. Another application, rather than this terminal, has the session open.</comment>
   </data>
   <data name="VerticalTabsHistoryStatusWorking" xml:space="preserve">
     <value>工作中</value>
@@ -1713,7 +1713,7 @@
   </data>
   <data name="VerticalTabsHistoryOtherWindowStatusFormat" xml:space="preserve">
     <value>{0} · 在其他窗口</value>
-    <comment>Status annotation for a live agent session attached to a different Intelligent Terminal window. {0} is the already-localized activity status, such as Working or Idle. Keep the status first. This does not mean another tab, WSL distro, historical session, or detached background tab.</comment>
+    <comment>Status annotation for a live agent session attached to a different SWE Terminal window. {0} is the already-localized activity status, such as Working or Idle. Keep the status first. This does not mean another tab, WSL distro, historical session, or detached background tab.</comment>
   </data>
   <data name="VerticalTabsSwitchToAgents" xml:space="preserve">
     <value>切换到智能体</value>

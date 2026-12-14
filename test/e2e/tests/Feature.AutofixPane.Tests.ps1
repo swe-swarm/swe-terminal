@@ -8,12 +8,12 @@
 BeforeDiscovery {
     # winapp (UI-automation CLI) is required by Open-AgentPane / agent-pane assertions; gate on
     # it too so the whole suite SKIPS cleanly when it's missing instead of throwing in BeforeAll.
-    $script:Ready = [bool]((Get-AppxPackage | Where-Object { $_.Name -like '*IntelligentTerminal*' }) -and (Get-Command copilot -ErrorAction SilentlyContinue) -and (Get-Command winapp -ErrorAction SilentlyContinue))
+    $script:Ready = [bool]((Get-AppxPackage | Where-Object { $_.Name -like '*SWETerminal*' }) -and (Get-Command copilot -ErrorAction SilentlyContinue) -and (Get-Command winapp -ErrorAction SilentlyContinue))
     # WSL-gated cases need: the dev sideload package (OSC 9001;ShellType + the autofix
     # shell-context fix aren't in the Store build yet), copilot for autofix, winapp for the
     # agent pane, and a runnable WSL distro. Absent any of these the WSL Describe is skipped.
     $script:WslReady = $false
-    $devPkg = Get-AppxPackage | Where-Object { $_.PackageFamilyName -like 'IntelligentTerminal_*' }
+    $devPkg = Get-AppxPackage | Where-Object { $_.PackageFamilyName -like 'SWETerminal_*' }
     if ($devPkg -and (Get-Command copilot -ErrorAction SilentlyContinue) -and (Get-Command winapp -ErrorAction SilentlyContinue) -and (Get-Command wsl.exe -ErrorAction SilentlyContinue)) {
         try { & wsl.exe -e true 2>$null; $script:WslReady = ($LASTEXITCODE -eq 0) } catch { $script:WslReady = $false }
     }

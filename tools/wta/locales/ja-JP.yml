@@ -5,13 +5,13 @@ setup.title.not_available: "エージェントを利用できません"
 setup.title.sign_in: "サインインが必要です"
 
 # %{agent} は実行時にエージェントの表示名に置換されます。
-setup.subtitle.copilot_missing: "エージェント \"%{agent}\" がインストールされていません。以下の手順に従ってインストールしてください。エージェントを切り替えるにはインテリジェント ターミナル Settings > Agent に移動してください。"
-setup.subtitle.agent_missing: "エージェント \"%{agent}\" がインストールされていません。手動で再インストールしてから再試行してください。エージェントを切り替えるにはインテリジェント ターミナル Settings > Agent に移動してください。"
+setup.subtitle.copilot_missing: "エージェント \"%{agent}\" がインストールされていません。以下の手順に従ってインストールしてください。エージェントを切り替えるにはSWE Terminal Settings > Agent に移動してください。"
+setup.subtitle.agent_missing: "エージェント \"%{agent}\" がインストールされていません。手動で再インストールしてから再試行してください。エージェントを切り替えるにはSWE Terminal Settings > Agent に移動してください。"
 setup.subtitle.authentication_required: "エージェント \"%{agent}\" には認証が必要です。"  # Shared AI-agent auth intro; %{agent} is the display name. May stand alone; when available, a space and flow-specific guidance follow.
 setup.auth.sign_in: "以下の手順に従ってサインインしてください。"  # Shared guidance for device login and initial protocol SignIn; follows the auth intro.
 setup.auth.external_sign_in: "エージェントからサインインし、下の \"サインイン済み\" を選択してください。"  # External-agent sign-in, then the setup.option.retry_auth confirmation; follows the auth intro.
 setup.auth.select_method: "ここで続行するには、サインイン方法を選択してください。"  # Shown only inside the actual sign-in method picker; follows the auth intro.
-setup.auth.switch_agent: "エージェントを切り替えるにはインテリジェント ターミナル Settings > Agent に移動してください。"  # Shared auth guidance; "Agent" names the selector on the Settings "Agents" page, not the navigation label. {Locked="Settings","Agent"}
+setup.auth.switch_agent: "エージェントを切り替えるにはSWE Terminal Settings > Agent に移動してください。"  # Shared auth guidance; "Agent" names the selector on the Settings "Agents" page, not the navigation label. {Locked="Settings","Agent"}
 setup.subtitle.connection_failed: "%{agent} を起動できませんでした。"
 setup.subtitle.acp_missing: "%{agent} の ACP サーバーがインストールされていません。自動的にインストールされます。"  # Shown when the ordinary CLI exists but its separate ACP server is missing. %{agent} is the AI agent display name. {Locked="ACP"}
 
@@ -53,8 +53,8 @@ auth.failure_wait_timeout: "サインインが時間内に完了しませんで�
 
 # ── チャット ビュー (src/ui/chat.rs) ──────────────────────────────────────────────
 chat.activity_thinking: "考え中…"
-chat.welcome_title: "インテリジェント ターミナルへようこそ！"
-chat.welcome_disclaimer: "インテリジェント ターミナルは AI を使用しています。"
+chat.welcome_title: "SWE Terminalへようこそ！"
+chat.welcome_disclaimer: "SWE Terminalは AI を使用しています。"
 chat.plan_header: "プラン:"
 chat.plan_marker_completed: "[x]"  # {Locked}
 chat.plan_marker_in_progress: "[>]"  # {Locked}
@@ -135,7 +135,7 @@ agents.status.error: "エラー"
 agents.status.idle: "アイドル"
 # Program status: a terminal program has completed work. This is not process exit or connection closure.
 agents.status.completed: "完了"
-# Status badge for a session in use outside Intelligent Terminal's live registrations; detailed activity is not shown.
+# Status badge for a session in use outside SWE Terminal's live registrations; detailed activity is not shown.
 agents.status.in_use: "使用中"
 
 # ── レイアウト ウェルカム ヒント (src/ui/layout.rs) ──────────────────────────────────────
@@ -244,7 +244,7 @@ error.wtcli_wait_for_parse: "wtcli wait-for の出力を解析できませんで
 error.wtcli_wait_for_failed: "wtcli wait-for が失敗しました: %{stderr}"
 
 # ── フック ステータス出力 (src/main.rs) ───────────────────────────────────────────
-# {Locked="CLI","PATH","wt-agent-hooks","wta","wta hooks status","%LOCALAPPDATA%","IntelligentTerminal","wta-install-hooks.log"} - ツール/CLI 名、環境変数、ログ ファイル名
+# {Locked="CLI","PATH","swe-hooks","wta","wta hooks status","%LOCALAPPDATA%","SWETerminal","wta-install-hooks.log"} - ツール/CLI 名、環境変数、ログ ファイル名
 hooks.bundle_source: "バンドル ソース: %{source}%{path_suffix}"
 hooks.cli_not_on_path: "✗ CLI が PATH 上にありません"
 hooks.installed: "✓ インストール済み"
@@ -252,7 +252,7 @@ hooks.marketplace_path_stale: "⚠ マーケットプレース パスが古く�
 hooks.installed_but_disabled: "⚠ インストール済みですが無効になっています"
 hooks.not_installed: "✗ 未インストール"
 hooks.uninstall_skipped: "スキップ (CLI が PATH 上にありません)"
-hooks.install_succeeded: "✓ wt-agent-hooks は %{clis} 用にインストール済みです"
+hooks.install_succeeded: "✓ swe-hooks は %{clis} 用にインストール済みです"
 # ── Relative time + date formatting (src/ui/agents_view.rs) ─────────────────
 time.just_now: "たった今"
 time.minute_singular: "%{count} 分前"

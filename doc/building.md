@@ -141,10 +141,10 @@ that distribution workflow is separate from the loose Dev inner loop.
 
 ### Loose Debug and Dev deployment
 
-After building the package, deploy the canonical Intelligent Terminal Dev layout:
+After building the package, deploy the canonical SWE Terminal Dev layout:
 
 ```powershell
-.\build\scripts\Invoke-IntelligentTerminalDebugDeployment.ps1 `
+.\build\scripts\Invoke-SWETerminalDebugDeployment.ps1 `
     -AppxRecipePath src\cascadia\CascadiaPackage\bin\x64\Debug\CascadiaPackage.build.appxrecipe
 ```
 
@@ -160,7 +160,7 @@ not Store/MSIX upgrades. The script refuses another registered layout; follow
 [the worktree guide](dev-worktree-package.md) for isolated packages.
 
 
-### Elevated Intelligent Terminal agent integration
+### Elevated SWE Terminal agent integration
 
 The Terminal protocol uses classic COM interfaces marshaled by
 `OpenConsoleProxy.dll`. Both normal and elevated `WindowsTerminal.exe` and

@@ -172,15 +172,15 @@
     <comment>This is a menu item that will be displayed in the Windows File Explorer that launches the non-preview version of Windows Terminal. Please mark one of the characters to be an accelerator key.</comment>
   </data>
   <data name="AppNameDev" xml:space="preserve">
-    <value>Intelligent Terminal</value>
+    <value>Terminal Dev</value>
     <comment>{Locked} The dev build will never be seen in multiple languages</comment>
   </data>
   <data name="AppStoreNameDev" xml:space="preserve">
-    <value>Intelligent Terminal</value>
+    <value>Windows Terminal Dev</value>
     <comment>{Locked} The dev build will never be seen in multiple languages</comment>
   </data>
   <data name="AppShortNameDev" xml:space="preserve">
-    <value>Intelligent Terminal</value>
+    <value>Terminal Dev</value>
     <comment>{Locked} The dev build will never be seen in multiple languages</comment>
   </data>
   <data name="AppDescriptionDev" xml:space="preserve">
@@ -192,7 +192,7 @@
     <comment>{Locked}</comment>
   </data>
   <data name="ShellExtension_OpenInTerminalMenuItem_Dev" xml:space="preserve">
-    <value>Open in Intelligent Terminal</value>
+    <value>Open in Terminal (&amp;Dev)</value>
     <comment>{Locked} The dev build will never be seen in multiple languages</comment>
   </data>
 </root>

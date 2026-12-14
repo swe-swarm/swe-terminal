@@ -120,16 +120,16 @@
 
   <!-- ═══ FRE Welcome Page ═══ -->
   <data name="FreOverlay_WelcomeTitle.Text" xml:space="preserve">
-    <value>ذہین ٹرمینل میں خوش آمدید</value>
-    <comment>{Locked=qps-ploc,qps-ploca,qps-plocm} "Intelligent Terminal" is the product name.</comment>
+    <value>SWE Terminal میں خوش آمدید</value>
+    <comment>{Locked=qps-ploc,qps-ploca,qps-plocm} "SWE Terminal" is the product name.</comment>
   </data>
   <data name="FreOverlay_WelcomeSubtitlePrefix" xml:space="preserve">
     <value>غلطیوں کی وضاحت، کمانڈز تیار کرنے اور کاموں کو ان بلاک کرنے میں مدد کے لیے اپنا بلٹ ان اسسٹنٹ سیٹ اپ کریں، بالکل وہیں جہاں آپ کام کرتے ہیں۔ </value>
     <comment>Text shown immediately before the FreOverlay_WelcomeSubtitleLink hyperlink. Include any spacing needed to separate the prefix from the link in the target language.</comment>
   </data>
   <data name="FreOverlay_WelcomeSubtitleLink" xml:space="preserve">
-    <value>ذہین ٹرمینل کے بارے میں مزید جانیں</value>
-    <comment>{Locked=qps-ploc,qps-ploca,qps-plocm} "Intelligent Terminal" is the product name.</comment>
+    <value>SWE Terminal کے بارے میں مزید جانیں</value>
+    <comment>{Locked=qps-ploc,qps-ploca,qps-plocm} "SWE Terminal" is the product name.</comment>
   </data>
   <data name="FreOverlay_Card1Title.Text" xml:space="preserve">
     <value>اپنے بلٹ ان AI ایجنٹ کے ساتھ فلو میں رہیں</value>
@@ -312,8 +312,8 @@ In this context, "agent" refers to an AI agent (e.g. Copilot, Claude, Gemini), n
     <comment>{Locked="winget"} FRE setup error. {0} is the package display name (appears twice). Shown when no manifest with the requested package ID was returned from the catalog search.</comment>
   </data>
   <data name="FreOverlay_InstallError_Timeout" xml:space="preserve">
-    <value>{0} انسٹال ہونے میں 20 منٹ سے زیادہ وقت لگا۔ Intelligent Terminal نے انتظار کرنا بند کر دیا، لیکن انسٹالر اب بھی پس منظر میں چل رہا ہو سکتا ہے۔ Task Manager چیک کریں، یا بعد میں دوبارہ کوشش کریں۔</value>
-    <comment>{Locked="Intelligent Terminal","Task Manager"} FRE setup error. {0} is the package display name. Shown when our 20-minute hard timeout expired before the install completed.</comment>
+    <value>{0} انسٹال ہونے میں 20 منٹ سے زیادہ وقت لگا۔ SWE Terminal نے انتظار کرنا بند کر دیا، لیکن انسٹالر اب بھی پس منظر میں چل رہا ہو سکتا ہے۔ Task Manager چیک کریں، یا بعد میں دوبارہ کوشش کریں۔</value>
+    <comment>{Locked="SWE Terminal","Task Manager"} FRE setup error. {0} is the package display name. Shown when our 20-minute hard timeout expired before the install completed.</comment>
   </data>
   <data name="FreOverlay_InstallErrorHooks" xml:space="preserve">
     <value>session hooks انسٹال کرنے میں ناکامی۔ سیشن کا انتظام بند کر دیا گیا ہے۔ آپ اسے دوبارہ فعال کر کے دوبارہ کوشش کر سکتے ہیں، یا اس کے بغیر جاری رکھنے کے لیے محفوظ کر سکتے ہیں۔</value>
@@ -1352,11 +1352,11 @@ In this context, "agent" refers to an AI agent (e.g. Copilot, Claude, Gemini), n
   </data>
   <data name="VerticalTabsHistoryStatusInUse" xml:space="preserve">
     <value>زیر استعمال</value>
-    <comment>Agent History session status: another application is using the session, which is not registered as live in Intelligent Terminal. Its detailed activity is not shown.</comment>
+    <comment>Agent History session status: another application is using the session, which is not registered as live in SWE Terminal. Its detailed activity is not shown.</comment>
   </data>
   <data name="VerticalTabsHistoryInUseToolTip" xml:space="preserve">
     <value>یہ سیشن کسی دوسری ایپلیکیشن میں کھلا ہے۔</value>
-    <comment>Tooltip for a recent AI-agent session currently in use without a live Intelligent Terminal registration. Another application, rather than this terminal, has the session open.</comment>
+    <comment>Tooltip for a recent AI-agent session currently in use without a live SWE Terminal registration. Another application, rather than this terminal, has the session open.</comment>
   </data>
   <data name="VerticalTabsHistoryStatusWorking" xml:space="preserve">
     <value>کام کر رہا ہے</value>
@@ -1436,7 +1436,7 @@ In this context, "agent" refers to an AI agent (e.g. Copilot, Claude, Gemini), n
   </data>
   <data name="VerticalTabsHistoryOtherWindowStatusFormat" xml:space="preserve">
     <value>{0} · دوسری ونڈو میں</value>
-    <comment>Status annotation for a live agent session attached to a different Intelligent Terminal window. {0} is the already-localized activity status, such as Working or Idle. Keep the status first. This does not mean another tab, WSL distro, historical session, or detached background tab.</comment>
+    <comment>Status annotation for a live agent session attached to a different SWE Terminal window. {0} is the already-localized activity status, such as Working or Idle. Keep the status first. This does not mean another tab, WSL distro, historical session, or detached background tab.</comment>
   </data>
   <data name="SplitPaneText" xml:space="preserve">
     <value>پین تقسیم کریں</value>

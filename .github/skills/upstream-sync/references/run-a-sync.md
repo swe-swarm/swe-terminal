@@ -17,7 +17,7 @@ git switch main
 git pull --ff-only
 
 # (c) no open stuck-lock
-gh issue list -R microsoft/intelligent-terminal --label upstream-sync-stuck --state open --json number,title,url
+gh issue list -R swe-swarm/swe-terminal --label upstream-sync-stuck --state open --json number,title,url
 # → []? continue.
 # → nonempty? STOP. Surface the issue URL(s) to the operator and exit.
 #   The lock-clear signal is the human closing the issue, not a script.
@@ -112,7 +112,7 @@ if ($LASTEXITCODE -ne 0) { throw "git push of $branch failed." }
 $labelOut = gh label create 'upstream-sync-stuck' `
     --color B60205 `
     --description 'Upstream sync paused — close to clear the lock' `
-    -R microsoft/intelligent-terminal 2>&1
+    -R swe-swarm/swe-terminal 2>&1
 $labelOutText = ($labelOut | Out-String)
 if ($LASTEXITCODE -ne 0 -and $labelOutText -notmatch 'already exists') {
     throw "gh label create failed: $labelOutText"
@@ -160,13 +160,13 @@ git push
 # then close this issue to clear the lock.
 ``````
 
-See [references/03-conflict-triage.md](https://github.com/microsoft/intelligent-terminal/blob/main/.github/skills/upstream-sync/references/03-conflict-triage.md) for the resolution rubric.
+See [references/03-conflict-triage.md](https://github.com/swe-swarm/swe-terminal/blob/main/.github/skills/upstream-sync/references/03-conflict-triage.md) for the resolution rubric.
 "@
 
 $bodyFile = New-TemporaryFile
 try {
     Set-Content -Encoding utf8 -Path $bodyFile -Value $body
-    $issueUrl = gh issue create -R microsoft/intelligent-terminal `
+    $issueUrl = gh issue create -R swe-swarm/swe-terminal `
         --title "Upstream sync stuck at $shortSha" `
         --label upstream-sync-stuck `
         --body-file $bodyFile
@@ -311,7 +311,7 @@ $banner = @"
 > **Review-fix policy.** Only build-blocking fixes belong on this branch
 > as **one** focused extra commit. All other Copilot / human review
 > feedback goes into a **follow-up PR** based on this PR's head. See
-> [``.github/skills/upstream-sync/references/follow-up-pr.md``](https://github.com/microsoft/intelligent-terminal/blob/main/.github/skills/upstream-sync/references/follow-up-pr.md).
+> [``.github/skills/upstream-sync/references/follow-up-pr.md``](https://github.com/swe-swarm/swe-terminal/blob/main/.github/skills/upstream-sync/references/follow-up-pr.md).
 
 ---
 
@@ -354,7 +354,7 @@ $title = "chore(upstream): sync microsoft/terminal up to $short"
 
 $prUrl = $null
 for ($attempt = 1; $attempt -le 3; $attempt++) {
-    $prOut = gh pr create -R microsoft/intelligent-terminal `
+    $prOut = gh pr create -R swe-swarm/swe-terminal `
         --base main --head $branch --title $title --body-file $bodyFile 2>&1
     $prExit = $LASTEXITCODE
     $prText = ($prOut | Out-String).Trim()
@@ -370,7 +370,7 @@ if (-not $prUrl) { throw "gh pr create did not return a URL after 3 attempts." }
 
 # Optional: arm GitHub auto-merge with rebase (NEVER squash).
 # Skip this if the operator wants to merge by hand.
-gh pr merge -R microsoft/intelligent-terminal $prUrl --rebase --auto --delete-branch
+gh pr merge -R swe-swarm/swe-terminal $prUrl --rebase --auto --delete-branch
 ```
 
 Surface `$prUrl` to the operator. Done.

@@ -10,7 +10,7 @@ Describe 'Feature: default OpenCode session management' -Tag 'Feature', 'OpenCod
         }
         if (-not $env:ITE2E_TARGET_PFN) { throw 'Pin the exact feature-source Dev package family.' }
         $script:app = Resolve-ItApp -Package $env:ITE2E_TARGET_PFN
-        $script:app.Package | Should -Not -Be 'Microsoft.IntelligentTerminal_8wekyb3d8bbwe'
+        $script:app.Package | Should -Not -Be 'SWESwarm.SWETerminal_rjpbba99tt37e'
         foreach ($binary in @(
             @{ Path = $script:app.WtaPath; Hash = $env:ITE2E_EXPECTED_WTA_SHA256 },
             @{ Path = (Join-Path $script:app.InstallLocation 'TerminalApp.dll'); Hash = $env:ITE2E_EXPECTED_APP_SHA256 }
@@ -67,14 +67,14 @@ Describe 'Feature: default OpenCode session management' -Tag 'Feature', 'OpenCod
             $version.StdOut.Trim() | Should -Match "^(?:opencode\s+)?v?$Major\."
             $opencode[0].plugin_enabled | Should -BeTrue
             $opencode[0].installed_version | Should -Be $opencode[0].bundle_version
-            $bundle = Join-Path $script:app.InstallLocation 'wt-agent-hooks\opencode'
-            $support = Join-Path $opencode[0].marketplace_path 'wt-agent-hooks'
+            $bundle = Join-Path $script:app.InstallLocation 'swe-hooks\opencode'
+            $support = Join-Path $opencode[0].marketplace_path 'swe-hooks'
             $installedManifest = Get-Content -LiteralPath (Join-Path $support 'plugin.json') -Raw | ConvertFrom-Json
             $installedManifest.api_variant | Should -Be "v$Major"
-            $installedEntry = if ($Major -ge 2) { Join-Path $support 'wt-agent-hooks.js' }
-                else { Join-Path $opencode[0].marketplace_path 'wt-agent-hooks.js' }
+            $installedEntry = if ($Major -ge 2) { Join-Path $support 'swe-hooks.js' }
+                else { Join-Path $opencode[0].marketplace_path 'swe-hooks.js' }
             (Get-FileHash -LiteralPath $installedEntry).Hash |
-                Should -Be (Get-FileHash -LiteralPath (Join-Path $bundle "v$Major\wt-agent-hooks.js")).Hash
+                Should -Be (Get-FileHash -LiteralPath (Join-Path $bundle "v$Major\swe-hooks.js")).Hash
             if ($Major -ge 2) {
                 foreach ($file in @('server.js', 'tui.js', 'rpc.js', 'package.json')) {
                     (Get-FileHash -LiteralPath (Join-Path $support $file)).Hash |

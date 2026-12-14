@@ -1,6 +1,6 @@
-# Installing dependencies for Intelligent Terminal
+# Installing dependencies for SWE Terminal
 
-Intelligent Terminal's **first-run experience (FRE)** is designed to install
+SWE Terminal's **first-run experience (FRE)** is designed to install
 the blocking prerequisites it owns for you automatically — Node.js when it is
 needed, shell integration for the shells it supports (PowerShell, bash, and
 WSL bash), and agent session hooks. GitHub Copilot CLI setup is deferred to
@@ -41,7 +41,7 @@ on its own, including:
 
 ## 1. WinGet (Windows Package Manager)
 
-**Why you need it:** Intelligent Terminal can use `winget` to install
+**Why you need it:** SWE Terminal can use `winget` to install
 Node.js during the first-run experience and GitHub Copilot CLI later from the
 agent pane. Several sections below also use `winget` as the recommended manual
 install method.
@@ -89,7 +89,7 @@ new `winget.exe` is picked up on `PATH`, then verify with
 ## 2. Node.js LTS — shared prerequisite
 
 **Why you need it:** Claude Code, OpenAI Codex, and Gemini CLI are all
-distributed as npm packages. Intelligent Terminal also launches Claude and
+distributed as npm packages. SWE Terminal also launches Claude and
 Codex through `npx` wrappers
 (`npx -y @agentclientprotocol/claude-agent-acp@0.65.0` and
 `npx -y @agentclientprotocol/codex-acp@1.1.13`), which require a working Node.js +
@@ -103,7 +103,7 @@ node --version
 npm --version
 ```
 
-Both commands should print a version number. Intelligent Terminal targets
+Both commands should print a version number. SWE Terminal targets
 whichever version `winget` installs from the **OpenJS.NodeJS.LTS** package
 (i.e. the current Node.js LTS line).
 
@@ -116,7 +116,7 @@ winget install --id OpenJS.NodeJS.LTS --exact --silent `
   --disable-interactivity
 ```
 
-This matches the command the Intelligent Terminal first-run experience runs
+This matches the command the SWE Terminal first-run experience runs
 when it detects that Node.js is missing — you only need to run it manually
 if you are setting up a machine outside the FRE flow. After the install
 finishes, close and reopen your terminal so `PATH` picks up `node.exe`,
@@ -126,23 +126,23 @@ finishes, close and reopen your terminal so `PATH` picks up `node.exe`,
 
 ## Agent CLIs
 
-Intelligent Terminal supports six agents out of the box — **GitHub
+SWE Terminal supports six agents out of the box — **GitHub
 Copilot**, **Claude Code**, **OpenAI Codex**, **Gemini**, **OpenCode**, and **Antigravity**. The
 agent pane can install **GitHub Copilot** (the default) after the FRE;
 the others are **bring-your-own** — install the CLI yourself
 (sub-sections below) before selecting it.
 
-Intelligent Terminal talks to all six through the
+SWE Terminal talks to all six through the
 [**Agent Client Protocol (ACP)**](https://agentclientprotocol.com/get-started/agents).
 **Copilot**, **Gemini**, and **OpenCode** speak ACP natively, so no extra layer is
 required. **Claude Code** and **OpenAI Codex** do not speak ACP directly
-— Intelligent Terminal launches them through an `npx` wrapper that is
+— SWE Terminal launches them through an `npx` wrapper that is
 fetched on demand at run time, so its only prerequisite is Node.js.
 Antigravity ships a separate native ACP server. When its ordinary `agy` CLI is
-detected, Intelligent Terminal prepares the ACP dependency before using it.
+detected, SWE Terminal prepares the ACP dependency before using it.
 Neither executable requires Node.js or a user-installed Python runtime.
 
-For agents running in WSL, Intelligent Terminal's separate terminal-control MCP
+For agents running in WSL, SWE Terminal's separate terminal-control MCP
 relay requires a native Python 3 interpreter in the selected Linux user's login
 environment. A system or user-local Python installation is supported; Windows
 Python interoperability does not substitute for it. Preparing Antigravity ACP
@@ -164,7 +164,7 @@ and the auto-fix workflow.
 
 #### Install from the agent pane
 
-When you complete the FRE with Copilot selected, Intelligent Terminal opens
+When you complete the FRE with Copilot selected, SWE Terminal opens
 the agent pane. If the Copilot CLI is missing, choose **Install** there.
 The terminal remains usable while Copilot setup is incomplete or fails.
 The installer runs:
@@ -197,9 +197,9 @@ install directory is added to `PATH`.
 
 ### 3.2 Claude Code (bring your own)
 
-**Status:** Supported, but **not installed by Intelligent Terminal**. You
+**Status:** Supported, but **not installed by SWE Terminal**. You
 must install Anthropic's Claude Code CLI yourself before selecting Claude
-in the FRE. Intelligent Terminal launches Claude through the
+in the FRE. SWE Terminal launches Claude through the
 `@agentclientprotocol/claude-agent-acp` npx wrapper.
 
 #### Step 3.2.1 — Install Node.js
@@ -224,7 +224,7 @@ claude --version
 #### Step 3.2.3 — ACP wrapper (no install action required)
 
 Claude Code does not speak the Agent Client Protocol (ACP) directly, so
-Intelligent Terminal launches it through the
+SWE Terminal launches it through the
 [`@agentclientprotocol/claude-agent-acp`](https://www.npmjs.com/package/@agentclientprotocol/claude-agent-acp)
 wrapper. The wrapper is fetched on demand at run time with:
 
@@ -244,9 +244,9 @@ The first launch may take a few seconds while `npx` downloads the wrapper.
 
 ### 3.3 OpenAI Codex (bring your own)
 
-**Status:** Supported, but **not installed by Intelligent Terminal**. You
+**Status:** Supported, but **not installed by SWE Terminal**. You
 must install OpenAI's Codex CLI yourself before selecting Codex in the FRE.
-Intelligent Terminal launches Codex through the
+SWE Terminal launches Codex through the
 `@agentclientprotocol/codex-acp` npx wrapper.
 
 #### Step 3.3.1 — Install Node.js
@@ -271,7 +271,7 @@ codex --version
 #### Step 3.3.3 — ACP wrapper (no install action required)
 
 Codex does not speak the Agent Client Protocol (ACP) directly, so
-Intelligent Terminal launches it through the
+SWE Terminal launches it through the
 [`@agentclientprotocol/codex-acp`](https://www.npmjs.com/package/@agentclientprotocol/codex-acp)
 wrapper. The wrapper is fetched on demand at run time with:
 
@@ -291,7 +291,7 @@ The first launch may take a few seconds while `npx` downloads the wrapper.
 
 ### 3.4 Gemini CLI (bring your own)
 
-**Status:** Supported, but **not installed by Intelligent Terminal**. You
+**Status:** Supported, but **not installed by SWE Terminal**. You
 must install Google's Gemini CLI yourself before selecting Gemini in the
 FRE. Gemini speaks the Agent Client Protocol (ACP) natively, so no
 wrapper is required at runtime, but the CLI itself is still distributed as
@@ -325,7 +325,7 @@ Gemini speaks ACP natively, so no wrapper is required.
 ### Google Antigravity ACP (Windows and WSL)
 
 Antigravity's ACP server is distributed separately from the interactive `agy` CLI.
-With `agy` installed, Intelligent Terminal automatically downloads and prepares
+With `agy` installed, SWE Terminal automatically downloads and prepares
 a supported, pinned ACP archive when the server is needed. This includes agent
 pane connections and Settings model discovery. Background sidebar discovery does
 not automatically prepare or start Antigravity, even if a CLI shim or cached ACP
@@ -380,7 +380,7 @@ sign-in instead offer **I've signed in — try connecting again**, even if their
 ACP server advertises methods. If no usable in-pane method is available, retry
 the connection or select another agent; Terminal does not invent a login method.
 All authentication setup paths retain the shared reminder to switch agents in
-**Intelligent Terminal Settings > Agent**.
+**SWE Terminal Settings > Agent**.
 
 The WSL runtime must be visible in the selected distro's default user's login
 environment. Files installed for another user can exist while discovery cannot
@@ -393,7 +393,7 @@ authentication method. Do not run an invented `agy --acp` or manually submit
 JSON-RPC to complete normal product onboarding.
 
 Model selection and native permission modes use the options advertised by the
-connected ACP session. Intelligent Terminal's shared BYOK configuration is not
+connected ACP session. SWE Terminal's shared BYOK configuration is not
 supported for Antigravity; provider-specific API-key authentication offered by ACP
 is a separate capability. Usage displays only standard ACP fields when reported,
 not inferred quota or subscription balances.
@@ -416,15 +416,15 @@ its default user; an independent per-session Linux user is not part of the sourc
 setting.
 
 For Windows hooks, enable Sessions and run `wta hooks install --cli antigravity`.
-The managed plugin uses `~/.gemini/config/plugins/wt-agent-hooks`; installation,
+The managed plugin uses `~/.gemini/config/plugins/swe-hooks`; installation,
 repair and version updates use `agy plugin install`. Removal uses the native
 `agy plugin uninstall` command and verifies its result. If `agy` is absent,
-Intelligent Terminal refuses to rewrite the provider's shared metadata and reports
+SWE Terminal refuses to rewrite the provider's shared metadata and reports
 that the native CLI is required; managed files are not silently discarded.
 
 Windows hook reconciliation does not install inside a WSL distro. In that distro,
-run `agy plugin install "<Linux path to the installed Terminal package>/wt-agent-hooks/antigravity-wsl"`
-and restart the CLI; `agy plugin uninstall wt-agent-hooks` removes that in-distro
+run `agy plugin install "<Linux path to the installed Terminal package>/swe-hooks/antigravity-wsl"`
+and restart the CLI; `agy plugin uninstall swe-hooks` removes that in-distro
 installation. The packaged bridge uses Windows PowerShell and `wtcli.exe` through
 WSL interoperability, which must be enabled and resolvable from the Terminal shell.
 The WSL command forwards the distro through child-scoped `WSLENV`, so tracking
@@ -450,7 +450,7 @@ prove that the native Windows executable can start on that machine.
 ### 3.5 Signing in to your agent
 
 Installing an agent's CLI is not enough — you must also sign in before
-Intelligent Terminal can talk to it. Pick the row for the agent you
+SWE Terminal can talk to it. Pick the row for the agent you
 installed:
 
 | Agent             | Sign-in command                                            | Official docs |
@@ -470,13 +470,13 @@ Terminal restart required.
 
 ### 3.6 Agent hooks for session management
 
-**Why you need it:** Intelligent Terminal's **session management** feature
+**Why you need it:** SWE Terminal's **session management** feature
 — the multi-session sidebar in the agent pane that lets you switch between
 parallel conversations on the same tab — is powered by a small bundle of
-**agent hooks** (`wt-agent-hooks`) that the agent CLI loads as a plugin /
+**agent hooks** (`swe-hooks`) that the agent CLI loads as a plugin /
 extension. The first-run experience installs these hooks for you the
 first time you save the FRE with **Session management** enabled. FRE installs
-only the selected agent's hooks. After FRE, Intelligent Terminal automatically
+only the selected agent's hooks. After FRE, SWE Terminal automatically
 reconciles hooks at `wta-master` startup, when Session management changes from
 off to on, and when you select a different built-in agent.
 
@@ -503,11 +503,11 @@ sub-section above before continuing:
 Verify the CLI you intend to use prints a version number, then close and
 reopen your terminal so any new install directory is on `PATH`.
 
-#### Step 3.6.2 — Let Intelligent Terminal reconcile hooks
+#### Step 3.6.2 — Let SWE Terminal reconcile hooks
 
-Open a **new** Intelligent Terminal window so `wta-master` and the agent CLI
+Open a **new** SWE Terminal window so `wta-master` and the agent CLI
 pick up the current `PATH`. In **Settings → AI Agents**, turn **Sessions** on
-and select the installed built-in agent. Intelligent Terminal
+and select the installed built-in agent. SWE Terminal
 checks the agent asynchronously and installs missing hooks or upgrades stale
 ones.
 
@@ -531,23 +531,23 @@ wta hooks install
 ```
 
 When reconciliation selects Install, it runs the agent CLI's native plugin /
-extension command against the `wt-agent-hooks` bundle shipped inside the
-Intelligent Terminal package:
+extension command against the `swe-hooks` bundle shipped inside the
+SWE Terminal package:
 
 | Agent          | Native commands invoked by `wta hooks install`                                                                              |
 |----------------|-----------------------------------------------------------------------------------------------------------------------------|
-| GitHub Copilot | `copilot plugin marketplace add <bundle>\copilot` then `copilot plugin install wt-agent-hooks@wt-local`                     |
-| Claude Code    | `claude plugin marketplace add <bundle>\claude` then `claude plugin install wt-agent-hooks@wt-local`                        |
-| OpenAI Codex   | `codex plugin marketplace add <bundle>\codex` then `codex plugin add wt-agent-hooks@wt-local` *(note: `add`, not `install`)* |
+| GitHub Copilot | `copilot plugin marketplace add <bundle>\copilot` then `copilot plugin install swe-hooks@swe-local`                     |
+| Claude Code    | `claude plugin marketplace add <bundle>\claude` then `claude plugin install swe-hooks@swe-local`                        |
+| OpenAI Codex   | `codex plugin marketplace add <bundle>\codex` then `codex plugin add swe-hooks@swe-local` *(note: `add`, not `install`)* |
 | Gemini CLI     | `gemini extensions install <bundle>\gemini-extension --consent --skip-settings` *(with `GEMINI_CLI_TRUST_WORKSPACE=true` to bypass Gemini's folder-trust prompt)* |
-| OpenCode       | Copies the bundled plugin to `%XDG_CONFIG_HOME%\opencode\plugins\wt-agent-hooks.js` when `XDG_CONFIG_HOME` is set; otherwise it uses `%USERPROFILE%\.config\opencode\plugins\wt-agent-hooks.js`, without modifying `opencode.json` |
-| Antigravity    | `agy plugin install <staged-bundle>`; repairs enablement with `agy plugin enable wt-agent-hooks` when needed |
+| OpenCode       | Copies the bundled plugin to `%XDG_CONFIG_HOME%\opencode\plugins\swe-hooks.js` when `XDG_CONFIG_HOME` is set; otherwise it uses `%USERPROFILE%\.config\opencode\plugins\swe-hooks.js`, without modifying `opencode.json` |
+| Antigravity    | `agy plugin install <staged-bundle>`; repairs enablement with `agy plugin enable swe-hooks` when needed |
 
 For OpenCode, the plugin is globally discoverable but emits events only from
-interactive sessions running inside Intelligent Terminal. OpenCode ACP
+interactive sessions running inside SWE Terminal. OpenCode ACP
 processes used by the agent pane remain tracked through ACP, preventing
 duplicate session rows. The installer will not overwrite a same-name plugin
-file unless it carries Intelligent Terminal's managed-file marker.
+file unless it carries SWE Terminal's managed-file marker.
 
 You do not need to run these directly — `wta hooks install` is the
 supported entry point and handles bundle staging, idempotency, and
@@ -568,7 +568,7 @@ manager cannot overwrite the registration while it is being repaired.
 > **Codex needs a one-time `/hooks` trust step.** After
 > `wta hooks install --cli codex` succeeds, hook events will not fire
 > until you launch Codex once and run the `/hooks` slash command to
-> trust the `wt-agent-hooks` plugin. This is a Codex security
+> trust the `swe-hooks` plugin. This is a Codex security
 > requirement that no external installer can satisfy on your behalf;
 > the other four CLIs do not need this step.
 
@@ -589,12 +589,12 @@ If Session management is off, turn it on to retry automatic reconciliation.
 
 > [!TIP]
 > If `wta hooks install` still fails, diagnostics are written to
-> `wta-install-hooks*.log` under the Intelligent Terminal package's log
+> `wta-install-hooks*.log` under the SWE Terminal package's log
 > directory. This is normally `wta-install-hooks.<UTC-date>.log`; the fixed
 > `wta-install-hooks.log` name is used if daily logging cannot initialize.
 >
 > ```text
-> %LOCALAPPDATA%\Packages\<PackageFamilyName>\LocalCache\Local\IntelligentTerminal\logs\<version>\wta-install-hooks*.log
+> %LOCALAPPDATA%\Packages\<PackageFamilyName>\LocalCache\Local\SWETerminal\logs\<version>\wta-install-hooks*.log
 > ```
 >
 > The most common causes of failure are: the agent CLI was not on
@@ -616,7 +616,7 @@ If Session management is off, turn it on to retry automatic reconciliation.
 ## 4. Shell integration
 
 **Why you need it:** Shell integration teaches your shell to emit **OSC 133**
-marks after every prompt. Intelligent Terminal uses these marks to detect
+marks after every prompt. SWE Terminal uses these marks to detect
 command boundaries and exit codes, which powers the auto-fix feature, command
 navigation, and the bottom-bar agent state. Without these marks Intelligent
 Terminal cannot tell when a command finished or whether it failed.
@@ -642,7 +642,7 @@ policy).
 > [!NOTE]
 > The set of supported shells grows over time. This page is the **authoritative
 > list** — if a shell you use isn't here yet, check back after updating
-> Intelligent Terminal.
+> SWE Terminal.
 
 ### 4.1 PowerShell
 
@@ -664,7 +664,7 @@ You can always resolve the exact location from inside either host with:
 $PROFILE.CurrentUserCurrentHost
 ```
 
-During the first-run experience, Intelligent Terminal automatically changes a
+During the first-run experience, SWE Terminal automatically changes a
 blocking CurrentUser execution policy to `RemoteSigned` before installing shell
 integration. If an organization policy overrides that setting, or automatic
 remediation otherwise fails, use the following steps.
@@ -717,12 +717,12 @@ is the recommended Microsoft default for developer machines.
 ### 4.2 Bash (Git Bash)
 
 For **Git Bash on Windows**, the first-run experience installs a small,
-versioned script under `~/.intelligent-terminal/` (resolved from your
+versioned script under `~/.swe-terminal/` (resolved from your
 `%USERPROFILE%`) and sources it from a guarded block appended to **`~/.bashrc`**:
 
 | What | Path |
 |---|---|
-| Integration script | `%USERPROFILE%\.intelligent-terminal\shell-integration_v1.sh` |
+| Integration script | `%USERPROFILE%\.swe-terminal\shell-integration_v1.sh` |
 | Sourced from | `%USERPROFILE%\.bashrc` |
 
 There is **no execution-policy equivalent** for bash, so no manual step is
@@ -731,9 +731,9 @@ normally required. A few notes:
 - The script targets **bash 3.2+** and is safe to source multiple times. It
   silently no-ops in non-interactive shells and in non-bash shells, so a
   `.bashrc` that roams (via dotfiles / OneDrive) to a machine without
-  Intelligent Terminal won't break.
-- To uninstall, remove the Intelligent Terminal block from `~/.bashrc`. The
-  versioned script files under `~/.intelligent-terminal/` are intentionally
+  SWE Terminal won't break.
+- To uninstall, remove the SWE Terminal block from `~/.bashrc`. The
+  versioned script files under `~/.swe-terminal/` are intentionally
   left in place to support side-by-side rollback; delete that directory by
   hand if you want a full sweep.
 
@@ -744,13 +744,13 @@ same bash script as above, written through the distro's `\\wsl$\` UNC mount:
 
 | What | Path |
 |---|---|
-| Integration script | `\\wsl$\<distro>\<home>\.intelligent-terminal\shell-integration_v1.sh` |
+| Integration script | `\\wsl$\<distro>\<home>\.swe-terminal\shell-integration_v1.sh` |
 | Sourced from | `\\wsl$\<distro>\<home>\.bashrc` |
 
 Notes and limitations:
 
 - The `\\wsl$\` mount requires **Windows 10 1903 (build 18362)+**, which every
-  supported Intelligent Terminal host meets. The first access auto-starts the
+  supported SWE Terminal host meets. The first access auto-starts the
   distro, so the very first install pays a one-time VM cold-start cost.
 - Only distros whose **login shell is bash** are covered (integration is
   written to `~/.bashrc`). Distros that default to — or where you have
@@ -761,7 +761,7 @@ Notes and limitations:
 ### Enable auto-error detection and auto-error fix
 
 Once shell integration is in place, open **Settings → AI Agents** inside
-Intelligent Terminal and turn on **Auto-error detection** (and, optionally, the
+SWE Terminal and turn on **Auto-error detection** (and, optionally, the
 auto-fix follow-up). With shell integration loading correctly, the agent pane
 will now:
 
@@ -781,4 +781,4 @@ and per-shell troubleshooting.
   — Microsoft Learn tutorial covering OSC 133 marks, the per-shell profile
   snippet, and troubleshooting.
 - [Windows Terminal documentation](https://learn.microsoft.com/windows/terminal/)
-  — base product documentation that Intelligent Terminal builds on.
+  — base product documentation that SWE Terminal builds on.

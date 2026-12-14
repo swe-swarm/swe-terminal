@@ -30,7 +30,7 @@ Hosted validation is still needed because mocked fixtures do not establish real 
 <details>
 <summary><strong>What changed in this PR</strong></summary>
 
-This PR makes Intelligent Terminal’s localization workflow fail closed when validation or independent review cannot complete, while preserving diagnostic summaries.
+This PR makes SWE Terminal’s localization workflow fail closed when validation or independent review cannot complete, while preserving diagnostic summaries.
 </details>
 '@
         Test-CopilotReviewHasNoNewFindings $body | Should -BeTrue

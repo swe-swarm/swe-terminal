@@ -1,5 +1,5 @@
 # ── File-level locks ─────────────────────────────────────────────────────────
-# {Locked=qps-ploc,qps-ploca,qps-plocm} "Intelligent Terminal" is the product name
+# {Locked=qps-ploc,qps-ploca,qps-plocm} "SWE Terminal" is the product name
 # "Agent" refers to an AI agent (e.g. Copilot, Claude, Gemini), not a human representative or proxy
 
 # Setup screen titles
@@ -11,13 +11,13 @@ setup.title.not_available: "Agent not available"
 setup.title.sign_in: "Sign in required"
 
 # %{agent} is replaced with the agent display name at runtime.
-setup.subtitle.copilot_missing: "Your agent \"%{agent}\" is not installed. Follow the steps below to install it. To switch agents, go to Intelligent Terminal Settings > Agent."
-setup.subtitle.agent_missing: "Your agent \"%{agent}\" is not installed. Please install it manually, then try again. To switch agents, go to Intelligent Terminal Settings > Agent."
+setup.subtitle.copilot_missing: "Your agent \"%{agent}\" is not installed. Follow the steps below to install it. To switch agents, go to SWE Terminal Settings > Agent."
+setup.subtitle.agent_missing: "Your agent \"%{agent}\" is not installed. Please install it manually, then try again. To switch agents, go to SWE Terminal Settings > Agent."
 setup.subtitle.authentication_required: "Your agent \"%{agent}\" requires authentication."  # Shared AI-agent auth intro; %{agent} is the display name. May stand alone; when available, a space and flow-specific guidance follow.
 setup.auth.sign_in: "Follow the steps below to sign in."  # Shared guidance for device login and initial protocol SignIn; follows the auth intro.
 setup.auth.external_sign_in: "Please sign in via the agent, then select \"I've signed in\" below."  # External-agent sign-in, then the setup.option.retry_auth confirmation; follows the auth intro.
 setup.auth.select_method: "Select a sign-in method to continue here."  # Shown only inside the actual sign-in method picker; follows the auth intro.
-setup.auth.switch_agent: "To switch agents, go to Intelligent Terminal Settings > Agent."  # Shared auth guidance; "Agent" names the selector on the Settings "Agents" page, not the navigation label. {Locked="Settings","Agent"}
+setup.auth.switch_agent: "To switch agents, go to SWE Terminal Settings > Agent."  # Shared auth guidance; "Agent" names the selector on the Settings "Agents" page, not the navigation label. {Locked="Settings","Agent"}
 setup.subtitle.connection_failed: "We couldn't start %{agent}."  # Connection failure shown for an AI agent; %{agent} is its display name.
 setup.subtitle.acp_missing: "The ACP server for %{agent} is not installed. It will be installed automatically."  # Shown when the ordinary CLI exists but its separate ACP server is missing. %{agent} is the AI agent display name. {Locked="ACP"}
 
@@ -60,8 +60,8 @@ auth.failure_wait_timeout: "Sign-in did not finish in time. Try again when you a
 
 # ── Chat view (src/ui/chat.rs) ──────────────────────────────────────────────
 chat.activity_thinking: "Thinking…"
-chat.welcome_title: "Welcome to Intelligent Terminal!"
-chat.welcome_disclaimer: "Intelligent Terminal uses AI."  # {Locked="AI"}
+chat.welcome_title: "Welcome to SWE Terminal!"
+chat.welcome_disclaimer: "SWE Terminal uses AI."  # {Locked="AI"}
 # Persistent semantic type labels shown after a tool call's status marker.
 # These are action categories, not status words. "Run" means execute a shell
 # command, "Think" means internal AI reasoning, and "Tool" is the safe fallback.
@@ -213,7 +213,7 @@ agents.status.error: "Error"
 agents.status.idle: "Idle"
 # Program status: a terminal program has completed work. This is not process exit or connection closure.
 agents.status.completed: "Completed"
-# Status badge for a session in use outside Intelligent Terminal's live registrations; detailed activity is not shown.
+# Status badge for a session in use outside SWE Terminal's live registrations; detailed activity is not shown.
 agents.status.in_use: "In use"
 
 # ── Layout welcome hint (src/ui/layout.rs) ──────────────────────────────────
@@ -340,7 +340,7 @@ error.wtcli_wait_for_parse: "Failed to parse wtcli wait-for output"
 error.wtcli_wait_for_failed: "wtcli wait-for failed: %{stderr}"
 
 # ── Hooks status output (src/main.rs) ───────────────────────────────────────
-# {Locked="CLI","PATH","wt-agent-hooks","wta","wta hooks status","%LOCALAPPDATA%","IntelligentTerminal","wta-install-hooks.log"} - tool/CLI names, env vars, log file names
+# {Locked="CLI","PATH","swe-hooks","wta","wta hooks status","%LOCALAPPDATA%","SWETerminal","wta-install-hooks.log"} - tool/CLI names, env vars, log file names
 # Line showing where the hook extension bundle was loaded from (filesystem path or built-in)
 hooks.bundle_source: "bundle source: %{source}%{path_suffix}"
 hooks.cli_not_on_path: "✗ CLI not on PATH"
@@ -355,7 +355,7 @@ hooks.not_installed: "✗ not installed"
 hooks.uninstall_skipped: "skipped (CLI not on PATH)"
 # Confirmation printed by `wta hooks install` once the install is verified.
 # %{clis} = comma-separated agent CLI names, e.g. "copilot, claude".
-hooks.install_succeeded: "✓ wt-agent-hooks installed for %{clis}"
+hooks.install_succeeded: "✓ swe-hooks installed for %{clis}"
 
 # ── Relative time + date formatting (src/ui/agents_view.rs) ─────────────────
 # rust-i18n 3.x has no CLDR plural support — only string interpolation. So we

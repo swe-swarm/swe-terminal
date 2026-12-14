@@ -454,7 +454,7 @@ fn check_owned_files(home: &Path) -> std::io::Result<()> {
                 Ok(metadata) if !metadata.file_type().is_file() || !managed_file(&rpc) => {
                     return Err(std::io::Error::new(
                         std::io::ErrorKind::AlreadyExists,
-                        "OpenCode legacy RPC file is not managed by Intelligent Terminal",
+                        "OpenCode legacy RPC file is not managed by SWE Terminal",
                     ));
                 }
                 Ok(_) => {}
@@ -524,7 +524,7 @@ fn copy_bundle_with_writer(
     if support.exists() && !managed_support(home) && !managed_file(&root) && !managed_entry(home) {
         return Err(std::io::Error::new(
             std::io::ErrorKind::AlreadyExists,
-            "OpenCode support directory is not managed by Intelligent Terminal",
+            "OpenCode support directory is not managed by SWE Terminal",
         ));
     }
     // Validate the complete source before touching the installed version.
@@ -692,7 +692,7 @@ mod tests {
         .unwrap();
         fs::write(
             support.join("server.js"),
-            "// Managed by Intelligent Terminal: wt-agent-hooks",
+            "// Managed by SWE Terminal: swe-hooks",
         )
         .unwrap();
         fs::write(nested.join("rpc.js"), "user dependency").unwrap();
@@ -704,7 +704,7 @@ mod tests {
         );
         fs::write(
             nested.join("rpc.js"),
-            "// Managed by Intelligent Terminal: wt-agent-hooks",
+            "// Managed by SWE Terminal: swe-hooks",
         )
         .unwrap();
         copy_bundle(&source(), &fixture.0, ApiVariant::V2).unwrap();
@@ -755,7 +755,7 @@ mod tests {
     }
     fn source() -> PathBuf {
         Path::new(env!("CARGO_MANIFEST_DIR"))
-            .join("wt-agent-hooks")
+            .join("swe-hooks")
             .join("opencode")
     }
 

@@ -1,12 +1,12 @@
 # Telemetry reference
 
 For the maintained event contract, read the
-**[Intelligent Terminal telemetry reference](./doc/intelligent-terminal-telemetry.md)**.
+**[SWE Terminal telemetry reference](./doc/swe-terminal-telemetry.md)**.
 It contains the complete typed schemas, trigger definitions, measurement
 rules, and privacy boundaries for the dedicated events.
 
 This document preserves the inherited Windows Terminal / OpenConsole
-reference. Intelligent Terminal-specific schemas are maintained in the
+reference. SWE Terminal-specific schemas are maintained in the
 linked document rather than duplicated here.
 See [`PRIVACY.md`](./PRIVACY.md) for privacy information and controls.
 

@@ -8,7 +8,7 @@
 # through its own window chrome, which winapp/send-keys can't drive.
 
 BeforeDiscovery {
-    $script:Ready = [bool]((Get-AppxPackage | Where-Object { $_.Name -like '*IntelligentTerminal*' }) -and (Get-Command copilot -ErrorAction SilentlyContinue) -and (Get-Command winapp -ErrorAction SilentlyContinue))
+    $script:Ready = [bool]((Get-AppxPackage | Where-Object { $_.Name -like '*SWETerminal*' }) -and (Get-Command copilot -ErrorAction SilentlyContinue) -and (Get-Command winapp -ErrorAction SilentlyContinue))
 }
 
 Describe 'Feature §7 multi-pane and multi-tab' -Tag 'Feature' -Skip:(-not $script:Ready) {

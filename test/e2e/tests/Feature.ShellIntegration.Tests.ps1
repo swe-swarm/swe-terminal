@@ -9,7 +9,7 @@
 # Deterministic: no agent/LLM involved — assert on the wtcli event stream + protocol liveness.
 #   Invoke-Pester test/e2e/tests -Tag Feature
 
-BeforeDiscovery { $script:Ready = [bool](Get-AppxPackage | Where-Object { $_.Name -like '*IntelligentTerminal*' }) }
+BeforeDiscovery { $script:Ready = [bool](Get-AppxPackage | Where-Object { $_.Name -like '*SWETerminal*' }) }
 
 Describe 'Feature §3 Shell integration and detection' -Tag 'Feature' -Skip:(-not $script:Ready) {
     BeforeAll {

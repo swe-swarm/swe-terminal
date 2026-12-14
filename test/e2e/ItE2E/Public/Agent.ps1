@@ -518,7 +518,7 @@ function Get-AgentPaneSessions {
     #>
     [CmdletBinding()] param([Parameter(Mandatory, ValueFromPipeline)]$App)
     process {
-        $jsonl = Join-Path $App.LocalStateDir 'IntelligentTerminal\agent-pane-sessions.jsonl'
+        $jsonl = Join-Path $App.LocalStateDir 'SWETerminal\agent-pane-sessions.jsonl'
         if (-not (Test-Path $jsonl)) { return }
         $preIds = if ($App.PSObject.Properties.Name -contains 'PreExistingAgentPaneIds') { $App.PreExistingAgentPaneIds } else { $null }
         $records = @(Get-Content -LiteralPath $jsonl -Tail 256 | Where-Object { $_.Trim() } |

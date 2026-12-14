@@ -15,7 +15,7 @@ PAYLOAD = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(PAYLOAD)
 SCRATCH = Path(__file__).resolve().parents[2] / "Generated Files"
 SCRATCH.mkdir(exist_ok=True)
-IDENTITY = {"GITHUB_REPOSITORY": "microsoft/intelligent-terminal", "GITHUB_REPOSITORY_ID": "42",
+IDENTITY = {"GITHUB_REPOSITORY": "swe-swarm/swe-terminal", "GITHUB_REPOSITORY_ID": "42",
             "EXPECTED_HEAD_SHA": "a" * 40, "CI_RUN_ID": "91", "CI_RUN_ATTEMPT": "2", "PR_NUMBER": "17"}
 
 

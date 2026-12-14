@@ -1207,8 +1207,8 @@
   <data name="AgentNotConfiguredSubtitle" xml:space="preserve"><value>Es konnte kein KI-Agent gefunden werden. Installieren Sie einen Agenten (z. B. copilot, gemini) und stellen Sie sicher, dass er sich in Ihrem PATH befindet, oder konfigurieren Sie einen unter Einstellungen &gt; Agenten.</value><comment>{Locked="PATH","copilot","gemini"}</comment></data>
   <!-- ═══ FRE Welcome Page ═══ -->
   <data name="FreOverlay_WelcomeTitle.Text" xml:space="preserve">
-    <value>Willkommen bei Intelligentes Terminal</value>
-    <comment>{Locked=qps-ploc,qps-ploca,qps-plocm} "Intelligent Terminal" is the product name.</comment>
+    <value>Willkommen bei SWE Terminal</value>
+    <comment>{Locked=qps-ploc,qps-ploca,qps-plocm} "SWE Terminal" is the product name.</comment>
   </data>
   <data name="FreOverlay_WelcomeSubtitlePrefix" xml:space="preserve">
     <value>Richten Sie Ihren integrierten Assistenten ein, um Fehler zu erklären, Befehle zu entwerfen und Aufgaben direkt dort zu lösen, wo Sie arbeiten. </value>
@@ -1219,8 +1219,8 @@
     <comment>Text shown below a first-run setting when Group Policy manages or restricts the feature. The associated control may be disabled or filtered to allowed choices. Standard Windows policy notice wording.</comment>
   </data>
   <data name="FreOverlay_WelcomeSubtitleLink" xml:space="preserve">
-    <value>Erfahren Sie mehr über Intelligentes Terminal</value>
-    <comment>{Locked=qps-ploc,qps-ploca,qps-plocm} "Intelligent Terminal" is the product name.</comment>
+    <value>Erfahren Sie mehr über SWE Terminal</value>
+    <comment>{Locked=qps-ploc,qps-ploca,qps-plocm} "SWE Terminal" is the product name.</comment>
   </data>
   <data name="FreOverlay_Card1Title.Text" xml:space="preserve">
     <value>Bleiben Sie im Fluss mit Ihrem integrierten KI-Agenten</value>
@@ -1393,8 +1393,8 @@
     <comment>{Locked="winget"} FRE setup error. {0} is the package display name (appears twice). Shown when no manifest with the requested package ID was returned from the catalog search.</comment>
   </data>
   <data name="FreOverlay_InstallError_Timeout" xml:space="preserve">
-    <value>Die Installation von {0} hat länger als 20 Minuten gedauert. Intelligent Terminal wartet nicht mehr, aber das Installationsprogramm wird möglicherweise noch im Hintergrund ausgeführt. Überprüfen Sie Task Manager, oder versuchen Sie es später erneut.</value>
-    <comment>{Locked="Intelligent Terminal","Task Manager"} FRE setup error. {0} is the package display name. Shown when our 20-minute hard timeout expired before the install completed.</comment>
+    <value>Die Installation von {0} hat länger als 20 Minuten gedauert. SWE Terminal wartet nicht mehr, aber das Installationsprogramm wird möglicherweise noch im Hintergrund ausgeführt. Überprüfen Sie Task Manager, oder versuchen Sie es später erneut.</value>
+    <comment>{Locked="SWE Terminal","Task Manager"} FRE setup error. {0} is the package display name. Shown when our 20-minute hard timeout expired before the install completed.</comment>
   </data>
   <data name="FreOverlay_InstallErrorWingetMissing" xml:space="preserve">
     <value>Der Windows-Paket-Manager (winget) ist nicht installiert oder nicht verfügbar. Installieren Sie ihn zuerst, und versuchen Sie es dann erneut.</value>
@@ -1615,11 +1615,11 @@ Für alle verfügbaren Optionen führen Sie 'wt new-tab --help' aus.</value>
   </data>
   <data name="VerticalTabsHistoryStatusInUse" xml:space="preserve">
     <value>In Verwendung</value>
-    <comment>Agent History session status: another application is using the session, which is not registered as live in Intelligent Terminal. Its detailed activity is not shown.</comment>
+    <comment>Agent History session status: another application is using the session, which is not registered as live in SWE Terminal. Its detailed activity is not shown.</comment>
   </data>
   <data name="VerticalTabsHistoryInUseToolTip" xml:space="preserve">
     <value>Diese Sitzung ist in einer anderen Anwendung geöffnet.</value>
-    <comment>Tooltip for a recent AI-agent session currently in use without a live Intelligent Terminal registration. Another application, rather than this terminal, has the session open.</comment>
+    <comment>Tooltip for a recent AI-agent session currently in use without a live SWE Terminal registration. Another application, rather than this terminal, has the session open.</comment>
   </data>
   <data name="VerticalTabsHistoryStatusWorking" xml:space="preserve">
     <value>Arbeitet</value>
@@ -1699,7 +1699,7 @@ Für alle verfügbaren Optionen führen Sie 'wt new-tab --help' aus.</value>
   </data>
   <data name="VerticalTabsHistoryOtherWindowStatusFormat" xml:space="preserve">
     <value>{0} · In einem anderen Fenster</value>
-    <comment>Status annotation for a live agent session attached to a different Intelligent Terminal window. {0} is the already-localized activity status, such as Working or Idle. Keep the status first. This does not mean another tab, WSL distro, historical session, or detached background tab.</comment>
+    <comment>Status annotation for a live agent session attached to a different SWE Terminal window. {0} is the already-localized activity status, such as Working or Idle. Keep the status first. This does not mean another tab, WSL distro, historical session, or detached background tab.</comment>
   </data>
   <data name="VerticalTabsSwitchToAgents" xml:space="preserve">
     <value>Zu Agenten wechseln</value>

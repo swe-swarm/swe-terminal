@@ -6,7 +6,7 @@ import vm from "node:vm"
 import { fileURLToPath } from "node:url"
 import { createContext, loadPlugin } from "../../../test/e2e/fixtures/OpenCodeHookContext.mjs"
 
-const bundle = new URL("../wt-agent-hooks/opencode/", import.meta.url)
+const bundle = new URL("../swe-hooks/opencode/", import.meta.url)
 const paneA = "11111111-1111-1111-1111-111111111111"
 const paneB = "22222222-2222-2222-2222-222222222222"
 const clsid = "33333333-3333-3333-3333-333333333333"
@@ -68,24 +68,24 @@ test("V2 pane binding definition loads without installing the OpenCode SDK", asy
 })
 
 test("V1 preserves its named entrypoint, own cwd updates and ACP suppression", async () => {
-  const fixture = await load("v1/wt-agent-hooks.js", { WT_SESSION: paneA, WT_COM_CLSID: clsid })
-  assert.deepEqual(Object.keys(fixture.plugin), ["WtAgentHooks"])
-  const hooks = await fixture.plugin.WtAgentHooks({ directory: location.directory })
+  const fixture = await load("v1/swe-hooks.js", { WT_SESSION: paneA, WT_COM_CLSID: clsid })
+  assert.deepEqual(Object.keys(fixture.plugin), ["SweHooks"])
+  const hooks = await fixture.plugin.SweHooks({ directory: location.directory })
   for (const directory of [location.directory, "C:\\moved"]) {
     await hooks.event({ event: { type: "session.updated", properties: { info: { id: "a", directory, title: "A" } } } })
   }
   assert.equal(fixture.calls.at(-1).topic, "agent.cwd.changed")
   assert.equal(fixture.calls.at(-1).payload.cwd, "C:\\moved")
   await hooks.dispose()
-  const acp = await load("v1/wt-agent-hooks.js", { WT_SESSION: paneA, WT_COM_CLSID: clsid, OPENCODE_CLIENT: "acp" })
-  const suppressed = await acp.plugin.WtAgentHooks({ directory: location.directory })
+  const acp = await load("v1/swe-hooks.js", { WT_SESSION: paneA, WT_COM_CLSID: clsid, OPENCODE_CLIENT: "acp" })
+  const suppressed = await acp.plugin.SweHooks({ directory: location.directory })
   await suppressed["chat.message"]({ sessionID: "a" })
   await suppressed.dispose()
   assert.equal(acp.calls.length, 0)
 })
 
 test("V2 ACP-started server registers RPC while an ACP TUI never binds", async () => {
-  const fixture = await load("v2/wt-agent-hooks.js", { OPENCODE_CLIENT: "acp" })
+  const fixture = await load("v2/swe-hooks.js", { OPENCODE_CLIENT: "acp" })
   const sdk = createContext({ ...location })
   const dispose = await fixture.plugin.default.setup(sdk.context)
   try {
@@ -99,7 +99,7 @@ test("V2 ACP-started server registers RPC while an ACP TUI never binds", async (
 })
 
 test("V2 shared tabs cannot steal two independent pane bindings or status", async () => {
-  const server = await loadPlugin(fileURLToPath(new URL("v2/wt-agent-hooks.js", bundle)))
+  const server = await loadPlugin(fileURLToPath(new URL("v2/swe-hooks.js", bundle)))
   const sessions = { a: { id: "a", title: "A", location }, b: { id: "b", title: "B", location } }
   const sdk = createContext({ ...location, getSession: async (id) => sessions[id] })
   const disposeServer = await server.setup(sdk.context)

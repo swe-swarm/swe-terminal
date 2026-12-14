@@ -358,7 +358,7 @@
     <comment>This text is shown next to a list of choices.</comment>
   </data>
   <data name="Globals_TextMeasurement.HelpText" xml:space="preserve">
-    <value>Килгән текстны күзәнәкләргә төркемләү ысулын үзгәртә. «Графема төркемнәре» — иң заманча һәм Unicode буенча дөрес ысул, «wcswidth» UNIX системаларында киң таралган, ә «Windows консоле» Windows системасындагы элекке эш тәртибен кабатлый. Бу көйләүне үзгәртү Акыллы терминалны яңадан эшләтүне таләп итә һәм аннан җибәрелгән кушымталарга гына кагыла.</value>
+    <value>Килгән текстны күзәнәкләргә төркемләү ысулын үзгәртә. «Графема төркемнәре» — иң заманча һәм Unicode буенча дөрес ысул, «wcswidth» UNIX системаларында киң таралган, ә «Windows консоле» Windows системасындагы элекке эш тәртибен кабатлый. Бу көйләүне үзгәртү SWE Terminalны яңадан эшләтүне таләп итә һәм аннан җибәрелгән кушымталарга гына кагыла.</value>
   </data>
   <data name="Globals_TextMeasurement_Graphemes.Text" xml:space="preserve">
     <value>Графема төркемнәре</value>
@@ -376,7 +376,7 @@
     <comment>A label for a drop down selector, referring to the East Asian Ambiguous Width Unicode specification.</comment>
   </data>
   <data name="Globals_AmbiguousWidth.HelpText" xml:space="preserve">
-    <value>Көнчыгыш Азиянең ике төрле киңлекле билгеләре өчен киңлекне билгели. «Тар» (килешү буенча) ярашлылыкка, ә «Киң» күп CJK шрифтларында укылышка өстенлек бирә. «Киң» режимында кайбер кушымталар дөрес эшләмәскә һәм курсор тәртипсез хәрәкәт итәргә мөмкин. Бу көйләүне үзгәртү Акыллы терминалны яңадан эшләтүне таләп итә һәм аннан җибәрелгән кушымталарга гына кагыла.</value>
+    <value>Көнчыгыш Азиянең ике төрле киңлекле билгеләре өчен киңлекне билгели. «Тар» (килешү буенча) ярашлылыкка, ә «Киң» күп CJK шрифтларында укылышка өстенлек бирә. «Киң» режимында кайбер кушымталар дөрес эшләмәскә һәм курсор тәртипсез хәрәкәт итәргә мөмкин. Бу көйләүне үзгәртү SWE Terminalны яңадан эшләтүне таләп итә һәм аннан җибәрелгән кушымталарга гына кагыла.</value>
   </data>
   <data name="Globals_AmbiguousWidth_Narrow.Text" xml:space="preserve">
     <value>Тар</value>
@@ -582,8 +582,8 @@
     <comment>{Locked="OSC 777"}Help text for the OSC 777 desktop notification toggle.</comment>
   </data>
   <data name="Globals_AllowHeadless.Header" xml:space="preserve">
-    <value>Акыллы терминалга фонда эшләргә рөхсәт итү</value>
-    <comment>Header for a control to toggle support for Intelligent Terminal to run in the background.</comment>
+    <value>SWE Terminalга фонда эшләргә рөхсәт итү</value>
+    <comment>Header for a control to toggle support for SWE Terminal to run in the background.</comment>
   </data>
   <data name="Globals_DebugFeaturesEnabled.Header" xml:space="preserve">
     <value>Төзәтеп көйләү мөмкинлекләрен кушу</value>
@@ -2459,8 +2459,8 @@ In this context, "agent" refers to an AI agent (e.g. Copilot, Claude, Gemini), n
     <comment>As in: Always VS Never</comment>
   </data>
   <data name="Settings_PortableModeNote.Text" xml:space="preserve">
-    <value>Акыллы терминал күчерелмә режимда эшли.</value>
-    <comment>A disclaimer that indicates that Intelligent Terminal is running in a mode that saves settings to a different folder.</comment>
+    <value>SWE Terminal күчерелмә режимда эшли.</value>
+    <comment>A disclaimer that indicates that SWE Terminal is running in a mode that saves settings to a different folder.</comment>
   </data>
   <data name="Settings_PortableModeInfoLink.NavigateUri" xml:space="preserve">
     <value>https://go.microsoft.com/fwlink/?linkid=2229086</value>
@@ -2818,7 +2818,7 @@ In this context, "agent" refers to an AI agent (e.g. Copilot, Claude, Gemini), n
     <comment>Header for a control to toggle allowing unfocused windows to have an acrylic background.</comment>
   </data>
   <data name="Globals_ShowAdminShield.Header" xml:space="preserve">
-    <value>Акыллы терминал администратор буларак эшләгәндә исем юлында калкан күрсәтү</value>
+    <value>SWE Terminal администратор буларак эшләгәндә исем юлында калкан күрсәтү</value>
     <comment>Header for a control to toggle displaying a shield in the title bar of the app. "Admin" refers to elevated sessions like "run as Admin"</comment>
   </data>
   <data name="Globals_ShowTabsFullscreen.Header" xml:space="preserve">
@@ -3143,7 +3143,7 @@ In this context, "agent" refers to an AI agent (e.g. Copilot, Claude, Gemini), n
   </data>
   <data name="AIAgents_ComplianceHosting" xml:space="preserve">
     <value>Үзегез урнаштырган һәм тоташырга теләгән AI агентларын һәм модельләрен үзегез сайлыйсыз. Өченче як агентын яки моделен сайласагыз, Microsoft аларны тәкъдим итмәскә, урнаштырмаска, эшләтмәскә яки күзәтмәскә мөмкин. Үзегез урнаштырган агент яки модель белән аралашу өчен {0} куллансагыз, моны үз хәвефегезгә эшлисез.</value>
-    <comment>First dialog paragraph. {0} is the application product display name from its existing resource, such as Intelligent Terminal, not an agent or model name. Agent means AI software. {Locked="Microsoft"} Compliance-approved wording: preserve the existing value in every locale verbatim, including agent terminology.</comment>
+    <comment>First dialog paragraph. {0} is the application product display name from its existing resource, such as SWE Terminal, not an agent or model name. Agent means AI software. {Locked="Microsoft"} Compliance-approved wording: preserve the existing value in every locale verbatim, including agent terminology.</comment>
   </data>
   <data name="AIAgents_ComplianceModels.Text" xml:space="preserve">
     <value>Өченче як моделен сайласагыз, Microsoft модель җавапларын сөзми, модерацияләми һәм тикшерми. Эчтәлекнең килеп чыгышын күзәтү өчен үз чишелешләрегезне, җаваплы AI өчен хәвефне киметү чараларын, мәсәлән, система күрсәтмәләрен, эчтәлек сөзгечләрен яки башка хәвефсезлек системаларын гамәлгә ашыру һәм чыгышны кулланганчы тикшерү өчен сез җаваплы; яисә сайланган модельнең бу чишелешләрне сезнең исемнән гамәлгә ашыруын ачыкларга тиешсез.</value>

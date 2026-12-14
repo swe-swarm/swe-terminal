@@ -1,6 +1,6 @@
 # PR-to-Integration-Test Workflow
 
-Use this procedure for a target Intelligent Terminal PR. Adapt the exact test
+Use this procedure for a target SWE Terminal PR. Adapt the exact test
 suite and build commands to the files changed by that PR.
 
 ## 1. Resolve the Target and Branch Strategy
@@ -9,9 +9,9 @@ Inspect the PR before reading implementation files:
 
 ```powershell
 $prNumber = 482
-gh pr view $prNumber --repo microsoft/intelligent-terminal `
+gh pr view $prNumber --repo swe-swarm/swe-terminal `
   --json number,title,body,state,mergedAt,mergeCommit,baseRefName,headRefName,commits,files,closingIssuesReferences,reviews,url
-gh pr diff $prNumber --repo microsoft/intelligent-terminal
+gh pr diff $prNumber --repo swe-swarm/swe-terminal
 ```
 
 Read linked issues and relevant review threads. Record:
@@ -120,7 +120,7 @@ Follow existing suite structure:
 #Requires -Modules @{ ModuleName='Pester'; ModuleVersion='5.0.0' }
 
 BeforeDiscovery {
-    $package = Get-AppxPackage | Where-Object Name -like '*IntelligentTerminal*'
+    $package = Get-AppxPackage | Where-Object Name -like '*SWETerminal*'
     $script:Ready = $null -ne $package
 }
 

@@ -14,7 +14,7 @@
 
 BeforeDiscovery {
     $script:Ready = [bool](
-        (Get-AppxPackage | Where-Object { $_.Name -like '*IntelligentTerminal*' }) -and
+        (Get-AppxPackage | Where-Object { $_.Name -like '*SWETerminal*' }) -and
         (Get-Command copilot -ErrorAction SilentlyContinue) -and
         (Get-Command winapp -ErrorAction SilentlyContinue)
     )

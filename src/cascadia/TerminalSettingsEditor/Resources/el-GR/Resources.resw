@@ -358,7 +358,7 @@
     <comment>This text is shown next to a list of choices.</comment>
   </data>
   <data name="Globals_TextMeasurement.HelpText" xml:space="preserve">
-    <value>Αλλάζει τον τρόπο ομαδοποίησης του εισερχόμενου κειμένου σε κελιά. Η επιλογή «Συμπλέγματα γραφημάτων» είναι ο πιο σύγχρονος και συμβατός με το Unicode τρόπος, ενώ το "wcswidth" είναι μια συνήθης προσέγγιση στο UNIX και η «Κονσόλα των Windows» αναπαράγει τον παλιό τρόπο λειτουργίας στα Windows. Η αλλαγή αυτής της ρύθμισης απαιτεί επανεκκίνηση του Έξυπνου Τερματικού και ισχύει μόνο για εφαρμογές που εκκινούνται μέσα από αυτό.</value>
+    <value>Αλλάζει τον τρόπο ομαδοποίησης του εισερχόμενου κειμένου σε κελιά. Η επιλογή «Συμπλέγματα γραφημάτων» είναι ο πιο σύγχρονος και συμβατός με το Unicode τρόπος, ενώ το "wcswidth" είναι μια συνήθης προσέγγιση στο UNIX και η «Κονσόλα των Windows» αναπαράγει τον παλιό τρόπο λειτουργίας στα Windows. Η αλλαγή αυτής της ρύθμισης απαιτεί επανεκκίνηση του SWE Terminal και ισχύει μόνο για εφαρμογές που εκκινούνται μέσα από αυτό.</value>
   </data>
   <data name="Globals_TextMeasurement_Graphemes.Text" xml:space="preserve">
     <value>Συμπλέγματα γραφημάτων</value>
@@ -376,7 +376,7 @@
     <comment>A label for a drop down selector, referring to the East Asian Ambiguous Width Unicode specification.</comment>
   </data>
   <data name="Globals_AmbiguousWidth.HelpText" xml:space="preserve">
-    <value>Ορίζει το πλάτος που χρησιμοποιείται για χαρακτήρες ανατολικής Ασίας αμφίσημου πλάτους. Η επιλογή «Στενό» (προεπιλογή) δίνει προτεραιότητα στη συμβατότητα, ενώ η επιλογή «Πλατύ» δίνει προτεραιότητα στην αναγνωσιμότητα με πολλές γραμματοσειρές CJK. Στη λειτουργία «Πλατύ», ορισμένες εφαρμογές ενδέχεται να μη λειτουργούν σωστά και να προκαλούν ακανόνιστη κίνηση του δρομέα. Η αλλαγή αυτής της ρύθμισης απαιτεί επανεκκίνηση του Έξυπνου Τερματικού και ισχύει μόνο για εφαρμογές που εκκινούνται μέσα από αυτό.</value>
+    <value>Ορίζει το πλάτος που χρησιμοποιείται για χαρακτήρες ανατολικής Ασίας αμφίσημου πλάτους. Η επιλογή «Στενό» (προεπιλογή) δίνει προτεραιότητα στη συμβατότητα, ενώ η επιλογή «Πλατύ» δίνει προτεραιότητα στην αναγνωσιμότητα με πολλές γραμματοσειρές CJK. Στη λειτουργία «Πλατύ», ορισμένες εφαρμογές ενδέχεται να μη λειτουργούν σωστά και να προκαλούν ακανόνιστη κίνηση του δρομέα. Η αλλαγή αυτής της ρύθμισης απαιτεί επανεκκίνηση του SWE Terminal και ισχύει μόνο για εφαρμογές που εκκινούνται μέσα από αυτό.</value>
   </data>
   <data name="Globals_AmbiguousWidth_Narrow.Text" xml:space="preserve">
     <value>Στενό</value>
@@ -582,8 +582,8 @@
     <comment>{Locked="OSC 777"}Help text for the OSC 777 desktop notification toggle.</comment>
   </data>
   <data name="Globals_AllowHeadless.Header" xml:space="preserve">
-    <value>Να επιτρέπεται στο Έξυπνο Τερματικό η εκτέλεση στο παρασκήνιο</value>
-    <comment>Header for a control to toggle support for Intelligent Terminal to run in the background.</comment>
+    <value>Να επιτρέπεται στο SWE Terminal η εκτέλεση στο παρασκήνιο</value>
+    <comment>Header for a control to toggle support for SWE Terminal to run in the background.</comment>
   </data>
   <data name="Globals_DebugFeaturesEnabled.Header" xml:space="preserve">
     <value>Ενεργοποίηση δυνατοτήτων εντοπισμού σφαλμάτων</value>
@@ -2459,8 +2459,8 @@ In this context, "agent" refers to an AI agent (e.g. Copilot, Claude, Gemini), n
     <comment>As in: Always VS Never</comment>
   </data>
   <data name="Settings_PortableModeNote.Text" xml:space="preserve">
-    <value>Το Έξυπνο Τερματικό εκτελείται σε φορητή λειτουργία.</value>
-    <comment>A disclaimer that indicates that Intelligent Terminal is running in a mode that saves settings to a different folder.</comment>
+    <value>Το SWE Terminal εκτελείται σε φορητή λειτουργία.</value>
+    <comment>A disclaimer that indicates that SWE Terminal is running in a mode that saves settings to a different folder.</comment>
   </data>
   <data name="Settings_PortableModeInfoLink.NavigateUri" xml:space="preserve">
     <value>https://go.microsoft.com/fwlink/?linkid=2229086</value>
@@ -2818,7 +2818,7 @@ In this context, "agent" refers to an AI agent (e.g. Copilot, Claude, Gemini), n
     <comment>Header for a control to toggle allowing unfocused windows to have an acrylic background.</comment>
   </data>
   <data name="Globals_ShowAdminShield.Header" xml:space="preserve">
-    <value>Εμφάνιση ασπίδας στη γραμμή τίτλου όταν το Έξυπνο Τερματικό εκτελείται ως διαχειριστής</value>
+    <value>Εμφάνιση ασπίδας στη γραμμή τίτλου όταν το SWE Terminal εκτελείται ως διαχειριστής</value>
     <comment>Header for a control to toggle displaying a shield in the title bar of the app. "Admin" refers to elevated sessions like "run as Admin"</comment>
   </data>
   <data name="Globals_ShowTabsFullscreen.Header" xml:space="preserve">
@@ -3143,7 +3143,7 @@ In this context, "agent" refers to an AI agent (e.g. Copilot, Claude, Gemini), n
   </data>
   <data name="AIAgents_ComplianceHosting" xml:space="preserve">
     <value>Οι πράκτορες και τα μοντέλα AI που φιλοξενείτε και με τα οποία επιλέγετε να συνδεθείτε αποτελούν δική σας επιλογή. Αν επιλέξετε πράκτορα ή μοντέλο τρίτου, η Microsoft ενδέχεται να μην τα παρέχει, να μην τα φιλοξενεί, να μην τα λειτουργεί ή να μην τα παρακολουθεί. Αν χρησιμοποιείτε το {0} για να αλληλεπιδράτε με πράκτορα ή μοντέλο που φιλοξενείτε, το κάνετε με δική σας ευθύνη.</value>
-    <comment>First dialog paragraph. {0} is the application product display name from its existing resource, such as Intelligent Terminal, not an agent or model name. Agent means AI software. {Locked="Microsoft"} Compliance-approved wording: preserve the existing value in every locale verbatim, including agent terminology.</comment>
+    <comment>First dialog paragraph. {0} is the application product display name from its existing resource, such as SWE Terminal, not an agent or model name. Agent means AI software. {Locked="Microsoft"} Compliance-approved wording: preserve the existing value in every locale verbatim, including agent terminology.</comment>
   </data>
   <data name="AIAgents_ComplianceModels.Text" xml:space="preserve">
     <value>Αν επιλέξετε μοντέλο τρίτου, η Microsoft δεν φιλτράρει, δεν ελέγχει ως προς το περιεχόμενο και δεν επικυρώνει τις απαντήσεις του μοντέλου. Είστε υπεύθυνοι για την υλοποίηση δικών σας λύσεων προέλευσης περιεχομένου και μέτρων μετριασμού κινδύνων για υπεύθυνη AI, όπως προτροπές συστήματος, φίλτρα περιεχομένου ή άλλα συστήματα ασφαλείας, καθώς και για τον έλεγχο του παραγόμενου αποτελέσματος πριν το χρησιμοποιήσετε· ή για τη διαπίστωση ότι το μοντέλο που επιλέξατε υλοποιεί αυτές τις λύσεις για λογαριασμό σας.</value>

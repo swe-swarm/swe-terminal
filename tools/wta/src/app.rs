@@ -121,7 +121,7 @@ pub use turn_state::{AutofixContext, ChunkKind, SubmittedPrompt, TurnOutcome, Tu
 // The session management view (`/sessions`) currently ships in MVP
 // mode: it only surfaces shell-pane sessions (the user manually ran
 // `copilot` / `claude` / `gemini` in a regular shell). Agent-pane
-// sessions (Class A — created by WTA on behalf of an Intelligent
+// sessions (Class A — created by WTA on behalf of an SWE
 // Terminal agent pane) stay in the registry so Enter routing,
 // alive-mirror reconciliation, and `wta sessions list` continue to
 // work; they just don't render in the picker.
@@ -2419,7 +2419,7 @@ impl App {
         for custom in &self.custom_model_catalog {
             merged.retain(|model| {
                 model.id != custom.selection_id
-                    && model.id != format!("intelligent-terminal/{}", custom.model_id)
+                    && model.id != format!("swe-terminal/{}", custom.model_id)
             });
             merged.push(AcpModelInfo {
                 id: custom.selection_id.clone(),

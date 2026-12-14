@@ -15,7 +15,7 @@
 
 namespace Microsoft::Terminal::AgentProfiles
 {
-    inline constexpr std::wstring_view Source{ L"IntelligentTerminal.AgentProfiles" };
+    inline constexpr std::wstring_view Source{ L"SWETerminal.AgentProfiles" };
 
     inline std::wstring GeneratedIdentity(const std::wstring_view providerId)
     {

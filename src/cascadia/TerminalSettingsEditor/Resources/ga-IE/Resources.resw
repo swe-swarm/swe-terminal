@@ -358,7 +358,7 @@
     <comment>This text is shown next to a list of choices.</comment>
   </data>
   <data name="Globals_TextMeasurement.HelpText" xml:space="preserve">
-    <value>Athraíonn sé seo an chaoi a ngrúpáiltear téacs isteach i gcealla. Is é "Braislí graiféime" an bealach is nua-aimseartha agus is cruinne de réir Unicode, agus is cur chuige coitianta ar UNIX é "wcswidth". Déanann "Consól Windows" aithris ar an seanbhealach a d'oibrigh sé ar Windows. Ní mór Teirminéal Cliste a atosú chun an socrú seo a athrú agus ní bhaineann sé ach le feidhmchláir a thosaítear laistigh de.</value>
+    <value>Athraíonn sé seo an chaoi a ngrúpáiltear téacs isteach i gcealla. Is é "Braislí graiféime" an bealach is nua-aimseartha agus is cruinne de réir Unicode, agus is cur chuige coitianta ar UNIX é "wcswidth". Déanann "Consól Windows" aithris ar an seanbhealach a d'oibrigh sé ar Windows. Ní mór SWE Terminal a atosú chun an socrú seo a athrú agus ní bhaineann sé ach le feidhmchláir a thosaítear laistigh de.</value>
   </data>
   <data name="Globals_TextMeasurement_Graphemes.Text" xml:space="preserve">
     <value>Braislí graiféime</value>
@@ -376,7 +376,7 @@
     <comment>A label for a drop down selector, referring to the East Asian Ambiguous Width Unicode specification.</comment>
   </data>
   <data name="Globals_AmbiguousWidth.HelpText" xml:space="preserve">
-    <value>Socraíonn sé an leithead a úsáidtear do charachtair dhébhríocha Oirthear na hÁise. Tugann "Caol" (réamhshocraithe) tús áite do chomhoiriúnacht, agus tugann "Leathan" tús áite d'inléiteacht le mórán clónna CJK. I mód "Leathan", seans nach n-oibreoidh roinnt feidhmchlár i gceart agus go mbogfaidh an cúrsóir go mírialta. Ní mór Teirminéal Cliste a atosú chun an socrú seo a athrú agus ní bhaineann sé ach le feidhmchláir a thosaítear laistigh de.</value>
+    <value>Socraíonn sé an leithead a úsáidtear do charachtair dhébhríocha Oirthear na hÁise. Tugann "Caol" (réamhshocraithe) tús áite do chomhoiriúnacht, agus tugann "Leathan" tús áite d'inléiteacht le mórán clónna CJK. I mód "Leathan", seans nach n-oibreoidh roinnt feidhmchlár i gceart agus go mbogfaidh an cúrsóir go mírialta. Ní mór SWE Terminal a atosú chun an socrú seo a athrú agus ní bhaineann sé ach le feidhmchláir a thosaítear laistigh de.</value>
   </data>
   <data name="Globals_AmbiguousWidth_Narrow.Text" xml:space="preserve">
     <value>Caol</value>
@@ -582,8 +582,8 @@
     <comment>{Locked="OSC 777"}Help text for the OSC 777 desktop notification toggle.</comment>
   </data>
   <data name="Globals_AllowHeadless.Header" xml:space="preserve">
-    <value>Ceadaigh do Theirminéal Cliste rith sa chúlra</value>
-    <comment>Header for a control to toggle support for Intelligent Terminal to run in the background.</comment>
+    <value>Ceadaigh do SWE Terminal rith sa chúlra</value>
+    <comment>Header for a control to toggle support for SWE Terminal to run in the background.</comment>
   </data>
   <data name="Globals_DebugFeaturesEnabled.Header" xml:space="preserve">
     <value>Cumasaigh gnéithe dífhabhtaithe</value>
@@ -2459,8 +2459,8 @@ In this context, "agent" refers to an AI agent (e.g. Copilot, Claude, Gemini), n
     <comment>As in: Always VS Never</comment>
   </data>
   <data name="Settings_PortableModeNote.Text" xml:space="preserve">
-    <value>Tá Teirminéal Cliste ag rith i mód iniompartha.</value>
-    <comment>A disclaimer that indicates that Intelligent Terminal is running in a mode that saves settings to a different folder.</comment>
+    <value>Tá SWE Terminal ag rith i mód iniompartha.</value>
+    <comment>A disclaimer that indicates that SWE Terminal is running in a mode that saves settings to a different folder.</comment>
   </data>
   <data name="Settings_PortableModeInfoLink.NavigateUri" xml:space="preserve">
     <value>https://go.microsoft.com/fwlink/?linkid=2229086</value>
@@ -2818,7 +2818,7 @@ In this context, "agent" refers to an AI agent (e.g. Copilot, Claude, Gemini), n
     <comment>Header for a control to toggle allowing unfocused windows to have an acrylic background.</comment>
   </data>
   <data name="Globals_ShowAdminShield.Header" xml:space="preserve">
-    <value>Taispeáin sciath i mbarra an teidil nuair atá Teirminéal Cliste ag rith mar riarthóir</value>
+    <value>Taispeáin sciath i mbarra an teidil nuair atá SWE Terminal ag rith mar riarthóir</value>
     <comment>Header for a control to toggle displaying a shield in the title bar of the app. "Admin" refers to elevated sessions like "run as Admin"</comment>
   </data>
   <data name="Globals_ShowTabsFullscreen.Header" xml:space="preserve">
@@ -3143,7 +3143,7 @@ In this context, "agent" refers to an AI agent (e.g. Copilot, Claude, Gemini), n
   </data>
   <data name="AIAgents_ComplianceHosting" xml:space="preserve">
     <value>Is fútsa atá sé na gníomhairí agus na samhlacha AI a óstálann tú agus a roghnaíonn tú ceangal leo a roghnú. Má roghnaíonn tú gníomhaire nó samhail tríú páirtí, seans nach ndéanann Microsoft iad a sholáthar, a óstáil, a oibriú ná monatóireacht a dhéanamh orthu. Má úsáideann tú {0} chun idirghníomhú le gníomhaire nó samhail a óstálann tú, déanann tú amhlaidh ar do phriacal féin.</value>
-    <comment>First dialog paragraph. {0} is the application product display name from its existing resource, such as Intelligent Terminal, not an agent or model name. Agent means AI software. {Locked="Microsoft"} Compliance-approved wording: preserve the existing value in every locale verbatim, including agent terminology.</comment>
+    <comment>First dialog paragraph. {0} is the application product display name from its existing resource, such as SWE Terminal, not an agent or model name. Agent means AI software. {Locked="Microsoft"} Compliance-approved wording: preserve the existing value in every locale verbatim, including agent terminology.</comment>
   </data>
   <data name="AIAgents_ComplianceModels.Text" xml:space="preserve">
     <value>Má roghnaíonn tú samhail tríú páirtí, ní dhéanann Microsoft freagraí na samhla a scagadh, a mhodhnóireacht ná a bhailíochtú. Tá tú freagrach as do réitigh féin maidir le bunús inneachair a chur i bhfeidhm, as bearta maolaithe AI freagrach, amhail leideanna córais, scagairí inneachair nó córais sábháilteachta eile, agus as aschur a athbhreithniú sula n-úsáideann tú é; nó as a chinneadh go gcuireann do shamhail roghnaithe na réitigh seo i bhfeidhm ar do shon.</value>

@@ -1,7 +1,7 @@
 #Requires -Version 5.1
 <#
 .SYNOPSIS
-    Inspect, install, or remove the wt-agent-hooks bridge for one or all
+    Inspect, install, or remove the swe-hooks bridge for one or all
     supported agent CLIs (Copilot, Claude, Gemini, Codex, OpenCode, Antigravity).
 
 .DESCRIPTION
@@ -292,7 +292,7 @@ function Format-AgentHooksTable {
     [CmdletBinding()]
     param(
         [Parameter(Mandatory)][psobject]$Report,
-        [Parameter()][string]$Title = 'wt-agent-hooks status'
+        [Parameter()][string]$Title = 'swe-hooks status'
     )
 
     Write-Host ''
@@ -458,7 +458,7 @@ switch ($Mode) {
 }
 
 $report = Get-AgentHooksStatus -WtaPath $wtaPath -Json $StatusJson
-Format-AgentHooksTable -Report $report -Title "wt-agent-hooks status (mode=$Mode)"
+Format-AgentHooksTable -Report $report -Title "swe-hooks status (mode=$Mode)"
 
 if ($SmokeTest) {
     Invoke-HooksSmokeTest -Report $report -Cli $CliFilter -WtaPath $wtaPath

@@ -1977,7 +1977,7 @@ namespace winrt::TerminalApp::implementation
         }
     }
 
-    // Bundle WTA / Intelligent Terminal diagnostic logs into a timestamped zip on the
+    // Bundle WTA / SWE Terminal diagnostic logs into a timestamped zip on the
     // Desktop, then pop Explorer with the new file selected so the user can drag it
     // straight into a bug report. Runs entirely on a background thread — the UI is
     // never blocked even if the logs dir is large.
@@ -1994,7 +1994,7 @@ namespace winrt::TerminalApp::implementation
         // Archive the WTA log *root* (`...\logs`), not the per-version subdir,
         // so the bug report captures every version's logs — the whole `logs\`
         // tree is tarred recursively below.
-        const std::filesystem::path logsDir = ::IntelligentTerminal::LogDir();
+        const std::filesystem::path logsDir = ::SWETerminal::LogDir();
         if (logsDir.empty())
         {
             co_return;
@@ -2008,7 +2008,7 @@ namespace winrt::TerminalApp::implementation
 
         SYSTEMTIME st{};
         GetLocalTime(&st);
-        const auto zipName = fmt::format(L"intelligent-terminal-logs-{:04d}{:02d}{:02d}-{:02d}{:02d}{:02d}.zip",
+        const auto zipName = fmt::format(L"swe-terminal-logs-{:04d}{:02d}{:02d}-{:02d}{:02d}{:02d}.zip",
                                          st.wYear,
                                          st.wMonth,
                                          st.wDay,
@@ -2283,7 +2283,7 @@ namespace winrt::TerminalApp::implementation
                     body.Inlines().Append(Documents::LineBreak{});
 
                     Documents::Hyperlink link;
-                    link.NavigateUri(winrt::Windows::Foundation::Uri{ L"https://aka.ms/intelligent-terminal-dependency#41-powershell" });
+                    link.NavigateUri(winrt::Windows::Foundation::Uri{ L"https://github.com/swe-swarm/swe-terminal/blob/HEAD/doc/installing-dependencies.md#41-powershell" });
                     Documents::Run linkRun;
                     linkRun.Text(RS_(L"FreOverlay_ErrorHelpLink"));
                     link.Inlines().Append(linkRun);

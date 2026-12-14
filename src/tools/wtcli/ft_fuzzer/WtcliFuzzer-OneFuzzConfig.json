@@ -22,7 +22,7 @@
       "rebootAfterSetup": false,
       "oneFuzzJobs": [
         {
-          "projectName": "IntelligentTerminal.Wtcli",
+          "projectName": "SWETerminal.Wtcli",
           "targetName": "Wtcli_Fuzzer"
         }
       ],

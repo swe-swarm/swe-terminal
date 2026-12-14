@@ -358,7 +358,7 @@
     <comment>This text is shown next to a list of choices.</comment>
   </data>
   <data name="Globals_TextMeasurement.HelpText" xml:space="preserve">
-    <value>Keičia gaunamo teksto grupavimą į langelius. Parinktis „Grafemų sankaupos“ yra moderniausias ir „Unicode“ atitinkantis būdas, „wcswidth“ – įprastas UNIX būdas, o „Windows konsolė“ atkartoja ankstesnį „Windows“ veikimą. Pakeitus šį parametrą reikia iš naujo paleisti Išmanųjį Terminalą. Jis taikomas tik iš jo paleistoms programoms.</value>
+    <value>Keičia gaunamo teksto grupavimą į langelius. Parinktis „Grafemų sankaupos“ yra moderniausias ir „Unicode“ atitinkantis būdas, „wcswidth“ – įprastas UNIX būdas, o „Windows konsolė“ atkartoja ankstesnį „Windows“ veikimą. Pakeitus šį parametrą reikia iš naujo paleisti SWE Terminal. Jis taikomas tik iš jo paleistoms programoms.</value>
   </data>
   <data name="Globals_TextMeasurement_Graphemes.Text" xml:space="preserve">
     <value>Grafemų sankaupos</value>
@@ -376,7 +376,7 @@
     <comment>A label for a drop down selector, referring to the East Asian Ambiguous Width Unicode specification.</comment>
   </data>
   <data name="Globals_AmbiguousWidth.HelpText" xml:space="preserve">
-    <value>Nustato Rytų Azijos nevienareikšmio pločio ženklų plotį. „Siauri“ (numatytoji parinktis) teikia pirmenybę suderinamumui, o „Platūs“ – skaitomumui naudojant daugelį CJK šriftų. Režimu „Platūs“ kai kurios programos gali veikti netinkamai ir žymeklis gali judėti nenuosekliai. Pakeitus šį parametrą reikia iš naujo paleisti Išmanųjį Terminalą. Jis taikomas tik iš jo paleistoms programoms.</value>
+    <value>Nustato Rytų Azijos nevienareikšmio pločio ženklų plotį. „Siauri“ (numatytoji parinktis) teikia pirmenybę suderinamumui, o „Platūs“ – skaitomumui naudojant daugelį CJK šriftų. Režimu „Platūs“ kai kurios programos gali veikti netinkamai ir žymeklis gali judėti nenuosekliai. Pakeitus šį parametrą reikia iš naujo paleisti SWE Terminal. Jis taikomas tik iš jo paleistoms programoms.</value>
   </data>
   <data name="Globals_AmbiguousWidth_Narrow.Text" xml:space="preserve">
     <value>Siauri</value>
@@ -582,8 +582,8 @@
     <comment>{Locked="OSC 777"}Help text for the OSC 777 desktop notification toggle.</comment>
   </data>
   <data name="Globals_AllowHeadless.Header" xml:space="preserve">
-    <value>Leisti Išmaniajam Terminalui veikti fone</value>
-    <comment>Header for a control to toggle support for Intelligent Terminal to run in the background.</comment>
+    <value>Leisti SWE Terminal veikti fone</value>
+    <comment>Header for a control to toggle support for SWE Terminal to run in the background.</comment>
   </data>
   <data name="Globals_DebugFeaturesEnabled.Header" xml:space="preserve">
     <value>Įjungti derinimo funkcijas</value>
@@ -2459,8 +2459,8 @@ In this context, "agent" refers to an AI agent (e.g. Copilot, Claude, Gemini), n
     <comment>As in: Always VS Never</comment>
   </data>
   <data name="Settings_PortableModeNote.Text" xml:space="preserve">
-    <value>Išmanusis Terminalas veikia nešiojamuoju režimu.</value>
-    <comment>A disclaimer that indicates that Intelligent Terminal is running in a mode that saves settings to a different folder.</comment>
+    <value>SWE Terminal veikia nešiojamuoju režimu.</value>
+    <comment>A disclaimer that indicates that SWE Terminal is running in a mode that saves settings to a different folder.</comment>
   </data>
   <data name="Settings_PortableModeInfoLink.NavigateUri" xml:space="preserve">
     <value>https://go.microsoft.com/fwlink/?linkid=2229086</value>
@@ -2818,7 +2818,7 @@ In this context, "agent" refers to an AI agent (e.g. Copilot, Claude, Gemini), n
     <comment>Header for a control to toggle allowing unfocused windows to have an acrylic background.</comment>
   </data>
   <data name="Globals_ShowAdminShield.Header" xml:space="preserve">
-    <value>Rodyti skydą pavadinimo juostoje, kai Išmanusis Terminalas veikia administratoriaus teisėmis</value>
+    <value>Rodyti skydą pavadinimo juostoje, kai SWE Terminal veikia administratoriaus teisėmis</value>
     <comment>Header for a control to toggle displaying a shield in the title bar of the app. "Admin" refers to elevated sessions like "run as Admin"</comment>
   </data>
   <data name="Globals_ShowTabsFullscreen.Header" xml:space="preserve">
@@ -3143,7 +3143,7 @@ In this context, "agent" refers to an AI agent (e.g. Copilot, Claude, Gemini), n
   </data>
   <data name="AIAgents_ComplianceHosting" xml:space="preserve">
     <value>Kuriuos AI agentus ir modelius priglobti ir prie kurių prisijungti, sprendžiate jūs. Jei pasirenkate trečiosios šalies agentą ar modelį, Microsoft gali jų neteikti, nepriglobti, nevaldyti ir nestebėti. Jei naudodami {0} sąveikaujate su savo priglobtu agentu ar modeliu, tai darote savo rizika.</value>
-    <comment>First dialog paragraph. {0} is the application product display name from its existing resource, such as Intelligent Terminal, not an agent or model name. Agent means AI software. {Locked="Microsoft"} Compliance-approved wording: preserve the existing value in every locale verbatim, including agent terminology.</comment>
+    <comment>First dialog paragraph. {0} is the application product display name from its existing resource, such as SWE Terminal, not an agent or model name. Agent means AI software. {Locked="Microsoft"} Compliance-approved wording: preserve the existing value in every locale verbatim, including agent terminology.</comment>
   </data>
   <data name="AIAgents_ComplianceModels.Text" xml:space="preserve">
     <value>Jei pasirenkate trečiosios šalies modelį, Microsoft nefiltruoja, nemoderuoja ir netikrina modelio atsakymų. Jūs atsakote už savo turinio kilmės atsekamumo sprendimų ir atsakingo AI rizikos mažinimo priemonių, pavyzdžiui, sisteminių užklausų, turinio filtrų ar kitų saugos sistemų, įgyvendinimą ir už išvesties peržiūrą prieš ją naudojant arba už nustatymą, kad jūsų pasirinktas modelis šiuos sprendimus įgyvendina jūsų vardu.</value>

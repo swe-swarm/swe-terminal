@@ -355,7 +355,7 @@ mod tests {
     fn spawn_failure_is_reported_even_when_a_stale_plugin_is_still_installed() {
         let failures = [failure(
             "copilot",
-            "copilot plugin install wt-agent-hooks@wt-local failed: Access is denied. (os error 5)",
+            "copilot plugin install swe-hooks@swe-local failed: Access is denied. (os error 5)",
         )];
         let message = format_install_failure(&failures, &[]);
         assert!(
@@ -442,7 +442,7 @@ mod tests {
         installed.installed_version = Some("0.1.6".to_string());
         installed.marketplace_path = Some(r"C:\installed\copilot".to_string());
         let mut report = status_of(vec![installed, absent_cli("claude")]);
-        let bundle_path = r"C:\development\wt-agent-hooks";
+        let bundle_path = r"C:\development\swe-hooks";
         report.bundle_source.path = Some(bundle_path.to_string());
 
         let output = format_status_human(&report);

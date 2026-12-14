@@ -9,7 +9,7 @@ use tokio::sync::oneshot;
 use uuid::Uuid;
 
 pub const CHANNEL_VERSION: &str = "v1";
-pub const PIPE_PREFIX: &str = r"\\.\pipe\IntelligentTerminal.Proposal.";
+pub const PIPE_PREFIX: &str = r"\\.\pipe\SWETerminal.Proposal.";
 const MAX_VALIDATION_RETRIES: u8 = 2;
 const MAX_TOMBSTONES: usize = 4;
 const TOMBSTONE_TTL: Duration = Duration::from_secs(3 * 60);

@@ -11,7 +11,7 @@
 # Foreground-focus dependent: Open-WtSettings needs the WT window to take foreground, so if that's
 # denied (locked session / competing foreground app) the suite SKIPS rather than failing.
 
-BeforeDiscovery { $script:Ready = [bool]((Get-AppxPackage | Where-Object { $_.Name -like '*IntelligentTerminal*' }) -and (Get-Command winapp -ErrorAction SilentlyContinue)) }
+BeforeDiscovery { $script:Ready = [bool]((Get-AppxPackage | Where-Object { $_.Name -like '*SWETerminal*' }) -and (Get-Command winapp -ErrorAction SilentlyContinue)) }
 
 Describe 'Feature §1/§6 Settings editor UI (opened via Ctrl+, accelerator)' -Tag 'Feature' -Skip:(-not $script:Ready) {
     BeforeAll {

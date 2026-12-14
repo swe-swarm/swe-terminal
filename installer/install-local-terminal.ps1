@@ -3,23 +3,23 @@ param(
     [Parameter(Mandatory = $true)]
     [string]$PayloadZip,
 
-    [string]$InstallDir = "$env:LOCALAPPDATA\Programs\IntelligentTerminal",
+    [string]$InstallDir = "$env:LOCALAPPDATA\Programs\SWETerminal",
 
     [switch]$NoPathUpdate,
 
     [switch]$NoShortcuts,
 
-    [string]$StartMenuDir = "$env:APPDATA\Microsoft\Windows\Start Menu\Programs\Intelligent Terminal",
+    [string]$StartMenuDir = "$env:APPDATA\Microsoft\Windows\Start Menu\Programs\SWE Terminal",
 
     [switch]$Quiet
 )
 
 $ErrorActionPreference = 'Stop'
 
-$PromptConfigDir = Join-Path $env:LOCALAPPDATA 'IntelligentTerminal\prompts'
+$PromptConfigDir = Join-Path $env:LOCALAPPDATA 'SWETerminal\prompts'
 $PromptUserPath = Join-Path $PromptConfigDir 'terminal-agent.md'
 $PromptDefaultPath = Join-Path $PromptConfigDir 'terminal-agent.default.md'
-$InstallMetadataFileName = 'intelligent-terminal-install-metadata.json'
+$InstallMetadataFileName = 'swe-terminal-install-metadata.json'
 
 # Legacy paths from the prior "Agentic Terminal" name — cleaned up on install.
 $LegacyInstallDir = Join-Path $env:LOCALAPPDATA 'Programs\AgenticTerminal'
@@ -211,7 +211,7 @@ function Stop-RunningInstalledProcesses {
         return
     }
 
-    Write-Status "Stopping running Intelligent Terminal processes ..."
+    Write-Status "Stopping running SWE Terminal processes ..."
     foreach ($processInfo in $running) {
         Write-Status ("  Stopping {0} (PID {1})" -f $processInfo.Name, $processInfo.ProcessId)
         Stop-Process -Id $processInfo.ProcessId -Force -ErrorAction SilentlyContinue
@@ -227,7 +227,7 @@ function Stop-RunningInstalledProcesses {
     } while ((Get-Date) -lt $deadline)
 
     $remainingSummary = ($remaining | ForEach-Object { "{0} (PID {1})" -f $_.Name, $_.ProcessId }) -join ', '
-    throw "Timed out waiting for installed Intelligent Terminal processes to exit: $remainingSummary"
+    throw "Timed out waiting for installed SWE Terminal processes to exit: $remainingSummary"
 }
 
 function New-Shortcut {
@@ -286,7 +286,7 @@ if (-not (Test-Path $PayloadZip -PathType Leaf)) {
     throw "Payload zip not found: $PayloadZip"
 }
 
-$payloadRoot = Join-Path ([System.IO.Path]::GetTempPath()) ("intelligent-terminal-install-" + [Guid]::NewGuid().ToString("N"))
+$payloadRoot = Join-Path ([System.IO.Path]::GetTempPath()) ("swe-terminal-install-" + [Guid]::NewGuid().ToString("N"))
 $expandedRoot = Join-Path $payloadRoot 'expanded'
 
 try {
@@ -324,7 +324,7 @@ try {
     $settingsDir = Join-Path $InstallDir 'settings'
     $settingsBackup = $null
     if (Test-Path $settingsDir -PathType Container) {
-        $settingsBackup = Join-Path ([System.IO.Path]::GetTempPath()) "intelligent-terminal-settings-backup-$([System.IO.Path]::GetRandomFileName())"
+        $settingsBackup = Join-Path ([System.IO.Path]::GetTempPath()) "swe-terminal-settings-backup-$([System.IO.Path]::GetRandomFileName())"
         Copy-Item -Path $settingsDir -Destination $settingsBackup -Recurse -Force
         Write-Status "Backed up settings to $settingsBackup"
     }
@@ -347,7 +347,7 @@ try {
         Ensure-Directory $StartMenuDir
 
         if (Test-Path $terminalExe -PathType Leaf) {
-            New-Shortcut -ShortcutPath (Join-Path $StartMenuDir 'Intelligent Terminal.lnk') -TargetPath $terminalExe -WorkingDirectory $InstallDir
+            New-Shortcut -ShortcutPath (Join-Path $StartMenuDir 'SWE Terminal.lnk') -TargetPath $terminalExe -WorkingDirectory $InstallDir
         }
         if (Test-Path $wtaExe -PathType Leaf) {
             New-Shortcut -ShortcutPath (Join-Path $StartMenuDir 'WTA.lnk') -TargetPath $wtaExe -WorkingDirectory $InstallDir

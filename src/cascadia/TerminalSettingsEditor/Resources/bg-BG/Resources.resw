@@ -358,7 +358,7 @@
     <comment>This text is shown next to a list of choices.</comment>
   </data>
   <data name="Globals_TextMeasurement.HelpText" xml:space="preserve">
-    <value>Променя начина, по който входящият текст се групира в клетки. „Графемни клъстери“ е най-модерният и съответстващ на Unicode подход, „wcswidth“ е разпространен подход в UNIX, а „Конзола на Windows“ възпроизвежда предишното поведение в Windows. Промяната изисква рестартиране на Интелигентен Терминал и важи само за приложенията, стартирани от него.</value>
+    <value>Променя начина, по който входящият текст се групира в клетки. „Графемни клъстери“ е най-модерният и съответстващ на Unicode подход, „wcswidth“ е разпространен подход в UNIX, а „Конзола на Windows“ възпроизвежда предишното поведение в Windows. Промяната изисква рестартиране на SWE Terminal и важи само за приложенията, стартирани от него.</value>
   </data>
   <data name="Globals_TextMeasurement_Graphemes.Text" xml:space="preserve">
     <value>Графемни клъстери</value>
@@ -376,7 +376,7 @@
     <comment>A label for a drop down selector, referring to the East Asian Ambiguous Width Unicode specification.</comment>
   </data>
   <data name="Globals_AmbiguousWidth.HelpText" xml:space="preserve">
-    <value>Задава ширината за източноазиатските знаци с нееднозначна ширина. „Тесни“ (по подразбиране) дава предимство на съвместимостта, а „Широки“ — на четливостта с много CJK шрифтове. В режим „Широки“ някои приложения може да не работят правилно и да причинят непредвидимо движение на курсора. Промяната изисква рестартиране на Интелигентен Терминал и важи само за приложенията, стартирани от него.</value>
+    <value>Задава ширината за източноазиатските знаци с нееднозначна ширина. „Тесни“ (по подразбиране) дава предимство на съвместимостта, а „Широки“ — на четливостта с много CJK шрифтове. В режим „Широки“ някои приложения може да не работят правилно и да причинят непредвидимо движение на курсора. Промяната изисква рестартиране на SWE Terminal и важи само за приложенията, стартирани от него.</value>
   </data>
   <data name="Globals_AmbiguousWidth_Narrow.Text" xml:space="preserve">
     <value>Тесни</value>
@@ -582,8 +582,8 @@
     <comment>{Locked="OSC 777"}Help text for the OSC 777 desktop notification toggle.</comment>
   </data>
   <data name="Globals_AllowHeadless.Header" xml:space="preserve">
-    <value>Разрешаване на работа на Интелигентен Терминал във фонов режим</value>
-    <comment>Header for a control to toggle support for Intelligent Terminal to run in the background.</comment>
+    <value>Разрешаване на работа на SWE Terminal във фонов режим</value>
+    <comment>Header for a control to toggle support for SWE Terminal to run in the background.</comment>
   </data>
   <data name="Globals_DebugFeaturesEnabled.Header" xml:space="preserve">
     <value>Включване на функциите за отстраняване на грешки</value>
@@ -2459,8 +2459,8 @@ In this context, "agent" refers to an AI agent (e.g. Copilot, Claude, Gemini), n
     <comment>As in: Always VS Never</comment>
   </data>
   <data name="Settings_PortableModeNote.Text" xml:space="preserve">
-    <value>Интелигентен Терминал работи в преносим режим.</value>
-    <comment>A disclaimer that indicates that Intelligent Terminal is running in a mode that saves settings to a different folder.</comment>
+    <value>SWE Terminal работи в преносим режим.</value>
+    <comment>A disclaimer that indicates that SWE Terminal is running in a mode that saves settings to a different folder.</comment>
   </data>
   <data name="Settings_PortableModeInfoLink.NavigateUri" xml:space="preserve">
     <value>https://go.microsoft.com/fwlink/?linkid=2229086</value>
@@ -2818,7 +2818,7 @@ In this context, "agent" refers to an AI agent (e.g. Copilot, Claude, Gemini), n
     <comment>Header for a control to toggle allowing unfocused windows to have an acrylic background.</comment>
   </data>
   <data name="Globals_ShowAdminShield.Header" xml:space="preserve">
-    <value>Показване на щит в заглавната лента, когато Интелигентен Терминал работи като администратор</value>
+    <value>Показване на щит в заглавната лента, когато SWE Terminal работи като администратор</value>
     <comment>Header for a control to toggle displaying a shield in the title bar of the app. "Admin" refers to elevated sessions like "run as Admin"</comment>
   </data>
   <data name="Globals_ShowTabsFullscreen.Header" xml:space="preserve">
@@ -3143,7 +3143,7 @@ In this context, "agent" refers to an AI agent (e.g. Copilot, Claude, Gemini), n
   </data>
   <data name="AIAgents_ComplianceHosting" xml:space="preserve">
     <value>Вие избирате AI агентите и моделите, които хоствате и към които решавате да се свържете. Ако изберете агент или модел на трета страна, Microsoft може да не ги предоставя, хоства, управлява или наблюдава. Ако използвате {0}, за да взаимодействате с агент или модел, който хоствате, правите това на собствен риск.</value>
-    <comment>First dialog paragraph. {0} is the application product display name from its existing resource, such as Intelligent Terminal, not an agent or model name. Agent means AI software. {Locked="Microsoft"} Compliance-approved wording: preserve the existing value in every locale verbatim, including agent terminology.</comment>
+    <comment>First dialog paragraph. {0} is the application product display name from its existing resource, such as SWE Terminal, not an agent or model name. Agent means AI software. {Locked="Microsoft"} Compliance-approved wording: preserve the existing value in every locale verbatim, including agent terminology.</comment>
   </data>
   <data name="AIAgents_ComplianceModels.Text" xml:space="preserve">
     <value>Ако изберете модел на трета страна, Microsoft не филтрира, модерира или проверява отговорите на модела. Вие носите отговорност за внедряване на собствени решения за проследяване на произхода на съдържанието и мерки за отговорен AI, като системни подкани, филтри за съдържание или други системи за безопасност, както и за преглед на изходните данни преди употреба; или за установяване дали избраният модел внедрява тези решения от ваше име.</value>

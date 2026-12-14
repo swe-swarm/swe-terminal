@@ -8,7 +8,7 @@ select-option support are on `main`; Phase 4 Agent Commands are implemented loca
 
 ## Summary
 
-Intelligent Terminal already supports the core ACP v1 flow:
+SWE Terminal already supports the core ACP v1 flow:
 
 - initialize, authenticate, `session/new`, `session/load`, prompt, and cancel;
 - streamed text and thought messages;
@@ -44,7 +44,7 @@ additional ACP v1 work after PR #601.
 - Implementing unstable proposals such as session fork, MCP-over-ACP, remote
   HTTP/WebSocket ACP transport, session compaction, or plan operations.
 - Adding direct Client filesystem callbacks solely for protocol completeness.
-  Agents already execute in the target environment, Intelligent Terminal has
+  Agents already execute in the target environment, SWE Terminal has
   no unsaved editor buffer to expose, and ACP v2 removes that surface. Add them
   later only if a supported agent has a concrete compatibility requirement.
 

@@ -409,7 +409,7 @@ Describe 'File-based localization checks' -Tag 'Unit' {
 
         Write-WtaFixtureFile -Path $sourcePath -Entries @(
             @{ Name = 'intro'; Value = 'Intro'; Comments = @() }
-            @{ Name = 'title'; Value = 'Intelligent Terminal'; Comments = @('{Locked=qps-ploc}') }
+            @{ Name = 'title'; Value = 'SWE Terminal'; Comments = @('{Locked=qps-ploc}') }
             @{ Name = 'action'; Value = 'Press Enter to continue'; Comments = @('{Locked="Enter"}') }
             @{ Name = 'note'; Value = 'Hello there'; Comments = @('{Locked="NotInSource"}') }
         )
@@ -482,7 +482,7 @@ Describe 'File-based localization checks' -Tag 'Unit' {
         Write-ReswFixtureFile -Path $localeScopedSourcePath -Resources @(
             @{
                 Name = 'product'
-                Value = 'Intelligent Terminal'
+                Value = 'SWE Terminal'
                 Comment = '{Locked=fr}'
             }
         )
@@ -524,17 +524,17 @@ Describe 'File-based localization checks' -Tag 'Unit' {
         $ambiguous.results[0].observed | Should -Match 'canonical quoted token form|quote literal tokens'
 
         Write-Utf8TextFile -Path $fileSourcePath -Content @'
-# {Locked="Intelligent Terminal"}
+# {Locked="SWE Terminal"}
 
-setup.title: "Intelligent Terminal setup"
+setup.title: "SWE Terminal setup"
 setup.subtitle: "Welcome"
 
 # ── Auth flow (src/ui/auth.rs) ──────────────────────────────────────────────
-auth.brand: "Open Intelligent Terminal Settings"
+auth.brand: "Open SWE Terminal Settings"
 auth.plain: "Continue"
 '@
         Write-Utf8TextFile -Path $fileTargetPath -Content @'
-# {Locked="Intelligent Terminal"}
+# {Locked="SWE Terminal"}
 
 setup.title: "Terminal setup"
 setup.subtitle: "Welkom"

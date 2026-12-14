@@ -61,7 +61,7 @@ limitations are documented in `doc\ghaw\ghaw-pr-accessibility.md`.
 Reuse production pages, view models, and resources; do not duplicate UI in mocks.
 Add an explicit launch route in `UnitTestApp.xaml.cpp` and matching readiness/
 UIA assertions in the scan harness. Preserve the default TAEF launch path.
-Use the test package, not deployment over the user's Intelligent Terminal.
+Use the test package, not deployment over the user's SWE Terminal.
 
 These scans cover selected states, not all Settings pages, terminal-window
 integration, complete keyboard journeys, Narrator, contrast, or scaling.

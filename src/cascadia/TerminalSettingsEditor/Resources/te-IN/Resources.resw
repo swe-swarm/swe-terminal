@@ -358,7 +358,7 @@
     <comment>This text is shown next to a list of choices.</comment>
   </data>
   <data name="Globals_TextMeasurement.HelpText" xml:space="preserve">
-    <value>అందే వచనాన్ని సెల్‌లుగా సమూహపరిచే విధానాన్ని ఇది మారుస్తుంది. "గ్రాఫీమ్ సమూహాలు" అత్యంత ఆధునికమైన, Unicodeకు సరైన పద్ధతి; "wcswidth" UNIXలో సాధారణ పద్ధతి; "Windows కన్సోల్" Windowsలో మునుపటి పనితీరును అనుకరిస్తుంది. ఈ సెట్టింగ్‌ను మార్చాక ఇంటెలిజెంట్ టెర్మినల్‌ను పునఃప్రారంభించాలి. ఇది దానిలో ప్రారంభించిన అప్లికేషన్‌లకు మాత్రమే వర్తిస్తుంది.</value>
+    <value>అందే వచనాన్ని సెల్‌లుగా సమూహపరిచే విధానాన్ని ఇది మారుస్తుంది. "గ్రాఫీమ్ సమూహాలు" అత్యంత ఆధునికమైన, Unicodeకు సరైన పద్ధతి; "wcswidth" UNIXలో సాధారణ పద్ధతి; "Windows కన్సోల్" Windowsలో మునుపటి పనితీరును అనుకరిస్తుంది. ఈ సెట్టింగ్‌ను మార్చాక SWE Terminal-ను పునఃప్రారంభించాలి. ఇది దానిలో ప్రారంభించిన అప్లికేషన్‌లకు మాత్రమే వర్తిస్తుంది.</value>
   </data>
   <data name="Globals_TextMeasurement_Graphemes.Text" xml:space="preserve">
     <value>గ్రాఫీమ్ సమూహాలు</value>
@@ -376,7 +376,7 @@
     <comment>A label for a drop down selector, referring to the East Asian Ambiguous Width Unicode specification.</comment>
   </data>
   <data name="Globals_AmbiguousWidth.HelpText" xml:space="preserve">
-    <value>తూర్పు ఆసియా అస్పష్ట వెడల్పు అక్షరాల వెడల్పును సెట్ చేస్తుంది. "సన్నని" (డిఫాల్ట్) అనుకూలతకు, "వెడల్పైన" అనేక CJK ఫాంట్‌లతో పఠన సౌలభ్యానికి ప్రాధాన్యత ఇస్తాయి. "వెడల్పైన" మోడ్‌లో కొన్ని అప్లికేషన్‌లు సరిగ్గా పని చేయక కర్సర్ కదలికలు అస్తవ్యస్తం కావచ్చు. ఈ సెట్టింగ్‌ను మార్చాక ఇంటెలిజెంట్ టెర్మినల్‌ను పునఃప్రారంభించాలి. ఇది దానిలో ప్రారంభించిన అప్లికేషన్‌లకు మాత్రమే వర్తిస్తుంది.</value>
+    <value>తూర్పు ఆసియా అస్పష్ట వెడల్పు అక్షరాల వెడల్పును సెట్ చేస్తుంది. "సన్నని" (డిఫాల్ట్) అనుకూలతకు, "వెడల్పైన" అనేక CJK ఫాంట్‌లతో పఠన సౌలభ్యానికి ప్రాధాన్యత ఇస్తాయి. "వెడల్పైన" మోడ్‌లో కొన్ని అప్లికేషన్‌లు సరిగ్గా పని చేయక కర్సర్ కదలికలు అస్తవ్యస్తం కావచ్చు. ఈ సెట్టింగ్‌ను మార్చాక SWE Terminal-ను పునఃప్రారంభించాలి. ఇది దానిలో ప్రారంభించిన అప్లికేషన్‌లకు మాత్రమే వర్తిస్తుంది.</value>
   </data>
   <data name="Globals_AmbiguousWidth_Narrow.Text" xml:space="preserve">
     <value>సన్నని</value>
@@ -582,8 +582,8 @@
     <comment>{Locked="OSC 777"}Help text for the OSC 777 desktop notification toggle.</comment>
   </data>
   <data name="Globals_AllowHeadless.Header" xml:space="preserve">
-    <value>ఇంటెలిజెంట్ టెర్మినల్‌ను నేపథ్యంలో నడవడానికి అనుమతించండి</value>
-    <comment>Header for a control to toggle support for Intelligent Terminal to run in the background.</comment>
+    <value>SWE Terminal-ను నేపథ్యంలో నడవడానికి అనుమతించండి</value>
+    <comment>Header for a control to toggle support for SWE Terminal to run in the background.</comment>
   </data>
   <data name="Globals_DebugFeaturesEnabled.Header" xml:space="preserve">
     <value>డీబగ్గింగ్ ఫీచర్‌లను ప్రారంభించండి</value>
@@ -2459,8 +2459,8 @@ In this context, "agent" refers to an AI agent (e.g. Copilot, Claude, Gemini), n
     <comment>As in: Always VS Never</comment>
   </data>
   <data name="Settings_PortableModeNote.Text" xml:space="preserve">
-    <value>ఇంటెలిజెంట్ టెర్మినల్ పోర్టబుల్ మోడ్‌లో నడుస్తోంది.</value>
-    <comment>A disclaimer that indicates that Intelligent Terminal is running in a mode that saves settings to a different folder.</comment>
+    <value>SWE Terminal పోర్టబుల్ మోడ్‌లో నడుస్తోంది.</value>
+    <comment>A disclaimer that indicates that SWE Terminal is running in a mode that saves settings to a different folder.</comment>
   </data>
   <data name="Settings_PortableModeInfoLink.NavigateUri" xml:space="preserve">
     <value>https://go.microsoft.com/fwlink/?linkid=2229086</value>
@@ -2818,7 +2818,7 @@ In this context, "agent" refers to an AI agent (e.g. Copilot, Claude, Gemini), n
     <comment>Header for a control to toggle allowing unfocused windows to have an acrylic background.</comment>
   </data>
   <data name="Globals_ShowAdminShield.Header" xml:space="preserve">
-    <value>ఇంటెలిజెంట్ టెర్మినల్ నిర్వాహకుడిగా నడుస్తున్నప్పుడు శీర్షిక పట్టీలో కవచాన్ని ప్రదర్శించండి</value>
+    <value>SWE Terminal నిర్వాహకుడిగా నడుస్తున్నప్పుడు శీర్షిక పట్టీలో కవచాన్ని ప్రదర్శించండి</value>
     <comment>Header for a control to toggle displaying a shield in the title bar of the app. "Admin" refers to elevated sessions like "run as Admin"</comment>
   </data>
   <data name="Globals_ShowTabsFullscreen.Header" xml:space="preserve">
@@ -3143,7 +3143,7 @@ In this context, "agent" refers to an AI agent (e.g. Copilot, Claude, Gemini), n
   </data>
   <data name="AIAgents_ComplianceHosting" xml:space="preserve">
     <value>మీరు హోస్ట్ చేసి, కనెక్ట్ చేయాలనుకునే AI ఏజెంట్‌లు మరియు మోడల్‌ల ఎంపిక మీదే. మీరు మూడవ పక్ష ఏజెంట్ లేదా మోడల్‌ను ఎంచుకుంటే, వాటిని Microsoft అందించకపోవచ్చు, హోస్ట్ చేయకపోవచ్చు, నిర్వహించకపోవచ్చు లేదా పర్యవేక్షించకపోవచ్చు. మీరు హోస్ట్ చేసే ఏజెంట్ లేదా మోడల్‌తో పరస్పర చర్య కోసం {0}ను ఉపయోగిస్తే, ఆ నష్టభయం మీదే.</value>
-    <comment>First dialog paragraph. {0} is the application product display name from its existing resource, such as Intelligent Terminal, not an agent or model name. Agent means AI software. {Locked="Microsoft"} Compliance-approved wording: preserve the existing value in every locale verbatim, including agent terminology.</comment>
+    <comment>First dialog paragraph. {0} is the application product display name from its existing resource, such as SWE Terminal, not an agent or model name. Agent means AI software. {Locked="Microsoft"} Compliance-approved wording: preserve the existing value in every locale verbatim, including agent terminology.</comment>
   </data>
   <data name="AIAgents_ComplianceModels.Text" xml:space="preserve">
     <value>మీరు మూడవ పక్ష మోడల్‌ను ఎంచుకుంటే, Microsoft మోడల్ ప్రతిస్పందనలను వడపోయదు, నియంత్రించదు లేదా ధృవీకరించదు. కంటెంట్ మూలాన్ని గుర్తించే మీ స్వంత పరిష్కారాలు, సిస్టమ్ ప్రాంప్ట్‌లు, కంటెంట్ ఫిల్టర్‌లు లేదా ఇతర భద్రతా వ్యవస్థలు వంటి బాధ్యతాయుత AI రక్షణ చర్యలను అమలు చేయడం, అవుట్‌పుట్‌ను ఉపయోగించే ముందు సమీక్షించడం మీ బాధ్యత; లేదా మీరు ఎంచుకున్న మోడల్ మీ తరఫున ఈ పరిష్కారాలను అమలు చేస్తుందని నిర్ధారించడం మీ బాధ్యత.</value>

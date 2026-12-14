@@ -358,7 +358,7 @@
     <comment>This text is shown next to a list of choices.</comment>
   </data>
   <data name="Globals_TextMeasurement.HelpText" xml:space="preserve">
-    <value>Dette ændrer, hvordan indgående tekst grupperes i celler. "Grafemklynger" er den mest moderne og Unicode-korrekte metode, mens "wcswidth" er en almindelig metode på UNIX, og "Windows-konsol" efterligner den tidligere funktionsmåde på Windows. Ændring af denne indstilling kræver genstart af Intelligent Terminal og gælder kun for programmer, der startes derfra.</value>
+    <value>Dette ændrer, hvordan indgående tekst grupperes i celler. "Grafemklynger" er den mest moderne og Unicode-korrekte metode, mens "wcswidth" er en almindelig metode på UNIX, og "Windows-konsol" efterligner den tidligere funktionsmåde på Windows. Ændring af denne indstilling kræver genstart af SWE Terminal og gælder kun for programmer, der startes derfra.</value>
   </data>
   <data name="Globals_TextMeasurement_Graphemes.Text" xml:space="preserve">
     <value>Grafemklynger</value>
@@ -376,7 +376,7 @@
     <comment>A label for a drop down selector, referring to the East Asian Ambiguous Width Unicode specification.</comment>
   </data>
   <data name="Globals_AmbiguousWidth.HelpText" xml:space="preserve">
-    <value>Angiver bredden for østasiatiske tegn med tvetydig bredde. "Smal" (standard) prioriterer kompatibilitet, mens "Bred" prioriterer læsbarhed med mange CJK-skrifttyper. I tilstanden "Bred" fungerer visse programmer muligvis ikke korrekt og kan medføre uregelmæssig markørbevægelse. Ændring af denne indstilling kræver genstart af Intelligent Terminal og gælder kun for programmer, der startes derfra.</value>
+    <value>Angiver bredden for østasiatiske tegn med tvetydig bredde. "Smal" (standard) prioriterer kompatibilitet, mens "Bred" prioriterer læsbarhed med mange CJK-skrifttyper. I tilstanden "Bred" fungerer visse programmer muligvis ikke korrekt og kan medføre uregelmæssig markørbevægelse. Ændring af denne indstilling kræver genstart af SWE Terminal og gælder kun for programmer, der startes derfra.</value>
   </data>
   <data name="Globals_AmbiguousWidth_Narrow.Text" xml:space="preserve">
     <value>Smal</value>
@@ -582,8 +582,8 @@
     <comment>{Locked="OSC 777"}Help text for the OSC 777 desktop notification toggle.</comment>
   </data>
   <data name="Globals_AllowHeadless.Header" xml:space="preserve">
-    <value>Tillad Intelligent Terminal at køre i baggrunden</value>
-    <comment>Header for a control to toggle support for Intelligent Terminal to run in the background.</comment>
+    <value>Tillad SWE Terminal at køre i baggrunden</value>
+    <comment>Header for a control to toggle support for SWE Terminal to run in the background.</comment>
   </data>
   <data name="Globals_DebugFeaturesEnabled.Header" xml:space="preserve">
     <value>Aktivér fejlfindingsfunktioner</value>
@@ -2459,8 +2459,8 @@ In this context, "agent" refers to an AI agent (e.g. Copilot, Claude, Gemini), n
     <comment>As in: Always VS Never</comment>
   </data>
   <data name="Settings_PortableModeNote.Text" xml:space="preserve">
-    <value>Intelligent Terminal kører i portabel tilstand.</value>
-    <comment>A disclaimer that indicates that Intelligent Terminal is running in a mode that saves settings to a different folder.</comment>
+    <value>SWE Terminal kører i portabel tilstand.</value>
+    <comment>A disclaimer that indicates that SWE Terminal is running in a mode that saves settings to a different folder.</comment>
   </data>
   <data name="Settings_PortableModeInfoLink.NavigateUri" xml:space="preserve">
     <value>https://go.microsoft.com/fwlink/?linkid=2229086</value>
@@ -2818,7 +2818,7 @@ In this context, "agent" refers to an AI agent (e.g. Copilot, Claude, Gemini), n
     <comment>Header for a control to toggle allowing unfocused windows to have an acrylic background.</comment>
   </data>
   <data name="Globals_ShowAdminShield.Header" xml:space="preserve">
-    <value>Vis et skjold i titellinjen, når Intelligent Terminal kører som administrator</value>
+    <value>Vis et skjold i titellinjen, når SWE Terminal kører som administrator</value>
     <comment>Header for a control to toggle displaying a shield in the title bar of the app. "Admin" refers to elevated sessions like "run as Admin"</comment>
   </data>
   <data name="Globals_ShowTabsFullscreen.Header" xml:space="preserve">
@@ -3143,7 +3143,7 @@ In this context, "agent" refers to an AI agent (e.g. Copilot, Claude, Gemini), n
   </data>
   <data name="AIAgents_ComplianceHosting" xml:space="preserve">
     <value>Det er dit valg, hvilke AI-agenter og modeller du selv hoster og vælger at oprette forbindelse til. Hvis du vælger en tredjepartsagent eller -model, er det ikke nødvendigvis Microsoft, der leverer, hoster, driver eller overvåger dem. Hvis du bruger {0} til at interagere med en agent eller model, du selv hoster, gør du det på eget ansvar.</value>
-    <comment>First dialog paragraph. {0} is the application product display name from its existing resource, such as Intelligent Terminal, not an agent or model name. Agent means AI software. {Locked="Microsoft"} Compliance-approved wording: preserve the existing value in every locale verbatim, including agent terminology.</comment>
+    <comment>First dialog paragraph. {0} is the application product display name from its existing resource, such as SWE Terminal, not an agent or model name. Agent means AI software. {Locked="Microsoft"} Compliance-approved wording: preserve the existing value in every locale verbatim, including agent terminology.</comment>
   </data>
   <data name="AIAgents_ComplianceModels.Text" xml:space="preserve">
     <value>Hvis du vælger en tredjepartsmodel, filtrerer, modererer eller validerer Microsoft ikke modellens svar. Du er ansvarlig for at implementere dine egne løsninger til sporing af indholdets oprindelse, sikkerhedsforanstaltninger for ansvarlig AI såsom systemprompter, indholdsfiltre eller andre sikkerhedssystemer og for at gennemgå output, før du bruger det, eller for at fastslå, at din valgte model implementerer disse løsninger på dine vegne.</value>

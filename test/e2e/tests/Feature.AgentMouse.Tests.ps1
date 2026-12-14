@@ -3,7 +3,7 @@
 
 BeforeDiscovery {
     $script:Ready = [bool](
-        (Get-AppxPackage | Where-Object { $_.Name -like '*IntelligentTerminal*' }) -and
+        (Get-AppxPackage | Where-Object { $_.Name -like '*SWETerminal*' }) -and
         (Get-Command copilot -ErrorAction SilentlyContinue) -and
         (Get-Command winapp -ErrorAction SilentlyContinue)
     )
@@ -117,7 +117,7 @@ Describe 'Feature: agent pane mouse interactions' -Tag 'Feature' -Skip:(-not $sc
 
 BeforeDiscovery {
     $script:WheelZoomReady = [bool](
-        (Get-AppxPackage | Where-Object { $_.Name -like '*IntelligentTerminal*' }) -and
+        (Get-AppxPackage | Where-Object { $_.Name -like '*SWETerminal*' }) -and
         (Get-Command pwsh -ErrorAction SilentlyContinue) -and
         (Get-Command winapp -ErrorAction SilentlyContinue)
     )

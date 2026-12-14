@@ -55,11 +55,11 @@ jobs:
           BuildConfiguration: ${{ config }}
   variables:
     ${{ if eq(parameters.branding, 'Release') }}:
-      BundleStemName: Microsoft.IntelligentTerminal
+      BundleStemName: SWESwarm.SWETerminal
     ${{ elseif eq(parameters.branding, 'Preview') }}:
-      BundleStemName: Microsoft.WindowsTerminalPreview
+      BundleStemName: SWESwarm.SWETerminalPreview
     ${{ elseif eq(parameters.branding, 'Canary') }}:
-      BundleStemName: Microsoft.WindowsTerminalCanary
+      BundleStemName: SWESwarm.SWETerminalCanary
     ${{ else }}:
       BundleStemName: WindowsTerminalDev
     JobOutputDirectory: '$(System.ArtifactsDirectory)/bundle'
@@ -94,7 +94,7 @@ jobs:
       $Components[0] = ([int]$Components[0] + $VersionEpoch)
       $BundleVersion = $Components -Join "."
       New-Item -Type Directory "$(System.ArtifactsDirectory)/bundle"
-      $BundlePath = "$(System.ArtifactsDirectory)\bundle\$(BundleStemName)_$(XES_APPXMANIFESTVERSION)_8wekyb3d8bbwe.msixbundle"
+      $BundlePath = "$(System.ArtifactsDirectory)\bundle\$(BundleStemName)_$(XES_APPXMANIFESTVERSION)_rjpbba99tt37e.msixbundle"
       .\build\scripts\Create-AppxBundle.ps1 -InputPath 'bin/' -ProjectName CascadiaPackage -BundleVersion $BundleVersion -OutputPath $BundlePath
       Write-Host "##vso[task.setvariable variable=MsixBundlePath]${BundlePath}"
     displayName: Create msixbundle
@@ -114,11 +114,11 @@ jobs:
                 {
                     "KeyCode": "Dynamic",
                     "CertTemplateName": "WINMSAPP1ST",
-                    "CertSubjectName": "CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US",
+                    "CertSubjectName": "CN=SWE SWARM",
                     "OperationCode": "SigntoolSign",
                     "Parameters": {
-                        "OpusName": "Microsoft",
-                        "OpusInfo": "http://www.microsoft.com",
+                        "OpusName": "SWE SWARM",
+                        "OpusInfo": "https://github.com/swe-swarm/swe-terminal",
                         "FileDigest": "/fd \"SHA256\"",
                         "TimeStamp": "/tr \"http://rfc3161.gtm.corp.microsoft.com/TSS/HttpTspServer\" /td sha256"
                     },
@@ -128,7 +128,7 @@ jobs:
                 {
                     "KeyCode": "Dynamic",
                     "CertTemplateName": "WINMSAPP1ST",
-                    "CertSubjectName": "CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US",
+                    "CertSubjectName": "CN=SWE SWARM",
                     "OperationCode": "SigntoolVerify",
                     "Parameters": {},
                     "ToolName": "sign",

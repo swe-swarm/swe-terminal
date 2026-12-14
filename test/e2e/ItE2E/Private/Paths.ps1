@@ -11,8 +11,8 @@ $script:ItBrandClsids = [ordered]@{
 }
 
 $script:ItKnownFamilies = [ordered]@{
-    Store = 'Microsoft.IntelligentTerminal_8wekyb3d8bbwe'
-    Dev   = 'IntelligentTerminal_rd9vj3e6a2mbr'
+    Store = 'SWESwarm.SWETerminal_rjpbba99tt37e'
+    Dev   = 'SWETerminal_rjpbba99tt37e'
 }
 
 function Get-ItDevPackageFamilyName {
@@ -25,24 +25,24 @@ function Get-ItDevPackageFamilyName {
 # taking the first responder — critical when BOTH Store and Dev are installed, since otherwise
 # probing Release first cold-launches the (window-less) Store server and misroutes wtcli.
 $script:ItFamilyBrand = @{
-    'Microsoft.IntelligentTerminal_8wekyb3d8bbwe' = 'Release'
-    'IntelligentTerminal_rd9vj3e6a2mbr'           = 'Dev'
+    'SWESwarm.SWETerminal_rjpbba99tt37e' = 'Release'
+    'SWETerminal_rjpbba99tt37e'           = 'Dev'
 }
 
 function Get-ItWorktreePackageInfo {
     param([Parameter(Mandatory)]$Package)
     $pfn = [string]$Package.PackageFamilyName
-    if ($pfn -cnotmatch '^IntelligentTerminal\.Worktree\.([A-Za-z][A-Za-z0-9]{0,20})_rd9vj3e6a2mbr$') {
+    if ($pfn -cnotmatch '^SWETerminal\.Worktree\.([A-Za-z][A-Za-z0-9]{0,20})_rjpbba99tt37e$') {
         throw 'Unsupported private worktree package family/token.'
     }
     $token = $Matches[1]
-    $name = "IntelligentTerminal.Worktree.$token"
+    $name = "SWETerminal.Worktree.$token"
     $manifest = Get-AppxPackageManifest -Package $Package.PackageFullName -ErrorAction Stop
-    if ($Package.Name -cne $name -or $Package.Publisher -cne 'CN=Intelligent Terminal Dev' -or
+    if ($Package.Name -cne $name -or $Package.Publisher -cne 'CN=SWE SWARM' -or
         $manifest.Package.Identity.Name -cne $name -or
-        $manifest.Package.Identity.Publisher -cne 'CN=Intelligent Terminal Dev' -or
+        $manifest.Package.Identity.Publisher -cne 'CN=SWE SWARM' -or
         [string]$manifest.Package.Identity.Version -cne [string]$Package.Version -or
-        $Package.PackageFullName -cnotmatch ('^' + [regex]::Escape($name + '_' + $Package.Version) + '_(x64|arm64|x86)__rd9vj3e6a2mbr$')) {
+        $Package.PackageFullName -cnotmatch ('^' + [regex]::Escape($name + '_' + $Package.Version) + '_(x64|arm64|x86)__rjpbba99tt37e$')) {
         throw 'Registered private package identity/publisher/version does not match its manifest.'
     }
     $app = @($manifest.SelectNodes("//*[local-name()='Application' and @Id='App' and @Executable='WindowsTerminal.exe']"))
@@ -84,7 +84,7 @@ function Resolve-ItApp {
         Build the immutable app descriptor used by every primitive: package identity,
         binaries (wtcli/wta/WindowsTerminal), data files (settings/state), log root.
     .PARAMETER Package
-        'Store', 'Dev', or an explicit Intelligent Terminal PackageFamilyName.
+        'Store', 'Dev', or an explicit SWE Terminal PackageFamilyName.
         Ordinary Windows Terminal families are not test targets.
     .PARAMETER IfInstalled
         Return no descriptor when the explicitly selected package is not installed.
@@ -94,10 +94,10 @@ function Resolve-ItApp {
 
     if ($Package -eq 'Auto') { throw "'Auto' is not allowed for explicit package resolution." }
     if ($Package -match '^Microsoft\.WindowsTerminal') {
-        throw 'The ordinary Windows Terminal package is not an Intelligent Terminal test target.'
+        throw 'The ordinary Windows Terminal package is not a SWE Terminal test target.'
     }
-    $private = $Package -like 'IntelligentTerminal.Worktree.*'
-    if ($private -and $Package -cnotmatch '^IntelligentTerminal\.Worktree\.[A-Za-z][A-Za-z0-9]{0,20}_rd9vj3e6a2mbr$') {
+    $private = $Package -like 'SWETerminal.Worktree.*'
+    if ($private -and $Package -cnotmatch '^SWETerminal\.Worktree\.[A-Za-z][A-Za-z0-9]{0,20}_rjpbba99tt37e$') {
         throw 'Unsupported private worktree package family/token.'
     }
 
@@ -120,7 +120,7 @@ function Resolve-ItApp {
     }
     if (-not $pkg) {
         if ($IfInstalled) { return }
-        throw "No Intelligent Terminal package found for selector '$Package'. Install one first."
+        throw "No SWE Terminal package found for selector '$Package'. Install one first."
     }
 
     $install = $pkg.InstallLocation
@@ -139,7 +139,7 @@ function Resolve-ItApp {
     $wta = if ($install) { Join-Path $install 'wta.exe' } else { $null }
 
     $localState = Join-Path $env:LOCALAPPDATA "Packages\$pfn\LocalState"
-    $logRoot = Join-Path $env:LOCALAPPDATA "Packages\$pfn\LocalCache\Local\IntelligentTerminal\logs"
+    $logRoot = Join-Path $env:LOCALAPPDATA "Packages\$pfn\LocalCache\Local\SWETerminal\logs"
 
     # Launch entry point: tests activate via AUMID (shell:AppsFolder\<PFN>!App),
     # which is package-specific and therefore reliably hits THIS package even when
@@ -209,8 +209,8 @@ function Get-RunnableWtaPath {
         catch {
             throw "Could not stage packaged wta '$($App.WtaPath)' to '$destContext': $($_.Exception.Message)"
         }
-        $bundleSource = Join-Path $App.InstallLocation 'wt-agent-hooks'
-        $bundleDest = Join-Path $dir 'wt-agent-hooks'
+        $bundleSource = Join-Path $App.InstallLocation 'swe-hooks'
+        $bundleDest = Join-Path $dir 'swe-hooks'
         if (Test-Path $bundleSource) {
             $swapId = [guid]::NewGuid().ToString('N')
             $bundleStage = "$bundleDest.staging.$swapId"
@@ -280,7 +280,7 @@ function Resolve-WtComClsid {
         [Parameter(Mandatory, ValueFromPipeline)]$App,
         [int]$TimeoutSec = 30
     )
-    $private = $App.Package -like 'IntelligentTerminal.Worktree.*'
+    $private = $App.Package -like 'SWETerminal.Worktree.*'
     $verified = if ($private) { Resolve-ItApp -Package $App.Package }
     if ($private -and ($verified.PackageFullName -cne $App.PackageFullName -or
         $verified.InstallLocation -cne $App.InstallLocation -or $verified.WtcliPath -cne $App.WtcliPath)) {

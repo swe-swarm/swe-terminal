@@ -358,7 +358,7 @@
     <comment>This text is shown next to a list of choices.</comment>
   </data>
   <data name="Globals_TextMeasurement.HelpText" xml:space="preserve">
-    <value>ປ່ຽນວິທີຈັດກຸ່ມຂໍ້ຄວາມຂາເຂົ້າເປັນຊ່ອງ. "ກຸ່ມອັກຂະລະ" ເປັນວິທີທັນສະໄໝທີ່ສຸດ ແລະ ຖືກຕ້ອງຕາມ Unicode, ສ່ວນ "wcswidth" ເປັນວິທີທົ່ວໄປໃນ UNIX, ແລະ "ຄອນໂຊນ Windows" ຈຳລອງວິທີເດີມຂອງ Windows. ການປ່ຽນຄ່ານີ້ຕ້ອງເລີ່ມເທີມິນັລອັດຊະລິຍະໃໝ່ ແລະ ມີຜົນສະເພາະແອັບທີ່ເປີດຈາກພາຍໃນເທົ່ານັ້ນ.</value>
+    <value>ປ່ຽນວິທີຈັດກຸ່ມຂໍ້ຄວາມຂາເຂົ້າເປັນຊ່ອງ. "ກຸ່ມອັກຂະລະ" ເປັນວິທີທັນສະໄໝທີ່ສຸດ ແລະ ຖືກຕ້ອງຕາມ Unicode, ສ່ວນ "wcswidth" ເປັນວິທີທົ່ວໄປໃນ UNIX, ແລະ "ຄອນໂຊນ Windows" ຈຳລອງວິທີເດີມຂອງ Windows. ການປ່ຽນຄ່ານີ້ຕ້ອງເລີ່ມSWE Terminalໃໝ່ ແລະ ມີຜົນສະເພາະແອັບທີ່ເປີດຈາກພາຍໃນເທົ່ານັ້ນ.</value>
   </data>
   <data name="Globals_TextMeasurement_Graphemes.Text" xml:space="preserve">
     <value>ກຸ່ມອັກຂະລະ</value>
@@ -376,7 +376,7 @@
     <comment>A label for a drop down selector, referring to the East Asian Ambiguous Width Unicode specification.</comment>
   </data>
   <data name="Globals_AmbiguousWidth.HelpText" xml:space="preserve">
-    <value>ຕັ້ງຄວາມກວ້າງຂອງອັກຂະລະອາຊີຕາເວັນອອກທີ່ກຳກວມ. "ແຄບ" (ເລີ່ມຕົ້ນ) ເນັ້ນຄວາມເຂົ້າກັນໄດ້, ສ່ວນ "ກວ້າງ" ເນັ້ນການອ່ານງ່າຍກັບຫຼາຍຟອນ CJK. ໃນໂໝດ "ກວ້າງ", ບາງແອັບອາດເຮັດວຽກບໍ່ຖືກຕ້ອງ ແລະ ເຮັດໃຫ້ຕົວກະພິບເຄື່ອນຜິດປົກກະຕິ. ການປ່ຽນຄ່ານີ້ຕ້ອງເລີ່ມເທີມິນັລອັດຊະລິຍະໃໝ່ ແລະ ມີຜົນສະເພາະແອັບທີ່ເປີດຈາກພາຍໃນເທົ່ານັ້ນ.</value>
+    <value>ຕັ້ງຄວາມກວ້າງຂອງອັກຂະລະອາຊີຕາເວັນອອກທີ່ກຳກວມ. "ແຄບ" (ເລີ່ມຕົ້ນ) ເນັ້ນຄວາມເຂົ້າກັນໄດ້, ສ່ວນ "ກວ້າງ" ເນັ້ນການອ່ານງ່າຍກັບຫຼາຍຟອນ CJK. ໃນໂໝດ "ກວ້າງ", ບາງແອັບອາດເຮັດວຽກບໍ່ຖືກຕ້ອງ ແລະ ເຮັດໃຫ້ຕົວກະພິບເຄື່ອນຜິດປົກກະຕິ. ການປ່ຽນຄ່ານີ້ຕ້ອງເລີ່ມSWE Terminalໃໝ່ ແລະ ມີຜົນສະເພາະແອັບທີ່ເປີດຈາກພາຍໃນເທົ່ານັ້ນ.</value>
   </data>
   <data name="Globals_AmbiguousWidth_Narrow.Text" xml:space="preserve">
     <value>ແຄບ</value>
@@ -582,8 +582,8 @@
     <comment>{Locked="OSC 777"}Help text for the OSC 777 desktop notification toggle.</comment>
   </data>
   <data name="Globals_AllowHeadless.Header" xml:space="preserve">
-    <value>ອະນຸຍາດໃຫ້ເທີມິນັລອັດຊະລິຍະເຮັດວຽກໃນເບື້ອງຫຼັງ</value>
-    <comment>Header for a control to toggle support for Intelligent Terminal to run in the background.</comment>
+    <value>ອະນຸຍາດໃຫ້SWE Terminalເຮັດວຽກໃນເບື້ອງຫຼັງ</value>
+    <comment>Header for a control to toggle support for SWE Terminal to run in the background.</comment>
   </data>
   <data name="Globals_DebugFeaturesEnabled.Header" xml:space="preserve">
     <value>ເປີດຄຸນສົມບັດແກ້ຈຸດບົກພ່ອງ</value>
@@ -2459,8 +2459,8 @@ In this context, "agent" refers to an AI agent (e.g. Copilot, Claude, Gemini), n
     <comment>As in: Always VS Never</comment>
   </data>
   <data name="Settings_PortableModeNote.Text" xml:space="preserve">
-    <value>ເທີມິນັລອັດຊະລິຍະກຳລັງເຮັດວຽກໃນໂໝດພົກພາ.</value>
-    <comment>A disclaimer that indicates that Intelligent Terminal is running in a mode that saves settings to a different folder.</comment>
+    <value>SWE Terminalກຳລັງເຮັດວຽກໃນໂໝດພົກພາ.</value>
+    <comment>A disclaimer that indicates that SWE Terminal is running in a mode that saves settings to a different folder.</comment>
   </data>
   <data name="Settings_PortableModeInfoLink.NavigateUri" xml:space="preserve">
     <value>https://go.microsoft.com/fwlink/?linkid=2229086</value>
@@ -2818,7 +2818,7 @@ In this context, "agent" refers to an AI agent (e.g. Copilot, Claude, Gemini), n
     <comment>Header for a control to toggle allowing unfocused windows to have an acrylic background.</comment>
   </data>
   <data name="Globals_ShowAdminShield.Header" xml:space="preserve">
-    <value>ສະແດງໂລ້ໃນແຖບຫົວຂໍ້ເມື່ອເທີມິນັລອັດຊະລິຍະເຮັດວຽກໃນຖານະຜູ້ດູແລລະບົບ</value>
+    <value>ສະແດງໂລ້ໃນແຖບຫົວຂໍ້ເມື່ອSWE Terminalເຮັດວຽກໃນຖານະຜູ້ດູແລລະບົບ</value>
     <comment>Header for a control to toggle displaying a shield in the title bar of the app. "Admin" refers to elevated sessions like "run as Admin"</comment>
   </data>
   <data name="Globals_ShowTabsFullscreen.Header" xml:space="preserve">
@@ -3143,7 +3143,7 @@ In this context, "agent" refers to an AI agent (e.g. Copilot, Claude, Gemini), n
   </data>
   <data name="AIAgents_ComplianceHosting" xml:space="preserve">
     <value>ເອເຈນ AI ແລະ ໂມເດວທີ່ທ່ານໂຮສ ແລະ ເລືອກເຊື່ອມຕໍ່ແມ່ນການເລືອກຂອງທ່ານ. ຖ້າທ່ານເລືອກເອເຈນ ຫຼື ໂມເດວຂອງບຸກຄົນທີສາມ, Microsoft ອາດບໍ່ໄດ້ຈັດຫາ, ໂຮສ, ດຳເນີນງານ ຫຼື ຕິດຕາມເບິ່ງພວກມັນ. ຖ້າທ່ານໃຊ້ {0} ເພື່ອໂຕ້ຕອບກັບເອເຈນ ຫຼື ໂມເດວທີ່ທ່ານໂຮສ, ທ່ານຮັບຄວາມສ່ຽງນັ້ນເອງ.</value>
-    <comment>First dialog paragraph. {0} is the application product display name from its existing resource, such as Intelligent Terminal, not an agent or model name. Agent means AI software. {Locked="Microsoft"} Compliance-approved wording: preserve the existing value in every locale verbatim, including agent terminology.</comment>
+    <comment>First dialog paragraph. {0} is the application product display name from its existing resource, such as SWE Terminal, not an agent or model name. Agent means AI software. {Locked="Microsoft"} Compliance-approved wording: preserve the existing value in every locale verbatim, including agent terminology.</comment>
   </data>
   <data name="AIAgents_ComplianceModels.Text" xml:space="preserve">
     <value>ຖ້າທ່ານເລືອກໂມເດວຂອງບຸກຄົນທີສາມ, Microsoft ບໍ່ໄດ້ກັ່ນຕອງ, ກຳກັບເນື້ອຫາ ຫຼື ກວດຢືນຢັນຄຳຕອບຂອງໂມເດວ. ທ່ານຮັບຜິດຊອບໃນການນຳໃຊ້ວິທີຕິດຕາມແຫຼ່ງທີ່ມາຂອງເນື້ອຫາ, ມາດຕະການຫຼຸດຄວາມສ່ຽງດ້ານ AI ທີ່ຮັບຜິດຊອບຂອງທ່ານເອງ ເຊັ່ນ ຄຳສັ່ງລະບົບ, ຕົວກັ່ນຕອງເນື້ອຫາ ຫຼື ລະບົບຄວາມປອດໄພອື່ນໆ, ແລະ ກວດເບິ່ງຜົນອອກກ່ອນນຳໃຊ້; ຫຼື ກວດໃຫ້ແນ່ໃຈວ່າໂມເດວທີ່ເລືອກໃຊ້ມາດຕະການເຫຼົ່ານີ້ແທນທ່ານ.</value>

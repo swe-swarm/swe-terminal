@@ -35,7 +35,7 @@ int __stdcall wWinMain(HINSTANCE, HINSTANCE, LPWSTR cmdline, int)
     //
     // #1 discover and invoke the app using the GetCurrentApplicationUserModelId
     // api using shell:AppsFolder\package!appid
-    //    cmd:    shell:AppsFolder\WindowsTerminalDev_8wekyb3d8bbwe!App
+    //    cmd:    shell:AppsFolder\SWETerminal_rjpbba99tt37e!App
     //    params: new-tab -p {guid}
     //
     // #2 find and execute WindowsTerminal.exe

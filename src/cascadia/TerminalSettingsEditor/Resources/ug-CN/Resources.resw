@@ -358,7 +358,7 @@
     <comment>This text is shown next to a list of choices.</comment>
   </data>
   <data name="Globals_TextMeasurement.HelpText" xml:space="preserve">
-    <value>بۇ كىرگەن تېكىستنىڭ كاتەكچىلەرگە قانداق گۇرۇپپىلىنىدىغانلىقىنى ئۆزگەرتىدۇ. «گرافېما توپلىرى» ئەڭ زامانىۋى ۋە Unicode غا توغرا كېلىدىغان ئۇسۇل؛ «wcswidth» UNIX تا كۆپ ئىشلىتىلىدۇ؛ «Windows كونترول سۇپىسى» بولسا Windows دىكى بۇرۇنقى ئۇسۇلنى دورايدۇ. بۇ تەڭشەكنى ئۆزگەرتىش ئۈچۈن ئەقلىي تېرمىنالنى قايتا قوزغىتىش كېرەك، ئۇ پەقەت ئۇنىڭ ئىچىدىن قوزغىتىلغان ئەپلەرگىلا قوللىنىلىدۇ.</value>
+    <value>بۇ كىرگەن تېكىستنىڭ كاتەكچىلەرگە قانداق گۇرۇپپىلىنىدىغانلىقىنى ئۆزگەرتىدۇ. «گرافېما توپلىرى» ئەڭ زامانىۋى ۋە Unicode غا توغرا كېلىدىغان ئۇسۇل؛ «wcswidth» UNIX تا كۆپ ئىشلىتىلىدۇ؛ «Windows كونترول سۇپىسى» بولسا Windows دىكى بۇرۇنقى ئۇسۇلنى دورايدۇ. بۇ تەڭشەكنى ئۆزگەرتىش ئۈچۈن SWE Terminalنى قايتا قوزغىتىش كېرەك، ئۇ پەقەت ئۇنىڭ ئىچىدىن قوزغىتىلغان ئەپلەرگىلا قوللىنىلىدۇ.</value>
   </data>
   <data name="Globals_TextMeasurement_Graphemes.Text" xml:space="preserve">
     <value>گرافېما توپلىرى</value>
@@ -376,7 +376,7 @@
     <comment>A label for a drop down selector, referring to the East Asian Ambiguous Width Unicode specification.</comment>
   </data>
   <data name="Globals_AmbiguousWidth.HelpText" xml:space="preserve">
-    <value>شەرقىي ئاسىيا كەڭلىكى ئېنىقسىز ھەرپلىرىگە ئىشلىتىدىغان كەڭلىكنى بەلگىلەيدۇ. «تار» (سۈكۈتتىكى) ماسلىشىشچانلىقنى ئالدىنقى ئورۇنغا قويىدۇ، «كەڭ» بولسا نۇرغۇن CJK خەت نۇسخىلىرىدىكى ئوقۇش قولايلىقىنى ئالدىنقى ئورۇنغا قويىدۇ. «كەڭ» ھالەتتە بەزى ئەپلەر توغرا ئىشلىمەي، نۇربەلگە قالايمىقان يۆتكىلىشى مۇمكىن. بۇ تەڭشەكنى ئۆزگەرتىش ئۈچۈن ئەقلىي تېرمىنالنى قايتا قوزغىتىش كېرەك، ئۇ پەقەت ئۇنىڭ ئىچىدىن قوزغىتىلغان ئەپلەرگىلا قوللىنىلىدۇ.</value>
+    <value>شەرقىي ئاسىيا كەڭلىكى ئېنىقسىز ھەرپلىرىگە ئىشلىتىدىغان كەڭلىكنى بەلگىلەيدۇ. «تار» (سۈكۈتتىكى) ماسلىشىشچانلىقنى ئالدىنقى ئورۇنغا قويىدۇ، «كەڭ» بولسا نۇرغۇن CJK خەت نۇسخىلىرىدىكى ئوقۇش قولايلىقىنى ئالدىنقى ئورۇنغا قويىدۇ. «كەڭ» ھالەتتە بەزى ئەپلەر توغرا ئىشلىمەي، نۇربەلگە قالايمىقان يۆتكىلىشى مۇمكىن. بۇ تەڭشەكنى ئۆزگەرتىش ئۈچۈن SWE Terminalنى قايتا قوزغىتىش كېرەك، ئۇ پەقەت ئۇنىڭ ئىچىدىن قوزغىتىلغان ئەپلەرگىلا قوللىنىلىدۇ.</value>
   </data>
   <data name="Globals_AmbiguousWidth_Narrow.Text" xml:space="preserve">
     <value>تار</value>
@@ -582,8 +582,8 @@
     <comment>{Locked="OSC 777"}Help text for the OSC 777 desktop notification toggle.</comment>
   </data>
   <data name="Globals_AllowHeadless.Header" xml:space="preserve">
-    <value>ئەقلىي تېرمىنالنىڭ ئارقا سۇپىدا ئىجرا بولۇشىغا يول قويۇش</value>
-    <comment>Header for a control to toggle support for Intelligent Terminal to run in the background.</comment>
+    <value>SWE Terminalنىڭ ئارقا سۇپىدا ئىجرا بولۇشىغا يول قويۇش</value>
+    <comment>Header for a control to toggle support for SWE Terminal to run in the background.</comment>
   </data>
   <data name="Globals_DebugFeaturesEnabled.Header" xml:space="preserve">
     <value>سازلاش ئىقتىدارلىرىنى قوزغىتىش</value>
@@ -2459,8 +2459,8 @@ In this context, "agent" refers to an AI agent (e.g. Copilot, Claude, Gemini), n
     <comment>As in: Always VS Never</comment>
   </data>
   <data name="Settings_PortableModeNote.Text" xml:space="preserve">
-    <value>ئەقلىي تېرمىنال ئېلىپ يۈرۈشكە ئەپلىك ھالەتتە ئىجرا بولۇۋاتىدۇ.</value>
-    <comment>A disclaimer that indicates that Intelligent Terminal is running in a mode that saves settings to a different folder.</comment>
+    <value>SWE Terminal ئېلىپ يۈرۈشكە ئەپلىك ھالەتتە ئىجرا بولۇۋاتىدۇ.</value>
+    <comment>A disclaimer that indicates that SWE Terminal is running in a mode that saves settings to a different folder.</comment>
   </data>
   <data name="Settings_PortableModeInfoLink.NavigateUri" xml:space="preserve">
     <value>https://go.microsoft.com/fwlink/?linkid=2229086</value>
@@ -2818,7 +2818,7 @@ In this context, "agent" refers to an AI agent (e.g. Copilot, Claude, Gemini), n
     <comment>Header for a control to toggle allowing unfocused windows to have an acrylic background.</comment>
   </data>
   <data name="Globals_ShowAdminShield.Header" xml:space="preserve">
-    <value>ئەقلىي تېرمىنال باشقۇرغۇچى سۈپىتىدە ئىجرا بولغاندا ماۋزۇ بالدىقىدا قالقان كۆرسىتىش</value>
+    <value>SWE Terminal باشقۇرغۇچى سۈپىتىدە ئىجرا بولغاندا ماۋزۇ بالدىقىدا قالقان كۆرسىتىش</value>
     <comment>Header for a control to toggle displaying a shield in the title bar of the app. "Admin" refers to elevated sessions like "run as Admin"</comment>
   </data>
   <data name="Globals_ShowTabsFullscreen.Header" xml:space="preserve">
@@ -3143,7 +3143,7 @@ In this context, "agent" refers to an AI agent (e.g. Copilot, Claude, Gemini), n
   </data>
   <data name="AIAgents_ComplianceHosting" xml:space="preserve">
     <value>ئۆزىڭىز ساھىبخانلىق قىلىدىغان ۋە ئۇلاشنى تاللايدىغان AI ۋەكىللىرى ۋە مودېللىرى ئۆز ئىختىيارىڭىزدا. ئۈچىنچى تەرەپنىڭ ۋەكىلى ياكى مودېلىنى تاللىسىڭىز، Microsoft ئۇلارنى تەمىنلىمەسلىكى، ساھىبخانلىق قىلماسلىقى، ئىجرا قىلماسلىقى ياكى نازارەت قىلماسلىقى مۇمكىن. {0} ئارقىلىق ئۆزىڭىز ساھىبخانلىق قىلىدىغان ۋەكىل ياكى مودېل بىلەن ئۆزئارا تەسىرلەشسىڭىز، ئۇنىڭ خەۋپىنى ئۆزىڭىز ئۈستىڭىزگە ئالىسىز.</value>
-    <comment>First dialog paragraph. {0} is the application product display name from its existing resource, such as Intelligent Terminal, not an agent or model name. Agent means AI software. {Locked="Microsoft"} Compliance-approved wording: preserve the existing value in every locale verbatim, including agent terminology.</comment>
+    <comment>First dialog paragraph. {0} is the application product display name from its existing resource, such as SWE Terminal, not an agent or model name. Agent means AI software. {Locked="Microsoft"} Compliance-approved wording: preserve the existing value in every locale verbatim, including agent terminology.</comment>
   </data>
   <data name="AIAgents_ComplianceModels.Text" xml:space="preserve">
     <value>ئۈچىنچى تەرەپ مودېلىنى تاللىسىڭىز، Microsoft مودېل جاۋابلىرىنى سۈزمەيدۇ، مەزمۇن نازارىتىدىن ئۆتكۈزمەيدۇ ياكى دەلىللىمەيدۇ. مەزمۇن مەنبەسىنى ئىز قوغلاش ھەل قىلىش چارىلىرىنى، سىستېما كۆرسەتمىلىرى، مەزمۇن سۈزگۈچلىرى ياكى باشقا بىخەتەرلىك سىستېمىلىرىغا ئوخشاش مەسئۇلىيەتچان AI خەۋپىنى ئازايتىش تەدبىرلىرىنى ئۆزىڭىز يولغا قويۇش ۋە چىقىرىشنى ئىشلىتىشتىن بۇرۇن تەكشۈرۈش؛ ياكى تاللىغان مودېلىڭىزنىڭ بۇ چارىلەرنى سىزگە ۋاكالىتەن يولغا قويىدىغانلىقىنى بېكىتىش مەسئۇلىيىتى سىزدە.</value>

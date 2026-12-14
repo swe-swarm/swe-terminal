@@ -595,7 +595,7 @@ fn mcp_workspace_properties() -> serde_json::Map<String, serde_json::Value> {
         "split_direction": {
             "type": "string",
             "enum": ["right", "left", "up", "down", "auto"],
-            "description": "Preferred direction for new_split; auto lets Intelligent Terminal choose. Accepted and ignored for new_tab compatibility."
+            "description": "Preferred direction for new_split; auto lets SWE Terminal choose. Accepted and ignored for new_tab compatibility."
         }
     }) else {
         unreachable!("workspace properties are an object literal")

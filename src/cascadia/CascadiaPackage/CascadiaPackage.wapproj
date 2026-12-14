@@ -159,8 +159,8 @@
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
   </ItemGroup>
-  <!-- Deploy the static wt-agent-hooks bundle next to wta.exe.
-       wta resolves <exe-dir>/wt-agent-hooks/ at runtime via
+  <!-- Deploy the static swe-hooks bundle next to wta.exe.
+       wta resolves <exe-dir>/swe-hooks/ at runtime via
        agent_hooks_installer::bundle::candidate_roots(), feeds the per-CLI
        subfolder directly to `<cli> plugin marketplace add` /
        `gemini extensions install`, and skips its embedded fallback when
@@ -177,9 +177,9 @@
     </Content>
   </ItemGroup>
   <ItemGroup>
-    <Content Include="$(SolutionDir)tools\wta\wt-agent-hooks\**"
-             Exclude="$(SolutionDir)tools\wta\wt-agent-hooks\hook-debug\**;$(SolutionDir)tools\wta\wt-agent-hooks\**\*.md">
-      <Link>wt-agent-hooks\%(RecursiveDir)%(Filename)%(Extension)</Link>
+    <Content Include="$(SolutionDir)tools\wta\swe-hooks\**"
+             Exclude="$(SolutionDir)tools\wta\swe-hooks\hook-debug\**;$(SolutionDir)tools\wta\swe-hooks\**\*.md">
+      <Link>swe-hooks\%(RecursiveDir)%(Filename)%(Extension)</Link>
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
   </ItemGroup>

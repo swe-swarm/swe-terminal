@@ -3,7 +3,7 @@
 #
 # The session picker ships in MVP mode (app.rs MVP_SESSIONS_ORIGIN_FILTER = ShellOnly): it only
 # renders SHELL-pane sessions — a copilot/claude/gemini the user ran directly in a normal pane,
-# tracked live by the wt-agent-hooks plugin (agent.prompt.submit -> Working, agent.stop -> Idle).
+# tracked live by the swe-hooks plugin (agent.prompt.submit -> Working, agent.stop -> Idle).
 # So to see a LIVE row with an activity badge we run a real interactive copilot in a shell pane.
 #
 # Of the four activity states only IDLE is stably observable end-to-end: it PERSISTS (an
@@ -13,7 +13,7 @@
 # covered by Rust unit tests (agent_sessions.rs::activity_and_liveness_derive_from_legacy_status
 # + agents_view.rs::status_badge_renders_expected_text_per_state).
 
-BeforeDiscovery { $script:Ready = [bool]((Get-AppxPackage | Where-Object { $_.Name -like '*IntelligentTerminal*' }) -and (Get-Command copilot -ErrorAction SilentlyContinue) -and (Get-Command winapp -ErrorAction SilentlyContinue)) }
+BeforeDiscovery { $script:Ready = [bool]((Get-AppxPackage | Where-Object { $_.Name -like '*SWETerminal*' }) -and (Get-Command copilot -ErrorAction SilentlyContinue) -and (Get-Command winapp -ErrorAction SilentlyContinue)) }
 
 Describe 'Feature §4 session states: live shell session Idle badge' -Tag 'Feature' -Skip:(-not $script:Ready) {
     BeforeAll {

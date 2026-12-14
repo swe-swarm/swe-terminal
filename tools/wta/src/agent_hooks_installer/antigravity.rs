@@ -9,9 +9,9 @@ use super::{
     STAGING_SUBDIR,
 };
 
-pub(super) const MANIFEST: &str = "intelligent-terminal.json";
-const DESCRIPTION: &str = "Managed by Intelligent Terminal: wt-agent-hooks";
-const MANAGED_BY: &str = "Intelligent Terminal: wt-agent-hooks";
+pub(super) const MANIFEST: &str = "swe-terminal.json";
+const DESCRIPTION: &str = "Managed by SWE Terminal: swe-hooks";
+const MANAGED_BY: &str = "SWE Terminal: swe-hooks";
 const FILES: [&str; 3] = ["plugin.json", "hooks.json", MANIFEST];
 
 struct JsonFile {
@@ -316,8 +316,8 @@ pub(super) fn install(home: &Path) -> InstallOutcome {
     let result = (|| -> Result<(), String> {
         let source = bundle::resolve_cli_dir(CliKind::Antigravity)
             .ok_or("the packaged Antigravity hook bundle was not found")?;
-        let staging_root = crate::runtime_paths::intelligent_terminal_local_root()
-            .ok_or("the Intelligent Terminal cache directory is unavailable")?
+        let staging_root = crate::runtime_paths::swe_terminal_local_root()
+            .ok_or("the SWE Terminal cache directory is unavailable")?
             .join(STAGING_SUBDIR)
             .join("antigravity");
         install_with(home, &source, &staging_root, |exe, args, environment| {

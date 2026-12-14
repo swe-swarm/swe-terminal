@@ -36,7 +36,7 @@ export async function loadPlugin(path) {
     return url
   }
   const module = await import(await load(resolve(path)))
-  return module.default ?? module.WtAgentHooks
+  return module.default ?? module.SweHooks
 }
 
 export function deferred() {

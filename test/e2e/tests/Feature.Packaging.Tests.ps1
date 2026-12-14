@@ -5,7 +5,7 @@
 # wtcli list-panes/capture-pane/send-keys/listen, master+helper start, logs+version dir.
 
 BeforeDiscovery {
-    $script:Ready = [bool](Get-AppxPackage | Where-Object { $_.Name -like '*IntelligentTerminal*' })
+    $script:Ready = [bool](Get-AppxPackage | Where-Object { $_.Name -like '*SWETerminal*' })
     # §10 opens the agent pane (UI automation) so it additionally needs winapp; §9 is
     # pure protocol/packaging and runs without it.
     $script:UiReady = $script:Ready -and [bool](Get-Command winapp -ErrorAction SilentlyContinue)

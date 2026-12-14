@@ -35,7 +35,7 @@ Describe 'Simplified Markdown fixture isolation' -Tag 'Unit' {
             PackageFullName = 'fixture-package'
             InstallLocation = Join-Path $root 'install'
         }
-        $script:originalRuntimeFile = Join-Path $script:target.LocalStateDir 'IntelligentTerminal\nested\original.bin'
+        $script:originalRuntimeFile = Join-Path $script:target.LocalStateDir 'SWETerminal\nested\original.bin'
     }
 
     AfterEach {

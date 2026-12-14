@@ -358,7 +358,7 @@
     <comment>This text is shown next to a list of choices.</comment>
   </data>
   <data name="Globals_TextMeasurement.HelpText" xml:space="preserve">
-    <value>Thay đổi cách nhóm văn bản đầu vào vào các ô. "Cụm tự vị" là cách hiện đại nhất và đúng chuẩn Unicode nhất, còn "wcswidth" là cách phổ biến trên UNIX và "Bảng điều khiển Windows" mô phỏng cách hoạt động trước đây trên Windows. Thay đổi cài đặt này yêu cầu khởi động lại Đầu cuối thông minh và chỉ áp dụng cho ứng dụng khởi chạy từ bên trong.</value>
+    <value>Thay đổi cách nhóm văn bản đầu vào vào các ô. "Cụm tự vị" là cách hiện đại nhất và đúng chuẩn Unicode nhất, còn "wcswidth" là cách phổ biến trên UNIX và "Bảng điều khiển Windows" mô phỏng cách hoạt động trước đây trên Windows. Thay đổi cài đặt này yêu cầu khởi động lại SWE Terminal và chỉ áp dụng cho ứng dụng khởi chạy từ bên trong.</value>
   </data>
   <data name="Globals_TextMeasurement_Graphemes.Text" xml:space="preserve">
     <value>Cụm tự vị</value>
@@ -376,7 +376,7 @@
     <comment>A label for a drop down selector, referring to the East Asian Ambiguous Width Unicode specification.</comment>
   </data>
   <data name="Globals_AmbiguousWidth.HelpText" xml:space="preserve">
-    <value>Đặt chiều rộng cho ký tự Đông Á có chiều rộng không xác định rõ. "Hẹp" (mặc định) ưu tiên tính tương thích, còn "Rộng" ưu tiên khả năng đọc với nhiều phông CJK. Ở chế độ "Rộng", một số ứng dụng có thể hoạt động không đúng và khiến con trỏ di chuyển bất thường. Thay đổi cài đặt này yêu cầu khởi động lại Đầu cuối thông minh và chỉ áp dụng cho ứng dụng khởi chạy từ bên trong.</value>
+    <value>Đặt chiều rộng cho ký tự Đông Á có chiều rộng không xác định rõ. "Hẹp" (mặc định) ưu tiên tính tương thích, còn "Rộng" ưu tiên khả năng đọc với nhiều phông CJK. Ở chế độ "Rộng", một số ứng dụng có thể hoạt động không đúng và khiến con trỏ di chuyển bất thường. Thay đổi cài đặt này yêu cầu khởi động lại SWE Terminal và chỉ áp dụng cho ứng dụng khởi chạy từ bên trong.</value>
   </data>
   <data name="Globals_AmbiguousWidth_Narrow.Text" xml:space="preserve">
     <value>Hẹp</value>
@@ -582,8 +582,8 @@
     <comment>{Locked="OSC 777"}Help text for the OSC 777 desktop notification toggle.</comment>
   </data>
   <data name="Globals_AllowHeadless.Header" xml:space="preserve">
-    <value>Cho phép Đầu cuối thông minh chạy trong nền</value>
-    <comment>Header for a control to toggle support for Intelligent Terminal to run in the background.</comment>
+    <value>Cho phép SWE Terminal chạy trong nền</value>
+    <comment>Header for a control to toggle support for SWE Terminal to run in the background.</comment>
   </data>
   <data name="Globals_DebugFeaturesEnabled.Header" xml:space="preserve">
     <value>Bật tính năng gỡ lỗi</value>
@@ -2459,8 +2459,8 @@ In this context, "agent" refers to an AI agent (e.g. Copilot, Claude, Gemini), n
     <comment>As in: Always VS Never</comment>
   </data>
   <data name="Settings_PortableModeNote.Text" xml:space="preserve">
-    <value>Đầu cuối thông minh đang chạy ở chế độ di động.</value>
-    <comment>A disclaimer that indicates that Intelligent Terminal is running in a mode that saves settings to a different folder.</comment>
+    <value>SWE Terminal đang chạy ở chế độ di động.</value>
+    <comment>A disclaimer that indicates that SWE Terminal is running in a mode that saves settings to a different folder.</comment>
   </data>
   <data name="Settings_PortableModeInfoLink.NavigateUri" xml:space="preserve">
     <value>https://go.microsoft.com/fwlink/?linkid=2229086</value>
@@ -2818,7 +2818,7 @@ In this context, "agent" refers to an AI agent (e.g. Copilot, Claude, Gemini), n
     <comment>Header for a control to toggle allowing unfocused windows to have an acrylic background.</comment>
   </data>
   <data name="Globals_ShowAdminShield.Header" xml:space="preserve">
-    <value>Hiển thị khiên trên thanh tiêu đề khi Đầu cuối thông minh chạy với quyền quản trị viên</value>
+    <value>Hiển thị khiên trên thanh tiêu đề khi SWE Terminal chạy với quyền quản trị viên</value>
     <comment>Header for a control to toggle displaying a shield in the title bar of the app. "Admin" refers to elevated sessions like "run as Admin"</comment>
   </data>
   <data name="Globals_ShowTabsFullscreen.Header" xml:space="preserve">
@@ -3143,7 +3143,7 @@ In this context, "agent" refers to an AI agent (e.g. Copilot, Claude, Gemini), n
   </data>
   <data name="AIAgents_ComplianceHosting" xml:space="preserve">
     <value>Bạn tự quyết định việc lưu trữ các tác nhân AI và mô hình cũng như việc kết nối với chúng. Nếu bạn chọn tác nhân hoặc mô hình của bên thứ ba, Microsoft có thể không cung cấp, lưu trữ, vận hành hoặc giám sát chúng. Nếu sử dụng {0} để tương tác với tác nhân hoặc mô hình do bạn lưu trữ, bạn tự chịu mọi rủi ro.</value>
-    <comment>First dialog paragraph. {0} is the application product display name from its existing resource, such as Intelligent Terminal, not an agent or model name. Agent means AI software. {Locked="Microsoft"} Compliance-approved wording: preserve the existing value in every locale verbatim, including agent terminology.</comment>
+    <comment>First dialog paragraph. {0} is the application product display name from its existing resource, such as SWE Terminal, not an agent or model name. Agent means AI software. {Locked="Microsoft"} Compliance-approved wording: preserve the existing value in every locale verbatim, including agent terminology.</comment>
   </data>
   <data name="AIAgents_ComplianceModels.Text" xml:space="preserve">
     <value>Nếu bạn chọn mô hình của bên thứ ba, Microsoft không lọc, kiểm duyệt hoặc xác thực câu trả lời của mô hình. Bạn có trách nhiệm triển khai các giải pháp truy xuất nguồn gốc nội dung của riêng mình, các biện pháp giảm thiểu rủi ro AI có trách nhiệm như lời nhắc hệ thống, bộ lọc nội dung hoặc hệ thống an toàn khác, và xem xét đầu ra trước khi sử dụng; hoặc xác định rằng mô hình đã chọn thực hiện các giải pháp này thay cho bạn.</value>

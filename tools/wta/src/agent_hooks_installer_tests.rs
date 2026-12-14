@@ -47,7 +47,7 @@ fn bundle_find_loose_dir_picks_first_match() {
 #[test]
 fn is_under_windows_apps_recognises_packaged_paths() {
     assert!(is_under_windows_apps(Path::new(
-        r"C:\Program Files\WindowsApps\IntelligentTerminal_0.7.0.11_x64__rd9vj3e6a2mbr\wt-agent-hooks\claude",
+        r"C:\Program Files\WindowsApps\SWETerminal_0.7.0.11_x64__rjpbba99tt37e\swe-hooks\claude",
     )));
     // Case-insensitive match.
     assert!(is_under_windows_apps(Path::new(
@@ -59,10 +59,10 @@ fn is_under_windows_apps_recognises_packaged_paths() {
     )));
     // Dev-tree / user paths should not match.
     assert!(!is_under_windows_apps(Path::new(
-        r"Q:\git\intelligent-terminal\tools\wta\wt-agent-hooks\claude",
+        r"Q:\git\swe-terminal\tools\wta\swe-hooks\claude",
     )));
     assert!(!is_under_windows_apps(Path::new(
-        r"C:\Users\someone\AppData\Local\IntelligentTerminal\hook-bundle-staging\claude",
+        r"C:\Users\someone\AppData\Local\SWETerminal\hook-bundle-staging\claude",
     )));
     // Substring `windowsapps` only matches when it's a full path segment.
     // (Our heuristic intentionally requires the surrounding slashes so a
@@ -82,30 +82,26 @@ fn copy_dir_recursive_mirrors_tree() {
     let dst = unique_dir("stage-dst").join("staged");
 
     fs::create_dir_all(src.join(".claude-plugin")).unwrap();
-    fs::create_dir_all(src.join("wt-agent-hooks/hooks")).unwrap();
+    fs::create_dir_all(src.join("swe-hooks/hooks")).unwrap();
     fs::write(
         src.join(".claude-plugin/marketplace.json"),
-        r#"{"name":"wt-local"}"#,
+        r#"{"name":"swe-local"}"#,
     )
     .unwrap();
     fs::write(
-        src.join("wt-agent-hooks/.claude-plugin/plugin.json"),
-        r#"{"name":"wt-agent-hooks"}"#,
+        src.join("swe-hooks/.claude-plugin/plugin.json"),
+        r#"{"name":"swe-hooks"}"#,
     )
     .ok();
-    fs::create_dir_all(src.join("wt-agent-hooks/.claude-plugin")).unwrap();
+    fs::create_dir_all(src.join("swe-hooks/.claude-plugin")).unwrap();
     fs::write(
-        src.join("wt-agent-hooks/.claude-plugin/plugin.json"),
-        r#"{"name":"wt-agent-hooks"}"#,
+        src.join("swe-hooks/.claude-plugin/plugin.json"),
+        r#"{"name":"swe-hooks"}"#,
     )
     .unwrap();
+    fs::write(src.join("swe-hooks/hooks/hooks.json"), r#"{"hooks":{}}"#).unwrap();
     fs::write(
-        src.join("wt-agent-hooks/hooks/hooks.json"),
-        r#"{"hooks":{}}"#,
-    )
-    .unwrap();
-    fs::write(
-        src.join("wt-agent-hooks/hooks/native-hook.json"),
+        src.join("swe-hooks/hooks/native-hook.json"),
         r#"{"command":"wtcli.exe agent-hook"}"#,
     )
     .unwrap();
@@ -114,18 +110,18 @@ fn copy_dir_recursive_mirrors_tree() {
 
     assert_eq!(
         fs::read_to_string(dst.join(".claude-plugin/marketplace.json")).unwrap(),
-        r#"{"name":"wt-local"}"#,
+        r#"{"name":"swe-local"}"#,
     );
     assert_eq!(
-        fs::read_to_string(dst.join("wt-agent-hooks/.claude-plugin/plugin.json")).unwrap(),
-        r#"{"name":"wt-agent-hooks"}"#,
+        fs::read_to_string(dst.join("swe-hooks/.claude-plugin/plugin.json")).unwrap(),
+        r#"{"name":"swe-hooks"}"#,
     );
     assert_eq!(
-        fs::read_to_string(dst.join("wt-agent-hooks/hooks/hooks.json")).unwrap(),
+        fs::read_to_string(dst.join("swe-hooks/hooks/hooks.json")).unwrap(),
         r#"{"hooks":{}}"#,
     );
     assert_eq!(
-        fs::read_to_string(dst.join("wt-agent-hooks/hooks/native-hook.json")).unwrap(),
+        fs::read_to_string(dst.join("swe-hooks/hooks/native-hook.json")).unwrap(),
         r#"{"command":"wtcli.exe agent-hook"}"#,
     );
 }
@@ -164,7 +160,7 @@ fn write_opencode_test_bundle(root: &Path, js: &str) {
     .unwrap();
     fs::write(
         root.join(OPENCODE_MANIFEST),
-        r#"{"name":"wt-agent-hooks","version":"0.1.3","managed_by":"Intelligent Terminal: wt-agent-hooks"}"#,
+        r#"{"name":"swe-hooks","version":"0.1.3","managed_by":"SWE Terminal: swe-hooks"}"#,
     )
     .unwrap();
 }
@@ -183,27 +179,27 @@ fn write_antigravity_test_install(home: &Path) -> PathBuf {
     fs::create_dir_all(&plugin).unwrap();
     fs::write(
         plugin.join("plugin.json"),
-        r#"{"name":"wt-agent-hooks","description":"Managed by Intelligent Terminal: wt-agent-hooks"}"#,
+        r#"{"name":"swe-hooks","description":"Managed by SWE Terminal: swe-hooks"}"#,
     )
     .unwrap();
     fs::write(
         plugin.join("hooks.json"),
-        r#"{"wt-agent-hooks":{"PreInvocation":[{"type":"command","command":"wtcli.exe agent-hook --cli-source antigravity --event agent.prompt.submit"}],"Stop":[{"type":"command","command":"wtcli.exe agent-hook --cli-source antigravity --event agent.stop"}]}}"#,
+        r#"{"swe-hooks":{"PreInvocation":[{"type":"command","command":"wtcli.exe agent-hook --cli-source antigravity --event agent.prompt.submit"}],"Stop":[{"type":"command","command":"wtcli.exe agent-hook --cli-source antigravity --event agent.stop"}]}}"#,
     )
     .unwrap();
     fs::write(
-        plugin.join("intelligent-terminal.json"),
-        r#"{"name":"wt-agent-hooks","managed_by":"Intelligent Terminal: wt-agent-hooks","version":"0.1.1"}"#,
+        plugin.join("swe-terminal.json"),
+        r#"{"name":"swe-hooks","managed_by":"SWE Terminal: swe-hooks","version":"0.1.1"}"#,
     )
     .unwrap();
     fs::write(
         config.join("import_manifest.json"),
-        r#"{"imports":[{"name":"wt-agent-hooks","source":"antigravity","components":["hooks"]},{"name":"user-plugin","source":"antigravity","components":["rules"]}],"userField":"keep"}"#,
+        r#"{"imports":[{"name":"swe-hooks","source":"antigravity","components":["hooks"]},{"name":"user-plugin","source":"antigravity","components":["rules"]}],"userField":"keep"}"#,
     )
     .unwrap();
     fs::write(
         config.join("config.json"),
-        r#"{"plugins":{"wt-agent-hooks":{"enabled":true},"user-plugin":{"enabled":false}},"unrelated":{"keep":true}}"#,
+        r#"{"plugins":{"swe-hooks":{"enabled":true},"user-plugin":{"enabled":false}},"unrelated":{"keep":true}}"#,
     )
     .unwrap();
     plugin
@@ -225,29 +221,27 @@ fn antigravity_install_preflight_rejects_conflicting_ownership_before_native_run
         match collision {
             "descriptor" => fs::write(
                 plugin.join("plugin.json"),
-                r#"{"name":"wt-agent-hooks","description":"user owned"}"#,
+                r#"{"name":"swe-hooks","description":"user owned"}"#,
             )
             .unwrap(),
             "marker" => fs::write(
-                plugin.join("intelligent-terminal.json"),
-                r#"{"name":"wt-agent-hooks","managed_by":"user"}"#,
+                plugin.join("swe-terminal.json"),
+                r#"{"name":"swe-hooks","managed_by":"user"}"#,
             )
             .unwrap(),
             "unowned-hooks" => {
                 fs::remove_file(plugin.join("plugin.json")).unwrap();
-                fs::remove_file(plugin.join("intelligent-terminal.json")).unwrap();
+                fs::remove_file(plugin.join("swe-terminal.json")).unwrap();
             }
             "hooks-directory" => {
                 fs::remove_file(plugin.join("hooks.json")).unwrap();
                 fs::create_dir(plugin.join("hooks.json")).unwrap();
             }
             "malformed-descriptor" => fs::write(plugin.join("plugin.json"), "invalid").unwrap(),
-            "malformed-marker" => {
-                fs::write(plugin.join("intelligent-terminal.json"), "invalid").unwrap()
-            }
+            "malformed-marker" => fs::write(plugin.join("swe-terminal.json"), "invalid").unwrap(),
             _ => unreachable!(),
         }
-        let files = ["plugin.json", "intelligent-terminal.json", "hooks.json"];
+        let files = ["plugin.json", "swe-terminal.json", "hooks.json"];
         let before: Vec<_> = files
             .iter()
             .map(|name| fs::read(plugin.join(name)).ok())
@@ -272,7 +266,7 @@ fn antigravity_install_preflight_rejects_conflicting_ownership_before_native_run
 fn antigravity_install_preflight_repairs_missing_managed_files() {
     for missing in [
         Some("plugin.json"),
-        Some("intelligent-terminal.json"),
+        Some("swe-terminal.json"),
         Some("hooks.json"),
         None,
     ] {
@@ -299,7 +293,7 @@ fn antigravity_install_preflight_repairs_missing_managed_files() {
                 ]
             );
             let staged = Path::new(args[2]);
-            assert!(!staged.join("intelligent-terminal.json").exists());
+            assert!(!staged.join("swe-terminal.json").exists());
             fs::create_dir_all(&plugin).unwrap();
             for name in ["plugin.json", "hooks.json"] {
                 fs::copy(staged.join(name), plugin.join(name)).unwrap();
@@ -320,7 +314,7 @@ fn antigravity_install_preflight_repairs_missing_managed_files() {
 fn antigravity_install_repairs_owned_local_install_registration() {
     let fixture_home = antigravity_test_home("local-install");
     let plugin = write_antigravity_test_install(&fixture_home);
-    let source = Path::new(env!("CARGO_MANIFEST_DIR")).join("wt-agent-hooks/antigravity");
+    let source = Path::new(env!("CARGO_MANIFEST_DIR")).join("swe-hooks/antigravity");
     let imports_path = fixture_home.join(".gemini/config/import_manifest.json");
     let mut imports: Value = serde_json::from_slice(&fs::read(&imports_path).unwrap()).unwrap();
     imports["imports"][0]["source"] = serde_json::json!("local-install");
@@ -389,7 +383,7 @@ fn antigravity_install_repairs_owned_local_install_registration() {
     fs::remove_file(plugin.join(antigravity::MANIFEST)).unwrap();
     fs::write(
         plugin.join("plugin.json"),
-        r#"{"name":"wt-agent-hooks","description":"user owned"}"#,
+        r#"{"name":"swe-hooks","description":"user owned"}"#,
     )
     .unwrap();
     let error = antigravity::install_with(
@@ -407,7 +401,7 @@ fn antigravity_install_repairs_owned_local_install_registration() {
 fn antigravity_legacy_migration_keeps_ownership_when_native_cleanup_fails() {
     let fixture_home = antigravity_test_home("legacy-migration-failure");
     let plugin = write_antigravity_test_install(&fixture_home);
-    let source = Path::new(env!("CARGO_MANIFEST_DIR")).join("wt-agent-hooks/antigravity");
+    let source = Path::new(env!("CARGO_MANIFEST_DIR")).join("swe-hooks/antigravity");
     let imports_path = fixture_home.join(".gemini/config/import_manifest.json");
     let mut imports: Value = serde_json::from_slice(&fs::read(&imports_path).unwrap()).unwrap();
     imports["imports"][0]["source"] = serde_json::json!("local-install");
@@ -450,12 +444,12 @@ fn antigravity_staging_cleanup_preserves_install_errors_and_removes_copies() {
         let expected = format!("{phase} failed");
         let result = antigravity::with_staged_bundle(&source, &root, |staging| {
             assert!(staging.join("hooks.json").is_file());
-            assert!(!staging.join("intelligent-terminal.json").exists());
+            assert!(!staging.join("swe-terminal.json").exists());
             Err(expected.clone())
         });
         let remaining = fs::read_dir(&root).unwrap().count();
         let sibling_untouched = fs::read_to_string(sibling.join("user.txt")).unwrap();
-        let source_untouched = source.join("intelligent-terminal.json").is_file();
+        let source_untouched = source.join("swe-terminal.json").is_file();
         fs::remove_dir_all(home).unwrap();
         assert_eq!(result, Err(expected));
         assert_eq!(remaining, 1, "{phase} left a staging copy");
@@ -472,7 +466,7 @@ fn antigravity_staging_cleanup_removes_successful_and_partial_copies() {
         if scenario == "missing-source" {
             source = home.join("missing");
         } else if scenario == "missing-marker" {
-            fs::remove_file(source.join("intelligent-terminal.json")).unwrap();
+            fs::remove_file(source.join("swe-terminal.json")).unwrap();
         }
         let root = home.join("staging");
         let mut called = false;
@@ -480,7 +474,7 @@ fn antigravity_staging_cleanup_removes_successful_and_partial_copies() {
             called = true;
             assert!(staging.join("hooks.json").is_file());
             assert!(staging.join("plugin.json").is_file());
-            assert!(!staging.join("intelligent-terminal.json").exists());
+            assert!(!staging.join("swe-terminal.json").exists());
             Ok(())
         });
         let remaining = fs::read_dir(&root).unwrap().count();
@@ -561,7 +555,7 @@ fn antigravity_hooks_uninstall_without_agy_preserves_managed_state() {
     let files = [
         plugin.join("plugin.json"),
         plugin.join("hooks.json"),
-        plugin.join("intelligent-terminal.json"),
+        plugin.join("swe-terminal.json"),
         home.join(".gemini")
             .join("config")
             .join("import_manifest.json"),
@@ -598,7 +592,7 @@ fn antigravity_hooks_report_native_import_enablement_and_partial_state() {
 
     fs::write(
         home.join(".gemini/config/config.json"),
-        r#"{"plugins":{"wt-agent-hooks":{"enabled":false}}}"#,
+        r#"{"plugins":{"swe-hooks":{"enabled":false}}}"#,
     )
     .unwrap();
     assert!(!status_for(cli, Some(&home)).plugin_enabled);
@@ -625,7 +619,7 @@ fn antigravity_hooks_uninstall_preserves_user_data_and_ownership_on_failure() {
         panic!("must not uninstall with malformed metadata")
     });
     assert_eq!(failed.plugin_uninstalled, Some(false));
-    assert!(plugin.join("intelligent-terminal.json").is_file());
+    assert!(plugin.join("swe-terminal.json").is_file());
     assert!(plugin.join("hooks.json").is_file());
 
     fs::write(config.join("import_manifest.json"), imports).unwrap();
@@ -650,7 +644,7 @@ fn antigravity_hooks_uninstall_preserves_user_data_and_ownership_on_failure() {
     assert_eq!(removed.plugin_uninstalled, Some(true));
     assert!(removed.attempted);
     assert!(!plugin.join("hooks.json").exists());
-    assert!(!plugin.join("intelligent-terminal.json").exists());
+    assert!(!plugin.join("swe-terminal.json").exists());
     let imports: Value =
         serde_json::from_slice(&fs::read(config.join("import_manifest.json")).unwrap()).unwrap();
     assert_eq!(imports["imports"].as_array().unwrap().len(), 1);
@@ -666,7 +660,7 @@ fn antigravity_hooks_uninstall_preserves_user_data_and_ownership_on_failure() {
     fs::create_dir_all(&plugin).unwrap();
     fs::write(
         plugin.join("plugin.json"),
-        r#"{"name":"wt-agent-hooks","description":"user owned"}"#,
+        r#"{"name":"swe-hooks","description":"user owned"}"#,
     )
     .unwrap();
     fs::write(plugin.join("hooks.json"), "user hooks").unwrap();
@@ -701,12 +695,12 @@ fn antigravity_hooks_uninstall_rejects_collisions_before_native_runner() {
             }
             "descriptor" => fs::write(
                 plugin.join("plugin.json"),
-                r#"{"name":"wt-agent-hooks","description":"user owned"}"#,
+                r#"{"name":"swe-hooks","description":"user owned"}"#,
             )
             .unwrap(),
             "marker" => fs::write(
-                plugin.join("intelligent-terminal.json"),
-                r#"{"name":"wt-agent-hooks","managed_by":"user"}"#,
+                plugin.join("swe-terminal.json"),
+                r#"{"name":"swe-hooks","managed_by":"user"}"#,
             )
             .unwrap(),
             _ => unreachable!(),
@@ -722,7 +716,7 @@ fn antigravity_hooks_uninstall_rejects_collisions_before_native_runner() {
         assert_eq!(result.plugin_uninstalled, Some(false), "{collision}");
         assert!(!result.attempted);
         assert_eq!(fs::read(imports).unwrap(), original);
-        assert!(plugin.join("intelligent-terminal.json").exists());
+        assert!(plugin.join("swe-terminal.json").exists());
         fs::remove_dir_all(home).unwrap();
     }
 }
@@ -752,7 +746,7 @@ fn antigravity_hooks_uninstall_verifies_native_result_and_reports_failure() {
     assert!(failed.attempted);
     assert!(failed.messages.join(" ").contains("native failure"));
     assert_eq!(fs::read(config).unwrap(), original);
-    assert!(plugin.join("intelligent-terminal.json").is_file());
+    assert!(plugin.join("swe-terminal.json").is_file());
     fs::remove_dir_all(home).unwrap();
 }
 
@@ -763,11 +757,7 @@ fn antigravity_hooks_uninstall_detects_config_only_residue_and_is_idempotent() {
     let config = home.join(".gemini").join("config").join("config.json");
     let failed = antigravity::uninstall_with(Some(&home), true, |_, _, _| {
         emulate_antigravity_uninstall(&home, true, true);
-        fs::write(
-            &config,
-            r#"{"plugins":{"wt-agent-hooks":{"enabled":false}}}"#,
-        )
-        .unwrap();
+        fs::write(&config, r#"{"plugins":{"swe-hooks":{"enabled":false}}}"#).unwrap();
         Ok(())
     });
     assert_eq!(failed.plugin_uninstalled, Some(false));
@@ -915,7 +905,7 @@ fn copy_opencode_bundle_rolls_back_partial_first_install() {
 
     fs::write(
         source.join(OPENCODE_MANIFEST),
-        r#"{"name":"wt-agent-hooks","version":"0.1.3","managed_by":"Intelligent Terminal: wt-agent-hooks"}"#,
+        r#"{"name":"swe-hooks","version":"0.1.3","managed_by":"SWE Terminal: swe-hooks"}"#,
     )
     .unwrap();
 
@@ -973,7 +963,7 @@ fn opencode_status_requires_complete_managed_install() {
     fs::create_dir_all(&support_dir).unwrap();
     fs::write(
         support_dir.join(OPENCODE_MANIFEST),
-        r#"{"name":"wt-agent-hooks","version":"0.1.3","managed_by":"Intelligent Terminal: wt-agent-hooks"}"#,
+        r#"{"name":"swe-hooks","version":"0.1.3","managed_by":"SWE Terminal: swe-hooks"}"#,
     )
     .unwrap();
     let complete = opencode_status(true, Some("opencode.exe".into()), Some(&home));
@@ -995,7 +985,7 @@ fn opencode_same_name_manifest_without_marker_is_not_managed() {
     fs::create_dir_all(&support).unwrap();
     fs::write(
         support.join(OPENCODE_MANIFEST),
-        r#"{"name":"wt-agent-hooks","version":"9.9.9"}"#,
+        r#"{"name":"swe-hooks","version":"9.9.9"}"#,
     )
     .unwrap();
 
@@ -1047,7 +1037,7 @@ fn opencode_uninstall_retry_removes_orphaned_managed_support_files() {
     fs::create_dir_all(&support).unwrap();
     fs::write(
         support.join(OPENCODE_MANIFEST),
-        r#"{"name":"wt-agent-hooks","version":"0.1.3","managed_by":"Intelligent Terminal: wt-agent-hooks"}"#,
+        r#"{"name":"swe-hooks","version":"0.1.3","managed_by":"SWE Terminal: swe-hooks"}"#,
     )
     .unwrap();
 
@@ -1112,7 +1102,7 @@ fn read_installed_opencode_uses_managed_manifest_version() {
 /// uninstall doesn't leave the MSIX workaround copy behind.
 #[test]
 fn legacy_staging_dirs_includes_active_staging_for_staging_clis() {
-    let Some(root) = crate::runtime_paths::intelligent_terminal_local_root() else {
+    let Some(root) = crate::runtime_paths::swe_terminal_local_root() else {
         // No LOCALAPPDATA on this host (extremely unusual) — nothing to
         // assert. The function would return an empty Vec in that case
         // and the sweep would log a warning, which is the documented
@@ -1154,8 +1144,8 @@ fn legacy_staging_dirs_includes_active_staging_for_staging_clis() {
 #[test]
 fn legacy_staging_dirs_includes_the_pre_cache_root_staging() {
     let (Some(cache_root), Some(state_root)) = (
-        crate::runtime_paths::intelligent_terminal_local_root(),
-        crate::runtime_paths::intelligent_terminal_root(),
+        crate::runtime_paths::swe_terminal_local_root(),
+        crate::runtime_paths::swe_terminal_root(),
     ) else {
         return;
     };
@@ -1185,32 +1175,26 @@ fn legacy_staging_dirs_includes_the_pre_cache_root_staging() {
 // path always reads from the on-disk bundle resolved by
 // `bundle::resolve_cli_dir`.
 
-const CLAUDE_HOOKS_JSON: &str =
-    include_str!("../wt-agent-hooks/claude/wt-agent-hooks/hooks/hooks.json");
-const COPILOT_HOOKS_JSON: &str =
-    include_str!("../wt-agent-hooks/copilot/wt-agent-hooks/hooks/hooks.json");
-const GEMINI_HOOKS_JSON: &str = include_str!("../wt-agent-hooks/gemini-extension/hooks/hooks.json");
-const CODEX_HOOKS_JSON: &str =
-    include_str!("../wt-agent-hooks/codex/wt-agent-hooks/hooks/hooks.json");
+const CLAUDE_HOOKS_JSON: &str = include_str!("../swe-hooks/claude/swe-hooks/hooks/hooks.json");
+const COPILOT_HOOKS_JSON: &str = include_str!("../swe-hooks/copilot/swe-hooks/hooks/hooks.json");
+const GEMINI_HOOKS_JSON: &str = include_str!("../swe-hooks/gemini-extension/hooks/hooks.json");
+const CODEX_HOOKS_JSON: &str = include_str!("../swe-hooks/codex/swe-hooks/hooks/hooks.json");
 const CLAUDE_PLUGIN_JSON: &str =
-    include_str!("../wt-agent-hooks/claude/wt-agent-hooks/.claude-plugin/plugin.json");
-const COPILOT_PLUGIN_JSON: &str =
-    include_str!("../wt-agent-hooks/copilot/wt-agent-hooks/plugin.json");
+    include_str!("../swe-hooks/claude/swe-hooks/.claude-plugin/plugin.json");
+const COPILOT_PLUGIN_JSON: &str = include_str!("../swe-hooks/copilot/swe-hooks/plugin.json");
 const GEMINI_EXTENSION_JSON: &str =
-    include_str!("../wt-agent-hooks/gemini-extension/gemini-extension.json");
+    include_str!("../swe-hooks/gemini-extension/gemini-extension.json");
 const CODEX_PLUGIN_JSON: &str =
-    include_str!("../wt-agent-hooks/codex/wt-agent-hooks/.codex-plugin/plugin.json");
+    include_str!("../swe-hooks/codex/swe-hooks/.codex-plugin/plugin.json");
 
 const CLAUDE_MARKETPLACE_JSON: &str =
-    include_str!("../wt-agent-hooks/claude/.claude-plugin/marketplace.json");
+    include_str!("../swe-hooks/claude/.claude-plugin/marketplace.json");
 const COPILOT_MARKETPLACE_JSON: &str =
-    include_str!("../wt-agent-hooks/copilot/.github/plugin/marketplace.json");
+    include_str!("../swe-hooks/copilot/.github/plugin/marketplace.json");
 
-const OPENCODE_PLUGIN_JS_CONTENT: &str =
-    include_str!("../wt-agent-hooks/opencode/v1/wt-agent-hooks.js");
-const OPENCODE_BRIDGE_JS_CONTENT: &str =
-    include_str!("../wt-agent-hooks/opencode/shared/bridge.js");
-const OPENCODE_PLUGIN_JSON: &str = include_str!("../wt-agent-hooks/opencode/plugin.json");
+const OPENCODE_PLUGIN_JS_CONTENT: &str = include_str!("../swe-hooks/opencode/v1/swe-hooks.js");
+const OPENCODE_BRIDGE_JS_CONTENT: &str = include_str!("../swe-hooks/opencode/shared/bridge.js");
+const OPENCODE_PLUGIN_JSON: &str = include_str!("../swe-hooks/opencode/plugin.json");
 
 /// Every manifest-driven CLI invokes the native wtcli bridge without an
 /// intermediate script or batch launcher. Copilot also skips the hook shell.
@@ -1481,7 +1465,7 @@ fn bash_exe() -> Option<&'static str> {
 
 /// Whether `wtcli.exe` resolves on `PATH`.
 ///
-/// `symlink_metadata` rather than `is_file`: when Intelligent Terminal is
+/// `symlink_metadata` rather than `is_file`: when SWE Terminal is
 /// installed, `wtcli.exe` on `PATH` is an MSIX app-execution alias — a
 /// zero-length reparse point that following metadata calls can fail to resolve.
 fn hook_bridge_on_path() -> bool {
@@ -1543,7 +1527,7 @@ fn antigravity_hook_commands(manifest: &Value) -> Vec<(&str, &str)> {
     ["PreInvocation", "PreToolUse", "Stop"]
         .into_iter()
         .map(|event| {
-            let handler = &manifest["wt-agent-hooks"][event][0];
+            let handler = &manifest["swe-hooks"][event][0];
             let hook = if event == "PreToolUse" {
                 &handler["hooks"][0]
             } else {
@@ -1584,7 +1568,7 @@ fn assert_antigravity_hook_response(output: &std::process::Output, command: &str
 #[test]
 fn antigravity_hooks_preserve_permissions_in_native_windows_dispatch() {
     let manifest: Value =
-        serde_json::from_str(include_str!("../wt-agent-hooks/antigravity/hooks.json")).unwrap();
+        serde_json::from_str(include_str!("../swe-hooks/antigravity/hooks.json")).unwrap();
     for (event, command) in antigravity_hook_commands(&manifest) {
         for candidate in [
             command.to_string(),
@@ -1601,7 +1585,7 @@ fn antigravity_hooks_preserve_permissions_in_native_windows_dispatch() {
 #[test]
 fn antigravity_hooks_preserve_permissions_in_cmd_shell_dispatch() {
     let manifest: Value =
-        serde_json::from_str(include_str!("../wt-agent-hooks/antigravity/hooks.json")).unwrap();
+        serde_json::from_str(include_str!("../swe-hooks/antigravity/hooks.json")).unwrap();
     for (event, command) in antigravity_hook_commands(&manifest) {
         for candidate in [
             command.to_string(),
@@ -1621,7 +1605,7 @@ fn antigravity_hooks_preserve_permissions_in_cmd_shell_dispatch() {
 #[test]
 fn antigravity_wsl_hooks_preserve_permissions_when_tracking_is_unavailable() {
     let manifest: Value =
-        serde_json::from_str(include_str!("../wt-agent-hooks/antigravity-wsl/hooks.json")).unwrap();
+        serde_json::from_str(include_str!("../swe-hooks/antigravity-wsl/hooks.json")).unwrap();
     for (event, command) in antigravity_hook_commands(&manifest) {
         assert!(command.contains(&format!("--event {event}")));
         assert!(command.contains("WSL_DISTRO_NAME/w"));
@@ -1660,12 +1644,12 @@ fn antigravity_wsl_hooks_preserve_permissions_when_tracking_is_unavailable() {
     }
     for (native, linux) in [
         (
-            include_str!("../wt-agent-hooks/antigravity/plugin.json"),
-            include_str!("../wt-agent-hooks/antigravity-wsl/plugin.json"),
+            include_str!("../swe-hooks/antigravity/plugin.json"),
+            include_str!("../swe-hooks/antigravity-wsl/plugin.json"),
         ),
         (
-            include_str!("../wt-agent-hooks/antigravity/intelligent-terminal.json"),
-            include_str!("../wt-agent-hooks/antigravity-wsl/intelligent-terminal.json"),
+            include_str!("../swe-hooks/antigravity/swe-terminal.json"),
+            include_str!("../swe-hooks/antigravity-wsl/swe-terminal.json"),
         ),
     ] {
         assert_eq!(
@@ -1684,7 +1668,7 @@ fn antigravity_hooks_forward_stdin_and_event_arguments() {
     let record_path = fixture_home.join("bridge input 'quoted'.json");
     let path = record_path.to_string_lossy().replace('\'', "''");
     let manifest: Value =
-        serde_json::from_str(include_str!("../wt-agent-hooks/antigravity/hooks.json")).unwrap();
+        serde_json::from_str(include_str!("../swe-hooks/antigravity/hooks.json")).unwrap();
     let payload = r#"{"conversationId":"fixture-session","workspacePaths":["C:\\a workspace"],"toolCall":{"name":"AskQuestion","args":{"question":"A quoted \"question\""}}}"#;
     for (event, command) in antigravity_hook_commands(&manifest) {
         let bridge = format!(
@@ -1779,7 +1763,7 @@ fn bundled_hook_commands_run_in_every_shell() {
     }
 }
 
-/// Uninstalling Intelligent Terminal removes the MSIX app-execution alias that
+/// Uninstalling SWE Terminal removes the MSIX app-execution alias that
 /// puts `wtcli.exe` on `PATH`, but leaves the hook config registered with every
 /// CLI. From then on the *shell* — not the bridge — decides the exit code, and
 /// a missing command makes it 1. Copilot's `preToolUse` hook is fail-closed, so
@@ -2041,7 +2025,7 @@ fn hook_command_strings(hooks_json: &str) -> Vec<String> {
 }
 
 /// A bridge name that is guaranteed not to resolve, standing in for the state
-/// left behind when Intelligent Terminal is uninstalled: the MSIX
+/// left behind when SWE Terminal is uninstalled: the MSIX
 /// app-execution alias that provides `wtcli.exe` disappears while the hook
 /// config stays registered with the CLI.
 const MISSING_BRIDGE: &str = "wtcli-not-installed-probe.exe";
@@ -2081,7 +2065,8 @@ fn hook_shell_variants(hooks_json: &str) -> Vec<(HookShell, String)> {
 ///   its banner, and never runs the bridge.
 #[test]
 fn previous_hook_command_spellings_are_rejected() {
-    let quoted_path = r#""C:/plugins/wt-agent-hooks/hooks/agent-hook.cmd" --cli-source copilot --event agent.stop"#;
+    let quoted_path =
+        r#""C:/plugins/swe-hooks/hooks/agent-hook.cmd" --cli-source copilot --event agent.stop"#;
     assert!(
         !powershell_parses(quoted_path),
         "a bare quoted path must fail to parse in PowerShell: {quoted_path}"
@@ -2284,12 +2269,12 @@ fn native_hook_bundle_versions_match_their_marketplaces() {
         ("opencode", OPENCODE_PLUGIN_JSON, "0.1.17"),
         (
             "antigravity",
-            include_str!("../wt-agent-hooks/antigravity/intelligent-terminal.json"),
+            include_str!("../swe-hooks/antigravity/swe-terminal.json"),
             "0.1.3",
         ),
         (
             "antigravity-wsl",
-            include_str!("../wt-agent-hooks/antigravity-wsl/intelligent-terminal.json"),
+            include_str!("../swe-hooks/antigravity-wsl/swe-terminal.json"),
             "0.1.3",
         ),
     ];
@@ -2352,8 +2337,8 @@ fn opencode_manifest_has_explicit_ownership_marker() {
     );
 }
 
-/// `marketplace.json` must declare the `wt-local` marketplace name and
-/// the `wt-agent-hooks` plugin pointing at `./wt-agent-hooks`.
+/// `marketplace.json` must declare the `swe-local` marketplace name and
+/// the `swe-hooks` plugin pointing at `./swe-hooks`.
 #[test]
 fn marketplace_json_shape() {
     let v: Value = serde_json::from_str(CLAUDE_MARKETPLACE_JSON).unwrap();
@@ -2369,8 +2354,36 @@ fn marketplace_json_shape() {
     );
     assert_eq!(
         plugins[0].get("source").and_then(|x| x.as_str()),
-        Some("./wt-agent-hooks")
+        Some("./swe-hooks")
     );
+}
+
+#[test]
+fn marketplace_sources_resolve_to_bundled_plugins() {
+    let bundle = Path::new(env!("CARGO_MANIFEST_DIR")).join("swe-hooks");
+    for (cli, marketplace, manifest) in [
+        (
+            "claude",
+            CLAUDE_MARKETPLACE_JSON,
+            ".claude-plugin/plugin.json",
+        ),
+        ("copilot", COPILOT_MARKETPLACE_JSON, "plugin.json"),
+        (
+            "codex",
+            include_str!("../swe-hooks/codex/.agents/plugins/marketplace.json"),
+            ".codex-plugin/plugin.json",
+        ),
+    ] {
+        let market: Value = serde_json::from_str(marketplace).unwrap();
+        let entry = &market["plugins"][0];
+        let source = &entry["source"];
+        let path = source.as_str().or_else(|| source["path"].as_str()).unwrap();
+        let plugin_path = bundle.join(cli).join(path).join(manifest);
+        let plugin: Value = serde_json::from_slice(&fs::read(plugin_path).unwrap()).unwrap();
+        assert_eq!(market["name"], MARKETPLACE_NAME, "{cli}");
+        assert_eq!(entry["name"], PLUGIN_NAME, "{cli}");
+        assert_eq!(plugin["name"], entry["name"], "{cli}");
+    }
 }
 
 // ---- cleanup_legacy_claude_hooks ------------------------------------
@@ -2491,7 +2504,7 @@ fn cleanup_legacy_claude_hooks_skips_malformed_json() {
 // shown for brevity):
 //
 //   "extraKnownMarketplaces": {
-//     "wt-local": {
+//     "swe-local": {
 //       "source": {
 //         "source": "directory",
 //         "path": "C:\\some\\path\\copilot"
@@ -2539,31 +2552,31 @@ fn cleanup_stale_copilot_marketplace_noop_when_no_entry() {
 }
 
 /// Round-7 legacy case: stale path is the install destination itself
-/// (`~/.copilot/installed-plugins/wt-local/`). Rewrite must point at
+/// (`~/.copilot/installed-plugins/swe-local/`). Rewrite must point at
 /// the new bundle source.
 #[test]
 fn cleanup_stale_copilot_marketplace_rewrites_install_destination() {
     let dir = unique_dir("copilot-cleanup-install-dest");
     let path = dir.join("settings.json");
     let before = copilot_settings_with(serde_json::json!({
-        "wt-local": {
+        "swe-local": {
             "source": {
                 "source": "directory",
-                "path": "C:\\Users\\u\\.copilot\\installed-plugins\\wt-local"
+                "path": "C:\\Users\\u\\.copilot\\installed-plugins\\swe-local"
             }
         }
     }));
     fs::write(&path, serde_json::to_string_pretty(&before).unwrap()).unwrap();
 
-    let expected = PathBuf::from("C:\\repo\\wta\\wt-agent-hooks\\copilot");
+    let expected = PathBuf::from("C:\\repo\\wta\\swe-hooks\\copilot");
     cleanup_stale_copilot_marketplace(&path, &expected).unwrap();
 
     let after: Value = serde_json::from_str(&fs::read_to_string(&path).unwrap()).unwrap();
     let new_path = after
-        .pointer("/extraKnownMarketplaces/wt-local/source/path")
+        .pointer("/extraKnownMarketplaces/swe-local/source/path")
         .and_then(|v| v.as_str())
         .unwrap();
-    assert_eq!(new_path, "C:\\repo\\wta\\wt-agent-hooks\\copilot");
+    assert_eq!(new_path, "C:\\repo\\wta\\swe-hooks\\copilot");
     // Untouched siblings preserved.
     assert_eq!(after.get("model").and_then(|v| v.as_str()), Some("sonnet"));
 }
@@ -2575,41 +2588,41 @@ fn cleanup_stale_copilot_marketplace_rewrites_sibling_worktree_path() {
     let dir = unique_dir("copilot-cleanup-sibling");
     let path = dir.join("settings.json");
     let before = copilot_settings_with(serde_json::json!({
-        "wt-local": {
+        "swe-local": {
             "source": {
                 "source": "directory",
-                "path": "C:\\repo\\.worktree\\track-static-bundle\\wta\\wt-agent-hooks\\copilot"
+                "path": "C:\\repo\\.worktree\\track-static-bundle\\wta\\swe-hooks\\copilot"
             }
         }
     }));
     fs::write(&path, serde_json::to_string_pretty(&before).unwrap()).unwrap();
 
     let expected =
-        PathBuf::from("C:\\repo\\.worktree\\track-copilot-cleanup\\wta\\wt-agent-hooks\\copilot");
+        PathBuf::from("C:\\repo\\.worktree\\track-copilot-cleanup\\wta\\swe-hooks\\copilot");
     cleanup_stale_copilot_marketplace(&path, &expected).unwrap();
 
     let after: Value = serde_json::from_str(&fs::read_to_string(&path).unwrap()).unwrap();
     let new_path = after
-        .pointer("/extraKnownMarketplaces/wt-local/source/path")
+        .pointer("/extraKnownMarketplaces/swe-local/source/path")
         .and_then(|v| v.as_str())
         .unwrap();
     assert_eq!(
         new_path,
-        "C:\\repo\\.worktree\\track-copilot-cleanup\\wta\\wt-agent-hooks\\copilot"
+        "C:\\repo\\.worktree\\track-copilot-cleanup\\wta\\swe-hooks\\copilot"
     );
 }
 
-/// User-managed entries (other marketplaces, github-source `wt-local`)
+/// User-managed entries (other marketplaces, github-source `swe-local`)
 /// must be left exactly as-is.
 #[test]
 fn cleanup_stale_copilot_marketplace_leaves_user_entries_alone() {
     let dir = unique_dir("copilot-cleanup-user");
     let path = dir.join("settings.json");
 
-    // (a) wt-local is a github-source override — must NOT touch.
+    // (a) swe-local is a github-source override — must NOT touch.
     let before_a = copilot_settings_with(serde_json::json!({
-        "wt-local": {
-            "source": { "source": "github", "repo": "someone/wt-local-fork" }
+        "swe-local": {
+            "source": { "source": "github", "repo": "someone/swe-local-fork" }
         },
         "superpowers-marketplace": {
             "source": { "source": "github", "repo": "obra/superpowers-marketplace" }
@@ -2618,16 +2631,16 @@ fn cleanup_stale_copilot_marketplace_leaves_user_entries_alone() {
     let serialized = serde_json::to_string_pretty(&before_a).unwrap();
     fs::write(&path, &serialized).unwrap();
 
-    let expected = PathBuf::from("C:\\repo\\wta\\wt-agent-hooks\\copilot");
+    let expected = PathBuf::from("C:\\repo\\wta\\swe-hooks\\copilot");
     cleanup_stale_copilot_marketplace(&path, &expected).unwrap();
 
     let after = fs::read_to_string(&path).unwrap();
     assert_eq!(
         after, serialized,
-        "github-source wt-local entry must be preserved verbatim"
+        "github-source swe-local entry must be preserved verbatim"
     );
 
-    // (b) Only some other marketplace exists (no wt-local at all).
+    // (b) Only some other marketplace exists (no swe-local at all).
     let before_b = copilot_settings_with(serde_json::json!({
         "user-marketplace": {
             "source": { "source": "directory", "path": "C:\\users-stuff" }
@@ -2640,7 +2653,7 @@ fn cleanup_stale_copilot_marketplace_leaves_user_entries_alone() {
     let after_b = fs::read_to_string(&path).unwrap();
     assert_eq!(
         after_b, serialized_b,
-        "non-wt-local directory entries must be preserved verbatim"
+        "non-swe-local directory entries must be preserved verbatim"
     );
 }
 
@@ -2649,9 +2662,9 @@ fn cleanup_stale_copilot_marketplace_idempotent_when_path_matches() {
     let dir = unique_dir("copilot-cleanup-match");
     let path = dir.join("settings.json");
 
-    let expected = PathBuf::from("C:\\repo\\wta\\wt-agent-hooks\\copilot");
+    let expected = PathBuf::from("C:\\repo\\wta\\swe-hooks\\copilot");
     let before = copilot_settings_with(serde_json::json!({
-        "wt-local": {
+        "swe-local": {
             "source": {
                 "source": "directory",
                 "path": expected.to_string_lossy()
@@ -2670,7 +2683,7 @@ fn cleanup_stale_copilot_marketplace_idempotent_when_path_matches() {
     // And on Windows, the comparison is case-insensitive: rewriting
     // the same path with different case should still be a no-op.
     if cfg!(windows) {
-        let upper = PathBuf::from("C:\\REPO\\WTA\\WT-AGENT-HOOKS\\COPILOT");
+        let upper = PathBuf::from("C:\\REPO\\WTA\\SWE-HOOKS\\COPILOT");
         cleanup_stale_copilot_marketplace(&path, &upper).unwrap();
         let after2 = fs::read_to_string(&path).unwrap();
         assert_eq!(after2, serialized);
@@ -2683,7 +2696,7 @@ fn cleanup_stale_copilot_marketplace_skips_malformed_json() {
     let path = dir.join("settings.json");
     fs::write(&path, "{ not valid").unwrap();
 
-    let expected = PathBuf::from("C:\\repo\\wta\\wt-agent-hooks\\copilot");
+    let expected = PathBuf::from("C:\\repo\\wta\\swe-hooks\\copilot");
     // Must not panic; must not rewrite the file.
     cleanup_stale_copilot_marketplace(&path, &expected).unwrap();
     let after = fs::read_to_string(&path).unwrap();
@@ -2693,14 +2706,14 @@ fn cleanup_stale_copilot_marketplace_skips_malformed_json() {
 // ---- status / uninstall parsers (Track 2) ---------------------------
 
 /// Real `copilot plugin list` output captured 2026-05-08 (Copilot
-/// CLI 1.0.44-2). Asserts our parser finds the wt-agent-hooks
+/// CLI 1.0.44-2). Asserts our parser finds the swe-hooks
 /// entry by `<plugin>@<marketplace>` prefix.
 #[test]
 fn copilot_plugin_list_parser_finds_our_entry() {
     let stdout = "\
 Installed plugins:
   • superpowers@superpowers-marketplace (v5.1.0)
-  • wt-agent-hooks@wt-local (v0.1.0)
+  • swe-hooks@swe-local (v0.1.0)
 ";
     let presence = parse_copilot_plugin_list(stdout);
     assert!(presence.installed);
@@ -2717,8 +2730,8 @@ Installed plugins:
 fn copilot_plugin_list_parser_reads_live_entry_version() {
     let stdout = "\
 Live Plugins (loaded from a local marketplace directory, never copied):
-  • wt-agent-hooks@wt-local (v0.1.6) (enabled)
-      from C:\\repo\\bin\\AppX\\wt-agent-hooks\\copilot
+  • swe-hooks@swe-local (v0.1.6) (enabled)
+      from C:\\repo\\bin\\AppX\\swe-hooks\\copilot
 ";
     let presence = parse_copilot_plugin_list(stdout);
     assert!(presence.installed);
@@ -2730,7 +2743,7 @@ Live Plugins (loaded from a local marketplace directory, never copied):
 fn copilot_plugin_list_parser_reports_disabled() {
     let stdout = "\
 Installed plugins:
-  • wt-agent-hooks@wt-local (v0.1.4) [disabled]
+  • swe-hooks@swe-local (v0.1.4) [disabled]
 ";
     let presence = parse_copilot_plugin_list(stdout);
     assert!(presence.installed);
@@ -2743,7 +2756,7 @@ Installed plugins:
 fn copilot_plugin_list_parser_reports_live_disabled() {
     let stdout = "\
 Live Plugins (loaded from a local marketplace directory, never copied):
-  • wt-agent-hooks@wt-local (v0.1.6) (disabled)
+  • swe-hooks@swe-local (v0.1.6) (disabled)
 ";
     let presence = parse_copilot_plugin_list(stdout);
     assert!(presence.installed);
@@ -2756,7 +2769,7 @@ Live Plugins (loaded from a local marketplace directory, never copied):
 fn copilot_plugin_list_parser_tolerates_missing_version() {
     let stdout = "\
 Installed plugins:
-  • wt-agent-hooks@wt-local
+  • swe-hooks@swe-local
 ";
     let presence = parse_copilot_plugin_list(stdout);
     assert!(presence.installed);
@@ -2793,8 +2806,8 @@ fn cleanup_copilot_plugin_config_removes_only_our_entry() {
         serde_json::to_string_pretty(&serde_json::json!({
             "installedPlugins": [
                 {
-                    "name": "wt-agent-hooks",
-                    "marketplace": "wt-local",
+                    "name": "swe-hooks",
+                    "marketplace": "swe-local",
                     "enabled": true
                 },
                 {
@@ -2837,7 +2850,7 @@ fn copilot_marketplace_list_parser_only_counts_registered() {
 
 Registered marketplaces:
   • superpowers-marketplace (GitHub: obra/superpowers-marketplace)
-  • wt-local (Local: C:\\Users\\u\\.copilot\\installed-plugins\\wt-local)
+  • swe-local (Local: C:\\Users\\u\\.copilot\\installed-plugins\\swe-local)
 ";
     assert!(parse_copilot_marketplace_list(stdout));
 }
@@ -2846,12 +2859,12 @@ Registered marketplaces:
 fn copilot_marketplace_list_parser_ignores_builtin_only() {
     let stdout = "\
 ✨ Included with GitHub Copilot:
-  ◆ wt-local (GitHub: bogus/wt-local)
+  ◆ swe-local (GitHub: bogus/swe-local)
 
 Registered marketplaces:
   • superpowers-marketplace (GitHub: obra/superpowers-marketplace)
 ";
-    // wt-local appears in the included list, NOT registered.
+    // swe-local appears in the included list, NOT registered.
     // Parser should refuse to count it.
     assert!(!parse_copilot_marketplace_list(stdout));
 }
@@ -2860,7 +2873,7 @@ Registered marketplaces:
 /// (Claude Code 2.1.133).
 #[test]
 fn claude_plugin_list_json_parser_extracts_enabled_flag() {
-    let stdout = r#"[{"id":"wt-agent-hooks@wt-local","version":"0.1.0","scope":"user","enabled":true,"installPath":"C:\\Users\\u\\.claude\\plugins\\cache\\wt-local\\wt-agent-hooks\\0.1.0","installedAt":"2026-05-08T11:29:58.295Z","lastUpdated":"2026-05-08T11:29:58.295Z"}]"#;
+    let stdout = r#"[{"id":"swe-hooks@swe-local","version":"0.1.0","scope":"user","enabled":true,"installPath":"C:\\Users\\u\\.claude\\plugins\\cache\\swe-local\\swe-hooks\\0.1.0","installedAt":"2026-05-08T11:29:58.295Z","lastUpdated":"2026-05-08T11:29:58.295Z"}]"#;
     let p = parse_claude_plugin_list_json(stdout).expect("parses");
     assert!(p.installed);
     assert!(p.enabled);
@@ -2869,7 +2882,7 @@ fn claude_plugin_list_json_parser_extracts_enabled_flag() {
 #[test]
 fn claude_plugin_list_json_parser_reports_disabled() {
     let stdout =
-        r#"[{"id":"wt-agent-hooks@wt-local","version":"0.1.0","scope":"user","enabled":false}]"#;
+        r#"[{"id":"swe-hooks@swe-local","version":"0.1.0","scope":"user","enabled":false}]"#;
     let p = parse_claude_plugin_list_json(stdout).expect("parses");
     assert!(p.installed);
     assert!(!p.enabled);
@@ -2889,7 +2902,7 @@ fn claude_plugin_list_json_parser_returns_none_on_garbage() {
 
 #[test]
 fn claude_marketplace_list_json_parser_finds_our_marketplace() {
-    let stdout = r#"[{"name":"wt-local","source":"...","plugins":[]}]"#;
+    let stdout = r#"[{"name":"swe-local","source":"...","plugins":[]}]"#;
     assert_eq!(parse_claude_marketplace_list_json(stdout), Some(true));
 }
 
@@ -2902,7 +2915,7 @@ fn claude_marketplace_list_json_parser_misses_when_only_others() {
 /// Real `gemini extensions list -o json` output (Gemini 0.41.2).
 #[test]
 fn gemini_extensions_list_json_parser_extracts_active_flag() {
-    let stdout = r#"[{"name":"wt-agent-hooks","version":"0.1.0","isActive":true,"path":"..."}]"#;
+    let stdout = r#"[{"name":"swe-hooks","version":"0.1.0","isActive":true,"path":"..."}]"#;
     let p = parse_gemini_extensions_list_json(stdout).expect("parses");
     assert!(p.installed);
     assert!(p.enabled);
@@ -2910,7 +2923,7 @@ fn gemini_extensions_list_json_parser_extracts_active_flag() {
 
 #[test]
 fn gemini_extensions_list_json_parser_reports_disabled() {
-    let stdout = r#"[{"name":"wt-agent-hooks","version":"0.1.0","isActive":false}]"#;
+    let stdout = r#"[{"name":"swe-hooks","version":"0.1.0","isActive":false}]"#;
     let p = parse_gemini_extensions_list_json(stdout).expect("parses");
     assert!(p.installed);
     assert!(!p.enabled);
@@ -2948,9 +2961,9 @@ fn copilot_config_lookup_finds_installed_plugin() {
     let v: Value = serde_json::from_str(
         r#"{
             "installedPlugins": [
-                {"name":"wt-agent-hooks","marketplace":"wt-local","enabled":true}
+                {"name":"swe-hooks","marketplace":"swe-local","enabled":true}
             ],
-            "extraKnownMarketplaces": {"wt-local": {}}
+            "extraKnownMarketplaces": {"swe-local": {}}
         }"#,
     )
     .unwrap();
@@ -2965,9 +2978,9 @@ fn copilot_config_lookup_handles_disabled_plugin() {
     let v: Value = serde_json::from_str(
         r#"{
             "installedPlugins": [
-                {"name":"wt-agent-hooks","marketplace":"wt-local","enabled":false}
+                {"name":"swe-hooks","marketplace":"swe-local","enabled":false}
             ],
-            "extraKnownMarketplaces": {"wt-local": {}}
+            "extraKnownMarketplaces": {"swe-local": {}}
         }"#,
     )
     .unwrap();
@@ -3012,8 +3025,8 @@ fn bundle_resolve_source_returns_none_when_nothing_resolves() {
 
     // The exe-sibling and dev-tree probes will still fire. In a
     // cargo-test environment exe-dir is `target/debug/deps/`, so
-    // `<exe-dir>/wt-agent-hooks/` won't exist; the parent walk will
-    // find `<repo>/tools/wta/wt-agent-hooks/` though, so this asserts
+    // `<exe-dir>/swe-hooks/` won't exist; the parent walk will
+    // find `<repo>/tools/wta/swe-hooks/` though, so this asserts
     // the dev-tree path wins (we deliberately don't assert "none" here
     // because the dev tree IS resolvable — we just check that the
     // env path didn't trip the false-positive).
@@ -3081,7 +3094,7 @@ fn newest_live_cached_version_is_none_when_nothing_is_cached() {
 /// never has to spawn the CLI a second time just to learn it.
 #[test]
 fn claude_plugin_list_json_parser_reports_the_installed_version() {
-    let json = r#"[{"id":"wt-agent-hooks@wt-local","version":"0.1.7","enabled":true}]"#;
+    let json = r#"[{"id":"swe-hooks@swe-local","version":"0.1.7","enabled":true}]"#;
     let parsed = parse_claude_plugin_list_json(json).expect("parses");
     assert!(parsed.installed);
     assert_eq!(parsed.version.map(|v| v.to_string()), Some("0.1.7".into()));
@@ -3091,7 +3104,7 @@ fn claude_plugin_list_json_parser_reports_the_installed_version() {
 /// the version left unknown rather than defaulting to something invented.
 #[test]
 fn claude_plugin_list_json_parser_tolerates_a_missing_version() {
-    let json = r#"[{"id":"wt-agent-hooks@wt-local","enabled":true}]"#;
+    let json = r#"[{"id":"swe-hooks@swe-local","enabled":true}]"#;
     let parsed = parse_claude_plugin_list_json(json).expect("parses");
     assert!(parsed.installed);
     assert!(parsed.version.is_none());
@@ -3099,7 +3112,7 @@ fn claude_plugin_list_json_parser_tolerates_a_missing_version() {
 
 #[test]
 fn gemini_extensions_list_json_parser_reports_the_installed_version() {
-    let json = r#"[{"name":"wt-agent-hooks","version":"0.1.5","isActive":true}]"#;
+    let json = r#"[{"name":"swe-hooks","version":"0.1.5","isActive":true}]"#;
     let parsed = parse_gemini_extensions_list_json(json).expect("parses");
     assert!(parsed.installed);
     assert_eq!(parsed.version.map(|v| v.to_string()), Some("0.1.5".into()));
@@ -3286,7 +3299,7 @@ fn install_action_installs_when_the_verdict_came_from_the_fs_fallback() {
     );
 }
 
-/// The gap this closes: an Intelligent Terminal upgrade leaves the
+/// The gap this closes: an SWE Terminal upgrade leaves the
 /// registration naming the previous package directory, and while that
 /// directory still exists -- another worktree, a package version not yet
 /// cleaned up -- every field the Settings button looks at reads healthy.
@@ -3318,7 +3331,7 @@ fn install_action_upgrades_a_registration_naming_another_tree() {
 fn install_action_skips_a_registration_under_the_expected_dir() {
     let bundle = unique_dir("install-action-nested");
     let status = CliStatus {
-        marketplace_path: Some(bundle.join("wt-agent-hooks").display().to_string()),
+        marketplace_path: Some(bundle.join("swe-hooks").display().to_string()),
         ..installed_status("codex")
     };
     assert_eq!(
@@ -3336,7 +3349,7 @@ fn install_action_ignores_the_path_for_clis_without_a_marketplace() {
     for (cli, installed_into) in [
         (
             CliKind::Gemini,
-            r"C:\Users\someone\.gemini\extensions\wt-agent-hooks",
+            r"C:\Users\someone\.gemini\extensions\swe-hooks",
         ),
         (
             CliKind::OpenCode,
@@ -3422,7 +3435,7 @@ fn reconciliation_plan_installs_missing_and_upgrades_stale_hooks() {
 fn idempotency_substring_matches_in_stderr() {
     assert!(matches_idempotency_substring(
         "",
-        "Marketplace \"wt-local\" already registered",
+        "Marketplace \"swe-local\" already registered",
         &["already registered"],
     ));
 }
@@ -3430,7 +3443,7 @@ fn idempotency_substring_matches_in_stderr() {
 #[test]
 fn idempotency_substring_matches_in_stdout() {
     assert!(matches_idempotency_substring(
-        "Extension \"wt-agent-hooks\" is already installed.",
+        "Extension \"swe-hooks\" is already installed.",
         "",
         &["already installed"],
     ));
@@ -3466,7 +3479,7 @@ fn idempotency_substring_returns_false_when_no_match() {
 #[test]
 fn idempotency_substring_matches_any_needle() {
     assert!(matches_idempotency_substring(
-        "Extension \"wt-agent-hooks\" is already installed.",
+        "Extension \"swe-hooks\" is already installed.",
         "",
         &["already registered", "already installed"],
     ));
@@ -3483,7 +3496,7 @@ fn idempotency_substring_matches_any_needle() {
 fn idempotency_substring_matches_gemini_install_success_after_libuv_crash() {
     let stderr = "You have consented to the following:\n\
         ...legal blurb...\n\
-        Extension \"wt-agent-hooks\" installed successfully and enabled.\n\
+        Extension \"swe-hooks\" installed successfully and enabled.\n\
         Assertion failed: !(handle->flags & UV_HANDLE_CLOSING), \
         file src\\win\\async.c, line 76";
     assert!(matches_idempotency_substring(
@@ -3499,7 +3512,7 @@ fn idempotency_substring_matches_gemini_install_success_after_libuv_crash() {
 /// when the same libuv crash fires on `extensions uninstall`.
 #[test]
 fn idempotency_substring_matches_gemini_uninstall_success_after_libuv_crash() {
-    let stderr = "Extension \"wt-agent-hooks\" successfully uninstalled.\n\
+    let stderr = "Extension \"swe-hooks\" successfully uninstalled.\n\
         Assertion failed: !(handle->flags & UV_HANDLE_CLOSING), \
         file src\\win\\async.c, line 76";
     assert!(matches_idempotency_substring(
@@ -3514,7 +3527,7 @@ fn idempotency_substring_matches_gemini_uninstall_success_after_libuv_crash() {
 /// found.` That's the desired state, so we treat it as `ok`.
 #[test]
 fn idempotency_substring_matches_gemini_extension_not_found() {
-    let stderr = "Failed to uninstall \"wt-agent-hooks\": Extension not found.";
+    let stderr = "Failed to uninstall \"swe-hooks\": Extension not found.";
     assert!(matches_idempotency_substring(
         "",
         stderr,
@@ -3557,7 +3570,7 @@ fn spawn_step_treats_success_substring_as_ok_despite_nonzero_exit() {
         &[
             "-NoProfile",
             "-Command",
-            "Write-Host 'Extension \"wt-agent-hooks\" successfully uninstalled.'; exit 1",
+            "Write-Host 'Extension \"swe-hooks\" successfully uninstalled.'; exit 1",
         ],
         &["successfully uninstalled"],
     );
@@ -3724,9 +3737,9 @@ fn copilot_marketplace_info_missing_file_defaults() {
     assert!(!info.valid);
 }
 
-/// settings.json present but no `wt-local` entry → defaults.
+/// settings.json present but no `swe-local` entry → defaults.
 #[test]
-fn copilot_marketplace_info_no_wt_local_entry() {
+fn copilot_marketplace_info_no_swe_local_entry() {
     let home = unique_dir("copilot-mkt-no-entry");
     let copilot_dir = home.join(".copilot");
     fs::create_dir_all(&copilot_dir).unwrap();
@@ -3866,7 +3879,7 @@ fn cli_status_serializes_new_fields() {
         binary_on_path: true,
         binary_path: Some("C:/x/copilot.exe".into()),
         marketplace_registered: true,
-        marketplace_path: Some("C:/repo/wt-agent-hooks/copilot".into()),
+        marketplace_path: Some("C:/repo/swe-hooks/copilot".into()),
         marketplace_path_valid: true,
         plugin_installed: true,
         plugin_enabled: true,
@@ -3877,7 +3890,7 @@ fn cli_status_serializes_new_fields() {
     let v = serde_json::to_value(&s).unwrap();
     assert_eq!(
         v.get("marketplace_path").and_then(|x| x.as_str()),
-        Some("C:/repo/wt-agent-hooks/copilot")
+        Some("C:/repo/swe-hooks/copilot")
     );
     assert_eq!(
         v.get("marketplace_path_valid").and_then(|x| x.as_bool()),
@@ -3917,7 +3930,7 @@ fn cli_kind_opencode_roundtrips() {
 #[test]
 fn bundle_resolves_codex_dir_in_dev_tree() {
     // Dev-tree lookup walks up from CARGO_MANIFEST_DIR to find
-    // tools/wta/wt-agent-hooks/<dir_name>/. Task 2 puts a real
+    // tools/wta/swe-hooks/<dir_name>/. Task 2 puts a real
     // directory at that path, so this should resolve.
     let resolved =
         bundle::resolve_cli_dir(CliKind::Codex).expect("codex bundle should resolve in dev tree");
@@ -3997,7 +4010,7 @@ fn read_version_field_parses_plugin_json() {
     let path = dir.join("manifest.json");
     fs::write(
         &path,
-        r#"{"name":"wt-agent-hooks","version":"0.1.1","other":"ignored"}"#,
+        r#"{"name":"swe-hooks","version":"0.1.1","other":"ignored"}"#,
     )
     .unwrap();
     assert_eq!(read_version_field(&path), Some("0.1.1".parse().unwrap()));
@@ -4047,10 +4060,10 @@ fn codex_fs_fallback_detects_install_dirs() {
 }
 
 #[test]
-fn parse_codex_marketplace_list_finds_wt_local() {
+fn parse_codex_marketplace_list_finds_swe_local() {
     let sample = "MARKETPLACE      ROOT\n\
                   openai-curated   https://github.com/openai/codex-marketplace\n\
-                  wt-local         C:\\some\\path\\to\\codex\n";
+                  swe-local         C:\\some\\path\\to\\codex\n";
     let (registered, path) = parse_codex_marketplace_list(sample);
     assert!(registered);
     assert_eq!(path.as_deref(), Some("C:\\some\\path\\to\\codex"));
@@ -4066,28 +4079,28 @@ fn parse_codex_marketplace_list_absent() {
 }
 
 #[test]
-fn parse_codex_plugin_list_finds_wt_agent_hooks() {
+fn parse_codex_plugin_list_finds_swe_hooks() {
     let sample = "Marketplace `openai-curated`\n\
                   C:\\Users\\x\\.codex\\.tmp\\plugins\\.agents\\plugins\\marketplace.json\n\
                   \n\
                   PLUGIN                   STATUS              VERSION  PATH\n\
                   linear@openai-curated    not installed       -        -\n\
                   \n\
-                  Marketplace `wt-local`\n\
+                  Marketplace `swe-local`\n\
                   C:\\path\\to\\bundle\\.agents\\plugins\\marketplace.json\n\
                   \n\
                   PLUGIN                   STATUS              VERSION  PATH\n\
-                  wt-agent-hooks@wt-local  installed, enabled  0.1.0    C:\\path\n";
+                  swe-hooks@swe-local  installed, enabled  0.1.0    C:\\path\n";
     assert!(parse_codex_plugin_list(sample));
 }
 
 #[test]
 fn parse_codex_plugin_list_not_installed() {
-    let sample = "Marketplace `wt-local`\n\
+    let sample = "Marketplace `swe-local`\n\
                   C:\\path\\.agents\\plugins\\marketplace.json\n\
                   \n\
                   PLUGIN                   STATUS         VERSION  PATH\n\
-                  wt-agent-hooks@wt-local  not installed  -        -\n";
+                  swe-hooks@swe-local  not installed  -        -\n";
     assert!(!parse_codex_plugin_list(sample));
 }
 
@@ -4103,10 +4116,10 @@ fn parse_codex_plugin_list_absent_row() {
 
 #[test]
 fn parse_codex_plugin_list_treats_disabled_as_installed() {
-    let sample = "Marketplace `wt-local`\n\
+    let sample = "Marketplace `swe-local`\n\
                   \n\
                   PLUGIN                   STATUS      VERSION  PATH\n\
-                  wt-agent-hooks@wt-local  installed   0.1.0    C:\\path\n";
+                  swe-hooks@swe-local  installed   0.1.0    C:\\path\n";
     // Plugin is present even if not currently enabled; we still treat
     // it as installed so that we know there's something to clean up.
     assert!(parse_codex_plugin_list(sample));
@@ -4114,11 +4127,11 @@ fn parse_codex_plugin_list_treats_disabled_as_installed() {
 
 #[test]
 fn parse_codex_plugin_list_entry_extracts_version_and_enabled() {
-    let sample = "Marketplace `wt-local`\n\
+    let sample = "Marketplace `swe-local`\n\
                   C:\\path\\to\\bundle\\.agents\\plugins\\marketplace.json\n\
                   \n\
                   PLUGIN                   STATUS              VERSION  PATH\n\
-                  wt-agent-hooks@wt-local  installed, enabled  0.1.0    C:\\path\n";
+                  swe-hooks@swe-local  installed, enabled  0.1.0    C:\\path\n";
     let info = parse_codex_plugin_list_entry(sample).expect("expected entry");
     assert_eq!(info.version, Some("0.1.0".parse().unwrap()));
     assert!(info.enabled);
@@ -4131,7 +4144,7 @@ fn parse_codex_plugin_list_entry_handles_bare_installed_status() {
     // Some Codex builds may omit the ", enabled" suffix; tolerate
     // bare "installed" and default to enabled=true.
     let sample = "PLUGIN                   STATUS     VERSION  PATH\n\
-                  wt-agent-hooks@wt-local  installed  0.2.3    C:\\path\n";
+                  swe-hooks@swe-local  installed  0.2.3    C:\\path\n";
     let info = parse_codex_plugin_list_entry(sample).expect("expected entry");
     assert_eq!(info.version, Some("0.2.3".parse().unwrap()));
     assert!(info.enabled);
@@ -4143,7 +4156,7 @@ fn parse_codex_plugin_list_entry_marks_disabled_status() {
     // status, the upgrade flow must back off (decide_upgrade
     // returns Skip(Disabled) when enabled=false).
     let sample = "PLUGIN                   STATUS               VERSION  PATH\n\
-                  wt-agent-hooks@wt-local  installed, disabled  0.1.0    C:\\path\n";
+                  swe-hooks@swe-local  installed, disabled  0.1.0    C:\\path\n";
     let info = parse_codex_plugin_list_entry(sample).expect("expected entry");
     assert_eq!(info.version, Some("0.1.0".parse().unwrap()));
     assert!(!info.enabled);
@@ -4152,7 +4165,7 @@ fn parse_codex_plugin_list_entry_marks_disabled_status() {
 #[test]
 fn parse_codex_plugin_list_entry_returns_none_when_not_installed() {
     let sample = "PLUGIN                   STATUS         VERSION  PATH\n\
-                  wt-agent-hooks@wt-local  not installed  -        -\n";
+                  swe-hooks@swe-local  not installed  -        -\n";
     assert!(parse_codex_plugin_list_entry(sample).is_none());
 }
 
@@ -4169,7 +4182,7 @@ fn parse_codex_plugin_list_entry_returns_none_when_version_unparseable() {
     // returned with version=None so decide_upgrade conservative-skips
     // via UnknownInstalledVersion.
     let sample = "PLUGIN                   STATUS              VERSION  PATH\n\
-                  wt-agent-hooks@wt-local  installed, enabled  -        C:\\path\n";
+                  swe-hooks@swe-local  installed, enabled  -        C:\\path\n";
     let info = parse_codex_plugin_list_entry(sample).expect("expected entry");
     assert!(info.version.is_none());
     assert!(info.enabled);
@@ -4178,15 +4191,15 @@ fn parse_codex_plugin_list_entry_returns_none_when_version_unparseable() {
 /// The PATH column names the directory Codex resolves the plugin from,
 /// which lives under the marketplace it is registered against. Without it
 /// `decide_upgrade` cannot tell a registration that survived an
-/// Intelligent Terminal upgrade from one still naming the old package.
+/// SWE Terminal upgrade from one still naming the old package.
 #[test]
 fn parse_codex_plugin_list_entry_captures_the_plugin_path() {
     let sample = "PLUGIN                   STATUS              VERSION  PATH\n\
-                  wt-agent-hooks@wt-local  installed, enabled  0.1.6    C:\\bundle\\codex\\wt-agent-hooks\n";
+                  swe-hooks@swe-local  installed, enabled  0.1.6    C:\\bundle\\codex\\swe-hooks\n";
     let info = parse_codex_plugin_list_entry(sample).expect("expected entry");
     assert_eq!(
         info.registered_source.as_deref(),
-        Some(Path::new("C:\\bundle\\codex\\wt-agent-hooks")),
+        Some(Path::new("C:\\bundle\\codex\\swe-hooks")),
     );
 }
 
@@ -4196,12 +4209,12 @@ fn parse_codex_plugin_list_entry_captures_the_plugin_path() {
 #[test]
 fn parse_codex_plugin_list_entry_keeps_a_path_containing_spaces() {
     let sample = "PLUGIN                   STATUS              VERSION  PATH\n\
-                  wt-agent-hooks@wt-local  installed, enabled  0.1.6    C:\\Program Files\\WindowsApps\\pkg\\wt-agent-hooks\\codex\\wt-agent-hooks\n";
+                  swe-hooks@swe-local  installed, enabled  0.1.6    C:\\Program Files\\WindowsApps\\pkg\\swe-hooks\\codex\\swe-hooks\n";
     let info = parse_codex_plugin_list_entry(sample).expect("expected entry");
     assert_eq!(
         info.registered_source.as_deref(),
         Some(Path::new(
-            "C:\\Program Files\\WindowsApps\\pkg\\wt-agent-hooks\\codex\\wt-agent-hooks"
+            "C:\\Program Files\\WindowsApps\\pkg\\swe-hooks\\codex\\swe-hooks"
         )),
     );
 }
@@ -4211,7 +4224,7 @@ fn parse_codex_plugin_list_entry_keeps_a_path_containing_spaces() {
 #[test]
 fn parse_codex_plugin_list_entry_has_no_path_for_a_placeholder_column() {
     let sample = "PLUGIN                   STATUS              VERSION  PATH\n\
-                  wt-agent-hooks@wt-local  installed, enabled  0.1.6    -\n";
+                  swe-hooks@swe-local  installed, enabled  0.1.6    -\n";
     let info = parse_codex_plugin_list_entry(sample).expect("expected entry");
     assert!(info.registered_source.is_none());
 }
@@ -4225,7 +4238,7 @@ fn parse_codex_plugin_list_entry_has_no_path_for_a_placeholder_column() {
 /// single-space separators.
 #[test]
 fn whitespace_tokens_reports_real_byte_offsets() {
-    let line = "wt-agent-hooks@wt-local  installed, enabled   0.1.6  C:\\Program Files\\x";
+    let line = "swe-hooks@swe-local  installed, enabled   0.1.6  C:\\Program Files\\x";
     let tokens = whitespace_tokens(line);
     for (start, token) in &tokens {
         assert_eq!(
@@ -4237,7 +4250,7 @@ fn whitespace_tokens_reports_real_byte_offsets() {
     assert_eq!(
         tokens.iter().map(|(_, t)| *t).collect::<Vec<_>>(),
         vec![
-            "wt-agent-hooks@wt-local",
+            "swe-hooks@swe-local",
             "installed,",
             "enabled",
             "0.1.6",
@@ -4258,16 +4271,16 @@ fn whitespace_tokens_reports_real_byte_offsets() {
 fn parse_codex_marketplace_list_reads_the_registered_root() {
     let sample = "MARKETPLACE     ROOT\n\
                   openai-curated  C:\\Users\\someone\\.codex\\.tmp\\plugins\n\
-                  wt-local        C:\\Program Files\\WindowsApps\\pkg\\wt-agent-hooks\\codex\n";
+                  swe-local        C:\\Program Files\\WindowsApps\\pkg\\swe-hooks\\codex\n";
     let (registered, root) = parse_codex_marketplace_list(sample);
     assert!(registered);
     assert_eq!(
         root.as_deref(),
-        Some("C:\\Program Files\\WindowsApps\\pkg\\wt-agent-hooks\\codex")
+        Some("C:\\Program Files\\WindowsApps\\pkg\\swe-hooks\\codex")
     );
 }
 
-/// No `wt-local` row means nothing to repoint, which must not be confused
+/// No `swe-local` row means nothing to repoint, which must not be confused
 /// with "registered somewhere else".
 #[test]
 fn parse_codex_marketplace_list_reports_no_registration() {
@@ -4321,10 +4334,10 @@ fn read_installed_copilot_picks_marketplace_qualified_entry() {
         r#"// User settings belong in settings.json.
 {
   "installedPlugins": [
-{ "name": "wt-agent-hooks", "marketplace": "wt-local",
+{ "name": "swe-hooks", "marketplace": "swe-local",
   "version": "0.1.0", "enabled": true,
   "cache_path": "..." },
-{ "name": "wt-agent-hooks", "marketplace": "some-other",
+{ "name": "swe-hooks", "marketplace": "some-other",
   "version": "9.9.9", "enabled": true }
   ]
 }"#,
@@ -4332,7 +4345,7 @@ fn read_installed_copilot_picks_marketplace_qualified_entry() {
     .unwrap();
 
     let info = read_installed_copilot(&home).unwrap().unwrap();
-    // Must pick the wt-local entry, not the other marketplace's
+    // Must pick the swe-local entry, not the other marketplace's
     assert_eq!(info.version, Some("0.1.0".parse().unwrap()));
     assert!(info.enabled);
 }
@@ -4346,7 +4359,7 @@ fn read_installed_copilot_respects_disabled_flag() {
         cfg_dir.join("config.json"),
         r#"{
   "installedPlugins": [
-{ "name": "wt-agent-hooks", "marketplace": "wt-local",
+{ "name": "swe-hooks", "marketplace": "swe-local",
   "version": "0.1.1", "enabled": false }
   ]
 }"#,
@@ -4366,7 +4379,7 @@ fn read_installed_copilot_returns_none_when_not_installed() {
 }
 
 /// A live install leaves `installedPlugins` empty — the only record is the
-/// `wt-local` marketplace registration — so the version has to come from the
+/// `swe-local` marketplace registration — so the version has to come from the
 /// `plugin.json` under the registered directory. Without this fallback
 /// `wta hooks status` renders a working install as `v?`.
 #[test]
@@ -4381,7 +4394,7 @@ fn installed_version_from_disk_reads_live_copilot_marketplace() {
     fs::create_dir_all(&plugin_dir).unwrap();
     fs::write(
         plugin_dir.join("plugin.json"),
-        r#"{"name":"wt-agent-hooks","version":"0.1.6"}"#,
+        r#"{"name":"swe-hooks","version":"0.1.6"}"#,
     )
     .unwrap();
     write_copilot_marketplace_settings(&cfg_dir, &marketplace);
@@ -4405,7 +4418,7 @@ fn installed_version_from_disk_prefers_live_copilot_marketplace() {
     fs::write(
         cfg_dir.join("config.json"),
         r#"{"installedPlugins":[
-{ "name": "wt-agent-hooks", "marketplace": "wt-local", "version": "0.1.2" }
+{ "name": "swe-hooks", "marketplace": "swe-local", "version": "0.1.2" }
 ]}"#,
     )
     .unwrap();
@@ -4415,7 +4428,7 @@ fn installed_version_from_disk_prefers_live_copilot_marketplace() {
     fs::create_dir_all(&plugin_dir).unwrap();
     fs::write(
         plugin_dir.join("plugin.json"),
-        r#"{"name":"wt-agent-hooks","version":"0.1.6"}"#,
+        r#"{"name":"swe-hooks","version":"0.1.6"}"#,
     )
     .unwrap();
     write_copilot_marketplace_settings(&cfg_dir, &marketplace);
@@ -4436,7 +4449,7 @@ fn installed_version_from_disk_falls_back_to_copied_copilot_record() {
     fs::write(
         cfg_dir.join("config.json"),
         r#"{"installedPlugins":[
-{ "name": "wt-agent-hooks", "marketplace": "wt-local", "version": "0.1.2" }
+{ "name": "swe-hooks", "marketplace": "swe-local", "version": "0.1.2" }
 ]}"#,
     )
     .unwrap();
@@ -4466,7 +4479,7 @@ fn read_installed_copilot_any_reads_live_enabled_flag() {
     fs::create_dir_all(&plugin_dir).unwrap();
     fs::write(
         plugin_dir.join("plugin.json"),
-        r#"{"name":"wt-agent-hooks","version":"0.1.6"}"#,
+        r#"{"name":"swe-hooks","version":"0.1.6"}"#,
     )
     .unwrap();
     write_copilot_settings(&cfg_dir, &marketplace, Some(false));
@@ -4486,7 +4499,7 @@ fn read_installed_copilot_any_marks_live_installs() {
     fs::write(
         cfg_dir.join("config.json"),
         r#"{"installedPlugins":[
-{ "name": "wt-agent-hooks", "marketplace": "wt-local", "version": "0.1.2" }
+{ "name": "swe-hooks", "marketplace": "swe-local", "version": "0.1.2" }
 ]}"#,
     )
     .unwrap();
@@ -4496,7 +4509,7 @@ fn read_installed_copilot_any_marks_live_installs() {
     fs::create_dir_all(&plugin_dir).unwrap();
     fs::write(
         plugin_dir.join("plugin.json"),
-        r#"{"name":"wt-agent-hooks","version":"0.1.6"}"#,
+        r#"{"name":"swe-hooks","version":"0.1.6"}"#,
     )
     .unwrap();
     write_copilot_settings(&cfg_dir, &marketplace, Some(true));
@@ -4520,7 +4533,7 @@ fn read_installed_copilot_any_leaves_copied_records_unmarked() {
     fs::write(
         cfg_dir.join("config.json"),
         r#"{"installedPlugins":[
-{ "name": "wt-agent-hooks", "marketplace": "wt-local", "version": "0.1.2" }
+{ "name": "swe-hooks", "marketplace": "swe-local", "version": "0.1.2" }
 ]}"#,
     )
     .unwrap();
@@ -4530,7 +4543,7 @@ fn read_installed_copilot_any_leaves_copied_records_unmarked() {
     assert_eq!(info.version, Some("0.1.2".parse().unwrap()));
 }
 
-/// What an Intelligent Terminal upgrade leaves behind: the registration names
+/// What an SWE Terminal upgrade leaves behind: the registration names
 /// a package directory that no longer exists. Copilot drops the plugin
 /// silently, but `enabledPlugins` still records the install and repointing
 /// `source.path` restores it — so this has to surface as a live install whose
@@ -4602,7 +4615,7 @@ fn read_installed_copilot_any_prefers_a_copied_record_over_a_gone_directory() {
     fs::write(
         cfg_dir.join("config.json"),
         r#"{"installedPlugins":[
-{ "name": "wt-agent-hooks", "marketplace": "wt-local", "version": "0.1.2" }
+{ "name": "swe-hooks", "marketplace": "swe-local", "version": "0.1.2" }
 ]}"#,
     )
     .unwrap();
@@ -4634,7 +4647,7 @@ fn installed_version_from_disk_ignores_stale_copilot_marketplace() {
     );
 }
 
-/// Write a `~/.copilot/settings.json` registering `wt-local` against
+/// Write a `~/.copilot/settings.json` registering `swe-local` against
 /// `marketplace`, including the JSONC banner Copilot emits.
 fn write_copilot_marketplace_settings(copilot_dir: &Path, marketplace: &Path) {
     write_copilot_settings(copilot_dir, marketplace, None);
@@ -4699,7 +4712,7 @@ fn read_installed_gemini_reads_both_files() {
     fs::create_dir_all(&ext_dir).unwrap();
     fs::write(
         ext_dir.join("gemini-extension.json"),
-        r#"{"name":"wt-agent-hooks","version":"0.1.0"}"#,
+        r#"{"name":"swe-hooks","version":"0.1.0"}"#,
     )
     .unwrap();
     let bundle_src = unique_dir("gemini-bundle-src");
@@ -4732,7 +4745,7 @@ fn read_installed_gemini_tolerates_missing_install_metadata() {
     fs::create_dir_all(&ext_dir).unwrap();
     fs::write(
         ext_dir.join("gemini-extension.json"),
-        r#"{"name":"wt-agent-hooks","version":"0.1.0"}"#,
+        r#"{"name":"swe-hooks","version":"0.1.0"}"#,
     )
     .unwrap();
 
@@ -5003,7 +5016,7 @@ fn decide_codex_skip_when_not_installed() {
 #[test]
 fn decide_codex_reinstall_when_registration_moved() {
     let bundle = unique_dir("codex-bundle-current");
-    let stale = unique_dir("codex-bundle-old").join("wt-agent-hooks");
+    let stale = unique_dir("codex-bundle-old").join("swe-hooks");
     let mut info = installed("0.1.6", true);
     info.registered_source = Some(stale);
     let a = decide_upgrade(
@@ -5021,7 +5034,7 @@ fn decide_codex_reinstall_when_registration_moved() {
 #[test]
 fn decide_codex_skip_when_plugin_path_is_under_expected_dir() {
     let bundle = unique_dir("codex-bundle-nested");
-    let plugin_dir = bundle.join("wt-agent-hooks");
+    let plugin_dir = bundle.join("swe-hooks");
     let mut info = installed("0.1.6", true);
     info.registered_source = Some(plugin_dir);
     let a = decide_upgrade(
@@ -5111,7 +5124,7 @@ fn a_half_written_staging_dir_is_not_usable() {
 
         // The plugin directory alone is not enough — the copy can stop
         // anywhere inside it.
-        fs::create_dir_all(staged.join("wt-agent-hooks")).unwrap();
+        fs::create_dir_all(staged.join("swe-hooks")).unwrap();
         assert!(
             !staged_bundle_is_usable(cli, &staged),
             "{cli:?} must reject a staging dir without a manifest",

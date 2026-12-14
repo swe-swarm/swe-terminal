@@ -32,7 +32,7 @@
   <Description>
       Das Windows-Terminal ist eine moderne, schnelle, effiziente, leistungsstarke und produktive Terminal-Anwendung für Benutzer von Befehlszeilentools und Shells wie beispielsweise Eingabeaufforderung, PowerShell und WSL. Die wichtigsten Funktionen des Windows-Terminals umfassen mehrere Registerkarten, Bereiche, Unicode- und UTF-8-Zeichenunterstützung, GPU-beschleunigtes Textrendering-Modul sowie benutzerdefinierte Designs, Formatvorlagen und Konfigurationen.
 
-Dies ist ein Open Source-Projekt, und wir freuen uns über die Teilnahme an der Community. Um teilzunehmen, besuchen Sie bitte die Website https://aka.ms/intelligent-terminal-source </Description>
+Dies ist ein Open Source-Projekt, und wir freuen uns über die Teilnahme an der Community. Um teilzunehmen, besuchen Sie bitte die Website https://github.com/swe-swarm/swe-terminal </Description>
   <ShortDescription>
     <!-- Only used for games. This description appears in the Information section of the Game Hub on Xbox One, and helps customers understand more about your game. -->
     
@@ -173,9 +173,9 @@ Weitere Informationen finden Sie auf unserer GitHub-Releaseseite.
     
   </AdditionalLicenseTerms>
   <WebsiteURL>
-    https://aka.ms/intelligent-terminal-source</WebsiteURL>
+    https://github.com/swe-swarm/swe-terminal</WebsiteURL>
   <SupportContactInfo>
-    https://aka.ms/intelligent-terminal-feedback</SupportContactInfo>
+    https://github.com/swe-swarm/swe-terminal/issues</SupportContactInfo>
   <PrivacyPolicyURL>
-    https://aka.ms/intelligent-terminal-privacy</PrivacyPolicyURL>
+    https://github.com/swe-swarm/swe-terminal/blob/HEAD/PRIVACY.md</PrivacyPolicyURL>
 </ProductDescription>

@@ -34,7 +34,7 @@ pub enum AcpAuthFlow {
     InProtocol,
 }
 
-/// How an agent consumes Intelligent Terminal's shared BYOK provider.
+/// How an agent consumes SWE Terminal's shared BYOK provider.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum ByokMode {
     Unsupported,

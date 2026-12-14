@@ -727,7 +727,7 @@ fn cli_suffix_for(s: &AgentSession, selected: bool) -> String {
         .join(" ")
 }
 
-/// Surface a tiny "originated from the Intelligent Terminal agent pane"
+/// Surface a tiny "originated from the SWE Terminal agent pane"
 /// marker on rows whose session WTA started for an agent pane (vs.
 /// sessions the user kicked off themselves in a regular shell). Returns
 /// `None` for non-agent-pane rows so the prefix collapses entirely.

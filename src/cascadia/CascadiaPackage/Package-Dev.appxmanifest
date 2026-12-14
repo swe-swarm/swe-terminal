@@ -18,13 +18,13 @@
   IgnorableNamespaces="uap mp rescap uap3 uap17 desktop6 virtualization">
 
   <Identity
-    Name="IntelligentTerminal"
-    Publisher="CN=Intelligent Terminal Dev"
+    Name="SWETerminal"
+    Publisher="CN=SWE SWARM"
     Version="0.8.0.20" />
 
   <Properties>
     <DisplayName>ms-resource:AppStoreNameDev</DisplayName>
-    <PublisherDisplayName>Intelligent Terminal</PublisherDisplayName>
+    <PublisherDisplayName>SWE SWARM</PublisherDisplayName>
     <Logo>Images\StoreLogo.png</Logo>
     <!-- Older versions of Windows 10 respect this -->
     <desktop6:RegistryWriteVirtualization>disabled</desktop6:RegistryWriteVirtualization>
@@ -177,7 +177,7 @@
             <uap3:AppExtension Name="com.microsoft.windows.console.host"
                 Id="OpenConsole-Dev"
                 DisplayName="OpenConsole"
-                Description="Console host for Intelligent Terminal"
+                Description="Console host for SWE Terminal"
                 PublicFolder="Public">
                 <uap3:Properties>
                     <Clsid>{1F9F2BF5-5BC3-4F17-B0E6-912413F1F451}</Clsid>
@@ -187,7 +187,7 @@
         <uap3:Extension Category="windows.appExtension">
             <uap3:AppExtension Name="com.microsoft.windows.terminal.host"
                 Id="Terminal-Dev"
-                DisplayName="Intelligent Terminal"
+                DisplayName="SWE Terminal"
                 Description="AI-native terminal host"
                 PublicFolder="Public">
                 <uap3:Properties>
@@ -245,8 +245,8 @@
       EntryPoint="Windows.FullTrustApplication">
       <uap:VisualElements
         AppListEntry="none"
-        DisplayName="Intelligent Terminal CLI"
-        Description="Intelligent Terminal command-line client"
+        DisplayName="SWE Terminal CLI"
+        Description="SWE Terminal command-line client"
         BackgroundColor="transparent"
         Square150x150Logo="Images\Square150x150Logo.png"
         Square44x44Logo="Images\Square44x44Logo.png" />
@@ -263,8 +263,8 @@
       EntryPoint="Windows.FullTrustApplication">
       <uap:VisualElements
         AppListEntry="none"
-        DisplayName="Intelligent Terminal Agent CLI"
-        Description="Intelligent Terminal agent command-line client"
+        DisplayName="SWE Terminal Agent CLI"
+        Description="SWE Terminal agent command-line client"
         BackgroundColor="transparent"
         Square150x150Logo="Images\Square150x150Logo.png"
         Square44x44Logo="Images\Square44x44Logo.png" />

@@ -1,7 +1,8 @@
 # Frozen legacy hook bundle
 
-These files are a **verbatim copy of the hook bundle Intelligent Terminal
-shipped before PR #571** replaced the PowerShell bridge with `wtcli agent-hook`.
+These files preserve the hook bundle shipped before PR #571 replaced the
+PowerShell bridge with `wtcli agent-hook`. Only the fallback log directory
+has been renamed for SWE Terminal.
 They exist so `Feature.LegacyHookBundle.Tests.ps1` can prove that a user who
 installed hooks from an older release still gets agent events after upgrading
 Terminal.

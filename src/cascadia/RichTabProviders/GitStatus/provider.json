@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "id": "com.microsoft.intelligent-terminal.git-status",
+  "id": "org.sweswarm.swe-terminal.git-status",
   "displayName": "Git Status",
-  "publisher": "Microsoft",
+  "publisher": "SWE SWARM",
   "version": "1.0.0",
   "protocol": {
     "minVersion": 1,

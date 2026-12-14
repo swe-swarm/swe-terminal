@@ -1,6 +1,6 @@
 Describe 'Debug deployment version guard' -Tag Unit {
     BeforeAll {
-        $scriptPath = (Resolve-Path (Join-Path $PSScriptRoot '..\..\..\build\scripts\Invoke-IntelligentTerminalDebugDeployment.ps1')).Path
+        $scriptPath = (Resolve-Path (Join-Path $PSScriptRoot '..\..\..\build\scripts\Invoke-SWETerminalDebugDeployment.ps1')).Path
         $tokens = $null
         $errors = $null
         $ast = [System.Management.Automation.Language.Parser]::ParseFile($scriptPath, [ref]$tokens, [ref]$errors)

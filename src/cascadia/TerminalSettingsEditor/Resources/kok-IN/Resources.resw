@@ -358,7 +358,7 @@
     <comment>This text is shown next to a list of choices.</comment>
   </data>
   <data name="Globals_TextMeasurement.HelpText" xml:space="preserve">
-    <value>येवपी मजकूर खणांनी कसो गटायता तें हाका लागून बदलता. "अक्षर-घटकांचे गट" हो सगळ्यांत नवो आनी युनिकोडाक योग्य पर्याय आसा; "wcswidth" ही UNIX चेर सामान्य पद्दत आसा आनी "Windows कन्सोल" आदल्या Windows पद्दतीची नक्कल करता. ही मांडावळ बदलल्यार इंटेलिजंट टर्मिनल परत सुरू करपाक जाय आनी ती फकत ताच्या भितरल्यान सुरू केल्ल्या अनुप्रयोगांक लागू जाता.</value>
+    <value>येवपी मजकूर खणांनी कसो गटायता तें हाका लागून बदलता. "अक्षर-घटकांचे गट" हो सगळ्यांत नवो आनी युनिकोडाक योग्य पर्याय आसा; "wcswidth" ही UNIX चेर सामान्य पद्दत आसा आनी "Windows कन्सोल" आदल्या Windows पद्दतीची नक्कल करता. ही मांडावळ बदलल्यार SWE Terminal परत सुरू करपाक जाय आनी ती फकत ताच्या भितरल्यान सुरू केल्ल्या अनुप्रयोगांक लागू जाता.</value>
   </data>
   <data name="Globals_TextMeasurement_Graphemes.Text" xml:space="preserve">
     <value>अक्षर-घटकांचे गट</value>
@@ -376,7 +376,7 @@
     <comment>A label for a drop down selector, referring to the East Asian Ambiguous Width Unicode specification.</comment>
   </data>
   <data name="Globals_AmbiguousWidth.HelpText" xml:space="preserve">
-    <value>पूर्व आशियायी अनिश्चीत रुंदीच्या अक्षरांची रुंदी थारायता. "अरुंद" (मुलभूत) सुसंगततायेक प्राधान्य दिता, जाल्यार "रुंद" जायत्याच CJK अक्षरसंचांनी वाचपाक सोंपें करपाक प्राधान्य दिता. "रुंद" प्रकारांत कांय अनुप्रयोग सारके चलचे नात आनी कर्सर अनियमीत हालूंक शकता. ही मांडावळ बदलल्यार इंटेलिजंट टर्मिनल परत सुरू करपाक जाय आनी ती फकत ताच्या भितरल्यान सुरू केल्ल्या अनुप्रयोगांक लागू जाता.</value>
+    <value>पूर्व आशियायी अनिश्चीत रुंदीच्या अक्षरांची रुंदी थारायता. "अरुंद" (मुलभूत) सुसंगततायेक प्राधान्य दिता, जाल्यार "रुंद" जायत्याच CJK अक्षरसंचांनी वाचपाक सोंपें करपाक प्राधान्य दिता. "रुंद" प्रकारांत कांय अनुप्रयोग सारके चलचे नात आनी कर्सर अनियमीत हालूंक शकता. ही मांडावळ बदलल्यार SWE Terminal परत सुरू करपाक जाय आनी ती फकत ताच्या भितरल्यान सुरू केल्ल्या अनुप्रयोगांक लागू जाता.</value>
   </data>
   <data name="Globals_AmbiguousWidth_Narrow.Text" xml:space="preserve">
     <value>अरुंद</value>
@@ -582,8 +582,8 @@
     <comment>{Locked="OSC 777"}Help text for the OSC 777 desktop notification toggle.</comment>
   </data>
   <data name="Globals_AllowHeadless.Header" xml:space="preserve">
-    <value>इंटेलिजंट टर्मिनलाक फाटभूंयेर चलपाक परवानगी दियात</value>
-    <comment>Header for a control to toggle support for Intelligent Terminal to run in the background.</comment>
+    <value>SWE Terminal-ाक फाटभूंयेर चलपाक परवानगी दियात</value>
+    <comment>Header for a control to toggle support for SWE Terminal to run in the background.</comment>
   </data>
   <data name="Globals_DebugFeaturesEnabled.Header" xml:space="preserve">
     <value>दोष सोदपाचीं वैशिश्ट्यां चालू करात</value>
@@ -2459,8 +2459,8 @@ In this context, "agent" refers to an AI agent (e.g. Copilot, Claude, Gemini), n
     <comment>As in: Always VS Never</comment>
   </data>
   <data name="Settings_PortableModeNote.Text" xml:space="preserve">
-    <value>इंटेलिजंट टर्मिनल व्हरूंक येवपी प्रकारांत चलता.</value>
-    <comment>A disclaimer that indicates that Intelligent Terminal is running in a mode that saves settings to a different folder.</comment>
+    <value>SWE Terminal व्हरूंक येवपी प्रकारांत चलता.</value>
+    <comment>A disclaimer that indicates that SWE Terminal is running in a mode that saves settings to a different folder.</comment>
   </data>
   <data name="Settings_PortableModeInfoLink.NavigateUri" xml:space="preserve">
     <value>https://go.microsoft.com/fwlink/?linkid=2229086</value>
@@ -2818,7 +2818,7 @@ In this context, "agent" refers to an AI agent (e.g. Copilot, Claude, Gemini), n
     <comment>Header for a control to toggle allowing unfocused windows to have an acrylic background.</comment>
   </data>
   <data name="Globals_ShowAdminShield.Header" xml:space="preserve">
-    <value>इंटेलिजंट टर्मिनल प्रशासक म्हणून चलतना माथाळ्याच्या पट्टेंत ढाल दाखयात</value>
+    <value>SWE Terminal प्रशासक म्हणून चलतना माथाळ्याच्या पट्टेंत ढाल दाखयात</value>
     <comment>Header for a control to toggle displaying a shield in the title bar of the app. "Admin" refers to elevated sessions like "run as Admin"</comment>
   </data>
   <data name="Globals_ShowTabsFullscreen.Header" xml:space="preserve">
@@ -3143,7 +3143,7 @@ In this context, "agent" refers to an AI agent (e.g. Copilot, Claude, Gemini), n
   </data>
   <data name="AIAgents_ComplianceHosting" xml:space="preserve">
     <value>खंयचे AI एजेंट आनी मॉडेल होस्ट करपाचे आनी तांकां जोडपाचें हें तुमीच थारायतात. तुमी तिसऱ्या पक्षाचो एजेंट वा मॉडेल वेंचल्यार Microsoft तें पुरोवता, होस्ट करता, चलयता वा ताचेर देखरेख दवरता अशें आसतलेंच असो नेम ना. तुमी होस्ट केल्ल्या एजेंटा वा मॉडेला कडेन संवाद करपाखातीर {0} वापरल्यार तें तुमी स्वतःच्या जोखमेन करतात.</value>
-    <comment>First dialog paragraph. {0} is the application product display name from its existing resource, such as Intelligent Terminal, not an agent or model name. Agent means AI software. {Locked="Microsoft"} Compliance-approved wording: preserve the existing value in every locale verbatim, including agent terminology.</comment>
+    <comment>First dialog paragraph. {0} is the application product display name from its existing resource, such as SWE Terminal, not an agent or model name. Agent means AI software. {Locked="Microsoft"} Compliance-approved wording: preserve the existing value in every locale verbatim, including agent terminology.</comment>
   </data>
   <data name="AIAgents_ComplianceModels.Text" xml:space="preserve">
     <value>तुमी तिसऱ्या पक्षाचें मॉडेल वेंचल्यार Microsoft मॉडेलाच्यो जापो गाळना, नियंत्रीत करीना वा पडताळना. आशयाचो उगम मागोवपाचे तुमचे स्वतःचे उपाय, जापसालदार AI खातीर सुरक्षात्मक उपाय, देखीक यंत्रणेच्यो विनंत्यो, आशय गाळण्यो वा हेर सुरक्षा यंत्रणा लागू करपाची आनी आउटपुट वापरचे पयलीं तें तपासपाची जापसालदारकी तुमची आसा; वा तुमी वेंचिल्लें मॉडेल तुमच्या वतीन हे उपाय लागू करता हें थारावपाची जापसालदारकी तुमची आसा.</value>

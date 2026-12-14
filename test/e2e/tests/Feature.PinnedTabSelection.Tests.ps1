@@ -6,7 +6,7 @@
 BeforeDiscovery {
     $script:Ready = [bool]((Get-Command winapp -ErrorAction SilentlyContinue) -and
         (Get-Command pwsh -ErrorAction SilentlyContinue) -and
-        (Get-AppxPackage | Where-Object Name -eq 'IntelligentTerminal'))
+        (Get-AppxPackage | Where-Object Name -eq 'SWETerminal'))
 }
 
 Describe 'Feature: pinned tab selection' -Tag @('Feature', 'PinnedTabSelection') -Skip:(-not $script:Ready) {

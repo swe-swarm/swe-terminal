@@ -3,7 +3,7 @@
 # (the FRE is a XAML overlay with AutomationId buttons NextButton / SaveButton).
 #   Invoke-Pester test/e2e/tests -Tag Feature
 
-BeforeDiscovery { $script:Ready = [bool]((Get-AppxPackage | Where-Object { $_.Name -like '*IntelligentTerminal*' }) -and (Get-Command winapp -ErrorAction SilentlyContinue)) }
+BeforeDiscovery { $script:Ready = [bool]((Get-AppxPackage | Where-Object { $_.Name -like '*SWETerminal*' }) -and (Get-Command winapp -ErrorAction SilentlyContinue)) }
 
 Describe 'Feature §0 FRE overlay flow' -Tag 'Feature' -Skip:(-not $script:Ready) {
 
@@ -303,7 +303,7 @@ Describe 'Feature §0 FRE simplified settings' -Tag 'Feature', 'FreTabMode' -Ski
     }
 
     It 'FRE preserves display preferences through setup retry' {
-        if ($script:targetApp.Package -ne 'IntelligentTerminal_rd9vj3e6a2mbr') {
+        if ($script:targetApp.Package -ne 'SWETerminal_rjpbba99tt37e') {
             Set-ItResult -Skipped -Because 'the deterministic FRE setup-failure marker is supported only by Dev packages'
             return
         }

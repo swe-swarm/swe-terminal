@@ -19,13 +19,13 @@
   IgnorableNamespaces="uap mp rescap uap3 uap17 desktop6 virtualization">
 
   <Identity
-    Name="Microsoft.WindowsTerminalPreview"
-    Publisher="CN=Microsoft Corporation, O=Microsoft Corporation, L=Redmond, S=Washington, C=US"
+    Name="SWESwarm.SWETerminalPreview"
+    Publisher="CN=SWE SWARM"
     Version="0.5.0.0" />
 
   <Properties>
     <DisplayName>ms-resource:AppStoreNamePre</DisplayName>
-    <PublisherDisplayName>Microsoft Corporation</PublisherDisplayName>
+    <PublisherDisplayName>SWE SWARM</PublisherDisplayName>
     <Logo>Images\StoreLogo.png</Logo>
     <!-- Older versions of Windows 10 respect this -->
     <desktop6:RegistryWriteVirtualization>disabled</desktop6:RegistryWriteVirtualization>
@@ -188,7 +188,7 @@
         <uap3:Extension Category="windows.appExtension">
             <uap3:AppExtension Name="com.microsoft.windows.terminal.host"
                 Id="Terminal-Pre"
-                DisplayName="Terminal Preview"
+                DisplayName="SWE Terminal Preview"
                 Description="Terminal host built from microsoft/terminal open source repository"
                 PublicFolder="Public">
                 <uap3:Properties>
@@ -246,8 +246,8 @@
       EntryPoint="Windows.FullTrustApplication">
       <uap:VisualElements
         AppListEntry="none"
-        DisplayName="Intelligent Terminal CLI"
-        Description="Intelligent Terminal command-line client"
+        DisplayName="SWE Terminal CLI"
+        Description="SWE Terminal command-line client"
         BackgroundColor="transparent"
         Square150x150Logo="Images\Square150x150Logo.png"
         Square44x44Logo="Images\Square44x44Logo.png" />
@@ -264,8 +264,8 @@
       EntryPoint="Windows.FullTrustApplication">
       <uap:VisualElements
         AppListEntry="none"
-        DisplayName="Intelligent Terminal Agent CLI"
-        Description="Intelligent Terminal agent command-line client"
+        DisplayName="SWE Terminal Agent CLI"
+        Description="SWE Terminal agent command-line client"
         BackgroundColor="transparent"
         Square150x150Logo="Images\Square150x150Logo.png"
         Square44x44Logo="Images\Square44x44Logo.png" />

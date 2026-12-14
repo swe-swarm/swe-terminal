@@ -2,7 +2,7 @@
 # Real ConPTY/WT/helper/master/ACP boundaries, with a gated local agent instead of an LLM.
 
 BeforeDiscovery {
-    $script:QueueReady = [bool](Get-AppxPackage | Where-Object { $_.Name -like '*IntelligentTerminal*' })
+    $script:QueueReady = [bool](Get-AppxPackage | Where-Object { $_.Name -like '*SWETerminal*' })
 }
 
 Describe 'Feature Prompt Queue' -Tag 'Feature', 'PromptQueue' -Skip:(-not $script:QueueReady) {

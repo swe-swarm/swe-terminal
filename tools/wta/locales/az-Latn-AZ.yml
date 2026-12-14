@@ -6,13 +6,13 @@ setup.title.not_available: "Agent əlçatan deyil"
 setup.title.sign_in: "Daxil olma tələb olunur"
 
 # %{agent} is replaced with the agent display name at runtime.
-setup.subtitle.copilot_missing: "Agentiniz \"%{agent}\" quraşdırılmayıb. Quraşdırmaq üçün aşağıdakı addımları izləyin. Agenti dəyişmək üçün Ağıllı Terminal Settings > Agent-ə keçin."
-setup.subtitle.agent_missing: "Agentiniz \"%{agent}\" quraşdırılmayıb. Lütfən əllə yenidən quraşdırın, sonra yenidən cəhd edin. Agenti dəyişmək üçün Ağıllı Terminal Settings > Agent-ə keçin."
+setup.subtitle.copilot_missing: "Agentiniz \"%{agent}\" quraşdırılmayıb. Quraşdırmaq üçün aşağıdakı addımları izləyin. Agenti dəyişmək üçün SWE Terminal Settings > Agent-ə keçin."
+setup.subtitle.agent_missing: "Agentiniz \"%{agent}\" quraşdırılmayıb. Lütfən əllə yenidən quraşdırın, sonra yenidən cəhd edin. Agenti dəyişmək üçün SWE Terminal Settings > Agent-ə keçin."
 setup.subtitle.authentication_required: "Agentiniz \"%{agent}\" kimlik doğrulaması tələb edir."  # Shared AI-agent auth intro; %{agent} is the display name. May stand alone; when available, a space and flow-specific guidance follow.
 setup.auth.sign_in: "Daxil olmaq üçün aşağıdakı addımları izləyin."  # Shared guidance for device login and initial protocol SignIn; follows the auth intro.
 setup.auth.external_sign_in: "Lütfən agent vasitəsilə daxil olun, sonra aşağıda \"Daxil oldum\" seçin."  # External-agent sign-in, then the setup.option.retry_auth confirmation; follows the auth intro.
 setup.auth.select_method: "Burada davam etmək üçün giriş üsulu seçin."  # Shown only inside the actual sign-in method picker; follows the auth intro.
-setup.auth.switch_agent: "Agenti dəyişmək üçün Ağıllı Terminal Settings > Agent-ə keçin."  # Shared auth guidance; "Agent" names the selector on the Settings "Agents" page, not the navigation label. {Locked="Settings","Agent"}
+setup.auth.switch_agent: "Agenti dəyişmək üçün SWE Terminal Settings > Agent-ə keçin."  # Shared auth guidance; "Agent" names the selector on the Settings "Agents" page, not the navigation label. {Locked="Settings","Agent"}
 setup.subtitle.connection_failed: "%{agent} başladıla bilmədi."
 setup.subtitle.acp_missing: "%{agent} üçün ACP serveri quraşdırılmayıb. O, avtomatik quraşdırılacaq."  # Shown when the ordinary CLI exists but its separate ACP server is missing. %{agent} is the AI agent display name. {Locked="ACP"}
 
@@ -57,8 +57,8 @@ auth.failure_wait_timeout: "Giriş vaxtında tamamlanmadı. Hazır olduğunuz za
 # ── Chat view (src/ui/chat.rs) ──────────────────────────────────────────────
 chat.activity_thinking: "Düşünür…"
 # {Locked=qps-ploc,qps-ploca,qps-plocm}
-chat.welcome_title: "Ağıllı Terminal-a xoş gəlmisiniz!"
-chat.welcome_disclaimer: "Ağıllı Terminal AI istifadə edir."
+chat.welcome_title: "SWE Terminal-a xoş gəlmisiniz!"
+chat.welcome_disclaimer: "SWE Terminal AI istifadə edir."
 chat.plan_header: "Plan:"
 chat.plan_marker_completed: "[x]"  # {Locked}
 chat.plan_marker_in_progress: "[>]"  # {Locked}
@@ -153,7 +153,7 @@ agents.status.error: "Xəta"
 agents.status.idle: "Boş"
 # Program status: a terminal program has completed work. This is not process exit or connection closure.
 agents.status.completed: "Tamamlandı"
-# Status badge for a session in use outside Intelligent Terminal's live registrations; detailed activity is not shown.
+# Status badge for a session in use outside SWE Terminal's live registrations; detailed activity is not shown.
 agents.status.in_use: "İstifadədə"
 
 # ── Layout welcome hint (src/ui/layout.rs) ──────────────────────────────────
@@ -263,7 +263,7 @@ error.wtcli_wait_for_parse: "wtcli wait-for çıxışı təhlil edilə bilmədi"
 error.wtcli_wait_for_failed: "wtcli wait-for uğursuz oldu: %{stderr}"
 
 # ── Hooks status output (src/main.rs) ───────────────────────────────────────
-# {Locked="CLI","PATH","wt-agent-hooks","wta","wta hooks status","%LOCALAPPDATA%","IntelligentTerminal","wta-install-hooks.log"} - tool/CLI names, env vars, log file names
+# {Locked="CLI","PATH","swe-hooks","wta","wta hooks status","%LOCALAPPDATA%","SWETerminal","wta-install-hooks.log"} - tool/CLI names, env vars, log file names
 hooks.bundle_source: "paket mənbəyi: %{source}%{path_suffix}"
 hooks.cli_not_on_path: "✗ CLI PATH-də deyil"
 hooks.installed: "✓ quraşdırılıb"
@@ -271,7 +271,7 @@ hooks.marketplace_path_stale: "⚠ marketplace yolu köhnəlib"
 hooks.installed_but_disabled: "⚠ quraşdırılıb amma deaktiv edilib"
 hooks.not_installed: "✗ quraşdırılmayıb"
 hooks.uninstall_skipped: "keçildi (CLI PATH-də deyil)"
-hooks.install_succeeded: "✓ wt-agent-hooks %{clis} üçün quraşdırılıb"
+hooks.install_succeeded: "✓ swe-hooks %{clis} üçün quraşdırılıb"
 # ── Relative time and date formatting ───────────────────────────────────────
 time.just_now: "indicə"
 time.minute_singular: "%{count} dəqiqə əvvəl"

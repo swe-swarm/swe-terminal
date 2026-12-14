@@ -4,7 +4,7 @@
 # a native WSL agent is present; the chat assertion additionally requires auth.
 
 BeforeDiscovery {
-    $devPkg = Get-AppxPackage | Where-Object { $_.PackageFamilyName -like 'IntelligentTerminal_*' }
+    $devPkg = Get-AppxPackage | Where-Object { $_.PackageFamilyName -like 'SWETerminal_*' }
     $script:Ready = [bool](
         $devPkg -and
         (Get-Command winapp -ErrorAction SilentlyContinue) -and

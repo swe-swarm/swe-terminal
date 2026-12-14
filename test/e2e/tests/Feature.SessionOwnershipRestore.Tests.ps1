@@ -6,7 +6,7 @@
 # The child ID is UUID-shaped on purpose: filtering only known prefixes would
 # not reproduce the real Copilot behavior.
 
-BeforeDiscovery { $script:Ready = [bool](Get-AppxPackage | Where-Object { $_.Name -like '*IntelligentTerminal*' }) }
+BeforeDiscovery { $script:Ready = [bool](Get-AppxPackage | Where-Object { $_.Name -like '*SWETerminal*' }) }
 
 Describe 'Feature §8 hook session ownership persistence' -Tag 'Feature' -Skip:(-not $script:Ready) {
     BeforeAll {

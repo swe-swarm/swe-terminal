@@ -6,7 +6,7 @@ BeforeDiscovery {
     $script:GitBash = 'C:\Program Files\Git\bin\bash.exe'
     $script:Ready = [bool](
         (Test-Path $script:GitBash) -and
-        (Get-AppxPackage | Where-Object { $_.PackageFamilyName -like 'IntelligentTerminal_*' }) -and
+        (Get-AppxPackage | Where-Object { $_.PackageFamilyName -like 'SWETerminal_*' }) -and
         (Get-Command winapp -ErrorAction SilentlyContinue)
     )
 }
@@ -17,7 +17,7 @@ Describe 'Feature: Bash semantic prompt integration' -Tag 'Feature' -Skip:(-not 
         $script:GitBash = 'C:\Program Files\Git\bin\bash.exe'
         $script:app = $null
         $script:bashProfile = Join-Path $HOME '.bashrc'
-        $script:integrationDir = Join-Path $HOME '.intelligent-terminal'
+        $script:integrationDir = Join-Path $HOME '.swe-terminal'
         $script:integrationScript = Join-Path $script:integrationDir 'shell-integration_v3.sh'
         $script:profileExisted = Test-Path $script:bashProfile
         $script:profileBytes = if ($script:profileExisted) { [IO.File]::ReadAllBytes($script:bashProfile) } else { $null }
@@ -81,10 +81,10 @@ Describe 'Feature: Bash semantic prompt integration' -Tag 'Feature' -Skip:(-not 
             '--noprofile',
             '--norc',
             '-ic',
-            "unset INTELLIGENT_TERMINAL; PROMPT_COMMAND=':'; source '$posixScript'; if [ -z `"`${__IT_SHELLINTEG_INSTALLED:-}`" ] && [ `"`${PROMPT_COMMAND:-}`" = ':' ]; then printf HOST_GATE_OK; else printf HOST_GATE_FAILED; fi"
+            "unset SWE_TERMINAL; PROMPT_COMMAND=':'; source '$posixScript'; if [ -z `"`${__IT_SHELLINTEG_INSTALLED:-}`" ] && [ `"`${PROMPT_COMMAND:-}`" = ':' ]; then printf HOST_GATE_OK; else printf HOST_GATE_FAILED; fi"
         ) -TimeoutSec 20
         $outside.ExitCode | Should -Be 0
-        $outside.StdOut | Should -Match 'HOST_GATE_OK' -Because 'the user-wide script must not activate outside Intelligent Terminal'
+        $outside.StdOut | Should -Match 'HOST_GATE_OK' -Because 'the user-wide script must not activate outside SWE Terminal'
         $outside.StdOut | Should -Not -Match ([regex]::Escape("`e]133;")) -Because 'a non-IT host must receive no semantic prompt marks'
 
         $tab = New-WtTab -App $script:app -Command "`"$script:GitBash`" --noprofile --norc -i" -Title 'bash-prompt-rewrite'

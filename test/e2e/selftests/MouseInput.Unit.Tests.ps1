@@ -291,7 +291,7 @@ Describe 'Representative mouse helper regressions' -Tag 'Unit' {
 
     It 'does not substitute Store when the explicitly selected Dev package is absent' -Tag 'SelectedPackage' {
         Mock -ModuleName ItE2E Get-AppxPackage {
-            [pscustomobject]@{ PackageFamilyName = 'Microsoft.IntelligentTerminal_8wekyb3d8bbwe' }
+            [pscustomobject]@{ PackageFamilyName = 'SWESwarm.SWETerminal_rjpbba99tt37e' }
         }
         Resolve-ItApp -Package Dev -IfInstalled | Should -BeNullOrEmpty
     }

@@ -6,13 +6,13 @@ setup.title.not_available: "ஏஜெண்ட் கிடைக்கவில
 setup.title.sign_in: "உள்நுழைவு தேவை"
 
 # %{agent} இயக்க நேரத்தில் ஏஜெண்ட் காட்சிப் பெயரால் மாற்றப்படும்.
-setup.subtitle.copilot_missing: "உங்கள் ஏஜெண்ட் \"%{agent}\" நிறுவப்படவில்லை. நிறுவ கீழே உள்ள படிகளைப் பின்பற்றுங்கள். முகவரை மாற்ற அறிவாண் முனையம் Settings > Agent-க்குச் செல்லுங்கள்."
-setup.subtitle.agent_missing: "உங்கள் ஏஜெண்ட் \"%{agent}\" நிறுவப்படவில்லை. தயவுசெய்து கைமுறையாக மீண்டும் நிறுவி, மீண்டும் முயற்சிக்கவும். முகவரை மாற்ற அறிவாண் முனையம் Settings > Agent-க்குச் செல்லுங்கள்."
+setup.subtitle.copilot_missing: "உங்கள் ஏஜெண்ட் \"%{agent}\" நிறுவப்படவில்லை. நிறுவ கீழே உள்ள படிகளைப் பின்பற்றுங்கள். முகவரை மாற்ற SWE Terminal Settings > Agent-க்குச் செல்லுங்கள்."
+setup.subtitle.agent_missing: "உங்கள் ஏஜெண்ட் \"%{agent}\" நிறுவப்படவில்லை. தயவுசெய்து கைமுறையாக மீண்டும் நிறுவி, மீண்டும் முயற்சிக்கவும். முகவரை மாற்ற SWE Terminal Settings > Agent-க்குச் செல்லுங்கள்."
 setup.subtitle.authentication_required: "உங்கள் \"%{agent}\" முகவருக்கு அங்கீகாரம் தேவைப்படுகிறது."  # Shared AI-agent auth intro; %{agent} is the display name. May stand alone; when available, a space and flow-specific guidance follow.
 setup.auth.sign_in: "உள்நுழைய கீழே உள்ள படிகளைப் பின்பற்றுங்கள்."  # Shared guidance for device login and initial protocol SignIn; follows the auth intro.
 setup.auth.external_sign_in: "முகவர் மூலம் உள்நுழைந்து, பின்னர் கீழே \"நான் உள்நுழைந்துவிட்டேன்\" என்பதைத் தேர்ந்தெடுக்கவும்."  # External-agent sign-in, then the setup.option.retry_auth confirmation; follows the auth intro.
 setup.auth.select_method: "இங்கே தொடர உள்நுழையும் முறையைத் தேர்ந்தெடுக்கவும்."  # Shown only inside the actual sign-in method picker; follows the auth intro.
-setup.auth.switch_agent: "முகவரை மாற்ற அறிவாண் முனையம் Settings > Agent-க்குச் செல்லுங்கள்."  # Shared auth guidance; "Agent" names the selector on the Settings "Agents" page, not the navigation label. {Locked="Settings","Agent"}
+setup.auth.switch_agent: "முகவரை மாற்ற SWE Terminal Settings > Agent-க்குச் செல்லுங்கள்."  # Shared auth guidance; "Agent" names the selector on the Settings "Agents" page, not the navigation label. {Locked="Settings","Agent"}
 setup.subtitle.connection_failed: "%{agent}-ஐத் தொடங்க முடியவில்லை."
 setup.subtitle.acp_missing: "%{agent}-க்கான ACP சேவையகம் நிறுவப்படவில்லை. அது தானாக நிறுவப்படும்."  # Shown when the ordinary CLI exists but its separate ACP server is missing. %{agent} is the AI agent display name. {Locked="ACP"}
 
@@ -57,8 +57,8 @@ auth.failure_wait_timeout: "உள்நுழைவு உரிய நேர�
 # ── அரட்டைக் காட்சி (src/ui/chat.rs) ──────────────────────────────────────────────
 chat.activity_thinking: "யோசிக்கிறது…"
 # {Locked=qps-ploc,qps-ploca,qps-plocm}
-chat.welcome_title: "அறிவாண் முனையம்-க்கு வரவேற்கிறோம்!"
-chat.welcome_disclaimer: "அறிவாண் முனையம் AI-ஐப் பயன்படுத்துகிறது."
+chat.welcome_title: "SWE Terminal-க்கு வரவேற்கிறோம்!"
+chat.welcome_disclaimer: "SWE Terminal AI-ஐப் பயன்படுத்துகிறது."
 chat.plan_header: "திட்டம்:"
 chat.plan_marker_completed: "[x]"  # {Locked}
 chat.plan_marker_in_progress: "[>]"  # {Locked}
@@ -152,7 +152,7 @@ agents.status.error: "பிழை"
 agents.status.idle: "செயலற்றது"
 # Program status: a terminal program has completed work. This is not process exit or connection closure.
 agents.status.completed: "முடிந்தது"
-# Status badge for a session in use outside Intelligent Terminal's live registrations; detailed activity is not shown.
+# Status badge for a session in use outside SWE Terminal's live registrations; detailed activity is not shown.
 agents.status.in_use: "பயன்பாட்டில்"
 
 # ── தளவமைப்பு வரவேற்பு குறிப்பு (src/ui/layout.rs) ──────────────────────────────────
@@ -261,7 +261,7 @@ error.wtcli_wait_for_parse: "wtcli wait-for வெளியீட்டைப்
 error.wtcli_wait_for_failed: "wtcli wait-for தோல்வி: %{stderr}"
 
 # ── ஹூக்ஸ் நிலை வெளியீடு (src/main.rs) ───────────────────────────────────────
-# {Locked="CLI","PATH","wt-agent-hooks","wta","wta hooks status","%LOCALAPPDATA%","IntelligentTerminal","wta-install-hooks.log"} - கருவி/CLI பெயர்கள், சூழல் மாறிகள், பதிவுக் கோப்புப் பெயர்கள்
+# {Locked="CLI","PATH","swe-hooks","wta","wta hooks status","%LOCALAPPDATA%","SWETerminal","wta-install-hooks.log"} - கருவி/CLI பெயர்கள், சூழல் மாறிகள், பதிவுக் கோப்புப் பெயர்கள்
 hooks.bundle_source: "தொகுப்பு மூலம்: %{source}%{path_suffix}"
 hooks.cli_not_on_path: "✗ CLI PATH-ல் இல்லை"
 hooks.installed: "✓ நிறுவப்பட்டுள்ளது"
@@ -269,7 +269,7 @@ hooks.marketplace_path_stale: "⚠ சந்தைப் பாதை கால�
 hooks.installed_but_disabled: "⚠ நிறுவப்பட்டுள்ளது ஆனால் முடக்கப்பட்டுள்ளது"
 hooks.not_installed: "✗ நிறுவப்படவில்லை"
 hooks.uninstall_skipped: "தவிர்க்கப்பட்டது (CLI PATH-ல் இல்லை)"
-hooks.install_succeeded: "✓ %{clis} க்காக wt-agent-hooks நிறுவப்பட்டுள்ளது"
+hooks.install_succeeded: "✓ %{clis} க்காக swe-hooks நிறுவப்பட்டுள்ளது"
 
 # ── Relative time and date formatting ─────────────────────────────────────
 time.just_now: "இப்போதுதான்"

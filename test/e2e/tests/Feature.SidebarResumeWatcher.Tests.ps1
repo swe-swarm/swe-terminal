@@ -6,7 +6,7 @@ Describe 'Feature: Sidebar resume watcher' -Tag @('Feature', 'SidebarResumeWatch
         Add-Type -AssemblyName UIAutomationClient
         Add-Type -AssemblyName UIAutomationTypes
         $script:package = Get-ItTestPackage
-        if ($script:package -cnotmatch '^IntelligentTerminal\.Worktree\.[A-Za-z][A-Za-z0-9]{0,20}_rd9vj3e6a2mbr$') {
+        if ($script:package -cnotmatch '^SWETerminal\.Worktree\.[A-Za-z][A-Za-z0-9]{0,20}_rjpbba99tt37e$') {
             throw 'Watcher validation requires one explicitly selected private worktree PFN, not regular Dev/Store.'
         }
         $script:target = Resolve-ItApp -Package $script:package

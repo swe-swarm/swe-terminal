@@ -11,21 +11,21 @@
     Array of PR numbers to look up.
 
 .PARAMETER Repo
-    GitHub repository in owner/repo format. Default: microsoft/intelligent-terminal
+    GitHub repository in owner/repo format. Default: swe-swarm/swe-terminal
 
 .EXAMPLE
-    .\Get-PrMetadata.ps1 -PRNumbers 206,208,219 -Repo microsoft/intelligent-terminal
+    .\Get-PrMetadata.ps1 -PRNumbers 206,208,219 -Repo swe-swarm/swe-terminal
 #>
 [CmdletBinding()]
 param(
     [Parameter(Mandatory)]
     [int[]]$PRNumbers,
 
-    # Intelligent Terminal PRs live on the canonical repo, not on personal
-    # forks/clones, so this defaults to microsoft/intelligent-terminal on
+    # SWE Terminal PRs live on the canonical repo, not on personal
+    # forks/clones, so this defaults to swe-swarm/swe-terminal on
     # purpose (a fork wouldn't have the PRs). Override -Repo to microsoft/terminal
     # for upstream #20xxx PRs, or to another repo if needed.
-    [string]$Repo = 'microsoft/intelligent-terminal'
+    [string]$Repo = 'swe-swarm/swe-terminal'
 )
 
 # ─── Prerequisite check ─────────────────────────────────────────────────────

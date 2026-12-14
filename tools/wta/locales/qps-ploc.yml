@@ -1,5 +1,5 @@
 # Setup screen titles
-# {Locked="Intelligent Terminal"} - product name, do not translate
+# {Locked="SWE Terminal"} - product name, do not translate
 setup.title.agent_missing: "[Àğéñţ ñöţ ƒöûñď!!]"
 setup.title.agent_error: "[Àğéñţ çöññéçţïöñ ƒåïĺéď!!]"
 setup.title.not_available: "[Àğéñţ ñöţ åṽåïĺåƀĺé!!]"
@@ -7,17 +7,17 @@ setup.title.sign_in: "[Ŝïğñ ïñ ŕéqûïŕéď!!]"
 
 # %{agent} is replaced with the agent display name at runtime.
 # {Locked="Settings"} - refers to the Settings page, keep as-is in English UI.
-setup.subtitle.copilot_missing: "[Ÿöûŕ åğéñţ \"%{agent}\" ïś ñöţ ïñśţåĺĺéď. Ƒöĺĺöŵ ţĥé śţéṗś ƀéĺöŵ ţö ïñśţåĺĺ ïţ. Ţö śŵïţçĥ åğéñţś, ğö ţö Intelligent Terminal Settings > Agent.!!!! !!!! !!!! !!!! !!!!]"
-setup.subtitle.agent_missing: "[Ÿöûŕ åğéñţ \"%{agent}\" ïś ñöţ ïñśţåĺĺéď. Ṗĺéåśé ïñśţåĺĺ ïţ ḿåñûåĺĺÿ, ţĥéñ ţŕÿ åğåïñ. Ţö śŵïţçĥ åğéñţś, ğö ţö Intelligent Terminal Settings > Agent.!!!! !!!! !!!! !!!! !!!!]"
+setup.subtitle.copilot_missing: "[Ÿöûŕ åğéñţ \"%{agent}\" ïś ñöţ ïñśţåĺĺéď. Ƒöĺĺöŵ ţĥé śţéṗś ƀéĺöŵ ţö ïñśţåĺĺ ïţ. Ţö śŵïţçĥ åğéñţś, ğö ţö SWE Terminal Settings > Agent.!!!! !!!! !!!! !!!! !!!!]"
+setup.subtitle.agent_missing: "[Ÿöûŕ åğéñţ \"%{agent}\" ïś ñöţ ïñśţåĺĺéď. Ṗĺéåśé ïñśţåĺĺ ïţ ḿåñûåĺĺÿ, ţĥéñ ţŕÿ åğåïñ. Ţö śŵïţçĥ åğéñţś, ğö ţö SWE Terminal Settings > Agent.!!!! !!!! !!!! !!!! !!!!]"
 setup.subtitle.authentication_required: "[Ÿöûŕ åğéñţ \"%{agent}\" ŕéqûïŕéś åûţĥéñţïçåţïöñ.!!!! !!!!]"  # Shared AI-agent auth intro; %{agent} is the display name. May stand alone; when available, a space and flow-specific guidance follow.
 setup.auth.sign_in: "[Ƒöĺĺöŵ ţĥé śţéṗś ƀéĺöŵ ţö śïğñ ïñ.!!!! !!!!]"  # Shared guidance for device login and initial protocol SignIn; follows the auth intro.
 setup.auth.external_sign_in: "[Ṗĺéåśé śïğñ ïñ ṽïå ţĥé åğéñţ, ţĥéñ śéĺéçţ \"Ï'ṽé śïğñéð ïñ\" ɓéĺöŵ.!!!! !!!! !!!!]"  # External-agent sign-in, then the setup.option.retry_auth confirmation; follows the auth intro.
 setup.auth.select_method: "[Ŝéĺéçţ å śïğñ-ïñ ḿéţĥöď ţö çöñţïñûé ĥéŕé.!!!! !!!!]"  # Shown only inside the actual sign-in method picker; follows the auth intro.
-setup.auth.switch_agent: "[Ţö śŵïţçĥ åğéñţś, ğö ţö Intelligent Terminal Settings > Agent.!!!! !!!!]"  # Shared auth guidance; "Agent" names the selector on the Settings "Agents" page, not the navigation label. {Locked="Settings","Agent"}
+setup.auth.switch_agent: "[Ţö śŵïţçĥ åğéñţś, ğö ţö SWE Terminal Settings > Agent.!!!! !!!!]"  # Shared auth guidance; "Agent" names the selector on the Settings "Agents" page, not the navigation label. {Locked="Settings","Agent"}
 setup.subtitle.connection_failed: "[Ŵé çöûĺďñ'ţ śţåŕţ %{agent}.!!!!]"
 setup.subtitle.acp_missing: "[Ţĥé ACP śéŕṽéŕ ƒöŕ %{agent} ïś ñöţ ïñśţåĺĺéď. Ïţ ŵïĺĺ ƀé ïñśţåĺĺéď åûţöḿåţïçåĺĺÿ.!!!! !!!! !!!! !!!!]"  # Shown when the ordinary CLI exists but its separate ACP server is missing. %{agent} is the AI agent display name. {Locked="ACP"}
 
-# {Locked="Intelligent Terminal"}, {Locked="Settings"}
+# {Locked="SWE Terminal"}, {Locked="Settings"}
 
 setup.option.install: "[Ïñśţåĺĺ %{agent}!!]"
 setup.option.install_hint: "[(Ŵïĺĺ ƀé ïñśţåĺĺéď åûţöḿåţïçåĺĺÿ)!!!! !!!!]"
@@ -57,10 +57,10 @@ auth.failure_wait_timeout: "[Ŝïğñ-ïñ ďïď ñöţ ƒïñïśĥ ïñ ţï�
 
 # ── Chat view (src/ui/chat.rs) ──────────────────────────────────────────────
 chat.activity_thinking: "[Ţĥïñķïñğ…!!]"
-# {Locked="Intelligent Terminal"} - product name, do not translate
-chat.welcome_title: "[Ŵéĺçöḿé ţö Intelligent Terminal!!]"
-# {Locked="Intelligent Terminal","AI"} - product name and acronym, do not translate
-chat.welcome_disclaimer: "[Intelligent Terminal ûśéś AI.!!]"
+# {Locked="SWE Terminal"} - product name, do not translate
+chat.welcome_title: "[Ŵéĺçöḿé ţö SWE Terminal!!]"
+# {Locked="SWE Terminal","AI"} - product name and acronym, do not translate
+chat.welcome_disclaimer: "[SWE Terminal ûśéś AI.!!]"
 chat.plan_header: "[Ṗĺåñ:!!]"
 chat.plan_marker_completed: "[x]"  # {Locked}
 chat.plan_marker_in_progress: "[>]"  # {Locked}
@@ -141,7 +141,7 @@ agents.status.error: "[Éŕŕöŕ!!]"
 agents.status.idle: "[Îďĺé!!]"
 # Program status: a terminal program has completed work. This is not process exit or connection closure.
 agents.status.completed: "[Ćőмρĺéťéđ!!!]"
-# Status badge for a session in use outside Intelligent Terminal's live registrations; detailed activity is not shown.
+# Status badge for a session in use outside SWE Terminal's live registrations; detailed activity is not shown.
 agents.status.in_use: "[Îñ ûśé!!]"
 
 # ── Layout welcome hint (src/ui/layout.rs) ──────────────────────────────────
@@ -250,7 +250,7 @@ error.wtcli_wait_for_parse: "[Ƒåïĺéď ţö ṗåŕśé wtcli wait-for öû�
 error.wtcli_wait_for_failed: "[wtcli wait-for ƒåïĺéď: %{stderr}!!!! !!!! !!!!]"
 
 # ── Hooks status output (src/main.rs) ───────────────────────────────────────
-# {Locked="CLI","PATH","wt-agent-hooks","wta","wta hooks status","%LOCALAPPDATA%","IntelligentTerminal","wta-install-hooks.log"} - tool/CLI names, env vars, log file names
+# {Locked="CLI","PATH","swe-hooks","wta","wta hooks status","%LOCALAPPDATA%","SWETerminal","wta-install-hooks.log"} - tool/CLI names, env vars, log file names
 hooks.bundle_source: "[ƀûñďĺé śöûŕçé: %{source}%{path_suffix}!!!! !!!! !!!!]"
 hooks.cli_not_on_path: "[✗ CLI ñöţ öñ PATH!!]"
 hooks.installed: "[✓ ïñśţåĺĺéď!!]"
@@ -258,7 +258,7 @@ hooks.marketplace_path_stale: "[⚠ ḿåŕķéţṗĺåçé ṗåţĥ śţåĺ�
 hooks.installed_but_disabled: "[⚠ ïñśţåĺĺéď ƀûţ ďïśåƀĺéď!!!! !!!!]"
 hooks.not_installed: "[✗ ñöţ ïñśţåĺĺéď!!]"
 hooks.uninstall_skipped: "[śķïṗṗéď (CLI ñöţ öñ PATH)!!!! !!!!]"
-hooks.install_succeeded: "[✓ wt-agent-hooks ïñśţåĺĺéď ƒöŕ %{clis}!!!! !!!! !!!!]"
+hooks.install_succeeded: "[✓ swe-hooks ïñśţåĺĺéď ƒöŕ %{clis}!!!! !!!! !!!!]"
 # ── Relative time + date formatting (src/ui/agents_view.rs) ─────────────────
 time.just_now: "just now"
 time.minute_singular: "%{count} minute ago"

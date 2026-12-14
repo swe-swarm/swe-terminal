@@ -5,8 +5,8 @@ configured MCP connection.
 MCP remains the control transport; `--extension --browser msedge` selects the
 existing browser instead of launching a separate profile.
 
-Product overview:
-`https://partner.microsoft.com/en-us/dashboard/products/9NMQC2SSJX24/overview`.
+Obtain the SWE SWARM product overview URL from the authorized release owner.
+Stop if no fork listing has been provisioned. Never edit an upstream listing.
 
 ## Connection preflight
 

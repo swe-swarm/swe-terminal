@@ -358,7 +358,7 @@
     <comment>This text is shown next to a list of choices.</comment>
   </data>
   <data name="Globals_TextMeasurement.HelpText" xml:space="preserve">
-    <value>يغيّر هذا الإعداد طريقة تجميع النص الوارد في خلايا. يُعد خيار «مجموعات الوحدات الكتابية» الأحدث والأكثر توافقًا مع Unicode، بينما يُعد "wcswidth" أسلوبًا شائعًا في UNIX، ويحاكي «وحدة تحكم Windows» طريقة العمل السابقة في Windows. يتطلب تغيير هذا الإعداد إعادة تشغيل الوحدة الطرفية الذكية، ولا ينطبق إلا على التطبيقات التي تُشغّل من داخلها.</value>
+    <value>يغيّر هذا الإعداد طريقة تجميع النص الوارد في خلايا. يُعد خيار «مجموعات الوحدات الكتابية» الأحدث والأكثر توافقًا مع Unicode، بينما يُعد "wcswidth" أسلوبًا شائعًا في UNIX، ويحاكي «وحدة تحكم Windows» طريقة العمل السابقة في Windows. يتطلب تغيير هذا الإعداد إعادة تشغيل SWE Terminal، ولا ينطبق إلا على التطبيقات التي تُشغّل من داخلها.</value>
   </data>
   <data name="Globals_TextMeasurement_Graphemes.Text" xml:space="preserve">
     <value>مجموعات الوحدات الكتابية</value>
@@ -376,7 +376,7 @@
     <comment>A label for a drop down selector, referring to the East Asian Ambiguous Width Unicode specification.</comment>
   </data>
   <data name="Globals_AmbiguousWidth.HelpText" xml:space="preserve">
-    <value>تعيين عرض أحرف شرق آسيا ذات العرض الملتبس. يعطي «ضيّق» (الافتراضي) الأولوية للتوافق، بينما يعطي «عريض» الأولوية لسهولة القراءة مع العديد من الخطوط الصينية واليابانية والكورية. في الوضع «عريض»، قد تعمل بعض التطبيقات بشكل غير صحيح وتسبب حركة غير منتظمة للمؤشر. يتطلب تغيير هذا الإعداد إعادة تشغيل الوحدة الطرفية الذكية، ولا ينطبق إلا على التطبيقات التي تُشغّل من داخلها.</value>
+    <value>تعيين عرض أحرف شرق آسيا ذات العرض الملتبس. يعطي «ضيّق» (الافتراضي) الأولوية للتوافق، بينما يعطي «عريض» الأولوية لسهولة القراءة مع العديد من الخطوط الصينية واليابانية والكورية. في الوضع «عريض»، قد تعمل بعض التطبيقات بشكل غير صحيح وتسبب حركة غير منتظمة للمؤشر. يتطلب تغيير هذا الإعداد إعادة تشغيل SWE Terminal، ولا ينطبق إلا على التطبيقات التي تُشغّل من داخلها.</value>
   </data>
   <data name="Globals_AmbiguousWidth_Narrow.Text" xml:space="preserve">
     <value>ضيّق</value>
@@ -582,8 +582,8 @@
     <comment>{Locked="OSC 777"}Help text for the OSC 777 desktop notification toggle.</comment>
   </data>
   <data name="Globals_AllowHeadless.Header" xml:space="preserve">
-    <value>السماح للوحدة الطرفية الذكية بالعمل في الخلفية</value>
-    <comment>Header for a control to toggle support for Intelligent Terminal to run in the background.</comment>
+    <value>السماح لـ SWE Terminal بالعمل في الخلفية</value>
+    <comment>Header for a control to toggle support for SWE Terminal to run in the background.</comment>
   </data>
   <data name="Globals_DebugFeaturesEnabled.Header" xml:space="preserve">
     <value>تمكين ميزات تصحيح الأخطاء</value>
@@ -2426,8 +2426,8 @@ Alt+Shift+/ إدخال طلب؛ Alt+Shift+B التشغيل دون طلب أول�
     <comment>As in: Always VS Never</comment>
   </data>
   <data name="Settings_PortableModeNote.Text" xml:space="preserve">
-    <value>تعمل الوحدة الطرفية الذكية في الوضع المحمول.</value>
-    <comment>A disclaimer that indicates that Intelligent Terminal is running in a mode that saves settings to a different folder.</comment>
+    <value>تعمل SWE Terminal في الوضع المحمول.</value>
+    <comment>A disclaimer that indicates that SWE Terminal is running in a mode that saves settings to a different folder.</comment>
   </data>
   <data name="Settings_PortableModeInfoLink.NavigateUri" xml:space="preserve">
     <value>https://go.microsoft.com/fwlink/?linkid=2229086</value>
@@ -2785,7 +2785,7 @@ Alt+Shift+/ إدخال طلب؛ Alt+Shift+B التشغيل دون طلب أول�
     <comment>Header for a control to toggle allowing unfocused windows to have an acrylic background.</comment>
   </data>
   <data name="Globals_ShowAdminShield.Header" xml:space="preserve">
-    <value>عرض درع في شريط العنوان عندما تعمل الوحدة الطرفية الذكية كمسؤول</value>
+    <value>عرض درع في شريط العنوان عندما تعمل SWE Terminal كمسؤول</value>
     <comment>Header for a control to toggle displaying a shield in the title bar of the app. "Admin" refers to elevated sessions like "run as Admin"</comment>
   </data>
   <data name="Globals_ShowTabsFullscreen.Header" xml:space="preserve">
@@ -3138,7 +3138,7 @@ Alt+Shift+/ إدخال طلب؛ Alt+Shift+B التشغيل دون طلب أول�
   </data>
   <data name="AIAgents_ComplianceHosting" xml:space="preserve">
     <value>الوكلاء والنماذج التي تستضيفها وتختار الاتصال بها هي من اختيارك. إذا اخترت وكيلاً أو نموذجًا تابعًا لجهة خارجية، فقد لا تكون Microsoft هي التي توفره أو تستضيفه أو تشغله أو تراقبه. إذا استخدمت {0} للتفاعل مع وكيل أو نموذج تستضيفه، فإنك تفعل ذلك على مسؤوليتك الخاصة.</value>
-    <comment>First dialog paragraph. {0} is the application product display name from its existing resource, such as Intelligent Terminal, not an agent or model name. Agent means AI software. {Locked=&quot;Microsoft&quot;}</comment>
+    <comment>First dialog paragraph. {0} is the application product display name from its existing resource, such as SWE Terminal, not an agent or model name. Agent means AI software. {Locked=&quot;Microsoft&quot;}</comment>
   </data>
   <data name="AIAgents_ComplianceModels.Text" xml:space="preserve">
     <value>إذا اخترت نموذجًا تابعًا لجهة خارجية، فإن Microsoft لا تقوم بتصفية استجابات النموذج أو الإشراف عليها أو التحقق منها. أنت مسؤول عن تنفيذ حلولك الخاصة لتتبع مصدر المحتوى وتدابير الحد من مخاطر الذكاء الاصطناعي المسؤول، مثل مطالبات النظام أو عوامل تصفية المحتوى أو أنظمة السلامة الأخرى، وعن مراجعة المخرجات قبل استخدامها؛ أو التأكد من أن النموذج الذي اخترته يطبق هذه الحلول نيابةً عنك.</value>

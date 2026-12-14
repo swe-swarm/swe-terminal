@@ -171,7 +171,7 @@ Tool result statuses:
 
 | Status | Meaning |
 |---|---|
-| `accepted` | Intelligent Terminal accepted the requested actions. |
+| `accepted` | SWE Terminal accepted the requested actions. |
 | `duplicate` | This turn already consumed its proposal attempt. |
 | `stale` | The session no longer owns the active turn. |
 | `rejected` | Schema or policy validation failed. |

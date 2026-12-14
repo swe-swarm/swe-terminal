@@ -79,7 +79,7 @@ point each line back to the specific finding that justified it.
 
 ```pwsh
 gh pr create `
-  --repo microsoft/intelligent-terminal `
+  --repo swe-swarm/swe-terminal `
   --base $syncBranch `             # NOT main
   --head $fixBranch `
   --title "fix(sync-<syncPr>): <one-line summary>" `
@@ -125,7 +125,7 @@ git push --force-with-lease
 Then change the follow-up's base on GitHub:
 
 ```pwsh
-gh pr edit <follow-up-pr> --repo microsoft/intelligent-terminal --base main
+gh pr edit <follow-up-pr> --repo swe-swarm/swe-terminal --base main
 ```
 
 ## Anti-patterns

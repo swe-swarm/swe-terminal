@@ -4,19 +4,19 @@
 # `wta hooks install --cli <agent>`. We can't run the
 # packaged `wta hooks status` externally (no package identity), but the install state is written
 # to the agent CLI's own config, which we CAN read directly:
-#   Copilot: ~/.copilot/config.json -> installedPlugins[] entry {name:"wt-agent-hooks", enabled}
+#   Copilot: ~/.copilot/config.json -> installedPlugins[] entry {name:"swe-hooks", enabled}
 # These helpers read that state and snapshot/restore the whole config so hook-install tests stay
 # non-destructive (the developer's real hook state is restored on teardown).
 
 $script:CopilotConfigPath = Join-Path $env:USERPROFILE '.copilot\config.json'
 
 function Get-CopilotHooksInstalled {
-    <# $true when the wt-agent-hooks plugin is installed AND enabled in ~/.copilot/config.json. #>
+    <# $true when the swe-hooks plugin is installed AND enabled in ~/.copilot/config.json. #>
     [CmdletBinding()] param()
     if (-not (Test-Path $script:CopilotConfigPath)) { return $false }
     try {
         $j = Get-Content -LiteralPath $script:CopilotConfigPath -Raw -Encoding utf8 | ConvertFrom-Json
-        $wt = @($j.installedPlugins) | Where-Object { $_.name -eq 'wt-agent-hooks' } | Select-Object -First 1
+        $wt = @($j.installedPlugins) | Where-Object { $_.name -eq 'swe-hooks' } | Select-Object -First 1
         [bool]($wt -and $wt.enabled)
     }
     catch { $false }
@@ -43,7 +43,7 @@ function Restore-CopilotConfig {
 function Remove-CopilotHooksEntry {
     <#
     .SYNOPSIS
-        Remove the wt-agent-hooks plugin entry from ~/.copilot/config.json to simulate a
+        Remove the swe-hooks plugin entry from ~/.copilot/config.json to simulate a
         "not installed" baseline, so a test can then assert whether FRE Save (re)installs it.
         The local marketplace/plugin cache is left in place, so a subsequent install is fast
         (no npm/network). Non-destructive across a run when paired with Backup/Restore-CopilotConfig.
@@ -52,8 +52,8 @@ function Remove-CopilotHooksEntry {
     if (-not (Test-Path $script:CopilotConfigPath)) { return }
     $j = Get-Content -LiteralPath $script:CopilotConfigPath -Raw -Encoding utf8 | ConvertFrom-Json
     if ($j.PSObject.Properties.Name -contains 'installedPlugins') {
-        $j.installedPlugins = @($j.installedPlugins | Where-Object { $_.name -ne 'wt-agent-hooks' })
+        $j.installedPlugins = @($j.installedPlugins | Where-Object { $_.name -ne 'swe-hooks' })
     }
     ($j | ConvertTo-Json -Depth 32) | Set-Content -LiteralPath $script:CopilotConfigPath -Encoding utf8
-    Write-ItLog -Level INFO -Message "Removed wt-agent-hooks entry from copilot config (simulated not-installed baseline)"
+    Write-ItLog -Level INFO -Message "Removed swe-hooks entry from copilot config (simulated not-installed baseline)"
 }

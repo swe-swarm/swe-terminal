@@ -3,7 +3,7 @@
 #
 # The Settings editor's "Install hooks" / per-CLI "Remove" buttons run the SAME engine as
 # `wta hooks install|uninstall|status` (agent_hooks_installer) — they detect supported CLIs and
-# add/remove the wt-agent-hooks bridge in each CLI's plugin store (~/.copilot/config.json etc.).
+# add/remove the swe-hooks bridge in each CLI's plugin store (~/.copilot/config.json etc.).
 # The Settings editor window CAN be opened by the harness (see Open-WtSettings / Feature.SettingsUi),
 # but — exactly like the rest of §1, which tests the settings MODEL via settings.json rather than the
 # editor widgets — we drive the underlying engine directly here and assert the on-disk effect, which
@@ -12,7 +12,7 @@
 # SAFETY: these mutate the real ~/.copilot plugin config, so the whole Describe backs it up in
 # BeforeAll and restores it in AfterAll; each test leaves copilot's hook state as it found it.
 
-BeforeDiscovery { $script:Ready = [bool]((Get-AppxPackage | Where-Object { $_.Name -like '*IntelligentTerminal*' }) -and (Get-Command copilot -ErrorAction SilentlyContinue)) }
+BeforeDiscovery { $script:Ready = [bool]((Get-AppxPackage | Where-Object { $_.Name -like '*SWETerminal*' }) -and (Get-Command copilot -ErrorAction SilentlyContinue)) }
 
 Describe 'Feature §1 Settings session hooks (install/remove engine)' -Tag 'Feature' -Skip:(-not $script:Ready) {
     BeforeAll {
@@ -47,7 +47,7 @@ Describe 'Feature §1 Settings session hooks (install/remove engine)' -Tag 'Feat
         $r = Invoke-Wta -App $script:app -Arguments @('hooks', 'install', '--cli', 'copilot') -TimeoutSec 60 -Raw
         $r.ExitCode | Should -Be 0 -Because 'hooks install must succeed for an installed+supported CLI'
         Start-Sleep -Milliseconds 500
-        Get-CopilotHooksInstalled | Should -BeTrue -Because 'after install, copilot''s wt-agent-hooks plugin must be present + enabled'
+        Get-CopilotHooksInstalled | Should -BeTrue -Because 'after install, copilot''s swe-hooks plugin must be present + enabled'
         $after = & $script:HooksStatusJson
         ($after.clis | Where-Object { $_.name -eq 'copilot' }).plugin_installed | Should -BeTrue -Because 'status must report copilot as installed'
     }
@@ -63,7 +63,7 @@ Describe 'Feature §1 Settings session hooks (install/remove engine)' -Tag 'Feat
         $report = $r.StdOut | ConvertFrom-Json
         ($report.clis | Where-Object { $_.name -eq 'copilot' }).plugin_uninstalled | Should -BeTrue -Because 'uninstall must report copilot removed'
         Start-Sleep -Milliseconds 500
-        Get-CopilotHooksInstalled | Should -BeFalse -Because 'after uninstall, copilot''s wt-agent-hooks plugin must be gone'
+        Get-CopilotHooksInstalled | Should -BeFalse -Because 'after uninstall, copilot''s swe-hooks plugin must be gone'
 
         # "without breaking the Settings page" — the terminal/protocol surface stays fully responsive
         # after the hook mutation (the closest harness-observable proxy for the Settings page staying

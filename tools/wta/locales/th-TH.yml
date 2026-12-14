@@ -6,13 +6,13 @@ setup.title.not_available: "เอเจนต์ไม่พร้อมใช�
 setup.title.sign_in: "ต้องลงชื่อเข้าใช้"
 
 # %{agent} จะถูกแทนที่ด้วยชื่อที่แสดงของเอเจนต์ขณะรันไทม์
-setup.subtitle.copilot_missing: "เอเจนต์ \"%{agent}\" ของคุณยังไม่ได้ติดตั้ง ทำตามขั้นตอนด้านล่างเพื่อติดตั้ง หากต้องการสลับเอเจนต์ ให้ไปที่ เทอร์มินัลอัจฉริยะ Settings > Agent"
-setup.subtitle.agent_missing: "เอเจนต์ \"%{agent}\" ของคุณยังไม่ได้ติดตั้ง กรุณาติดตั้งใหม่ด้วยตนเอง แล้วลองอีกครั้ง หากต้องการสลับเอเจนต์ ให้ไปที่ เทอร์มินัลอัจฉริยะ Settings > Agent"
+setup.subtitle.copilot_missing: "เอเจนต์ \"%{agent}\" ของคุณยังไม่ได้ติดตั้ง ทำตามขั้นตอนด้านล่างเพื่อติดตั้ง หากต้องการสลับเอเจนต์ ให้ไปที่ SWE Terminal Settings > Agent"
+setup.subtitle.agent_missing: "เอเจนต์ \"%{agent}\" ของคุณยังไม่ได้ติดตั้ง กรุณาติดตั้งใหม่ด้วยตนเอง แล้วลองอีกครั้ง หากต้องการสลับเอเจนต์ ให้ไปที่ SWE Terminal Settings > Agent"
 setup.subtitle.authentication_required: "เอเจนต์ \"%{agent}\" ของคุณต้องการการยืนยันตัวตน"  # Shared AI-agent auth intro; %{agent} is the display name. May stand alone; when available, a space and flow-specific guidance follow.
 setup.auth.sign_in: "ทำตามขั้นตอนด้านล่างเพื่อลงชื่อเข้าใช้"  # Shared guidance for device login and initial protocol SignIn; follows the auth intro.
 setup.auth.external_sign_in: "กรุณาลงชื่อเข้าใช้ผ่านเอเจนต์ แล้วเลือก \"ลงชื่อเข้าใช้แล้ว\" ด้านล่าง"  # External-agent sign-in, then the setup.option.retry_auth confirmation; follows the auth intro.
 setup.auth.select_method: "เลือกวิธีลงชื่อเข้าใช้เพื่อดำเนินการต่อที่นี่"  # Shown only inside the actual sign-in method picker; follows the auth intro.
-setup.auth.switch_agent: "หากต้องการสลับเอเจนต์ ให้ไปที่ เทอร์มินัลอัจฉริยะ Settings > Agent"  # Shared auth guidance; "Agent" names the selector on the Settings "Agents" page, not the navigation label. {Locked="Settings","Agent"}
+setup.auth.switch_agent: "หากต้องการสลับเอเจนต์ ให้ไปที่ SWE Terminal Settings > Agent"  # Shared auth guidance; "Agent" names the selector on the Settings "Agents" page, not the navigation label. {Locked="Settings","Agent"}
 setup.subtitle.connection_failed: "เราไม่สามารถเริ่ม %{agent} ได้"
 setup.subtitle.acp_missing: "ยังไม่ได้ติดตั้งเซิร์ฟเวอร์ ACP สำหรับ %{agent} ระบบจะติดตั้งให้โดยอัตโนมัติ"  # Shown when the ordinary CLI exists but its separate ACP server is missing. %{agent} is the AI agent display name. {Locked="ACP"}
 
@@ -57,8 +57,8 @@ auth.failure_wait_timeout: "การลงชื่อเข้าใช้ไ�
 # ── Chat view (src/ui/chat.rs) ──────────────────────────────────────────────
 chat.activity_thinking: "กำลังคิด…"
 # {Locked=qps-ploc,qps-ploca,qps-plocm}
-chat.welcome_title: "ยินดีต้อนรับสู่ เทอร์มินัลอัจฉริยะ!"
-chat.welcome_disclaimer: "เทอร์มินัลอัจฉริยะ ใช้ AI."
+chat.welcome_title: "ยินดีต้อนรับสู่ SWE Terminal!"
+chat.welcome_disclaimer: "SWE Terminal ใช้ AI."
 chat.plan_header: "แผน:"
 chat.plan_marker_completed: "[x]"  # {Locked}
 chat.plan_marker_in_progress: "[>]"  # {Locked}
@@ -139,7 +139,7 @@ agents.status.error: "ข้อผิดพลาด"
 agents.status.idle: "ว่าง"
 # Program status: a terminal program has completed work. This is not process exit or connection closure.
 agents.status.completed: "เสร็จสมบูรณ์"
-# Status badge for a session in use outside Intelligent Terminal's live registrations; detailed activity is not shown.
+# Status badge for a session in use outside SWE Terminal's live registrations; detailed activity is not shown.
 agents.status.in_use: "ถูกใช้งานอยู่"
 
 # ── Layout welcome hint (src/ui/layout.rs) ──────────────────────────────────
@@ -248,7 +248,7 @@ error.wtcli_wait_for_parse: "ไม่สามารถวิเคราะห
 error.wtcli_wait_for_failed: "wtcli wait-for ล้มเหลว: %{stderr}"
 
 # ── Hooks status output (src/main.rs) ───────────────────────────────────────
-# {Locked="CLI","PATH","wt-agent-hooks","wta","wta hooks status","%LOCALAPPDATA%","IntelligentTerminal","wta-install-hooks.log"} - tool/CLI names, env vars, log file names
+# {Locked="CLI","PATH","swe-hooks","wta","wta hooks status","%LOCALAPPDATA%","SWETerminal","wta-install-hooks.log"} - tool/CLI names, env vars, log file names
 hooks.bundle_source: "แหล่งบันเดิล: %{source}%{path_suffix}"
 hooks.cli_not_on_path: "✗ CLI ไม่อยู่ใน PATH"
 hooks.installed: "✓ ติดตั้งแล้ว"
@@ -256,7 +256,7 @@ hooks.marketplace_path_stale: "⚠ เส้นทาง marketplace ล้า�
 hooks.installed_but_disabled: "⚠ ติดตั้งแล้วแต่ถูกปิดใช้งาน"
 hooks.not_installed: "✗ ยังไม่ได้ติดตั้ง"
 hooks.uninstall_skipped: "ข้ามแล้ว (CLI ไม่อยู่ใน PATH)"
-hooks.install_succeeded: "✓ ติดตั้ง wt-agent-hooks แล้ว สำหรับ %{clis}"
+hooks.install_succeeded: "✓ ติดตั้ง swe-hooks แล้ว สำหรับ %{clis}"
 
 # ── Relative time and date formatting ─────────────────────────────────────
 time.just_now: "เมื่อสักครู่"

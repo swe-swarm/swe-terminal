@@ -358,7 +358,7 @@
     <comment>This text is shown next to a list of choices.</comment>
   </data>
   <data name="Globals_TextMeasurement.HelpText" xml:space="preserve">
-    <value>Mijenja način grupiranja dolaznog teksta u ćelije. Mogućnost "Skupine grafema" najsuvremeniji je način usklađen s Unicodeom, "wcswidth" uobičajen je pristup u sustavu UNIX, a "Konzola sustava Windows" oponaša nekadašnje ponašanje u sustavu Windows. Promjena zahtijeva ponovno pokretanje Inteligentnog Terminala i odnosi se samo na aplikacije pokrenute iz njega.</value>
+    <value>Mijenja način grupiranja dolaznog teksta u ćelije. Mogućnost "Skupine grafema" najsuvremeniji je način usklađen s Unicodeom, "wcswidth" uobičajen je pristup u sustavu UNIX, a "Konzola sustava Windows" oponaša nekadašnje ponašanje u sustavu Windows. Promjena zahtijeva ponovno pokretanje SWE Terminal i odnosi se samo na aplikacije pokrenute iz njega.</value>
   </data>
   <data name="Globals_TextMeasurement_Graphemes.Text" xml:space="preserve">
     <value>Skupine grafema</value>
@@ -376,7 +376,7 @@
     <comment>A label for a drop down selector, referring to the East Asian Ambiguous Width Unicode specification.</comment>
   </data>
   <data name="Globals_AmbiguousWidth.HelpText" xml:space="preserve">
-    <value>Postavlja širinu istočnoazijskih znakova s dvoznačnom širinom. Mogućnost "Usko" (zadano) daje prednost kompatibilnosti, a "Široko" čitljivosti uz mnoge CJK fontove. U načinu "Široko" neke aplikacije mogu raditi neispravno i uzrokovati nepravilno pomicanje pokazivača. Promjena zahtijeva ponovno pokretanje Inteligentnog Terminala i odnosi se samo na aplikacije pokrenute iz njega.</value>
+    <value>Postavlja širinu istočnoazijskih znakova s dvoznačnom širinom. Mogućnost "Usko" (zadano) daje prednost kompatibilnosti, a "Široko" čitljivosti uz mnoge CJK fontove. U načinu "Široko" neke aplikacije mogu raditi neispravno i uzrokovati nepravilno pomicanje pokazivača. Promjena zahtijeva ponovno pokretanje SWE Terminal i odnosi se samo na aplikacije pokrenute iz njega.</value>
   </data>
   <data name="Globals_AmbiguousWidth_Narrow.Text" xml:space="preserve">
     <value>Usko</value>
@@ -582,8 +582,8 @@
     <comment>{Locked="OSC 777"}Help text for the OSC 777 desktop notification toggle.</comment>
   </data>
   <data name="Globals_AllowHeadless.Header" xml:space="preserve">
-    <value>Dopusti rad Inteligentnog Terminala u pozadini</value>
-    <comment>Header for a control to toggle support for Intelligent Terminal to run in the background.</comment>
+    <value>Dopusti rad SWE Terminal u pozadini</value>
+    <comment>Header for a control to toggle support for SWE Terminal to run in the background.</comment>
   </data>
   <data name="Globals_DebugFeaturesEnabled.Header" xml:space="preserve">
     <value>Omogući značajke otklanjanja pogrešaka</value>
@@ -2459,8 +2459,8 @@ In this context, "agent" refers to an AI agent (e.g. Copilot, Claude, Gemini), n
     <comment>As in: Always VS Never</comment>
   </data>
   <data name="Settings_PortableModeNote.Text" xml:space="preserve">
-    <value>Inteligentni Terminal radi u prijenosnom načinu.</value>
-    <comment>A disclaimer that indicates that Intelligent Terminal is running in a mode that saves settings to a different folder.</comment>
+    <value>SWE Terminal radi u prijenosnom načinu.</value>
+    <comment>A disclaimer that indicates that SWE Terminal is running in a mode that saves settings to a different folder.</comment>
   </data>
   <data name="Settings_PortableModeInfoLink.NavigateUri" xml:space="preserve">
     <value>https://go.microsoft.com/fwlink/?linkid=2229086</value>
@@ -2818,7 +2818,7 @@ In this context, "agent" refers to an AI agent (e.g. Copilot, Claude, Gemini), n
     <comment>Header for a control to toggle allowing unfocused windows to have an acrylic background.</comment>
   </data>
   <data name="Globals_ShowAdminShield.Header" xml:space="preserve">
-    <value>Prikaži štit na naslovnoj traci kada Inteligentni Terminal radi s administratorskim ovlastima</value>
+    <value>Prikaži štit na naslovnoj traci kada SWE Terminal radi s administratorskim ovlastima</value>
     <comment>Header for a control to toggle displaying a shield in the title bar of the app. "Admin" refers to elevated sessions like "run as Admin"</comment>
   </data>
   <data name="Globals_ShowTabsFullscreen.Header" xml:space="preserve">
@@ -3143,7 +3143,7 @@ In this context, "agent" refers to an AI agent (e.g. Copilot, Claude, Gemini), n
   </data>
   <data name="AIAgents_ComplianceHosting" xml:space="preserve">
     <value>Vaša je odluka koje ćete AI agente i modele sami hostirati i s kojima ćete se povezati. Ako odaberete agenta ili model treće strane, Microsoft ih možda neće pružati, hostirati, njima upravljati ni nadzirati ih. Ako upotrebljavate {0} za interakciju s agentom ili modelom koji sami hostirate, činite to na vlastitu odgovornost.</value>
-    <comment>First dialog paragraph. {0} is the application product display name from its existing resource, such as Intelligent Terminal, not an agent or model name. Agent means AI software. {Locked="Microsoft"} Compliance-approved wording: preserve the existing value in every locale verbatim, including agent terminology.</comment>
+    <comment>First dialog paragraph. {0} is the application product display name from its existing resource, such as SWE Terminal, not an agent or model name. Agent means AI software. {Locked="Microsoft"} Compliance-approved wording: preserve the existing value in every locale verbatim, including agent terminology.</comment>
   </data>
   <data name="AIAgents_ComplianceModels.Text" xml:space="preserve">
     <value>Ako odaberete model treće strane, Microsoft ne filtrira, moderira ni provjerava odgovore modela. Odgovorni ste za implementaciju vlastitih rješenja za praćenje podrijetla sadržaja, mjera za ublažavanje rizika odgovorne umjetne inteligencije, kao što su sistemski upiti, filtri sadržaja ili drugi sigurnosni sustavi, te za pregled izlaznog sadržaja prije upotrebe; ili za utvrđivanje da odabrani model implementira ta rješenja u vaše ime.</value>

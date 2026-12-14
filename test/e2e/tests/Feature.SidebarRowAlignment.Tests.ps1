@@ -65,7 +65,7 @@ Describe 'Feature: Sidebar row alignment' -Tag @('Feature', 'SidebarRowAlignment
             throw 'Alignment evidence already exists; use a distinct artifact root for each matched capture.'
         }
         New-Item -ItemType Directory -Path $script:evidence -ErrorAction Stop | Out-Null
-        $script:runtimePath = Join-Path $script:target.LocalStateDir 'IntelligentTerminal'
+        $script:runtimePath = Join-Path $script:target.LocalStateDir 'SWETerminal'
         $script:runtimeBackup = Join-Path $script:evidence 'original-runtime'
         $script:runtimeExisted = Test-Path -LiteralPath $script:runtimePath -ErrorAction Stop
         $script:runtimeHashes = @{}

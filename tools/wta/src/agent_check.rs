@@ -563,7 +563,7 @@ pub fn normalize_enterprise_host(raw: &str) -> Option<String> {
 /// last-used GitHub Enterprise host). Lives in the package-private state root
 /// alongside the WT app's own settings.
 fn copilot_auth_config_path() -> Option<std::path::PathBuf> {
-    crate::runtime_paths::intelligent_terminal_root().map(|r| r.join("copilot-auth.json"))
+    crate::runtime_paths::swe_terminal_root().map(|r| r.join("copilot-auth.json"))
 }
 
 /// Load the persisted Copilot GitHub Enterprise host, if any.
@@ -1009,7 +1009,7 @@ async fn acquire_copilot_install_mutex() -> Result<CopilotInstallMutex, String> 
 }
 
 fn install_uncertainty_path(agent_id: &str) -> Option<std::path::PathBuf> {
-    crate::runtime_paths::intelligent_terminal_root()
+    crate::runtime_paths::swe_terminal_root()
         .map(|root| root.join(format!("{agent_id}-install-uncertain")))
 }
 

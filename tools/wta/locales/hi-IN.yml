@@ -6,13 +6,13 @@ setup.title.not_available: "एजेंट उपलब्ध नहीं ह�
 setup.title.sign_in: "साइन इन आवश्यक है"
 
 # %{agent} रनटाइम पर एजेंट प्रदर्शन नाम से बदला जाता है।
-setup.subtitle.copilot_missing: "आपका एजेंट \"%{agent}\" इंस्टॉल नहीं है। इसे इंस्टॉल करने के लिए नीचे दिए गए चरणों का पालन करें। एजेंट बदलने के लिए इंटेलिजेंट टर्मिनल Settings > Agent पर जाएँ।"
-setup.subtitle.agent_missing: "आपका एजेंट \"%{agent}\" इंस्टॉल नहीं है। कृपया इसे मैन्युअल रूप से पुनः इंस्टॉल करें, फिर पुनः प्रयास करें। एजेंट बदलने के लिए इंटेलिजेंट टर्मिनल Settings > Agent पर जाएँ।"
+setup.subtitle.copilot_missing: "आपका एजेंट \"%{agent}\" इंस्टॉल नहीं है। इसे इंस्टॉल करने के लिए नीचे दिए गए चरणों का पालन करें। एजेंट बदलने के लिए SWE Terminal Settings > Agent पर जाएँ।"
+setup.subtitle.agent_missing: "आपका एजेंट \"%{agent}\" इंस्टॉल नहीं है। कृपया इसे मैन्युअल रूप से पुनः इंस्टॉल करें, फिर पुनः प्रयास करें। एजेंट बदलने के लिए SWE Terminal Settings > Agent पर जाएँ।"
 setup.subtitle.authentication_required: "आपके एजेंट \"%{agent}\" को प्रमाणीकरण की आवश्यकता है।"  # Shared AI-agent auth intro; %{agent} is the display name. May stand alone; when available, a space and flow-specific guidance follow.
 setup.auth.sign_in: "साइन इन करने के लिए नीचे दिए गए चरणों का पालन करें।"  # Shared guidance for device login and initial protocol SignIn; follows the auth intro.
 setup.auth.external_sign_in: "कृपया एजेंट से साइन इन करें, फिर नीचे \"मैंने साइन इन कर लिया है\" चुनें।"  # External-agent sign-in, then the setup.option.retry_auth confirmation; follows the auth intro.
 setup.auth.select_method: "यहाँ आगे बढ़ने के लिए साइन इन करने का तरीका चुनें।"  # Shown only inside the actual sign-in method picker; follows the auth intro.
-setup.auth.switch_agent: "एजेंट बदलने के लिए इंटेलिजेंट टर्मिनल Settings > Agent पर जाएँ।"  # Shared auth guidance; "Agent" names the selector on the Settings "Agents" page, not the navigation label. {Locked="Settings","Agent"}
+setup.auth.switch_agent: "एजेंट बदलने के लिए SWE Terminal Settings > Agent पर जाएँ।"  # Shared auth guidance; "Agent" names the selector on the Settings "Agents" page, not the navigation label. {Locked="Settings","Agent"}
 setup.subtitle.connection_failed: "हम %{agent} को शुरू नहीं कर सके।"
 setup.subtitle.acp_missing: "%{agent} के लिए ACP सर्वर इंस्टॉल नहीं है। यह स्वचालित रूप से इंस्टॉल हो जाएगा।"  # Shown when the ordinary CLI exists but its separate ACP server is missing. %{agent} is the AI agent display name. {Locked="ACP"}
 
@@ -57,8 +57,8 @@ auth.failure_wait_timeout: "साइन इन समय पर पूरा �
 # ── चैट दृश्य (src/ui/chat.rs) ──────────────────────────────────────────────
 chat.activity_thinking: "सोच रहा है…"
 # {Locked=qps-ploc,qps-ploca,qps-plocm}
-chat.welcome_title: "इंटेलिजेंट टर्मिनल में आपका स्वागत है!"
-chat.welcome_disclaimer: "इंटेलिजेंट टर्मिनल AI का उपयोग करता है।"
+chat.welcome_title: "SWE Terminal में आपका स्वागत है!"
+chat.welcome_disclaimer: "SWE Terminal AI का उपयोग करता है।"
 chat.plan_header: "योजना:"
 chat.plan_marker_completed: "[x]"  # {Locked}
 chat.plan_marker_in_progress: "[>]"  # {Locked}
@@ -152,7 +152,7 @@ agents.status.error: "त्रुटि"
 agents.status.idle: "निष्क्रिय"
 # Program status: a terminal program has completed work. This is not process exit or connection closure.
 agents.status.completed: "पूर्ण हुआ"
-# Status badge for a session in use outside Intelligent Terminal's live registrations; detailed activity is not shown.
+# Status badge for a session in use outside SWE Terminal's live registrations; detailed activity is not shown.
 agents.status.in_use: "उपयोग में"
 
 # ── लेआउट स्वागत संकेत (src/ui/layout.rs) ──────────────────────────────────
@@ -261,7 +261,7 @@ error.wtcli_wait_for_parse: "wtcli wait-for आउटपुट पार्स �
 error.wtcli_wait_for_failed: "wtcli wait-for विफल: %{stderr}"
 
 # ── हुक्स स्थिति आउटपुट (src/main.rs) ───────────────────────────────────────
-# {Locked="CLI","PATH","wt-agent-hooks","wta","wta hooks status","%LOCALAPPDATA%","IntelligentTerminal","wta-install-hooks.log"} - टूल/CLI नाम, परिवेश चर, लॉग फ़ाइल नाम
+# {Locked="CLI","PATH","swe-hooks","wta","wta hooks status","%LOCALAPPDATA%","SWETerminal","wta-install-hooks.log"} - टूल/CLI नाम, परिवेश चर, लॉग फ़ाइल नाम
 hooks.bundle_source: "बंडल स्रोत: %{source}%{path_suffix}"
 hooks.cli_not_on_path: "✗ CLI PATH पर नहीं है"
 hooks.installed: "✓ इंस्टॉल है"
@@ -269,7 +269,7 @@ hooks.marketplace_path_stale: "⚠ मार्केटप्लेस पथ �
 hooks.installed_but_disabled: "⚠ इंस्टॉल है लेकिन अक्षम है"
 hooks.not_installed: "✗ इंस्टॉल नहीं है"
 hooks.uninstall_skipped: "छोड़ दिया गया (CLI PATH पर नहीं है)"
-hooks.install_succeeded: "✓ %{clis} के लिए wt-agent-hooks इंस्टॉल हो गया है"
+hooks.install_succeeded: "✓ %{clis} के लिए swe-hooks इंस्टॉल हो गया है"
 
 # ── Relative time and date formatting ─────────────────────────────────────
 time.just_now: "अभी-अभी"

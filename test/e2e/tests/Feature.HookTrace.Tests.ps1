@@ -12,7 +12,7 @@
 #
 #   Invoke-Pester test/e2e/tests/Feature.HookTrace.Tests.ps1 -Tag Feature
 
-BeforeDiscovery { $script:Ready = [bool](Get-AppxPackage | Where-Object { $_.Name -like '*IntelligentTerminal*' }) }
+BeforeDiscovery { $script:Ready = [bool](Get-AppxPackage | Where-Object { $_.Name -like '*SWETerminal*' }) }
 
 Describe 'Feature §10 native hook bridge' -Tag 'Feature' -Skip:(-not $script:Ready) {
     BeforeAll {
@@ -27,20 +27,20 @@ Describe 'Feature §10 native hook bridge' -Tag 'Feature' -Skip:(-not $script:Re
         # actually ships, so a guard that landed in source but never made it into the
         # package still fails here. Fall back to the repo copy for a source-only run.
         $script:BundleRoot = $null
-        if ($script:app.InstallLocation -and (Test-Path (Join-Path $script:app.InstallLocation 'wt-agent-hooks'))) {
-            $script:BundleRoot = Join-Path $script:app.InstallLocation 'wt-agent-hooks'
+        if ($script:app.InstallLocation -and (Test-Path (Join-Path $script:app.InstallLocation 'swe-hooks'))) {
+            $script:BundleRoot = Join-Path $script:app.InstallLocation 'swe-hooks'
         }
         else {
-            $src = Join-Path $PSScriptRoot '..\..\..\tools\wta\wt-agent-hooks'
+            $src = Join-Path $PSScriptRoot '..\..\..\tools\wta\swe-hooks'
             if (Test-Path $src) { $script:BundleRoot = (Resolve-Path $src).Path }
         }
         Write-ItLog -Level INFO -Message "HookTrace: bundle root = $($script:BundleRoot)"
 
         $script:BundleRel = @{
-            copilot = 'copilot\wt-agent-hooks\hooks\hooks.json'
-            claude  = 'claude\wt-agent-hooks\hooks\hooks.json'
+            copilot = 'copilot\swe-hooks\hooks\hooks.json'
+            claude  = 'claude\swe-hooks\hooks\hooks.json'
             gemini  = 'gemini-extension\hooks\hooks.json'
-            codex   = 'codex\wt-agent-hooks\hooks\hooks.json'
+            codex   = 'codex\swe-hooks\hooks\hooks.json'
             antigravity = 'antigravity\hooks.json'
         }
 
@@ -61,7 +61,7 @@ Describe 'Feature §10 native hook bridge' -Tag 'Feature' -Skip:(-not $script:Re
             # try-block), so the delimiter class must cover both, not just whitespace.
             $needle = '--event ' + [regex]::Escape($Event) + '(?=[\s;]|$)'
             if ($Cli -eq 'antigravity') {
-                foreach ($topic in $json.'wt-agent-hooks'.PSObject.Properties) {
+                foreach ($topic in $json.'swe-hooks'.PSObject.Properties) {
                     foreach ($handler in $topic.Value) {
                         $handlers = if ($handler.hooks) { $handler.hooks } else { @($handler) }
                         foreach ($hook in $handlers) {

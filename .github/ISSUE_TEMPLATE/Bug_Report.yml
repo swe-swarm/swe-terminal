@@ -6,13 +6,13 @@ body:
 - type: markdown
   attributes:
     value: |
-      Please make sure to [search for existing issues](https://github.com/microsoft/intelligent-terminal/issues) before filing a new one!
+      Please make sure to [search for existing issues](https://github.com/swe-swarm/swe-terminal/issues) before filing a new one!
 
-      If this is an application crash, please provide a [Feedback Hub](https://aka.ms/intelligent-terminal-feedback) submission link so we can find your diagnostic data on the backend. Use the appropriate category and choose "Share My Feedback" after submission to get the link.
+      For a crash, include reproduction steps and the build version. Remove credentials, prompts and private paths before sharing diagnostic excerpts.
 
 - type: input
   attributes:
-    label: Intelligent Terminal version
+    label: SWE Terminal version
     placeholder: "1.21.2701.0"
     description: |
       You can copy the version number from the About dialog. Open the About dialog by opening the menu with the "V" button (to the right of the "+" button that opens a new tab) and choosing About from the end of the list.

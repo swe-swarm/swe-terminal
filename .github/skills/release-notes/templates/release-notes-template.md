@@ -1,4 +1,4 @@
-# Intelligent Terminal vX.Y.Z
+# SWE Terminal vX.Y.Z
 
 > Base = **`<previous-release-tag>`** release tag (`<base-commit>`, build `0.1.xxxx.0`) → **latest `main`** (`<head-commit>`).
 > N new PRs. The exact build number (`0.1.xxxx.0`) is injected by CI at release time.
@@ -44,5 +44,5 @@ A huge thank you to the external contributors who helped make this release:
 
 ---
 
-_Closing call-to-action: invite users to [file issues](https://github.com/microsoft/intelligent-terminal/issues)
+_Closing call-to-action: invite users to [file issues](https://github.com/swe-swarm/swe-terminal/issues)
 while the product is in this experimental stage._

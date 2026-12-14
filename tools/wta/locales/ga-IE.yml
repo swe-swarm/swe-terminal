@@ -6,13 +6,13 @@ setup.title.not_available: "Níl an gníomhaire ar fáil"
 setup.title.sign_in: "Sínigh isteach riachtanach"
 
 # Cuirtear %{agent} in ionad ainm taispeána an ghníomhaire ag am rite.
-setup.subtitle.copilot_missing: "Níl do ghníomhaire \"%{agent}\" suiteáilte. Lean na céimeanna thíos chun é a shuiteáil. Chun gníomhairí a athrú, téigh go Teirminéal Cliste Settings > Agent."
-setup.subtitle.agent_missing: "Níl do ghníomhaire \"%{agent}\" suiteáilte. Athshuiteáil de láimh é, ansin bain triail eile as. Chun gníomhairí a athrú, téigh go Teirminéal Cliste Settings > Agent."
+setup.subtitle.copilot_missing: "Níl do ghníomhaire \"%{agent}\" suiteáilte. Lean na céimeanna thíos chun é a shuiteáil. Chun gníomhairí a athrú, téigh go SWE Terminal Settings > Agent."
+setup.subtitle.agent_missing: "Níl do ghníomhaire \"%{agent}\" suiteáilte. Athshuiteáil de láimh é, ansin bain triail eile as. Chun gníomhairí a athrú, téigh go SWE Terminal Settings > Agent."
 setup.subtitle.authentication_required: "Teastaíonn fíordheimhniú ó do ghníomhaire \"%{agent}\"."  # Shared AI-agent auth intro; %{agent} is the display name. May stand alone; when available, a space and flow-specific guidance follow.
 setup.auth.sign_in: "Lean na céimeanna thíos chun síniú isteach."  # Shared guidance for device login and initial protocol SignIn; follows the auth intro.
 setup.auth.external_sign_in: "Sínigh isteach tríd an ngníomhaire, ansin roghnaigh \"Tá mé sínithe isteach\" thíos."  # External-agent sign-in, then the setup.option.retry_auth confirmation; follows the auth intro.
 setup.auth.select_method: "Roghnaigh modh sínithe isteach chun leanúint ar aghaidh anseo."  # Shown only inside the actual sign-in method picker; follows the auth intro.
-setup.auth.switch_agent: "Chun gníomhairí a athrú, téigh go Teirminéal Cliste Settings > Agent."  # Shared auth guidance; "Agent" names the selector on the Settings "Agents" page, not the navigation label. {Locked="Settings","Agent"}
+setup.auth.switch_agent: "Chun gníomhairí a athrú, téigh go SWE Terminal Settings > Agent."  # Shared auth guidance; "Agent" names the selector on the Settings "Agents" page, not the navigation label. {Locked="Settings","Agent"}
 setup.subtitle.connection_failed: "Níorbh fhéidir %{agent} a thosú."
 setup.subtitle.acp_missing: "Níl freastalaí ACP %{agent} suiteáilte. Suiteálfar go huathoibríoch é."  # Shown when the ordinary CLI exists but its separate ACP server is missing. %{agent} is the AI agent display name. {Locked="ACP"}
 
@@ -57,8 +57,8 @@ auth.failure_wait_timeout: "Níor críochnaíodh an síniú isteach in am. Bain 
 # ── Amharc comhrá (src/ui/chat.rs) ──────────────────────────────────────────────
 chat.activity_thinking: "Ag smaoineamh…"
 # {Locked=qps-ploc,qps-ploca,qps-plocm}
-chat.welcome_title: "Fáilte go Teirminéal Cliste!"
-chat.welcome_disclaimer: "Úsáideann Teirminéal Cliste AI."
+chat.welcome_title: "Fáilte go SWE Terminal!"
+chat.welcome_disclaimer: "Úsáideann SWE Terminal AI."
 chat.plan_header: "Plean:"
 chat.plan_marker_completed: "[x]"  # {Locked}
 chat.plan_marker_in_progress: "[>]"  # {Locked}
@@ -139,7 +139,7 @@ agents.status.error: "Earráid"
 agents.status.idle: "Díomhaoin"
 # Program status: a terminal program has completed work. This is not process exit or connection closure.
 agents.status.completed: "Críochnaithe"
-# Status badge for a session in use outside Intelligent Terminal's live registrations; detailed activity is not shown.
+# Status badge for a session in use outside SWE Terminal's live registrations; detailed activity is not shown.
 agents.status.in_use: "In úsáid"
 
 # ── Leid fáilte leagan amach (src/ui/layout.rs) ──────────────────────────────
@@ -248,7 +248,7 @@ error.wtcli_wait_for_parse: "Theip ar aschur wtcli wait-for a pharsáil"
 error.wtcli_wait_for_failed: "Theip ar wtcli wait-for: %{stderr}"
 
 # ── Aschur stádais crúcaí (src/main.rs) ───────────────────────────────────
-# {Locked="CLI","PATH","wt-agent-hooks","wta","wta hooks status","%LOCALAPPDATA%","IntelligentTerminal","wta-install-hooks.log"} - ainmneacha uirlisí/CLI, athróga timpeallachta, ainmneacha comhad loga
+# {Locked="CLI","PATH","swe-hooks","wta","wta hooks status","%LOCALAPPDATA%","SWETerminal","wta-install-hooks.log"} - ainmneacha uirlisí/CLI, athróga timpeallachta, ainmneacha comhad loga
 hooks.bundle_source: "foinse beartáin: %{source}%{path_suffix}"
 hooks.cli_not_on_path: "✗ CLI níl ar PATH"
 hooks.installed: "✓ suiteáilte"
@@ -256,7 +256,7 @@ hooks.marketplace_path_stale: "⚠ conair mhargaidh as feidhm"
 hooks.installed_but_disabled: "⚠ suiteáilte ach díchumasaithe"
 hooks.not_installed: "✗ níl suiteáilte"
 hooks.uninstall_skipped: "léimthe (CLI níl ar PATH)"
-hooks.install_succeeded: "✓ wt-agent-hooks suiteáilte do %{clis}"
+hooks.install_succeeded: "✓ swe-hooks suiteáilte do %{clis}"
 # ── Relative time + date formatting (src/ui/agents_view.rs) ─────────────────
 time.just_now: "anois díreach"
 time.minute_singular: "%{count} nóiméad ó shin"

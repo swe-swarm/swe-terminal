@@ -2,7 +2,7 @@
 
 ## Abstract
 
-Intelligent Terminal sources **all** agent-session history — both host sessions
+SWE Terminal sources **all** agent-session history — both host sessions
 and in-distro **WSL** sessions — from the running agent's ACP `session/list`,
 replacing the on-disk per-CLI `history_loader` subsystem (transcript enumeration,
 title parsing, and the resume phantom-guard). The history shown in the session
@@ -344,7 +344,7 @@ wta probe-wsl-sessions --cli copilot                      # one CLI
 ```
 
 Diagnostic log (drains the child CLI's stderr — decisive for the WSL traps):
-`…\IntelligentTerminal\logs\<pkgver>\wta-probe*.log`.
+`…\SWETerminal\logs\<pkgver>\wta-probe*.log`.
 
 ## Costs & open questions
 

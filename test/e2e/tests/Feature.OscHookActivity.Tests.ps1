@@ -9,7 +9,7 @@ Describe 'Feature: native hook and OSC activity arbitration' -Tag @('Feature', '
         $script:originalEnvironment = @{}
         $script:fixtures = [Collections.Generic.List[object]]::new()
         $script:package = Get-ItTestPackage
-        if ($script:package -cnotmatch '^IntelligentTerminal\.Worktree\.[A-Za-z][A-Za-z0-9]{0,20}_rd9vj3e6a2mbr$') {
+        if ($script:package -cnotmatch '^SWETerminal\.Worktree\.[A-Za-z][A-Za-z0-9]{0,20}_rjpbba99tt37e$') {
             throw 'Select an inactive private Dev PFN built from the intended PR head; never use Store or ordinary Dev.'
         }
         $script:target = Resolve-ItApp -Package $script:package

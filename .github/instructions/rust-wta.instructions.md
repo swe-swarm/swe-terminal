@@ -24,7 +24,7 @@ and product behavior are defined in `AGENTS.md` and `tools/wta/AGENTS.md`.
 
 ## Runtime behavior
 
-- Resolve state through `runtime_paths::intelligent_terminal_root()` and logs
+- Resolve state through `runtime_paths::swe_terminal_root()` and logs
   through `logging::log_dir()`. Never construct LocalAppData/package paths by
   hand.
 - Use structured `tracing` targets and fields. Never log secrets, provider

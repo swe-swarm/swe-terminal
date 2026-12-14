@@ -49,8 +49,8 @@ jobs:
   # Rename to known/fixed name for Windows build system
   - powershell: |-
       # Create vpack directory and place item inside
-      $TargetFolder = New-Item -Type Directory '$(Build.SourcesDirectory)/IntelligentTerminal.app'
-      Get-ChildItem bundle/Microsoft.IntelligentTerminal_*.msixbundle | Move-Item (Join-Path $TargetFolder.FullName 'Microsoft.IntelligentTerminal_8wekyb3d8bbwe.msixbundle') -Verbose
+      $TargetFolder = New-Item -Type Directory '$(Build.SourcesDirectory)/SWETerminal.app'
+      Get-ChildItem bundle/SWESwarm.SWETerminal_*.msixbundle | Move-Item (Join-Path $TargetFolder.FullName 'SWESwarm.SWETerminal_rjpbba99tt37e.msixbundle') -Verbose
     displayName: Stage packages for vpack
 
   - task: PkgESVPack@12
@@ -58,9 +58,9 @@ jobs:
     env:
       SYSTEM_ACCESSTOKEN: $(System.AccessToken)
     inputs:
-      sourceDirectory: '$(Build.SourcesDirectory)/IntelligentTerminal.app'
-      description: VPack for the Intelligent Terminal Application
-      pushPkgName: IntelligentTerminal.app
+      sourceDirectory: '$(Build.SourcesDirectory)/SWETerminal.app'
+      description: VPack for the SWE Terminal Application
+      pushPkgName: SWETerminal.app
       owner: conhost
       githubToken: $(GitHubTokenForVpackProvenance)
 

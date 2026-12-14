@@ -1,22 +1,22 @@
 # Setup screen titles
-# {Locked="Intelligent Terminal"} - product name, do not translate
+# {Locked="SWE Terminal"} - product name, do not translate
 setup.title.agent_missing: "Agenten blev ikke fundet"
 setup.title.agent_error: "Forbindelsen til agenten mislykkedes"
 setup.title.not_available: "Agenten er ikke tilgængelig"
 setup.title.sign_in: "Log ind påkrævet"
 
 # %{agent} is replaced with the agent display name at runtime.
-setup.subtitle.copilot_missing: "Din agent \"%{agent}\" er ikke installeret. Følg trinene nedenfor for at installere den. For at skifte agent, gå til Intelligent Terminal Settings > Agent."
-setup.subtitle.agent_missing: "Din agent \"%{agent}\" er ikke installeret. Geninstaller den manuelt, og prøv derefter igen. For at skifte agent, gå til Intelligent Terminal Settings > Agent."
+setup.subtitle.copilot_missing: "Din agent \"%{agent}\" er ikke installeret. Følg trinene nedenfor for at installere den. For at skifte agent, gå til SWE Terminal Settings > Agent."
+setup.subtitle.agent_missing: "Din agent \"%{agent}\" er ikke installeret. Geninstaller den manuelt, og prøv derefter igen. For at skifte agent, gå til SWE Terminal Settings > Agent."
 setup.subtitle.authentication_required: "Din agent \"%{agent}\" kræver godkendelse."  # Shared AI-agent auth intro; %{agent} is the display name. May stand alone; when available, a space and flow-specific guidance follow.
 setup.auth.sign_in: "Følg trinene nedenfor for at logge ind."  # Shared guidance for device login and initial protocol SignIn; follows the auth intro.
 setup.auth.external_sign_in: "Log ind via agenten, og vælg derefter \"Jeg har logget ind\" nedenfor."  # External-agent sign-in, then the setup.option.retry_auth confirmation; follows the auth intro.
 setup.auth.select_method: "Vælg en logonmetode for at fortsætte her."  # Shown only inside the actual sign-in method picker; follows the auth intro.
-setup.auth.switch_agent: "For at skifte agent, gå til Intelligent Terminal Settings > Agent."  # Shared auth guidance; "Agent" names the selector on the Settings "Agents" page, not the navigation label. {Locked="Settings","Agent"}
+setup.auth.switch_agent: "For at skifte agent, gå til SWE Terminal Settings > Agent."  # Shared auth guidance; "Agent" names the selector on the Settings "Agents" page, not the navigation label. {Locked="Settings","Agent"}
 setup.subtitle.connection_failed: "Vi kunne ikke starte %{agent}."
 setup.subtitle.acp_missing: "ACP-serveren til %{agent} er ikke installeret. Den installeres automatisk."  # Shown when the ordinary CLI exists but its separate ACP server is missing. %{agent} is the AI agent display name. {Locked="ACP"}
 
-# {Locked="Intelligent Terminal"}
+# {Locked="SWE Terminal"}
 
 setup.option.install: "Installer %{agent}"
 setup.option.install_hint: "(Installeres automatisk)"
@@ -56,9 +56,9 @@ auth.failure_wait_timeout: "Logon blev ikke fuldført i tide. Prøv igen, når d
 
 # ── Chat view (src/ui/chat.rs) ──────────────────────────────────────────────
 chat.activity_thinking: "Tænker..."
-# {Locked="Intelligent Terminal"} - product name, do not translate
-chat.welcome_title: "Velkommen til Intelligent Terminal!"
-chat.welcome_disclaimer: "Intelligent Terminal bruger AI."
+# {Locked="SWE Terminal"} - product name, do not translate
+chat.welcome_title: "Velkommen til SWE Terminal!"
+chat.welcome_disclaimer: "SWE Terminal bruger AI."
 chat.plan_header: "Plan:"
 chat.plan_marker_completed: "[x]"  # {Locked}
 chat.plan_marker_in_progress: "[>]"  # {Locked}
@@ -140,7 +140,7 @@ agents.status.error: "Fejl"
 agents.status.idle: "Inaktiv"
 # Program status: a terminal program has completed work. This is not process exit or connection closure.
 agents.status.completed: "Fuldført"
-# Status badge for a session in use outside Intelligent Terminal's live registrations; detailed activity is not shown.
+# Status badge for a session in use outside SWE Terminal's live registrations; detailed activity is not shown.
 agents.status.in_use: "I brug"
 
 # ── Layout welcome hint (src/ui/layout.rs) ──────────────────────────────────
@@ -250,7 +250,7 @@ error.wtcli_wait_for_parse: "Failed to parse wtcli wait-for output"
 error.wtcli_wait_for_failed: "wtcli wait-for failed: %{stderr}"
 
 # ── Hooks status output (src/main.rs) ───────────────────────────────────────
-# {Locked="CLI","PATH","wt-agent-hooks","wta","wta hooks status","%LOCALAPPDATA%","IntelligentTerminal","wta-install-hooks.log"} - tool/CLI names, env vars, log file names
+# {Locked="CLI","PATH","swe-hooks","wta","wta hooks status","%LOCALAPPDATA%","SWETerminal","wta-install-hooks.log"} - tool/CLI names, env vars, log file names
 hooks.bundle_source: "bundle source: %{source}%{path_suffix}"
 hooks.cli_not_on_path: "✗ CLI not on PATH"
 hooks.installed: "✓ installed"
@@ -258,7 +258,7 @@ hooks.marketplace_path_stale: "⚠ marketplace path stale"
 hooks.installed_but_disabled: "⚠ installed but disabled"
 hooks.not_installed: "✗ not installed"
 hooks.uninstall_skipped: "skipped (CLI not on PATH)"
-hooks.install_succeeded: "✓ wt-agent-hooks installeret for %{clis}"
+hooks.install_succeeded: "✓ swe-hooks installeret for %{clis}"
 
 # ── Relative time and date formatting (src/ui/agents_view.rs) ───────────────
 time.just_now: "lige nu"

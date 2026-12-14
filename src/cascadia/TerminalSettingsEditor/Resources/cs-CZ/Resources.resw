@@ -358,7 +358,7 @@
     <comment>This text is shown next to a list of choices.</comment>
   </data>
   <data name="Globals_TextMeasurement.HelpText" xml:space="preserve">
-    <value>Mění způsob seskupování příchozího textu do buněk. Možnost "Shluky grafémů" je nejmodernější a nejlépe odpovídá standardu Unicode, zatímco "wcswidth" je běžný přístup v systému UNIX a "Konzola Windows" napodobuje dřívější chování systému Windows. Změna vyžaduje restart aplikace Inteligentní Terminál a vztahuje se pouze na aplikace spuštěné z ní.</value>
+    <value>Mění způsob seskupování příchozího textu do buněk. Možnost "Shluky grafémů" je nejmodernější a nejlépe odpovídá standardu Unicode, zatímco "wcswidth" je běžný přístup v systému UNIX a "Konzola Windows" napodobuje dřívější chování systému Windows. Změna vyžaduje restart aplikace SWE Terminal a vztahuje se pouze na aplikace spuštěné z ní.</value>
   </data>
   <data name="Globals_TextMeasurement_Graphemes.Text" xml:space="preserve">
     <value>Shluky grafémů</value>
@@ -376,7 +376,7 @@
     <comment>A label for a drop down selector, referring to the East Asian Ambiguous Width Unicode specification.</comment>
   </data>
   <data name="Globals_AmbiguousWidth.HelpText" xml:space="preserve">
-    <value>Nastaví šířku východoasijských znaků s nejednoznačnou šířkou. Možnost "Úzké" (výchozí) upřednostňuje kompatibilitu, zatímco "Široké" upřednostňuje čitelnost s mnoha písmy CJK. V režimu "Široké" nemusí některé aplikace fungovat správně a mohou způsobovat nepravidelný pohyb kurzoru. Změna vyžaduje restart aplikace Inteligentní Terminál a vztahuje se pouze na aplikace spuštěné z ní.</value>
+    <value>Nastaví šířku východoasijských znaků s nejednoznačnou šířkou. Možnost "Úzké" (výchozí) upřednostňuje kompatibilitu, zatímco "Široké" upřednostňuje čitelnost s mnoha písmy CJK. V režimu "Široké" nemusí některé aplikace fungovat správně a mohou způsobovat nepravidelný pohyb kurzoru. Změna vyžaduje restart aplikace SWE Terminal a vztahuje se pouze na aplikace spuštěné z ní.</value>
   </data>
   <data name="Globals_AmbiguousWidth_Narrow.Text" xml:space="preserve">
     <value>Úzké</value>
@@ -582,8 +582,8 @@
     <comment>{Locked="OSC 777"}Help text for the OSC 777 desktop notification toggle.</comment>
   </data>
   <data name="Globals_AllowHeadless.Header" xml:space="preserve">
-    <value>Povolit aplikaci Inteligentní Terminál běžet na pozadí</value>
-    <comment>Header for a control to toggle support for Intelligent Terminal to run in the background.</comment>
+    <value>Povolit aplikaci SWE Terminal běžet na pozadí</value>
+    <comment>Header for a control to toggle support for SWE Terminal to run in the background.</comment>
   </data>
   <data name="Globals_DebugFeaturesEnabled.Header" xml:space="preserve">
     <value>Povolit funkce ladění</value>
@@ -2459,8 +2459,8 @@ In this context, "agent" refers to an AI agent (e.g. Copilot, Claude, Gemini), n
     <comment>As in: Always VS Never</comment>
   </data>
   <data name="Settings_PortableModeNote.Text" xml:space="preserve">
-    <value>Inteligentní Terminál běží v přenosném režimu.</value>
-    <comment>A disclaimer that indicates that Intelligent Terminal is running in a mode that saves settings to a different folder.</comment>
+    <value>SWE Terminal běží v přenosném režimu.</value>
+    <comment>A disclaimer that indicates that SWE Terminal is running in a mode that saves settings to a different folder.</comment>
   </data>
   <data name="Settings_PortableModeInfoLink.NavigateUri" xml:space="preserve">
     <value>https://go.microsoft.com/fwlink/?linkid=2229086</value>
@@ -2818,7 +2818,7 @@ In this context, "agent" refers to an AI agent (e.g. Copilot, Claude, Gemini), n
     <comment>Header for a control to toggle allowing unfocused windows to have an acrylic background.</comment>
   </data>
   <data name="Globals_ShowAdminShield.Header" xml:space="preserve">
-    <value>Zobrazovat štít v záhlaví okna, když Inteligentní Terminál běží jako správce</value>
+    <value>Zobrazovat štít v záhlaví okna, když SWE Terminal běží jako správce</value>
     <comment>Header for a control to toggle displaying a shield in the title bar of the app. "Admin" refers to elevated sessions like "run as Admin"</comment>
   </data>
   <data name="Globals_ShowTabsFullscreen.Header" xml:space="preserve">
@@ -3143,7 +3143,7 @@ In this context, "agent" refers to an AI agent (e.g. Copilot, Claude, Gemini), n
   </data>
   <data name="AIAgents_ComplianceHosting" xml:space="preserve">
     <value>Je na vás, které agenty a modely AI budete hostovat a ke kterým se rozhodnete připojit. Pokud zvolíte agenta nebo model třetí strany, společnost Microsoft je nemusí poskytovat, hostovat, provozovat ani monitorovat. Pokud používáte aplikaci {0} k interakci s agentem nebo modelem, který hostujete, činíte tak na vlastní riziko.</value>
-    <comment>First dialog paragraph. {0} is the application product display name from its existing resource, such as Intelligent Terminal, not an agent or model name. Agent means AI software. {Locked="Microsoft"} Compliance-approved wording: preserve the existing value in every locale verbatim, including agent terminology.</comment>
+    <comment>First dialog paragraph. {0} is the application product display name from its existing resource, such as SWE Terminal, not an agent or model name. Agent means AI software. {Locked="Microsoft"} Compliance-approved wording: preserve the existing value in every locale verbatim, including agent terminology.</comment>
   </data>
   <data name="AIAgents_ComplianceModels.Text" xml:space="preserve">
     <value>Pokud zvolíte model třetí strany, společnost Microsoft jeho odpovědi nefiltruje, nemoderuje ani neověřuje. Odpovídáte za zavedení vlastních řešení pro sledování původu obsahu a opatření pro zodpovědné využívání AI, například systémových pokynů, filtrů obsahu nebo jiných bezpečnostních systémů, a za kontrolu výstupu před jeho použitím; případně za ověření, že vámi zvolený model tato řešení zajišťuje za vás.</value>

@@ -1,10 +1,10 @@
 #Requires -Modules @{ ModuleName='Pester'; ModuleVersion='5.0.0' }
-# Agent-pane + autofix self-tests against a DEPLOYED Intelligent Terminal with an
+# Agent-pane + autofix self-tests against a DEPLOYED SWE Terminal with an
 # authenticated agent CLI (copilot). These exercise the actual AI features.
 #   Invoke-Pester test/e2e/selftests -Tag Agent
 
 BeforeDiscovery {
-    $script:HasPackage = [bool](Get-AppxPackage | Where-Object { $_.Name -like '*IntelligentTerminal*' })
+    $script:HasPackage = [bool](Get-AppxPackage | Where-Object { $_.Name -like '*SWETerminal*' })
     $script:HasCopilot = [bool](Get-Command copilot -ErrorAction SilentlyContinue)
 }
 

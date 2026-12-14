@@ -4,7 +4,7 @@
 # No model quota or user-profile modifications are needed.
 
 Describe 'Feature: on-demand Autofix command resolution' -Tag 'Feature' `
-    -Skip:($env:ITE2E_PACKAGE -in @('Store', 'Microsoft.IntelligentTerminal_8wekyb3d8bbwe')) {
+    -Skip:($env:ITE2E_PACKAGE -in @('Store', 'SWESwarm.SWETerminal_rjpbba99tt37e')) {
     BeforeAll {
         Import-Module (Join-Path $PSScriptRoot '..\ItE2E\ItE2E.psd1') -Force
         $package = Get-ItTestPackage

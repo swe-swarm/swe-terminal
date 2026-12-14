@@ -29,7 +29,7 @@ namespace SettingsModelUnitTests
             {
                 "guid": "{00000000-0000-0000-0000-000000000001}",
                 "name": "Renamed agent",
-                "source": "IntelligentTerminal.AgentProfiles",
+                "source": "SWETerminal.AgentProfiles",
                 "agentProfile.id": "claude"
             },
             {
@@ -40,7 +40,7 @@ namespace SettingsModelUnitTests
             {
                 "guid": "{00000000-0000-0000-0000-000000000003}",
                 "name": "Copilot",
-                "source": "IntelligentTerminal.AgentProfiles",
+                "source": "SWETerminal.AgentProfiles",
                 "agentProfile.id": "copilot"
             },
             {
@@ -128,13 +128,13 @@ namespace SettingsModelUnitTests
             "profiles": [
                 {
                     "guid": "{00000000-0000-0000-0000-000000000001}",
-                    "source": "IntelligentTerminal.AgentProfiles",
+                    "source": "SWETerminal.AgentProfiles",
                     "hidden": true
                 },
                 {
                     "guid": "{00000000-0000-0000-0000-000000000005}",
                     "name": "Uninstalled agent",
-                    "source": "IntelligentTerminal.AgentProfiles",
+                    "source": "SWETerminal.AgentProfiles",
                     "agentProfile.id": "codex"
                 }
             ]
@@ -155,7 +155,7 @@ namespace SettingsModelUnitTests
                  R"({"newTabMenu":[{"type":"separator"},{"type":"remainingProfiles"}]})",
                  R"({"newTabMenu":[{"type":"profile","profile":"Claude"},{"type":"remainingProfiles"}]})",
                  R"({"newTabMenu":[{"type":"folder","name":"All","entries":[{"type":"remainingProfiles"}]}]})",
-                 R"({"newTabMenu":[{"type":"matchProfiles","source":"IntelligentTerminal\\.AgentProfiles"},{"type":"remainingProfiles"}]})" })
+                 R"({"newTabMenu":[{"type":"matchProfiles","source":"SWETerminal\\.AgentProfiles"},{"type":"remainingProfiles"}]})" })
         {
             const auto settings = winrt::make_self<CascadiaSettings>(user, profileDefaults);
             const auto entries = settings->GlobalSettings().NewTabMenu();

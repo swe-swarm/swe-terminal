@@ -1,8 +1,8 @@
-# See program status in the Intelligent Terminal sidebar
+# See program status in the SWE Terminal sidebar
 
-If your program reports status using [OSC 7501 (Program Status Protocol)](https://www.superlogical.com/rex/docs/build/program-status), Intelligent Terminal updates the **Agent status** field for its open tab or pane automatically. For example, when a running tool asks a question, its status can change from **Working** to **Waiting for input**. This works over SSH, too, as long as the reports reach your local terminal. Multiplexers such as tmux may filter them.
+If your program reports status using [OSC 7501 (Program Status Protocol)](https://www.superlogical.com/rex/docs/build/program-status), SWE Terminal updates the **Agent status** field for its open tab or pane automatically. For example, when a running tool asks a question, its status can change from **Working** to **Waiting for input**. This works over SSH, too, as long as the reports reach your local terminal. Multiplexers such as tmux may filter them.
 
-**If you maintain the program**, have it write an OSC 7501 sequence to the terminal whenever its state changes. Intelligent Terminal displays the reported state directly in the sidebar; no shell integration or plugin is needed. For example, a PowerShell 7 program can report that it needs an answer, then switch back to working:
+**If you maintain the program**, have it write an OSC 7501 sequence to the terminal whenever its state changes. SWE Terminal displays the reported state directly in the sidebar; no shell integration or plugin is needed. For example, a PowerShell 7 program can report that it needs an answer, then switch back to working:
 
 ```powershell
 [Console]::Write("`e]7501;state=blocked:kind=question`a")
@@ -16,7 +16,7 @@ Send `state=done` when the task succeeds or `state=error` when it fails. Program
 
 To try the sample in PowerShell 7 on Windows:
 
-1. In an Intelligent Terminal PowerShell tab, run `Select-String -LiteralPath $PROFILE -Pattern 'shell-integration_v'` to find the script your profile loads. If there's no entry, [install shell integration](configuring-shell-integration-autofix.md#enabling-shell-integration) first.
+1. In an SWE Terminal PowerShell tab, run `Select-String -LiteralPath $PROFILE -Pattern 'shell-integration_v'` to find the script your profile loads. If there's no entry, [install shell integration](configuring-shell-integration-autofix.md#enabling-shell-integration) first.
 2. If the entry points to `PowerShell\shell-integration_v15.ps1` under your Documents folder, back up that file, then replace it with the linked sample, keeping the installed filename. **Do not replace `$PROFILE` itself.** The sample is based on v15; don't overwrite a different version with it.
 3. Open a new PowerShell tab, run `Start-Sleep -Seconds 10`, then switch to another tab before the command finishes. Watch the original tab in the sidebar: **Working** changes to **Completed**. Returning to the original tab acknowledges the result. If you stay in that tab, the result is acknowledged immediately and you may see **Idle** instead.
 

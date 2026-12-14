@@ -1,8 +1,8 @@
-# Intelligent Terminal PR security review
+# SWE Terminal PR security review
 
 `ghaw-pr-security` reviews immutable pull request diffs affecting product code,
 WTA, build/package logic, or GitHub automation. Its public check name is
-**Intelligent Terminal Security Review**.
+**SWE Terminal Security Review**.
 
 ## What this adds over ordinary Copilot review
 

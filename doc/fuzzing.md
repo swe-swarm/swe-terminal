@@ -1,6 +1,6 @@
 # Fuzzing
 
-Intelligent Terminal uses [LibFuzzer](https://www.llvm.org/docs/LibFuzzer.html) with
+SWE Terminal uses [LibFuzzer](https://www.llvm.org/docs/LibFuzzer.html) with
 Address Sanitizer (ASan) to fuzz-test parsing and input-handling code. Fuzzing
 jobs run automatically in CI via the `fuzz.yml` pipeline and are submitted to
 OneFuzz for continuous coverage.
@@ -119,7 +119,7 @@ Debug build.
          "rebootAfterSetup": false,
          "oneFuzzJobs": [
            {
-             "projectName": "IntelligentTerminal.YourModule",
+             "projectName": "SWETerminal.YourModule",
              "targetName": "YourModule_Fuzzer"
            }
          ],

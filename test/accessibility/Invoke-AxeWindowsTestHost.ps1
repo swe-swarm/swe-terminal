@@ -36,7 +36,7 @@ Add-Type -TypeDefinition @'
 using System;
 using System.Runtime.InteropServices;
 
-namespace IntelligentTerminal.Accessibility
+namespace SWETerminal.Accessibility
 {
     [Flags]
     public enum ActivateOptions
@@ -257,7 +257,7 @@ try
     {
         Remove-Item -LiteralPath $axeResultPath -Force
     }
-    [IntelligentTerminal.Accessibility.PackagedApp]::VerifyInteractiveDesktop()
+    [SWETerminal.Accessibility.PackagedApp]::VerifyInteractiveDesktop()
     [xml]$manifest = Get-Content -LiteralPath $resolvedManifest -Raw
     $previousPackage = Get-TestHostPackage -Manifest $manifest
     foreach ($dependency in $manifest.Package.Dependencies.PackageDependency)
@@ -289,7 +289,7 @@ try
     $launchSurface = if ($Surface -eq 'fre-settings') { 'fre' } else { $Surface }
     $launchArgument = if ($Surface -eq 'sidebar') { '--visual-page=sidebar' } else { "--accessibility-page=$launchSurface" }
     $activationStarted = [datetime]::UtcNow
-    $processId = [IntelligentTerminal.Accessibility.PackagedApp]::Activate(
+    $processId = [SWETerminal.Accessibility.PackagedApp]::Activate(
         $appUserModelId,
         $launchArgument)
     $ownedProcess = Get-OwnedProcess -ProcessId $processId `

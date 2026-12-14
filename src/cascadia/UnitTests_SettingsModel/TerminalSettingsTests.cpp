@@ -151,13 +151,13 @@ namespace SettingsModelUnitTests
     void TerminalSettingsTests::AgentProfileCommandlineOverrides()
     {
         static constexpr std::string_view generated{ R"({"profiles":[{"guid":"{00000000-0000-0000-0000-000000000001}",
-            "name":"Claude","source":"IntelligentTerminal.AgentProfiles","agentProfile.id":"claude",
+            "name":"Claude","source":"SWETerminal.AgentProfiles","agentProfile.id":"claude",
             "agentProfile.permissionMode":"plan","agentProfile.arguments":"--continue","defaultSplitProfile":"Shell",
             "commandline":"C:\\Native\\claude.exe"}]})" };
         const auto settings = winrt::make<implementation::CascadiaSettings>(
             std::string_view{ R"({"defaultProfile":"{00000000-0000-0000-0000-000000000001}",
                 "profiles":[{"guid":"{00000000-0000-0000-0000-000000000001}","name":"Claude",
-                             "source":"IntelligentTerminal.AgentProfiles","agentProfile.model":"chosen"}]})" },
+                             "source":"SWETerminal.AgentProfiles","agentProfile.model":"chosen"}]})" },
             generated);
         const auto profile = settings.ActiveProfiles().GetAt(0);
         winrt::get_self<implementation::Profile>(profile.CommandlineOverrideSource())->Origin(OriginTag::Generated);
@@ -256,7 +256,7 @@ namespace SettingsModelUnitTests
             std::string_view{ R"({"defaultProfile":"{00000000-0000-0000-0000-000000000001}",
                 "profiles":[{"guid":"{00000000-0000-0000-0000-000000000001}","name":"Shell","commandline":"cmd.exe"},
                             {"guid":"{00000000-0000-0000-0000-000000000002}","name":"Claude",
-                             "source":"IntelligentTerminal.AgentProfiles","agentProfile.model":"chosen",
+                             "source":"SWETerminal.AgentProfiles","agentProfile.model":"chosen",
                              "startingDirectory":"C:\\Project"}]})" },
             std::string_view{ R"({"profiles":[]})" });
         NewTerminalArgs saved;
@@ -308,7 +308,7 @@ namespace SettingsModelUnitTests
         VERIFY_ARE_EQUAL(winrt::hstring{ L"C:\\Project" }, restoredAntigravity.StartingDirectory());
         VERIFY_IS_TRUE(TerminalSettings::CreateForPreview(settings, restoredAntigravity)->UsesManagedAgentCommand());
         VERIFY_THROWS(::Microsoft::Terminal::AgentProfiles::Command(restoredAntigravity, true, L""), wil::ResultException);
-        const std::wstring unsupportedIdentity{ L"IntelligentTerminal.AgentProfiles:unknown-agent" };
+        const std::wstring unsupportedIdentity{ L"SWETerminal.AgentProfiles:unknown-agent" };
         const auto unsupportedGuid = Utils::CreateV5Uuid(TERMINAL_PROFILE_NAMESPACE_GUID, std::as_bytes(std::span{ unsupportedIdentity }));
         orphan.Guid(unsupportedGuid);
         saved.Profile(Utils::GuidToString(unsupportedGuid));

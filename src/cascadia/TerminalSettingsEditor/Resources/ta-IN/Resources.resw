@@ -358,7 +358,7 @@
     <comment>This text is shown next to a list of choices.</comment>
   </data>
   <data name="Globals_TextMeasurement.HelpText" xml:space="preserve">
-    <value>வரும் உரை கலங்களாகத் தொகுக்கப்படும் முறையை இது மாற்றுகிறது. "எழுத்துக் கொத்துகள்" மிகவும் நவீனமான, Unicode-க்கு ஏற்ற முறை; "wcswidth" என்பது UNIX-இல் பொதுவாகப் பயன்படும் முறை; "Windows கன்சோல்" என்பது Windows-இல் முன்பு செயல்பட்ட முறையைப் பிரதிபலிக்கிறது. இந்த அமைப்பை மாற்ற அறிவாண் முனையத்தை மறுதொடக்கம் செய்ய வேண்டும்; அதிலிருந்து தொடங்கப்படும் பயன்பாடுகளுக்கு மட்டுமே இது பொருந்தும்.</value>
+    <value>வரும் உரை கலங்களாகத் தொகுக்கப்படும் முறையை இது மாற்றுகிறது. "எழுத்துக் கொத்துகள்" மிகவும் நவீனமான, Unicode-க்கு ஏற்ற முறை; "wcswidth" என்பது UNIX-இல் பொதுவாகப் பயன்படும் முறை; "Windows கன்சோல்" என்பது Windows-இல் முன்பு செயல்பட்ட முறையைப் பிரதிபலிக்கிறது. இந்த அமைப்பை மாற்ற SWE Terminal-ஐ மறுதொடக்கம் செய்ய வேண்டும்; அதிலிருந்து தொடங்கப்படும் பயன்பாடுகளுக்கு மட்டுமே இது பொருந்தும்.</value>
   </data>
   <data name="Globals_TextMeasurement_Graphemes.Text" xml:space="preserve">
     <value>எழுத்துக் கொத்துகள்</value>
@@ -376,7 +376,7 @@
     <comment>A label for a drop down selector, referring to the East Asian Ambiguous Width Unicode specification.</comment>
   </data>
   <data name="Globals_AmbiguousWidth.HelpText" xml:space="preserve">
-    <value>கிழக்காசியத் தெளிவற்ற அகல எழுத்துகளுக்கான அகலத்தை அமைக்கிறது. "குறுகிய" (இயல்புநிலை) இணக்கத்தன்மைக்கு முன்னுரிமை அளிக்கிறது; "அகலமான" பல CJK எழுத்துருக்களில் படிப்பதற்கு முன்னுரிமை அளிக்கிறது. "அகலமான" பயன்முறையில் சில பயன்பாடுகள் சரியாக இயங்காமல் சுட்டி ஒழுங்கின்றி நகரக்கூடும். இந்த அமைப்பை மாற்ற அறிவாண் முனையத்தை மறுதொடக்கம் செய்ய வேண்டும்; அதிலிருந்து தொடங்கப்படும் பயன்பாடுகளுக்கு மட்டுமே இது பொருந்தும்.</value>
+    <value>கிழக்காசியத் தெளிவற்ற அகல எழுத்துகளுக்கான அகலத்தை அமைக்கிறது. "குறுகிய" (இயல்புநிலை) இணக்கத்தன்மைக்கு முன்னுரிமை அளிக்கிறது; "அகலமான" பல CJK எழுத்துருக்களில் படிப்பதற்கு முன்னுரிமை அளிக்கிறது. "அகலமான" பயன்முறையில் சில பயன்பாடுகள் சரியாக இயங்காமல் சுட்டி ஒழுங்கின்றி நகரக்கூடும். இந்த அமைப்பை மாற்ற SWE Terminal-ஐ மறுதொடக்கம் செய்ய வேண்டும்; அதிலிருந்து தொடங்கப்படும் பயன்பாடுகளுக்கு மட்டுமே இது பொருந்தும்.</value>
   </data>
   <data name="Globals_AmbiguousWidth_Narrow.Text" xml:space="preserve">
     <value>குறுகிய</value>
@@ -582,8 +582,8 @@
     <comment>{Locked="OSC 777"}Help text for the OSC 777 desktop notification toggle.</comment>
   </data>
   <data name="Globals_AllowHeadless.Header" xml:space="preserve">
-    <value>அறிவாண் முனையம் பின்னணியில் இயங்க அனுமதி</value>
-    <comment>Header for a control to toggle support for Intelligent Terminal to run in the background.</comment>
+    <value>SWE Terminal பின்னணியில் இயங்க அனுமதி</value>
+    <comment>Header for a control to toggle support for SWE Terminal to run in the background.</comment>
   </data>
   <data name="Globals_DebugFeaturesEnabled.Header" xml:space="preserve">
     <value>பிழைத்திருத்த அம்சங்களை இயக்கு</value>
@@ -2459,8 +2459,8 @@ In this context, "agent" refers to an AI agent (e.g. Copilot, Claude, Gemini), n
     <comment>As in: Always VS Never</comment>
   </data>
   <data name="Settings_PortableModeNote.Text" xml:space="preserve">
-    <value>அறிவாண் முனையம் எடுத்துச்செல்லக்கூடிய பயன்முறையில் இயங்குகிறது.</value>
-    <comment>A disclaimer that indicates that Intelligent Terminal is running in a mode that saves settings to a different folder.</comment>
+    <value>SWE Terminal எடுத்துச்செல்லக்கூடிய பயன்முறையில் இயங்குகிறது.</value>
+    <comment>A disclaimer that indicates that SWE Terminal is running in a mode that saves settings to a different folder.</comment>
   </data>
   <data name="Settings_PortableModeInfoLink.NavigateUri" xml:space="preserve">
     <value>https://go.microsoft.com/fwlink/?linkid=2229086</value>
@@ -2818,7 +2818,7 @@ In this context, "agent" refers to an AI agent (e.g. Copilot, Claude, Gemini), n
     <comment>Header for a control to toggle allowing unfocused windows to have an acrylic background.</comment>
   </data>
   <data name="Globals_ShowAdminShield.Header" xml:space="preserve">
-    <value>அறிவாண் முனையம் நிர்வாகியாக இயங்கும்போது தலைப்புப் பட்டையில் கேடயத்தைக் காட்டு</value>
+    <value>SWE Terminal நிர்வாகியாக இயங்கும்போது தலைப்புப் பட்டையில் கேடயத்தைக் காட்டு</value>
     <comment>Header for a control to toggle displaying a shield in the title bar of the app. "Admin" refers to elevated sessions like "run as Admin"</comment>
   </data>
   <data name="Globals_ShowTabsFullscreen.Header" xml:space="preserve">
@@ -3143,7 +3143,7 @@ In this context, "agent" refers to an AI agent (e.g. Copilot, Claude, Gemini), n
   </data>
   <data name="AIAgents_ComplianceHosting" xml:space="preserve">
     <value>நீங்கள் ஹோஸ்ட் செய்யும் மற்றும் இணைக்கத் தேர்ந்தெடுக்கும் AI முகவர்களும் மாதிரிகளும் உங்கள் விருப்பமே. மூன்றாம் தரப்பு முகவர் அல்லது மாதிரியைத் தேர்ந்தெடுத்தால், அவற்றை Microsoft வழங்காமல், ஹோஸ்ட் செய்யாமல், இயக்காமல் அல்லது கண்காணிக்காமல் இருக்கலாம். நீங்கள் ஹோஸ்ட் செய்யும் முகவர் அல்லது மாதிரியுடன் ஊடாட {0}-ஐப் பயன்படுத்தினால், அதற்கான இடரை நீங்களே ஏற்கிறீர்கள்.</value>
-    <comment>First dialog paragraph. {0} is the application product display name from its existing resource, such as Intelligent Terminal, not an agent or model name. Agent means AI software. {Locked="Microsoft"} Compliance-approved wording: preserve the existing value in every locale verbatim, including agent terminology.</comment>
+    <comment>First dialog paragraph. {0} is the application product display name from its existing resource, such as SWE Terminal, not an agent or model name. Agent means AI software. {Locked="Microsoft"} Compliance-approved wording: preserve the existing value in every locale verbatim, including agent terminology.</comment>
   </data>
   <data name="AIAgents_ComplianceModels.Text" xml:space="preserve">
     <value>மூன்றாம் தரப்பு மாதிரியைத் தேர்ந்தெடுத்தால், மாதிரியின் பதில்களை Microsoft வடிகட்டுவதில்லை, மட்டுறுத்துவதில்லை அல்லது சரிபார்ப்பதில்லை. உள்ளடக்கத்தின் மூலத்தை அறியும் உங்கள் சொந்தத் தீர்வுகள், கணினி அறிவுறுத்தல்கள், உள்ளடக்க வடிகட்டிகள் அல்லது பிற பாதுகாப்பு அமைப்புகள் போன்ற பொறுப்பான AI பாதுகாப்பு நடவடிக்கைகளைச் செயல்படுத்துவதும், வெளியீட்டைப் பயன்படுத்தும் முன் மதிப்பாய்வு செய்வதும்; அல்லது நீங்கள் தேர்ந்தெடுத்த மாதிரி உங்கள் சார்பாக இந்தத் தீர்வுகளைச் செயல்படுத்துகிறது என்பதை உறுதிசெய்வதும் உங்கள் பொறுப்பு.</value>

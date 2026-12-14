@@ -6,13 +6,13 @@ setup.title.not_available: "הסוכן אינו זמין"
 setup.title.sign_in: "נדרשת כניסה"
 
 # %{agent} מוחלף בשם התצוגה של הסוכן בזמן ריצה.
-setup.subtitle.copilot_missing: "הסוכן \"%{agent}\" אינו מותקן. בצע את השלבים שלהלן כדי להתקין אותו. כדי להחליף סוכנים, עבור אל מסוף חכם Settings > Agent."
-setup.subtitle.agent_missing: "הסוכן \"%{agent}\" אינו מותקן. התקן אותו מחדש באופן ידני ולאחר מכן נסה שוב. כדי להחליף סוכנים, עבור אל מסוף חכם Settings > Agent."
+setup.subtitle.copilot_missing: "הסוכן \"%{agent}\" אינו מותקן. בצע את השלבים שלהלן כדי להתקין אותו. כדי להחליף סוכנים, עבור אל SWE Terminal Settings > Agent."
+setup.subtitle.agent_missing: "הסוכן \"%{agent}\" אינו מותקן. התקן אותו מחדש באופן ידני ולאחר מכן נסה שוב. כדי להחליף סוכנים, עבור אל SWE Terminal Settings > Agent."
 setup.subtitle.authentication_required: "הסוכן \"%{agent}\" דורש אימות."  # Shared AI-agent auth intro; %{agent} is the display name. May stand alone; when available, a space and flow-specific guidance follow.
 setup.auth.sign_in: "בצע את השלבים שלהלן כדי להיכנס."  # Shared guidance for device login and initial protocol SignIn; follows the auth intro.
 setup.auth.external_sign_in: "היכנס דרך הסוכן ולאחר מכן בחר \"נכנסתי\" למטה."  # External-agent sign-in, then the setup.option.retry_auth confirmation; follows the auth intro.
 setup.auth.select_method: "בחר שיטת כניסה כדי להמשיך כאן."  # Shown only inside the actual sign-in method picker; follows the auth intro.
-setup.auth.switch_agent: "כדי להחליף סוכנים, עבור אל מסוף חכם Settings > Agent."  # Shared auth guidance; "Agent" names the selector on the Settings "Agents" page, not the navigation label. {Locked="Settings","Agent"}
+setup.auth.switch_agent: "כדי להחליף סוכנים, עבור אל SWE Terminal Settings > Agent."  # Shared auth guidance; "Agent" names the selector on the Settings "Agents" page, not the navigation label. {Locked="Settings","Agent"}
 setup.subtitle.connection_failed: "לא הצלחנו להפעיל את %{agent}."
 setup.subtitle.acp_missing: "שרת ה-ACP של %{agent} אינו מותקן. הוא יותקן באופן אוטומטי."  # Shown when the ordinary CLI exists but its separate ACP server is missing. %{agent} is the AI agent display name. {Locked="ACP"}
 
@@ -57,8 +57,8 @@ auth.failure_wait_timeout: "הכניסה לא הושלמה בזמן. נסה שו
 # ── תצוגת צ'אט (src/ui/chat.rs) ──────────────────────────────────────────────
 chat.activity_thinking: "חושב…"
 # {Locked=qps-ploc,qps-ploca,qps-plocm}
-chat.welcome_title: "ברוכים הבאים ל-מסוף חכם!"
-chat.welcome_disclaimer: "מסוף חכם משתמש ב-AI."
+chat.welcome_title: "ברוכים הבאים ל-SWE Terminal!"
+chat.welcome_disclaimer: "SWE Terminal משתמש ב-AI."
 chat.plan_header: "תוכנית:"
 chat.plan_marker_completed: "[x]"  # {Locked}
 chat.plan_marker_in_progress: "[>]"  # {Locked}
@@ -152,7 +152,7 @@ agents.status.error: "שגיאה"
 agents.status.idle: "לא פעיל"
 # Program status: a terminal program has completed work. This is not process exit or connection closure.
 agents.status.completed: "הושלם"
-# Status badge for a session in use outside Intelligent Terminal's live registrations; detailed activity is not shown.
+# Status badge for a session in use outside SWE Terminal's live registrations; detailed activity is not shown.
 agents.status.in_use: "בשימוש"
 
 # ── רמז ברכה בפריסה (src/ui/layout.rs) ──────────────────────────────────
@@ -261,7 +261,7 @@ error.wtcli_wait_for_parse: "כשל בניתוח פלט wtcli wait-for"
 error.wtcli_wait_for_failed: "wtcli wait-for נכשל: %{stderr}"
 
 # ── פלט מצב hooks (src/main.rs) ───────────────────────────────────────
-# {Locked="CLI","PATH","wt-agent-hooks","wta","wta hooks status","%LOCALAPPDATA%","IntelligentTerminal","wta-install-hooks.log"} - שמות כלים/CLI, משתני סביבה, שמות קובצי יומן
+# {Locked="CLI","PATH","swe-hooks","wta","wta hooks status","%LOCALAPPDATA%","SWETerminal","wta-install-hooks.log"} - שמות כלים/CLI, משתני סביבה, שמות קובצי יומן
 hooks.bundle_source: "מקור חבילה: %{source}%{path_suffix}"
 hooks.cli_not_on_path: "✗ CLI לא נמצא ב-PATH"
 hooks.installed: "✓ מותקן"
@@ -269,7 +269,7 @@ hooks.marketplace_path_stale: "⚠ נתיב חנות מיושן"
 hooks.installed_but_disabled: "⚠ מותקן אך מושבת"
 hooks.not_installed: "✗ לא מותקן"
 hooks.uninstall_skipped: "דולג (CLI לא נמצא ב-PATH)"
-hooks.install_succeeded: "✓ wt-agent-hooks מותקן עבור %{clis}"
+hooks.install_succeeded: "✓ swe-hooks מותקן עבור %{clis}"
 # ── Relative time and date formatting ───────────────────────────────────────
 time.just_now: "עכשיו"
 time.minute_singular: "לפני דקה אחת"

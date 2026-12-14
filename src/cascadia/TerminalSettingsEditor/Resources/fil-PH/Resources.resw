@@ -358,7 +358,7 @@
     <comment>This text is shown next to a list of choices.</comment>
   </data>
   <data name="Globals_TextMeasurement.HelpText" xml:space="preserve">
-    <value>Binabago nito kung paano pinapangkat sa mga cell ang papasok na teksto. Ang opsyong "Mga kumpol ng grapheme" ang pinakamoderno at wastong paraan ayon sa Unicode, habang karaniwang ginagamit sa UNIX ang "wcswidth", at ginagaya ng "Windows Console" ang dating paraan sa Windows. Kailangang i-restart ang Matalinong Terminal kapag binago ang setting na ito at nalalapat lang ito sa mga application na inilunsad mula rito.</value>
+    <value>Binabago nito kung paano pinapangkat sa mga cell ang papasok na teksto. Ang opsyong "Mga kumpol ng grapheme" ang pinakamoderno at wastong paraan ayon sa Unicode, habang karaniwang ginagamit sa UNIX ang "wcswidth", at ginagaya ng "Windows Console" ang dating paraan sa Windows. Kailangang i-restart ang SWE Terminal kapag binago ang setting na ito at nalalapat lang ito sa mga application na inilunsad mula rito.</value>
   </data>
   <data name="Globals_TextMeasurement_Graphemes.Text" xml:space="preserve">
     <value>Mga kumpol ng grapheme</value>
@@ -376,7 +376,7 @@
     <comment>A label for a drop down selector, referring to the East Asian Ambiguous Width Unicode specification.</comment>
   </data>
   <data name="Globals_AmbiguousWidth.HelpText" xml:space="preserve">
-    <value>Itinatakda ang lapad para sa mga karakter na East Asian Ambiguous. Inuuna ng "Makitid" (default) ang pagiging tugma, habang inuuna ng "Malapad" ang pagiging madaling basahin sa maraming CJK font. Sa mode na "Malapad", maaaring hindi gumana nang tama ang ilang application at maging pabago-bago ang galaw ng cursor. Kailangang i-restart ang Matalinong Terminal kapag binago ang setting na ito at nalalapat lang ito sa mga application na inilunsad mula rito.</value>
+    <value>Itinatakda ang lapad para sa mga karakter na East Asian Ambiguous. Inuuna ng "Makitid" (default) ang pagiging tugma, habang inuuna ng "Malapad" ang pagiging madaling basahin sa maraming CJK font. Sa mode na "Malapad", maaaring hindi gumana nang tama ang ilang application at maging pabago-bago ang galaw ng cursor. Kailangang i-restart ang SWE Terminal kapag binago ang setting na ito at nalalapat lang ito sa mga application na inilunsad mula rito.</value>
   </data>
   <data name="Globals_AmbiguousWidth_Narrow.Text" xml:space="preserve">
     <value>Makitid</value>
@@ -582,8 +582,8 @@
     <comment>{Locked="OSC 777"}Help text for the OSC 777 desktop notification toggle.</comment>
   </data>
   <data name="Globals_AllowHeadless.Header" xml:space="preserve">
-    <value>Payagang gumana sa background ang Matalinong Terminal</value>
-    <comment>Header for a control to toggle support for Intelligent Terminal to run in the background.</comment>
+    <value>Payagang gumana sa background ang SWE Terminal</value>
+    <comment>Header for a control to toggle support for SWE Terminal to run in the background.</comment>
   </data>
   <data name="Globals_DebugFeaturesEnabled.Header" xml:space="preserve">
     <value>Paganahin ang mga tampok sa pag-debug</value>
@@ -2459,8 +2459,8 @@ In this context, "agent" refers to an AI agent (e.g. Copilot, Claude, Gemini), n
     <comment>As in: Always VS Never</comment>
   </data>
   <data name="Settings_PortableModeNote.Text" xml:space="preserve">
-    <value>Gumagana ang Matalinong Terminal sa nadadalang mode.</value>
-    <comment>A disclaimer that indicates that Intelligent Terminal is running in a mode that saves settings to a different folder.</comment>
+    <value>Gumagana ang SWE Terminal sa nadadalang mode.</value>
+    <comment>A disclaimer that indicates that SWE Terminal is running in a mode that saves settings to a different folder.</comment>
   </data>
   <data name="Settings_PortableModeInfoLink.NavigateUri" xml:space="preserve">
     <value>https://go.microsoft.com/fwlink/?linkid=2229086</value>
@@ -2818,7 +2818,7 @@ In this context, "agent" refers to an AI agent (e.g. Copilot, Claude, Gemini), n
     <comment>Header for a control to toggle allowing unfocused windows to have an acrylic background.</comment>
   </data>
   <data name="Globals_ShowAdminShield.Header" xml:space="preserve">
-    <value>Magpakita ng kalasag sa bar ng pamagat kapag gumagana bilang Administrator ang Matalinong Terminal</value>
+    <value>Magpakita ng kalasag sa bar ng pamagat kapag gumagana bilang Administrator ang SWE Terminal</value>
     <comment>Header for a control to toggle displaying a shield in the title bar of the app. "Admin" refers to elevated sessions like "run as Admin"</comment>
   </data>
   <data name="Globals_ShowTabsFullscreen.Header" xml:space="preserve">
@@ -3143,7 +3143,7 @@ In this context, "agent" refers to an AI agent (e.g. Copilot, Claude, Gemini), n
   </data>
   <data name="AIAgents_ComplianceHosting" xml:space="preserve">
     <value>Ikaw ang nagpapasya kung aling mga AI agent at modelo ang iho-host mo at pipiliing konektahan. Kung pipili ka ng agent o modelo ng third-party, maaaring hindi ang Microsoft ang nagbibigay, nagho-host, nagpapatakbo, o sumusubaybay sa mga ito. Kung gagamitin mo ang {0} para makipag-ugnayan sa isang agent o modelong iho-host mo, gagawin mo iyon sa sarili mong panganib.</value>
-    <comment>First dialog paragraph. {0} is the application product display name from its existing resource, such as Intelligent Terminal, not an agent or model name. Agent means AI software. {Locked="Microsoft"} Compliance-approved wording: preserve the existing value in every locale verbatim, including agent terminology.</comment>
+    <comment>First dialog paragraph. {0} is the application product display name from its existing resource, such as SWE Terminal, not an agent or model name. Agent means AI software. {Locked="Microsoft"} Compliance-approved wording: preserve the existing value in every locale verbatim, including agent terminology.</comment>
   </data>
   <data name="AIAgents_ComplianceModels.Text" xml:space="preserve">
     <value>Kung pipili ka ng modelo ng third-party, hindi sinasala, minomoderate, o pinapatunayan ng Microsoft ang mga tugon ng modelo. Responsibilidad mong magpatupad ng sarili mong mga solusyon sa pagsubaybay sa pinagmulan ng nilalaman, mga hakbang para sa responsableng AI, gaya ng mga system prompt, mga filter ng nilalaman o iba pang sistemang pangkaligtasan, at suriin ang output bago mo ito gamitin; o tiyaking ipinapatupad ng napili mong modelo ang mga solusyong ito para sa iyo.</value>

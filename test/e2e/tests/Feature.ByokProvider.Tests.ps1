@@ -6,7 +6,7 @@
 
 BeforeDiscovery {
     $script:Ready = [bool](
-        (Get-AppxPackage | Where-Object { $_.Name -like '*IntelligentTerminal*' }) -and
+        (Get-AppxPackage | Where-Object { $_.Name -like '*SWETerminal*' }) -and
         (Get-Command copilot -ErrorAction SilentlyContinue) -and
         (Get-Command pwsh -ErrorAction SilentlyContinue) -and
         (Get-Command winapp -ErrorAction SilentlyContinue)
@@ -62,7 +62,7 @@ public static class ItE2ECredential
                 CredentialBlobSize = (uint)bytes.Length,
                 CredentialBlob = handle.AddrOfPinnedObject(),
                 Persist = 1,
-                UserName = "Intelligent Terminal"
+                UserName = "SWE Terminal"
             };
             if (!CredWrite(ref credential, 0))
             {
@@ -100,7 +100,7 @@ public static class ItE2ECredential
         $script:requestLog = Join-Path $env:TEMP "ite2e-byok-$([guid]::NewGuid().ToString('N')).log"
         $script:apiKey = "ite2e-key-$([guid]::NewGuid().ToString('N'))"
         $script:credentialId = "{$([guid]::NewGuid())}"
-        $script:credentialTarget = "IntelligentTerminal.LocalModelProvider/$script:credentialId"
+        $script:credentialTarget = "SWETerminal.LocalModelProvider/$script:credentialId"
         [ItE2ECredential]::Write($script:credentialTarget, $script:apiKey)
         $script:fixtureProcess = Start-Process pwsh -ArgumentList @(
             '-NoProfile',

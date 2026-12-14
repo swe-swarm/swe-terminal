@@ -358,7 +358,7 @@
     <comment>This text is shown next to a list of choices.</comment>
   </data>
   <data name="Globals_TextMeasurement.HelpText" xml:space="preserve">
-    <value>ផ្លាស់ប្ដូររបៀបដាក់អត្ថបទចូលជាក្រុមក្នុងក្រឡា។ ជម្រើស "ចង្កោមតួអក្សរ" ទំនើបបំផុត និងត្រឹមត្រូវតាម Unicode ខណៈ "wcswidth" ជាវិធីពេញនិយមលើ UNIX ហើយ "កុងសូល Windows" ធ្វើដូចរបៀបចាស់លើ Windows។ ការផ្លាស់ប្ដូរនេះត្រូវចាប់ផ្ដើមស្ថានីយឆ្លាតវៃឡើងវិញ ហើយអនុវត្តតែចំពោះកម្មវិធីដែលបើកពីក្នុងវា។</value>
+    <value>ផ្លាស់ប្ដូររបៀបដាក់អត្ថបទចូលជាក្រុមក្នុងក្រឡា។ ជម្រើស "ចង្កោមតួអក្សរ" ទំនើបបំផុត និងត្រឹមត្រូវតាម Unicode ខណៈ "wcswidth" ជាវិធីពេញនិយមលើ UNIX ហើយ "កុងសូល Windows" ធ្វើដូចរបៀបចាស់លើ Windows។ ការផ្លាស់ប្ដូរនេះត្រូវចាប់ផ្ដើមSWE Terminalឡើងវិញ ហើយអនុវត្តតែចំពោះកម្មវិធីដែលបើកពីក្នុងវា។</value>
   </data>
   <data name="Globals_TextMeasurement_Graphemes.Text" xml:space="preserve">
     <value>ចង្កោមតួអក្សរ</value>
@@ -376,7 +376,7 @@
     <comment>A label for a drop down selector, referring to the East Asian Ambiguous Width Unicode specification.</comment>
   </data>
   <data name="Globals_AmbiguousWidth.HelpText" xml:space="preserve">
-    <value>កំណត់ទទឹងសម្រាប់តួអក្សរអាស៊ីបូព៌ាដែលមានទទឹងមិនច្បាស់លាស់។ "ចង្អៀត" (លំនាំដើម) ផ្ដល់អាទិភាពដល់ភាពត្រូវគ្នា ខណៈ "ទូលាយ" ផ្ដល់អាទិភាពដល់ភាពងាយអានជាមួយពុម្ពអក្សរ CJK ជាច្រើន។ ក្នុងរបៀប "ទូលាយ" កម្មវិធីខ្លះអាចមិនដំណើរការត្រឹមត្រូវ និងធ្វើឱ្យទស្សន៍ទ្រនិចផ្លាស់ទីខុសប្រក្រតី។ ការផ្លាស់ប្ដូរនេះត្រូវចាប់ផ្ដើមស្ថានីយឆ្លាតវៃឡើងវិញ ហើយអនុវត្តតែចំពោះកម្មវិធីដែលបើកពីក្នុងវា។</value>
+    <value>កំណត់ទទឹងសម្រាប់តួអក្សរអាស៊ីបូព៌ាដែលមានទទឹងមិនច្បាស់លាស់។ "ចង្អៀត" (លំនាំដើម) ផ្ដល់អាទិភាពដល់ភាពត្រូវគ្នា ខណៈ "ទូលាយ" ផ្ដល់អាទិភាពដល់ភាពងាយអានជាមួយពុម្ពអក្សរ CJK ជាច្រើន។ ក្នុងរបៀប "ទូលាយ" កម្មវិធីខ្លះអាចមិនដំណើរការត្រឹមត្រូវ និងធ្វើឱ្យទស្សន៍ទ្រនិចផ្លាស់ទីខុសប្រក្រតី។ ការផ្លាស់ប្ដូរនេះត្រូវចាប់ផ្ដើមSWE Terminalឡើងវិញ ហើយអនុវត្តតែចំពោះកម្មវិធីដែលបើកពីក្នុងវា។</value>
   </data>
   <data name="Globals_AmbiguousWidth_Narrow.Text" xml:space="preserve">
     <value>ចង្អៀត</value>
@@ -582,8 +582,8 @@
     <comment>{Locked="OSC 777"}Help text for the OSC 777 desktop notification toggle.</comment>
   </data>
   <data name="Globals_AllowHeadless.Header" xml:space="preserve">
-    <value>អនុញ្ញាតឱ្យស្ថានីយឆ្លាតវៃដំណើរការក្នុងផ្ទៃខាងក្រោយ</value>
-    <comment>Header for a control to toggle support for Intelligent Terminal to run in the background.</comment>
+    <value>អនុញ្ញាតឱ្យSWE Terminalដំណើរការក្នុងផ្ទៃខាងក្រោយ</value>
+    <comment>Header for a control to toggle support for SWE Terminal to run in the background.</comment>
   </data>
   <data name="Globals_DebugFeaturesEnabled.Header" xml:space="preserve">
     <value>បើកមុខងារបំបាត់កំហុស</value>
@@ -2459,8 +2459,8 @@ In this context, "agent" refers to an AI agent (e.g. Copilot, Claude, Gemini), n
     <comment>As in: Always VS Never</comment>
   </data>
   <data name="Settings_PortableModeNote.Text" xml:space="preserve">
-    <value>ស្ថានីយឆ្លាតវៃកំពុងដំណើរការក្នុងរបៀបចល័ត។</value>
-    <comment>A disclaimer that indicates that Intelligent Terminal is running in a mode that saves settings to a different folder.</comment>
+    <value>SWE Terminalកំពុងដំណើរការក្នុងរបៀបចល័ត។</value>
+    <comment>A disclaimer that indicates that SWE Terminal is running in a mode that saves settings to a different folder.</comment>
   </data>
   <data name="Settings_PortableModeInfoLink.NavigateUri" xml:space="preserve">
     <value>https://go.microsoft.com/fwlink/?linkid=2229086</value>
@@ -2818,7 +2818,7 @@ In this context, "agent" refers to an AI agent (e.g. Copilot, Claude, Gemini), n
     <comment>Header for a control to toggle allowing unfocused windows to have an acrylic background.</comment>
   </data>
   <data name="Globals_ShowAdminShield.Header" xml:space="preserve">
-    <value>បង្ហាញខែលក្នុងរបារចំណងជើងពេលស្ថានីយឆ្លាតវៃដំណើរការជាអ្នកគ្រប់គ្រង</value>
+    <value>បង្ហាញខែលក្នុងរបារចំណងជើងពេលSWE Terminalដំណើរការជាអ្នកគ្រប់គ្រង</value>
     <comment>Header for a control to toggle displaying a shield in the title bar of the app. "Admin" refers to elevated sessions like "run as Admin"</comment>
   </data>
   <data name="Globals_ShowTabsFullscreen.Header" xml:space="preserve">
@@ -3143,7 +3143,7 @@ In this context, "agent" refers to an AI agent (e.g. Copilot, Claude, Gemini), n
   </data>
   <data name="AIAgents_ComplianceHosting" xml:space="preserve">
     <value>ការបង្ហោះភ្នាក់ងារ និងម៉ូដែល AI និងការជ្រើសរើសភ្ជាប់ទៅវា គឺជាជម្រើសរបស់អ្នក។ ប្រសិនបើអ្នកជ្រើសភ្នាក់ងារ ឬម៉ូដែលភាគីទីបី Microsoft អាចមិនផ្ដល់ បង្ហោះ ដំណើរការ ឬតាមដានពួកវាទេ។ ប្រសិនបើអ្នកប្រើ {0} ដើម្បីធ្វើអន្តរកម្មជាមួយភ្នាក់ងារ ឬម៉ូដែលដែលអ្នកបង្ហោះ អ្នកធ្វើដូច្នោះដោយទទួលហានិភ័យដោយខ្លួនឯង។</value>
-    <comment>First dialog paragraph. {0} is the application product display name from its existing resource, such as Intelligent Terminal, not an agent or model name. Agent means AI software. {Locked="Microsoft"} Compliance-approved wording: preserve the existing value in every locale verbatim, including agent terminology.</comment>
+    <comment>First dialog paragraph. {0} is the application product display name from its existing resource, such as SWE Terminal, not an agent or model name. Agent means AI software. {Locked="Microsoft"} Compliance-approved wording: preserve the existing value in every locale verbatim, including agent terminology.</comment>
   </data>
   <data name="AIAgents_ComplianceModels.Text" xml:space="preserve">
     <value>ប្រសិនបើអ្នកជ្រើសម៉ូដែលភាគីទីបី Microsoft មិនត្រង ត្រួតពិនិត្យមាតិកា ឬផ្ទៀងផ្ទាត់ចម្លើយរបស់ម៉ូដែលទេ។ អ្នកទទួលខុសត្រូវក្នុងការអនុវត្តដំណោះស្រាយតាមដានប្រភពមាតិកាផ្ទាល់ខ្លួន វិធានការកាត់បន្ថយហានិភ័យ AI ប្រកបដោយទំនួលខុសត្រូវ ដូចជាសំណើប្រព័ន្ធ តម្រងមាតិកា ឬប្រព័ន្ធសុវត្ថិភាពផ្សេងទៀត និងការពិនិត្យលទ្ធផលមុនប្រើវា ឬកំណត់ថាម៉ូដែលដែលអ្នកជ្រើសអនុវត្តដំណោះស្រាយទាំងនេះជំនួសអ្នក។</value>

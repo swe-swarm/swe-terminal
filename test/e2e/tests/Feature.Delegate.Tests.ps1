@@ -17,7 +17,7 @@
 # --model internally) and is covered by the settings-model UT roundtrip; non-Copilot delegate is
 # env-gated (needs Claude/Codex/Gemini installed + authenticated).
 
-BeforeDiscovery { $script:Ready = [bool]((Get-AppxPackage | Where-Object { $_.Name -like '*IntelligentTerminal*' }) -and (Get-Command copilot -ErrorAction SilentlyContinue) -and (Get-Command winapp -ErrorAction SilentlyContinue)) }
+BeforeDiscovery { $script:Ready = [bool]((Get-AppxPackage | Where-Object { $_.Name -like '*SWETerminal*' }) -and (Get-Command copilot -ErrorAction SilentlyContinue) -and (Get-Command winapp -ErrorAction SilentlyContinue)) }
 
 Describe 'Feature §5 delegate agent engine (wta delegate)' -Tag 'Feature' -Skip:(-not $script:Ready) {
     BeforeAll {

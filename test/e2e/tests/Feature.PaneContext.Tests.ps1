@@ -3,7 +3,7 @@
 # Exact checklist titles below cover routing and capture, not model-generated answers.
 
 BeforeDiscovery {
-    $script:Ready = [bool](Get-AppxPackage | Where-Object { $_.Name -like '*IntelligentTerminal*' })
+    $script:Ready = [bool](Get-AppxPackage | Where-Object { $_.Name -like '*SWETerminal*' })
 }
 
 Describe 'Feature: consolidated pane context' -Tag 'Feature' -Skip:(-not $script:Ready) {

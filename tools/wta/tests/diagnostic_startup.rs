@@ -79,7 +79,7 @@ fn diagnostic_probes_do_not_persist_startup_failures() {
         4,
         "each diagnostic owns its startup attempt"
     );
-    assert!(!scratch.0.join("IntelligentTerminal\\acp-startup").exists());
+    assert!(!scratch.0.join("SWETerminal\\acp-startup").exists());
 
     std::fs::write(&control, r#"{"mode":"ready"}"#).unwrap();
     for verb in ["probe-sessions", "probe-host-sessions"] {
@@ -100,7 +100,7 @@ fn diagnostic_probes_do_not_persist_startup_failures() {
         serde_json::json!([])
     );
     assert_eq!(starts(&scratch.0), 8);
-    assert!(!scratch.0.join("IntelligentTerminal\\acp-startup").exists());
+    assert!(!scratch.0.join("SWETerminal\\acp-startup").exists());
     let requests = std::fs::read_to_string(scratch.0.join("requests.log")).unwrap();
     assert!(!requests.contains("|method|session/new"));
     assert!(!requests.contains("|method|session/prompt"));
@@ -128,5 +128,5 @@ fn model_probe_failure_budget_is_per_invocation() {
         "lifecycle-fixture-model"
     );
     assert_eq!(starts(&scratch.0), 7);
-    assert!(!scratch.0.join("IntelligentTerminal\\acp-startup").exists());
+    assert!(!scratch.0.join("SWETerminal\\acp-startup").exists());
 }

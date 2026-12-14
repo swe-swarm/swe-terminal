@@ -358,7 +358,7 @@
     <comment>This text is shown next to a list of choices.</comment>
   </data>
   <data name="Globals_TextMeasurement.HelpText" xml:space="preserve">
-    <value>Muuttaa saapuvan tekstin ryhmittelyä soluihin. Grafeemiklusterit on nykyaikaisin ja Unicode-standardin mukaisin tapa. wcswidth on yleinen UNIX-järjestelmissä, ja Windows-konsoli jäljittelee Windowsin aiempaa toimintaa. Muutos vaatii Älykäs Pääte -sovelluksen uudelleenkäynnistyksen ja koskee vain siitä käynnistettyjä sovelluksia.</value>
+    <value>Muuttaa saapuvan tekstin ryhmittelyä soluihin. Grafeemiklusterit on nykyaikaisin ja Unicode-standardin mukaisin tapa. wcswidth on yleinen UNIX-järjestelmissä, ja Windows-konsoli jäljittelee Windowsin aiempaa toimintaa. Muutos vaatii SWE Terminal -sovelluksen uudelleenkäynnistyksen ja koskee vain siitä käynnistettyjä sovelluksia.</value>
   </data>
   <data name="Globals_TextMeasurement_Graphemes.Text" xml:space="preserve">
     <value>Grafeemiklusterit</value>
@@ -376,7 +376,7 @@
     <comment>A label for a drop down selector, referring to the East Asian Ambiguous Width Unicode specification.</comment>
   </data>
   <data name="Globals_AmbiguousWidth.HelpText" xml:space="preserve">
-    <value>Määrittää itäaasialaisten leveydeltään monitulkintaisten merkkien leveyden. Kapea (oletus) painottaa yhteensopivuutta ja Leveä luettavuutta monilla CJK-fonteilla. Leveä-tilassa jotkin sovellukset voivat toimia virheellisesti ja kohdistin liikkua odottamattomasti. Muutos vaatii Älykäs Pääte -sovelluksen uudelleenkäynnistyksen ja koskee vain siitä käynnistettyjä sovelluksia.</value>
+    <value>Määrittää itäaasialaisten leveydeltään monitulkintaisten merkkien leveyden. Kapea (oletus) painottaa yhteensopivuutta ja Leveä luettavuutta monilla CJK-fonteilla. Leveä-tilassa jotkin sovellukset voivat toimia virheellisesti ja kohdistin liikkua odottamattomasti. Muutos vaatii SWE Terminal -sovelluksen uudelleenkäynnistyksen ja koskee vain siitä käynnistettyjä sovelluksia.</value>
   </data>
   <data name="Globals_AmbiguousWidth_Narrow.Text" xml:space="preserve">
     <value>Kapea</value>
@@ -582,8 +582,8 @@
     <comment>{Locked="OSC 777"}Help text for the OSC 777 desktop notification toggle.</comment>
   </data>
   <data name="Globals_AllowHeadless.Header" xml:space="preserve">
-    <value>Salli Älykäs Pääte -sovelluksen toimia taustalla</value>
-    <comment>Header for a control to toggle support for Intelligent Terminal to run in the background.</comment>
+    <value>Salli SWE Terminal -sovelluksen toimia taustalla</value>
+    <comment>Header for a control to toggle support for SWE Terminal to run in the background.</comment>
   </data>
   <data name="Globals_DebugFeaturesEnabled.Header" xml:space="preserve">
     <value>Ota virheenkorjausominaisuudet käyttöön</value>
@@ -2459,8 +2459,8 @@ In this context, "agent" refers to an AI agent (e.g. Copilot, Claude, Gemini), n
     <comment>As in: Always VS Never</comment>
   </data>
   <data name="Settings_PortableModeNote.Text" xml:space="preserve">
-    <value>Älykäs Pääte toimii siirrettävässä tilassa.</value>
-    <comment>A disclaimer that indicates that Intelligent Terminal is running in a mode that saves settings to a different folder.</comment>
+    <value>SWE Terminal toimii siirrettävässä tilassa.</value>
+    <comment>A disclaimer that indicates that SWE Terminal is running in a mode that saves settings to a different folder.</comment>
   </data>
   <data name="Settings_PortableModeInfoLink.NavigateUri" xml:space="preserve">
     <value>https://go.microsoft.com/fwlink/?linkid=2229086</value>
@@ -2818,7 +2818,7 @@ In this context, "agent" refers to an AI agent (e.g. Copilot, Claude, Gemini), n
     <comment>Header for a control to toggle allowing unfocused windows to have an acrylic background.</comment>
   </data>
   <data name="Globals_ShowAdminShield.Header" xml:space="preserve">
-    <value>Näytä kilpi otsikkorivillä, kun Älykäs Pääte toimii järjestelmänvalvojana</value>
+    <value>Näytä kilpi otsikkorivillä, kun SWE Terminal toimii järjestelmänvalvojana</value>
     <comment>Header for a control to toggle displaying a shield in the title bar of the app. "Admin" refers to elevated sessions like "run as Admin"</comment>
   </data>
   <data name="Globals_ShowTabsFullscreen.Header" xml:space="preserve">
@@ -3143,7 +3143,7 @@ In this context, "agent" refers to an AI agent (e.g. Copilot, Claude, Gemini), n
   </data>
   <data name="AIAgents_ComplianceHosting" xml:space="preserve">
     <value>Isännöimäsi tekoälyagentit ja -mallit, joihin päätät muodostaa yhteyden, ovat oma valintasi. Jos valitset kolmannen osapuolen agentin tai mallin, Microsoft ei välttämättä tarjoa, isännöi, ylläpidä tai valvo niitä. Jos käytät sovellusta {0} vuorovaikutukseen isännöimäsi agentin tai mallin kanssa, teet sen omalla vastuullasi.</value>
-    <comment>First dialog paragraph. {0} is the application product display name from its existing resource, such as Intelligent Terminal, not an agent or model name. Agent means AI software. {Locked="Microsoft"} Compliance-approved wording: preserve the existing value in every locale verbatim, including agent terminology.</comment>
+    <comment>First dialog paragraph. {0} is the application product display name from its existing resource, such as SWE Terminal, not an agent or model name. Agent means AI software. {Locked="Microsoft"} Compliance-approved wording: preserve the existing value in every locale verbatim, including agent terminology.</comment>
   </data>
   <data name="AIAgents_ComplianceModels.Text" xml:space="preserve">
     <value>Jos valitset kolmannen osapuolen mallin, Microsoft ei suodata, moderoi tai tarkista mallin vastauksia. Olet vastuussa omien sisällön alkuperän seurantaan tarkoitettujen ratkaisujen ja vastuullisen tekoälyn turvatoimien, kuten järjestelmäkehotteiden, sisältösuodattimien tai muiden turvallisuusjärjestelmien, toteuttamisesta sekä tulosten tarkistamisesta ennen niiden käyttöä tai sen selvittämisestä, että valitsemasi malli toteuttaa nämä ratkaisut puolestasi.</value>

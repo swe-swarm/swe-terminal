@@ -4,7 +4,7 @@
 #
 #   Invoke-Pester test/e2e/tests/Feature.WtcliPublishStdin.Tests.ps1 -Tag Feature
 
-BeforeDiscovery { $script:Ready = [bool](Get-AppxPackage | Where-Object { $_.Name -like '*IntelligentTerminal*' }) }
+BeforeDiscovery { $script:Ready = [bool](Get-AppxPackage | Where-Object { $_.Name -like '*SWETerminal*' }) }
 
 Describe 'Feature: wtcli publish stdin transport' -Tag 'Feature' -Skip:(-not $script:Ready) {
     BeforeAll {

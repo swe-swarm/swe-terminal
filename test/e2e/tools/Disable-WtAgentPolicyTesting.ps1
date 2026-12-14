@@ -6,7 +6,7 @@
 .DESCRIPTION
     Self-elevates via UAC and, in YOUR hive (HKEY_USERS\<your-SID>, captured before elevation),
     removes
-        HKCU\Software\Policies\Microsoft\IntelligentTerminal
+        HKCU\Software\Policies\SWESwarm\SWETerminal
     ONLY when Enable created it (the `__wt_e2e_provisioned` marker is present). If the key
     pre-existed (real policy values), Enable did not mark it, so this script intentionally LEAVES IT
     UNTOUCHED — including any ACL write-grant Enable added to it — rather than risk clobbering real
@@ -43,7 +43,7 @@ if (-not (Test-IsAdmin)) {
     return
 }
 
-$path = "Registry::HKEY_USERS\$UserSid\SOFTWARE\Policies\Microsoft\IntelligentTerminal"
+$path = "Registry::HKEY_USERS\$UserSid\SOFTWARE\Policies\SWESwarm\SWETerminal"
 if (-not (Test-Path $path)) { Write-Host "Nothing to remove ($path absent)."; exit 0 }
 
 # Only delete the whole key if Enable-WtAgentPolicyTesting created it (marker present). If the key

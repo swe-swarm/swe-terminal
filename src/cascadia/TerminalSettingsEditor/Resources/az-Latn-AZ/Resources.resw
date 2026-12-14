@@ -358,7 +358,7 @@
     <comment>This text is shown next to a list of choices.</comment>
   </data>
   <data name="Globals_TextMeasurement.HelpText" xml:space="preserve">
-    <value>Daxil olan mətnin xanalara qruplaşdırılma üsulunu dəyişir. "Qrafem klasterləri" bunu etməyin ən müasir və Unicode-a uyğun üsuludur, "wcswidth" UNIX-də geniş yayılmış yanaşmadır, "Windows Konsolu" isə bunun əvvəllər Windows-da necə işlədiyini təkrarlayır. Bu parametrin dəyişdirilməsi Ağıllı Terminalın yenidən başladılmasını tələb edir və yalnız onun daxilindən başladılan tətbiqlərə aiddir.</value>
+    <value>Daxil olan mətnin xanalara qruplaşdırılma üsulunu dəyişir. "Qrafem klasterləri" bunu etməyin ən müasir və Unicode-a uyğun üsuludur, "wcswidth" UNIX-də geniş yayılmış yanaşmadır, "Windows Konsolu" isə bunun əvvəllər Windows-da necə işlədiyini təkrarlayır. Bu parametrin dəyişdirilməsi SWE Terminalın yenidən başladılmasını tələb edir və yalnız onun daxilindən başladılan tətbiqlərə aiddir.</value>
   </data>
   <data name="Globals_TextMeasurement_Graphemes.Text" xml:space="preserve">
     <value>Qrafem klasterləri</value>
@@ -376,7 +376,7 @@
     <comment>A label for a drop down selector, referring to the East Asian Ambiguous Width Unicode specification.</comment>
   </data>
   <data name="Globals_AmbiguousWidth.HelpText" xml:space="preserve">
-    <value>Şərqi Asiya eni qeyri-müəyyən simvolları üçün istifadə olunan eni təyin edir. "Dar" (standart) uyğunluğa, "Geniş" isə bir çox CJK şrifti ilə oxunaqlılığa üstünlük verir. "Geniş" rejimində bəzi tətbiqlər düzgün işləməyə bilər və kursorun nizamsız hərəkətinə səbəb ola bilər. Bu parametrin dəyişdirilməsi Ağıllı Terminalın yenidən başladılmasını tələb edir və yalnız onun daxilindən başladılan tətbiqlərə aiddir.</value>
+    <value>Şərqi Asiya eni qeyri-müəyyən simvolları üçün istifadə olunan eni təyin edir. "Dar" (standart) uyğunluğa, "Geniş" isə bir çox CJK şrifti ilə oxunaqlılığa üstünlük verir. "Geniş" rejimində bəzi tətbiqlər düzgün işləməyə bilər və kursorun nizamsız hərəkətinə səbəb ola bilər. Bu parametrin dəyişdirilməsi SWE Terminalın yenidən başladılmasını tələb edir və yalnız onun daxilindən başladılan tətbiqlərə aiddir.</value>
   </data>
   <data name="Globals_AmbiguousWidth_Narrow.Text" xml:space="preserve">
     <value>Dar</value>
@@ -582,8 +582,8 @@
     <comment>{Locked="OSC 777"}Help text for the OSC 777 desktop notification toggle.</comment>
   </data>
   <data name="Globals_AllowHeadless.Header" xml:space="preserve">
-    <value>Ağıllı Terminalın arxa planda işləməsinə icazə ver</value>
-    <comment>Header for a control to toggle support for Intelligent Terminal to run in the background.</comment>
+    <value>SWE Terminalın arxa planda işləməsinə icazə ver</value>
+    <comment>Header for a control to toggle support for SWE Terminal to run in the background.</comment>
   </data>
   <data name="Globals_DebugFeaturesEnabled.Header" xml:space="preserve">
     <value>Sazlama funksiyalarını aktivləşdir</value>
@@ -2459,8 +2459,8 @@ In this context, "agent" refers to an AI agent (e.g. Copilot, Claude, Gemini), n
     <comment>As in: Always VS Never</comment>
   </data>
   <data name="Settings_PortableModeNote.Text" xml:space="preserve">
-    <value>Ağıllı Terminal daşınan rejimdə işləyir.</value>
-    <comment>A disclaimer that indicates that Intelligent Terminal is running in a mode that saves settings to a different folder.</comment>
+    <value>SWE Terminal daşınan rejimdə işləyir.</value>
+    <comment>A disclaimer that indicates that SWE Terminal is running in a mode that saves settings to a different folder.</comment>
   </data>
   <data name="Settings_PortableModeInfoLink.NavigateUri" xml:space="preserve">
     <value>https://go.microsoft.com/fwlink/?linkid=2229086</value>
@@ -2818,7 +2818,7 @@ In this context, "agent" refers to an AI agent (e.g. Copilot, Claude, Gemini), n
     <comment>Header for a control to toggle allowing unfocused windows to have an acrylic background.</comment>
   </data>
   <data name="Globals_ShowAdminShield.Header" xml:space="preserve">
-    <value>Ağıllı Terminal inzibatçı kimi işləyərkən başlıq zolağında qalxan göstər</value>
+    <value>SWE Terminal inzibatçı kimi işləyərkən başlıq zolağında qalxan göstər</value>
     <comment>Header for a control to toggle displaying a shield in the title bar of the app. "Admin" refers to elevated sessions like "run as Admin"</comment>
   </data>
   <data name="Globals_ShowTabsFullscreen.Header" xml:space="preserve">
@@ -3143,7 +3143,7 @@ In this context, "agent" refers to an AI agent (e.g. Copilot, Claude, Gemini), n
   </data>
   <data name="AIAgents_ComplianceHosting" xml:space="preserve">
     <value>Özünüzün yerləşdirdiyiniz və qoşulmağı seçdiyiniz AI agentləri və modelləri sizin seçiminizdir. Üçüncü tərəf agenti və ya modeli seçsəniz, Microsoft onları təmin etməyə, yerləşdirməyə, işlətməyə və ya izləməyə bilər. Özünüzün yerləşdirdiyiniz agent və ya modellə qarşılıqlı əlaqə üçün {0} istifadə edirsinizsə, bunu öz riskinizlə edirsiniz.</value>
-    <comment>First dialog paragraph. {0} is the application product display name from its existing resource, such as Intelligent Terminal, not an agent or model name. Agent means AI software. {Locked="Microsoft"} Compliance-approved wording: preserve the existing value in every locale verbatim, including agent terminology.</comment>
+    <comment>First dialog paragraph. {0} is the application product display name from its existing resource, such as SWE Terminal, not an agent or model name. Agent means AI software. {Locked="Microsoft"} Compliance-approved wording: preserve the existing value in every locale verbatim, including agent terminology.</comment>
   </data>
   <data name="AIAgents_ComplianceModels.Text" xml:space="preserve">
     <value>Üçüncü tərəf modeli seçsəniz, Microsoft model cavablarını süzgəcdən keçirmir, moderasiya etmir və ya yoxlamır. Məzmunun mənşəyini izləmək üçün öz həllərinizi, sistem sorğuları, məzmun süzgəcləri və ya digər təhlükəsizlik sistemləri kimi məsuliyyətli AI təhlükəsizlik tədbirlərini tətbiq etmək və çıxışı istifadə etməzdən əvvəl nəzərdən keçirmək; yaxud seçdiyiniz modelin bu həlləri sizin adınızdan tətbiq etdiyini müəyyən etmək sizin məsuliyyətinizdir.</value>

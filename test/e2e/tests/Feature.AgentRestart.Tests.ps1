@@ -10,7 +10,7 @@
 # aren't stably observable from E2E here (the MVP picker shows only Class B shell sessions, whose
 # panes are typically already closed → Focus returns NotFound), so E2E adds no reliable signal.
 
-BeforeDiscovery { $script:Ready = [bool]((Get-AppxPackage | Where-Object { $_.Name -like '*IntelligentTerminal*' }) -and (Get-Command copilot -ErrorAction SilentlyContinue) -and (Get-Command winapp -ErrorAction SilentlyContinue)) }
+BeforeDiscovery { $script:Ready = [bool]((Get-AppxPackage | Where-Object { $_.Name -like '*SWETerminal*' }) -and (Get-Command copilot -ErrorAction SilentlyContinue) -and (Get-Command winapp -ErrorAction SilentlyContinue)) }
 
 Describe 'Feature: agent restart' -Tag 'Feature' -Skip:(-not $script:Ready) {
     BeforeAll {

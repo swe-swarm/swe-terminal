@@ -1,6 +1,6 @@
 # Release Check List
 
-Use this checklist to validate and sign off an Intelligent Terminal release. Each test item should be checked only after the expected behavior is confirmed on the release build.
+Use this checklist to validate and sign off an SWE Terminal release. Each test item should be checked only after the expected behavior is confirmed on the release build.
 
 **Coverage markers:**
 
@@ -414,10 +414,10 @@ Net effect: UT shrinks the manual matrix to "did the wiring and UI connect", not
 
 - [ ] `C087` `[E2E]` **PowerShell shell integration installed:** Supported PowerShell profiles emit command-finished events, including non-zero marks for PowerShell-level failures on Windows PowerShell 5.1.
 - [ ] `C219` `[new]` `[E2E]` **Bash / WSL shell integration installed:** Supported bash and WSL-bash profiles emit command-finished events, and the injected `PROMPT_COMMAND` is safe under `set -u` (no errors in strict-mode shells). _(#340.)_
-- [ ] `C250` `[new]` `[E2E]` **Bash PROMPT_COMMAND rewrites preserve semantic prompt boundaries:** In Intelligent Terminal, a user hook that rebuilds `PS1` still produces one ordered `OSC 133;D/A/B` cycle per command; the same user-wide integration script stays inert in other terminals. _(#468; E2E: `Feature.BashPromptIntegration`.)_
+- [ ] `C250` `[new]` `[E2E]` **Bash PROMPT_COMMAND rewrites preserve semantic prompt boundaries:** In SWE Terminal, a user hook that rebuilds `PS1` still produces one ordered `OSC 133;D/A/B` cycle per command; the same user-wide integration script stays inert in other terminals. _(#468; E2E: `Feature.BashPromptIntegration`.)_
 - [ ] `C220` `[new]` `[E2E]` **Shells self-report identity (`OSC 9001;ShellType`):** The terminal knows which shell owns a pane — including after a nested shell (`pwsh` → `wsl` → `exit`) returns — so autofix suggests commands for the *current* shell (no PowerShell suggestions inside a WSL/bash pane). `wtcli list-panes` exposes the live shell + version per pane. _(#345.)_
 - [ ] `C088` `[E2E]` **Missing shell integration is safe:** Without shell integration, failures do not crash or produce broken UI.
-- [x] `C089` `[UT✓]` **Failure detection works:** A failing command emits an event and is detected by Intelligent Terminal. _(UT: `classify_wt_event`.)_
+- [x] `C089` `[UT✓]` **Failure detection works:** A failing command emits an event and is detected by SWE Terminal. _(UT: `classify_wt_event`.)_
 - [x] `C090` `[UT✓]` **Successful commands ignored:** Successful commands do not trigger autofix. _(UT: `classify_wt_event` + `success_exit_code_does_not_arm_autofix`.)_
 - [ ] `C230` `[new]` `[E2E]` **PowerShell parser errors trigger exactly one Autofix prompt:** A malformed PowerShell command emits a non-zero completion mark and submits one Autofix turn. _(#474; E2E: `Feature.AutofixParser`.)_
 - [ ] `C231` `[new]` `[E2E]` **Parser-error prompt redraw does not retrigger Autofix:** Pressing Enter on the fresh prompt after a parser error does not replay the prior failure or submit another Autofix turn. _(#474; E2E: `Feature.AutofixParser`.)_
@@ -607,7 +607,7 @@ Net effect: UT shrinks the manual matrix to "did the wiring and UI connect", not
 - [ ] `C171` `[E2E]` **Per-CLI hook install works:** Each supported CLI (Copilot/Claude/Gemini) installs its hook or reports why it can't; Codex hook/session support behaves per the current implementation.
 - [ ] `C274` `[new]` `[UT~]` `[E2E]` **Bundled hook runs inside its agent CLI:** A real agent CLI session executes the shipped hook command through its own shell and its events reach Terminal. _(#571; UT: `bundled_hook_commands_run_in_every_shell` runs each bundle's command line in that CLI's shell; E2E adds the CLI accepting the bundle.)_
 - [ ] `C265` `[new]` `[E2E]` **Hook failure never blocks the agent CLI:** When the protocol server is unreachable the hook fails silently and the agent CLI still completes its turn. _(#571.)_
-- [ ] `C266` `[new]` `[UT✓]` `[E2E]` **Uninstalling Terminal never blocks or spams the agent CLI:** With `wtcli.exe` gone from `PATH` — the state an Intelligent Terminal uninstall leaves behind — every stale hook registration still exits 0 and stays silent. No bundle subscribes a fail-closed per-tool-call hook anymore, so no CLI can have its tool calls denied; the guards cover the remaining lifecycle hooks, which would otherwise report a failure per turn. _(UT: `copilot_hook_variants_exit_zero_when_the_bridge_is_missing` + `codex_hooks_exit_zero_when_the_bridge_is_missing` + `gemini_hooks_exit_zero_when_the_bridge_is_missing` + `claude_hooks_exit_zero_when_the_bridge_is_missing` + `bare_hook_command_still_fails_when_the_bridge_is_missing`.)_
+- [ ] `C266` `[new]` `[UT✓]` `[E2E]` **Uninstalling Terminal never blocks or spams the agent CLI:** With `wtcli.exe` gone from `PATH` — the state an SWE Terminal uninstall leaves behind — every stale hook registration still exits 0 and stays silent. No bundle subscribes a fail-closed per-tool-call hook anymore, so no CLI can have its tool calls denied; the guards cover the remaining lifecycle hooks, which would otherwise report a failure per turn. _(UT: `copilot_hook_variants_exit_zero_when_the_bridge_is_missing` + `codex_hooks_exit_zero_when_the_bridge_is_missing` + `gemini_hooks_exit_zero_when_the_bridge_is_missing` + `claude_hooks_exit_zero_when_the_bridge_is_missing` + `bare_hook_command_still_fails_when_the_bridge_is_missing`.)_
 - [ ] `C267` `[new]` `[E2E]` **Shipped hook guards do not swallow the happy path:** Every CLI bundle's shipped command, run in the shell that CLI dispatches hooks through, still delivers its event while the bridge is present. _(#571; the uninstall guards force exit 0 either way, so delivery — not exit status — is the only oracle that separates a working guard from one wrapped around a broken command.)_
 - [ ] `C273` `[new]` `[E2E]` **OpenCode plugin reaches the bridge without a shell:** OpenCode spawns `wtcli` as an argv array rather than a shell string, so it cannot resolve the MSIX app-execution alias on `PATH`; Terminal injects `WTCLI_PATH` and the plugin's events still arrive. _(#571; the plugin swallows spawn errors by design, so only a delivered event proves it.)_
 - [ ] `C429` `[new]` `[E2E]` **OpenCode hook entrypoints deliver lifecycle to WTA:** Controlled V1/V2 SDK inputs execute the actual packaged JavaScript and cross native wtcli/COM into master-owned creation, rename, Working/Attention/Idle/Error, and Ended state with the correct pane identity. V2 preserves Working on a busy revisit and restores Idle when execution finishes while Home. This does not validate a real V2 loader or shared external server. _(E2E: `Feature.OpenCodeHookLifecycle`.)_
@@ -639,7 +639,7 @@ Net effect: UT shrinks the manual matrix to "did the wiring and UI connect", not
 
 ## 9. Packaging, process, and protocol integration
 
-**Feature definition:** Packaged Intelligent Terminal includes WTA/wtcli integration and uses the packaged COM protocol server correctly.
+**Feature definition:** Packaged SWE Terminal includes WTA/wtcli integration and uses the packaged COM protocol server correctly.
 
 - [ ] `C342` `[new]` `[E2E]` **Hooks do not activate a stopped Terminal:** Native and cached lifecycle hooks with a valid fixed package CLSID cannot start a windowless COM server. _(E2E: `Feature.HookShutdown`.)_
 - [ ] `C343` `[new]` `[E2E]` **Live hooks reuse the fixed COM class:** Native, cached, and external agent notifications reach a running server using only the existing COM address; legitimate headless listeners remain connected. _(E2E: `Feature.HookShutdown`.)_
@@ -712,7 +712,7 @@ Net effect: UT shrinks the manual matrix to "did the wiring and UI connect", not
 
 ## 11. Accessibility, localization, and UI polish
 
-**Feature definition:** Intelligent Terminal AI features should be usable with keyboard, screen readers, localization, scaling, and theme changes.
+**Feature definition:** SWE Terminal AI features should be usable with keyboard, screen readers, localization, scaling, and theme changes.
 
 - [ ] `C196` `[E2E]` **Keyboard-only FRE works:** FRE can be completed without a mouse.
 - [ ] `C197` `[E2E]` **Keyboard-only Settings works:** AI Agents settings can be configured without a mouse.

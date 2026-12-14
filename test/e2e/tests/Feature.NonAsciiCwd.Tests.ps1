@@ -29,7 +29,7 @@
 #      puts the file in the profile-default directory instead.
 
 BeforeDiscovery {
-    $script:Ready = [bool](Get-AppxPackage | Where-Object { $_.Name -like '*IntelligentTerminal*' })
+    $script:Ready = [bool](Get-AppxPackage | Where-Object { $_.Name -like '*SWETerminal*' })
 }
 
 Describe 'Feature §4 non-ASCII session working directories' -Tag 'Feature' -Skip:(-not $script:Ready) {

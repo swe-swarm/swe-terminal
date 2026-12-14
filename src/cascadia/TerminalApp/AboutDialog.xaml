@@ -54,13 +54,13 @@
         <StackPanel Margin="-12,0,0,0"
                     Orientation="Vertical">
             <HyperlinkButton x:Uid="AboutDialog_SourceCodeLink"
-                             NavigateUri="https://aka.ms/intelligent-terminal" />
+                             NavigateUri="https://github.com/swe-swarm/swe-terminal" />
             <HyperlinkButton x:Uid="AboutDialog_DocumentationLink"
-                             NavigateUri="https://aka.ms/intelligent-terminal" />
+                             NavigateUri="https://github.com/swe-swarm/swe-terminal" />
             <HyperlinkButton x:Uid="AboutDialog_ReleaseNotesLink"
-                             NavigateUri="https://aka.ms/intelligent-terminal-releases" />
+                             NavigateUri="https://github.com/swe-swarm/swe-terminal/releases" />
             <HyperlinkButton x:Uid="AboutDialog_PrivacyPolicyLink"
-                             NavigateUri="https://aka.ms/intelligent-terminal-privacy" />
+                             NavigateUri="https://github.com/swe-swarm/swe-terminal/blob/HEAD/PRIVACY.md" />
             <HyperlinkButton x:Uid="AboutDialog_ThirdPartyNoticesLink"
                              Click="_ThirdPartyNoticesOnClick" />
         </StackPanel>

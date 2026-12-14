@@ -64,7 +64,7 @@ BeforeAll {
                 }
             }
             if ($IsolatedDevProof) {
-                $pfn = 'IntelligentTerminal.Worktree.fixture_rd9vj3e6a2mbr'
+                $pfn = 'SWETerminal.Worktree.fixture_rjpbba99tt37e'
                 $moduleDir = Join-Path $runnerDir 'ItE2E'
                 New-Item -ItemType Directory -Path $moduleDir | Out-Null
                 @(
@@ -511,7 +511,7 @@ Describe 'must not execute' {
 
     It 'routes <Selector> proof through the configured isolated Dev family' -ForEach @(
         @{ Selector = 'Dev' }
-        @{ Selector = 'IntelligentTerminal.Worktree.fixture_rd9vj3e6a2mbr' }
+        @{ Selector = 'SWETerminal.Worktree.fixture_rjpbba99tt37e' }
     ) {
         $previous = $env:ITE2E_PACKAGE
         try {
@@ -542,7 +542,7 @@ Describe 'unreachable test' {
     It 'refuses Store proof even when its package is explicitly selected' {
         $previous = $env:ITE2E_PACKAGE
         try {
-            $env:ITE2E_PACKAGE = 'Microsoft.IntelligentTerminal_8wekyb3d8bbwe'
+            $env:ITE2E_PACKAGE = 'SWESwarm.SWETerminal_rjpbba99tt37e'
             $run = Invoke-ReportFixture -SeedPriorArtifacts -AdditionalArguments @(
                 '-SourceRoot', $TestDrive, '-ExpectedHead', ('f' * 40),
                 '-RecipePath', (Join-Path $TestDrive 'unused.appxrecipe'),

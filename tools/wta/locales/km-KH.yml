@@ -8,13 +8,13 @@ setup.title.not_available: "AI អេជេន្ត់មិនអាចប្�
 setup.title.sign_in: "ត្រូវការចូល"
 
 # %{agent} is replaced with the agent display name at runtime.
-setup.subtitle.copilot_missing: "AI អេជេន្ត់របស់អ្នក \"%{agent}\" មិនត្រូវបានតំឡើងទេ។ សូមធ្វើតាមជំហានខាងក្រោមដើម្បីតំឡើង។ ដើម្បីប្តូរ AI អេជេន្ត់ សូមទៅ ស្ថានីយឆ្លាតវៃ Settings > Agent។"
-setup.subtitle.agent_missing: "AI អេជេន្ត់របស់អ្នក \"%{agent}\" មិនត្រូវបានតំឡើងទេ។ សូមតំឡើងដោយដៃឡើងវិញ រួចសាកល្បង។ ដើម្បីប្តូរ AI អេជេន្ត់ សូមទៅ ស្ថានីយឆ្លាតវៃ Settings > Agent។"
+setup.subtitle.copilot_missing: "AI អេជេន្ត់របស់អ្នក \"%{agent}\" មិនត្រូវបានតំឡើងទេ។ សូមធ្វើតាមជំហានខាងក្រោមដើម្បីតំឡើង។ ដើម្បីប្តូរ AI អេជេន្ត់ សូមទៅ SWE Terminal Settings > Agent។"
+setup.subtitle.agent_missing: "AI អេជេន្ត់របស់អ្នក \"%{agent}\" មិនត្រូវបានតំឡើងទេ។ សូមតំឡើងដោយដៃឡើងវិញ រួចសាកល្បង។ ដើម្បីប្តូរ AI អេជេន្ត់ សូមទៅ SWE Terminal Settings > Agent។"
 setup.subtitle.authentication_required: "ភ្នាក់ងារ AI របស់អ្នក \"%{agent}\" ត្រូវការផ្ទៀងផ្ទាត់។"  # Shared AI-agent auth intro; %{agent} is the display name. May stand alone; when available, a space and flow-specific guidance follow.
 setup.auth.sign_in: "សូមធ្វើតាមជំហានខាងក្រោមដើម្បីចូល។"  # Shared guidance for device login and initial protocol SignIn; follows the auth intro.
 setup.auth.external_sign_in: "សូមចូលតាមរយៈ ភ្នាក់ងារ AI រួចជ្រើសរើស \"ខ្ញុំបានចូលហើយ\" ខាងក្រោម។"  # External-agent sign-in, then the setup.option.retry_auth confirmation; follows the auth intro.
 setup.auth.select_method: "សូមជ្រើសរើសវិធីចូល ដើម្បីបន្តនៅទីនេះ។"  # Shown only inside the actual sign-in method picker; follows the auth intro.
-setup.auth.switch_agent: "ដើម្បីប្តូរ AI អេជេន្ត់ សូមទៅ ស្ថានីយឆ្លាតវៃ Settings > Agent។"  # Shared auth guidance; "Agent" names the selector on the Settings "Agents" page, not the navigation label. {Locked="Settings","Agent"}
+setup.auth.switch_agent: "ដើម្បីប្តូរ AI អេជេន្ត់ សូមទៅ SWE Terminal Settings > Agent។"  # Shared auth guidance; "Agent" names the selector on the Settings "Agents" page, not the navigation label. {Locked="Settings","Agent"}
 setup.subtitle.connection_failed: "យើងមិនអាចចាប់ផ្តើម %{agent} បានទេ។"
 setup.subtitle.acp_missing: "ម៉ាស៊ីនមេ ACP សម្រាប់ %{agent} មិនទាន់ត្រូវបានតំឡើងទេ។ វានឹងត្រូវបានតំឡើងដោយស្វ័យប្រវត្តិ។"  # Shown when the ordinary CLI exists but its separate ACP server is missing. %{agent} is the AI agent display name. {Locked="ACP"}
 
@@ -59,8 +59,8 @@ auth.failure_wait_timeout: "ការចូលមិនបានបញ្ចប�
 # ── Chat view (src/ui/chat.rs) ────────────────────────────────────────────────────────────────────────
 chat.activity_thinking: "កំពុងគិត…"
 # {Locked=qps-ploc,qps-ploca,qps-plocm}
-chat.welcome_title: "សូមស្វាគមន៍មកកាន់ ស្ថានីយឆ្លាតវៃ!"
-chat.welcome_disclaimer: "ស្ថានីយឆ្លាតវៃ ប្រើ AI។"
+chat.welcome_title: "សូមស្វាគមន៍មកកាន់ SWE Terminal!"
+chat.welcome_disclaimer: "SWE Terminal ប្រើ AI។"
 # Header label for the AI agent’s step-by-step plan section
 chat.plan_header: "ផែនការ:"
 chat.plan_marker_completed: "[x]"  # {Locked}
@@ -151,7 +151,7 @@ agents.status.error: "កំហុស"
 agents.status.idle: "ទំនេរ"
 # Program status: a terminal program has completed work. This is not process exit or connection closure.
 agents.status.completed: "បានបញ្ចប់"
-# Status badge for a session in use outside Intelligent Terminal's live registrations; detailed activity is not shown.
+# Status badge for a session in use outside SWE Terminal's live registrations; detailed activity is not shown.
 agents.status.in_use: "កំពុងប្រើប្រាស់"
 
 # ── Layout welcome hint (src/ui/layout.rs) ──────────────────────────────────────────────────────────────
@@ -261,7 +261,7 @@ error.wtcli_wait_for_parse: "បរាជ័យក្នុងការវិភ
 error.wtcli_wait_for_failed: "wtcli wait-for បរាជ័យ: %{stderr}"
 
 # ── Hooks status output (src/main.rs) ───────────────────────────────────────────────────────────────
-# {Locked="CLI","PATH","wt-agent-hooks","wta","wta hooks status","%LOCALAPPDATA%","IntelligentTerminal","wta-install-hooks.log"} - tool/CLI names, env vars, log file names
+# {Locked="CLI","PATH","swe-hooks","wta","wta hooks status","%LOCALAPPDATA%","SWETerminal","wta-install-hooks.log"} - tool/CLI names, env vars, log file names
 hooks.bundle_source: "bundle source: %{source}%{path_suffix}"
 hooks.cli_not_on_path: "✗ CLI មិននៅលើ PATH"
 hooks.installed: "✓ បានតំឡើង"
@@ -271,7 +271,7 @@ hooks.marketplace_path_stale: "⚠ ផ្លូវ marketplace ហួសសម�
 hooks.installed_but_disabled: "⚠ បានតំឡើងប៉ុន្តែត្រូវបានបិទ"
 hooks.not_installed: "✗ មិនត្រូវបានតំឡើង"
 hooks.uninstall_skipped: "រំលង (CLI មិននៅលើ PATH)"
-hooks.install_succeeded: "✓ wt-agent-hooks បានតំឡើងសម្រាប់ %{clis}"
+hooks.install_succeeded: "✓ swe-hooks បានតំឡើងសម្រាប់ %{clis}"
 
 # ── Relative time and date formatting ─────────────────────────────────────
 time.just_now: "ទើបតែឥឡូវនេះ"

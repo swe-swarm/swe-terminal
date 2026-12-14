@@ -1,7 +1,7 @@
 param(
-    [string]$PfxPath = 'cert\IntelligentTerminalDev.pfx',
-    [string]$CerPath = 'artifacts\local-installer\IntelligentTerminalDev.cer',
-    [string]$Subject = 'CN=Intelligent Terminal Dev'
+    [string]$PfxPath = 'cert\SWETerminalDev.pfx',
+    [string]$CerPath = 'artifacts\local-installer\SWETerminalDev.cer',
+    [string]$Subject = 'CN=SWE SWARM'
 )
 
 $ErrorActionPreference = 'Stop'

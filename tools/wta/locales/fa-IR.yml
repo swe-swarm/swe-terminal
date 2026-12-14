@@ -6,13 +6,13 @@ setup.title.not_available: "عامل هوش مصنوعی در دسترس نیس�
 setup.title.sign_in: "ورود به سیستم لازم است"
 
 # %{agent} در زمان اجرا با نام نمایشی عامل هوش مصنوعی جایگزین می‌شود.
-setup.subtitle.copilot_missing: "عامل هوش مصنوعی \"%{agent}\" نصب نشده است. مراحل زیر را برای نصب آن دنبال کنید. برای تغییر عامل‌های هوش مصنوعی، به پایانه هوشمند Settings > Agent بروید."
-setup.subtitle.agent_missing: "عامل هوش مصنوعی \"%{agent}\" نصب نشده است. لطفاً آن را به صورت دستی دوباره نصب کنید، سپس دوباره تلاش کنید. برای تغییر عامل‌های هوش مصنوعی، به پایانه هوشمند Settings > Agent بروید."
+setup.subtitle.copilot_missing: "عامل هوش مصنوعی \"%{agent}\" نصب نشده است. مراحل زیر را برای نصب آن دنبال کنید. برای تغییر عامل‌های هوش مصنوعی، به SWE Terminal Settings > Agent بروید."
+setup.subtitle.agent_missing: "عامل هوش مصنوعی \"%{agent}\" نصب نشده است. لطفاً آن را به صورت دستی دوباره نصب کنید، سپس دوباره تلاش کنید. برای تغییر عامل‌های هوش مصنوعی، به SWE Terminal Settings > Agent بروید."
 setup.subtitle.authentication_required: "عامل هوش مصنوعی \"%{agent}\" نیاز به احراز هویت دارد."  # Shared AI-agent auth intro; %{agent} is the display name. May stand alone; when available, a space and flow-specific guidance follow.
 setup.auth.sign_in: "مراحل زیر را برای ورود دنبال کنید."  # Shared guidance for device login and initial protocol SignIn; follows the auth intro.
 setup.auth.external_sign_in: "لطفاً از طریق عامل هوش مصنوعی وارد شوید، سپس \"وارد شدم\" را در زیر انتخاب کنید."  # External-agent sign-in, then the setup.option.retry_auth confirmation; follows the auth intro.
 setup.auth.select_method: "برای ادامه در اینجا، یک روش ورود انتخاب کنید."  # Shown only inside the actual sign-in method picker; follows the auth intro.
-setup.auth.switch_agent: "برای تغییر عامل‌های هوش مصنوعی، به پایانه هوشمند Settings > Agent بروید."  # Shared auth guidance; "Agent" names the selector on the Settings "Agents" page, not the navigation label. {Locked="Settings","Agent"}
+setup.auth.switch_agent: "برای تغییر عامل‌های هوش مصنوعی، به SWE Terminal Settings > Agent بروید."  # Shared auth guidance; "Agent" names the selector on the Settings "Agents" page, not the navigation label. {Locked="Settings","Agent"}
 setup.subtitle.connection_failed: "نتوانستیم %{agent} را راه‌اندازی کنیم."
 setup.subtitle.acp_missing: "سرور ACP برای %{agent} نصب نشده است. به‌طور خودکار نصب خواهد شد."  # Shown when the ordinary CLI exists but its separate ACP server is missing. %{agent} is the AI agent display name. {Locked="ACP"}
 
@@ -57,8 +57,8 @@ auth.failure_wait_timeout: "ورود در زمان مقرر تکمیل نشد. �
 # ── نمای گفتگو (src/ui/chat.rs) ──────────────────────────────────────────────
 chat.activity_thinking: "در حال فکر کردن…"
 # {Locked=qps-ploc,qps-ploca,qps-plocm}
-chat.welcome_title: "به پایانه هوشمند خوش آمدید!"
-chat.welcome_disclaimer: "پایانه هوشمند از AI استفاده می‌کند."
+chat.welcome_title: "به SWE Terminal خوش آمدید!"
+chat.welcome_disclaimer: "SWE Terminal از AI استفاده می‌کند."
 chat.plan_header: "طرح:"
 chat.plan_marker_completed: "[x]"  # {Locked}
 chat.plan_marker_in_progress: "[>]"  # {Locked}
@@ -152,7 +152,7 @@ agents.status.error: "خطا"
 agents.status.idle: "بیکار"
 # Program status: a terminal program has completed work. This is not process exit or connection closure.
 agents.status.completed: "تکمیل شد"
-# Status badge for a session in use outside Intelligent Terminal's live registrations; detailed activity is not shown.
+# Status badge for a session in use outside SWE Terminal's live registrations; detailed activity is not shown.
 agents.status.in_use: "در حال استفاده"
 
 # ── راهنمای خوشامدگویی چیدمان (src/ui/layout.rs) ──────────────────────────────────
@@ -261,7 +261,7 @@ error.wtcli_wait_for_parse: "تجزیه خروجی wtcli wait-for ناموفق �
 error.wtcli_wait_for_failed: "wtcli wait-for ناموفق بود: %{stderr}"
 
 # ── خروجی وضعیت hooks (src/main.rs) ───────────────────────────────────────
-# {Locked="CLI","PATH","wt-agent-hooks","wta","wta hooks status","%LOCALAPPDATA%","IntelligentTerminal","wta-install-hooks.log"} - نام ابزارها/CLI، متغیرهای محیطی، نام فایل‌های گزارش
+# {Locked="CLI","PATH","swe-hooks","wta","wta hooks status","%LOCALAPPDATA%","SWETerminal","wta-install-hooks.log"} - نام ابزارها/CLI، متغیرهای محیطی، نام فایل‌های گزارش
 hooks.bundle_source: "منبع بسته: %{source}%{path_suffix}"
 hooks.cli_not_on_path: "✗ CLI در PATH نیست"
 hooks.installed: "✓ نصب شده"
@@ -269,7 +269,7 @@ hooks.marketplace_path_stale: "⚠ مسیر فروشگاه قدیمی است"
 hooks.installed_but_disabled: "⚠ نصب شده اما غیرفعال"
 hooks.not_installed: "✗ نصب نشده"
 hooks.uninstall_skipped: "رد شد (CLI در PATH نیست)"
-hooks.install_succeeded: "✓ wt-agent-hooks برای %{clis} نصب شد"
+hooks.install_succeeded: "✓ swe-hooks برای %{clis} نصب شد"
 # ── Relative time and date formatting ───────────────────────────────────────
 time.just_now: "همین حالا"
 time.minute_singular: "1 دقیقه پیش"

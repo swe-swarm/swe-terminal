@@ -45,24 +45,17 @@ Never translate these (same list as the `.resw` rules):
 ## Product name
 
 The localized product name per locale comes from
-`intelligent-terminal-translations.md` (the AppName table). `apply.mjs` fills
+`swe-terminal-translations.md` (the AppName table). `apply.mjs` fills
 `Title` from it automatically, **and also localizes the product name inside
 translatable body text** (Description, ReleaseNotes, Features) so the body
-matches the Title — e.g. de-DE "Intelligentes Terminal", zh-CN "智能终端",
-fr-FR "Terminal Intelligent". Some locales keep the English "Intelligent
-Terminal" (e.g. `en-GB`, `da-DK`); that is intentional — the table value is used
-verbatim.
+matches the Title. Use the invariant brand "SWE Terminal" across locales.
 
 > **URL-safe.** The replacement only touches the spaced, capitalized product
-> name "Intelligent Terminal". The GitHub URL form
-> `github.com/microsoft/intelligent-terminal` (hyphenated, lowercase) is never
+> name "SWE Terminal". The GitHub URL form
+> `github.com/swe-swarm/swe-terminal` (hyphenated, lowercase) is never
 > altered. Disable the behavior with `apply.mjs --no-localize-product-name`.
 >
-> **Therefore: do NOT keep "Intelligent Terminal" English inside release-note
-> bullets when translating** — let `apply.mjs` substitute the localized AppName.
-> Translators should translate the surrounding sentence and may leave the
-> product name as the en-US "Intelligent Terminal" placeholder; the script
-> localizes it.
+> Translate the surrounding sentence, not the product name.
 
 ## Per-language workflow (for the agent)
 

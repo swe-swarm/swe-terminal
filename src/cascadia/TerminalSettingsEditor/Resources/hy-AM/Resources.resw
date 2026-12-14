@@ -358,7 +358,7 @@
     <comment>This text is shown next to a list of choices.</comment>
   </data>
   <data name="Globals_TextMeasurement.HelpText" xml:space="preserve">
-    <value>Փոխում է մուտքային տեքստը բջիջների բաժանելու եղանակը։ «Գրաֆեմների խմբեր»-ը ամենաժամանակակից և Unicode-ին համապատասխան եղանակն է, «wcswidth»-ը տարածված է UNIX-ում, իսկ «Windows-ի վահանակ»-ը կրկնում է Windows-ի նախկին վարքագիծը։ Կարգավորումը փոխելուց հետո պետք է վերագործարկել Խելացի տերմինալը․ այն կիրառվում է միայն դրա ներսից գործարկվող ծրագրերի վրա։</value>
+    <value>Փոխում է մուտքային տեքստը բջիջների բաժանելու եղանակը։ «Գրաֆեմների խմբեր»-ը ամենաժամանակակից և Unicode-ին համապատասխան եղանակն է, «wcswidth»-ը տարածված է UNIX-ում, իսկ «Windows-ի վահանակ»-ը կրկնում է Windows-ի նախկին վարքագիծը։ Կարգավորումը փոխելուց հետո պետք է վերագործարկել SWE Terminal-ը․ այն կիրառվում է միայն դրա ներսից գործարկվող ծրագրերի վրա։</value>
   </data>
   <data name="Globals_TextMeasurement_Graphemes.Text" xml:space="preserve">
     <value>Գրաֆեմների խմբեր</value>
@@ -376,7 +376,7 @@
     <comment>A label for a drop down selector, referring to the East Asian Ambiguous Width Unicode specification.</comment>
   </data>
   <data name="Globals_AmbiguousWidth.HelpText" xml:space="preserve">
-    <value>Սահմանում է արևելաասիական երկիմաստ լայնությամբ նիշերի լայնությունը։ «Նեղ» (լռելյայն) տարբերակը նախընտրում է համատեղելիությունը, իսկ «Լայն»-ը՝ ընթեռնելիությունը բազմաթիվ CJK տառատեսակների դեպքում։ «Լայն» ռեժիմում որոշ ծրագրեր կարող են սխալ աշխատել և անկանոն շարժել նշիչը։ Կարգավորումը փոխելուց հետո պետք է վերագործարկել Խելացի տերմինալը․ այն կիրառվում է միայն դրա ներսից գործարկվող ծրագրերի վրա։</value>
+    <value>Սահմանում է արևելաասիական երկիմաստ լայնությամբ նիշերի լայնությունը։ «Նեղ» (լռելյայն) տարբերակը նախընտրում է համատեղելիությունը, իսկ «Լայն»-ը՝ ընթեռնելիությունը բազմաթիվ CJK տառատեսակների դեպքում։ «Լայն» ռեժիմում որոշ ծրագրեր կարող են սխալ աշխատել և անկանոն շարժել նշիչը։ Կարգավորումը փոխելուց հետո պետք է վերագործարկել SWE Terminal-ը․ այն կիրառվում է միայն դրա ներսից գործարկվող ծրագրերի վրա։</value>
   </data>
   <data name="Globals_AmbiguousWidth_Narrow.Text" xml:space="preserve">
     <value>Նեղ</value>
@@ -582,8 +582,8 @@
     <comment>{Locked="OSC 777"}Help text for the OSC 777 desktop notification toggle.</comment>
   </data>
   <data name="Globals_AllowHeadless.Header" xml:space="preserve">
-    <value>Թույլատրել Խելացի տերմինալին աշխատել ֆոնում</value>
-    <comment>Header for a control to toggle support for Intelligent Terminal to run in the background.</comment>
+    <value>Թույլատրել SWE Terminal-ին աշխատել ֆոնում</value>
+    <comment>Header for a control to toggle support for SWE Terminal to run in the background.</comment>
   </data>
   <data name="Globals_DebugFeaturesEnabled.Header" xml:space="preserve">
     <value>Միացնել վրիպազերծման հնարավորությունները</value>
@@ -2459,8 +2459,8 @@ In this context, "agent" refers to an AI agent (e.g. Copilot, Claude, Gemini), n
     <comment>As in: Always VS Never</comment>
   </data>
   <data name="Settings_PortableModeNote.Text" xml:space="preserve">
-    <value>Խելացի տերմինալն աշխատում է տեղափոխելի ռեժիմով։</value>
-    <comment>A disclaimer that indicates that Intelligent Terminal is running in a mode that saves settings to a different folder.</comment>
+    <value>SWE Terminal-ն աշխատում է տեղափոխելի ռեժիմով։</value>
+    <comment>A disclaimer that indicates that SWE Terminal is running in a mode that saves settings to a different folder.</comment>
   </data>
   <data name="Settings_PortableModeInfoLink.NavigateUri" xml:space="preserve">
     <value>https://go.microsoft.com/fwlink/?linkid=2229086</value>
@@ -2818,7 +2818,7 @@ In this context, "agent" refers to an AI agent (e.g. Copilot, Claude, Gemini), n
     <comment>Header for a control to toggle allowing unfocused windows to have an acrylic background.</comment>
   </data>
   <data name="Globals_ShowAdminShield.Header" xml:space="preserve">
-    <value>Վերնագրի գոտում ցուցադրել վահան, երբ Խելացի տերմինալն աշխատում է որպես ադմինիստրատոր</value>
+    <value>Վերնագրի գոտում ցուցադրել վահան, երբ SWE Terminal-ն աշխատում է որպես ադմինիստրատոր</value>
     <comment>Header for a control to toggle displaying a shield in the title bar of the app. "Admin" refers to elevated sessions like "run as Admin"</comment>
   </data>
   <data name="Globals_ShowTabsFullscreen.Header" xml:space="preserve">
@@ -3143,7 +3143,7 @@ In this context, "agent" refers to an AI agent (e.g. Copilot, Claude, Gemini), n
   </data>
   <data name="AIAgents_ComplianceHosting" xml:space="preserve">
     <value>Ձեր կողմից հոսթավորվող ԱԲ գործակալներն ու մոդելները և դրանց միանալու որոշումը ձեր ընտրությունն են։ Եթե ընտրում եք երրորդ կողմի գործակալ կամ մոդել, Microsoft-ը կարող է դրանք չտրամադրել, չհոսթավորել, չշահագործել կամ չվերահսկել։ Եթե օգտագործում եք {0}-ը՝ ձեր հոսթավորած գործակալի կամ մոդելի հետ փոխազդելու համար, դա անում եք ձեր ռիսկով։</value>
-    <comment>First dialog paragraph. {0} is the application product display name from its existing resource, such as Intelligent Terminal, not an agent or model name. Agent means AI software. {Locked="Microsoft"} Compliance-approved wording: preserve the existing value in every locale verbatim, including agent terminology.</comment>
+    <comment>First dialog paragraph. {0} is the application product display name from its existing resource, such as SWE Terminal, not an agent or model name. Agent means AI software. {Locked="Microsoft"} Compliance-approved wording: preserve the existing value in every locale verbatim, including agent terminology.</comment>
   </data>
   <data name="AIAgents_ComplianceModels.Text" xml:space="preserve">
     <value>Եթե ընտրում եք երրորդ կողմի մոդել, Microsoft-ը չի զտում, չի մոդերացնում և չի վավերացնում մոդելի պատասխանները։ Դուք պատասխանատու եք բովանդակության ծագումը հետևելու ձեր սեփական լուծումները, պատասխանատու ԱԲ-ի ռիսկերի մեղմման միջոցները, օրինակ՝ համակարգային հրահանգները, բովանդակության զտիչները կամ անվտանգության այլ համակարգերը ներդնելու և ելքն օգտագործելուց առաջ ստուգելու համար, կամ պարզելու, որ ձեր ընտրած մոդելն այդ լուծումներն իրականացնում է ձեր անունից։</value>

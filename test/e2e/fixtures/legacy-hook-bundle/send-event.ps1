@@ -19,7 +19,7 @@
 # Write nothing to stdout or stderr. On UserPromptSubmit / SessionStart,
 # stdout is added to the model's context — every byte leaks tokens and
 # can be a prompt-injection vector. Diagnostics go to
-# %LOCALAPPDATA%\IntelligentTerminal\logs\hook-trace.log only.
+# %LOCALAPPDATA%\SWETerminal\logs\hook-trace.log only.
 #
 # ── CLI-source identification ───────────────────────────────────────────
 # The installer hard-codes which CLI invokes this script via the
@@ -70,7 +70,7 @@ try {
     $traceDir = if ($env:WTA_HOOK_LOG_DIR) {
         $env:WTA_HOOK_LOG_DIR
     } else {
-        Join-Path $env:LOCALAPPDATA 'IntelligentTerminal\logs'
+        Join-Path $env:LOCALAPPDATA 'SWETerminal\logs'
     }
     if (-not (Test-Path -LiteralPath $traceDir)) {
         New-Item -ItemType Directory -Path $traceDir -Force -ErrorAction SilentlyContinue | Out-Null

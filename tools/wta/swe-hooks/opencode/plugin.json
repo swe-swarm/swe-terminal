@@ -1,0 +1,6 @@
+{
+  "name": "swe-hooks",
+  "version": "0.1.17",
+  "managed_by": "SWE Terminal: swe-hooks",
+  "description": "Forward OpenCode lifecycle events to SWE Terminal"
+}

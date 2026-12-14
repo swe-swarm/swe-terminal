@@ -5,7 +5,7 @@ BeforeDiscovery {
     Import-Module (Join-Path $PSScriptRoot '..\ItE2E\ItE2E.psd1') -Force
 }
 
-Describe 'Feature: History recovery' -Tag 'Feature', 'HistoryRecovery' -Skip:($env:ITE2E_PACKAGE -notlike 'IntelligentTerminal.Worktree.*') {
+Describe 'Feature: History recovery' -Tag 'Feature', 'HistoryRecovery' -Skip:($env:ITE2E_PACKAGE -notlike 'SWETerminal.Worktree.*') {
     BeforeAll {
         $ErrorActionPreference = 'Stop'
         Import-Module (Join-Path $PSScriptRoot '..\ItE2E\ItE2E.psd1') -Force

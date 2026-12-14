@@ -358,7 +358,7 @@
     <comment>This text is shown next to a list of choices.</comment>
   </data>
   <data name="Globals_TextMeasurement.HelpText" xml:space="preserve">
-    <value>Sarrerako testua gelaxkatan taldekatzeko modua aldatzen du. "Grafema-multzoak" aukerak modu modernoena eta Unicode-rekin zuzenena eskaintzen du; "wcswidth" ohikoa da UNIXen, eta "Windows kontsola" aukerak Windows-en lehen zuen portaera errepikatzen du. Ezarpena aldatzeko Terminal Adimenduna berrabiarazi behar da eta bertatik abiarazitako aplikazioei soilik eragiten die.</value>
+    <value>Sarrerako testua gelaxkatan taldekatzeko modua aldatzen du. "Grafema-multzoak" aukerak modu modernoena eta Unicode-rekin zuzenena eskaintzen du; "wcswidth" ohikoa da UNIXen, eta "Windows kontsola" aukerak Windows-en lehen zuen portaera errepikatzen du. Ezarpena aldatzeko SWE Terminal berrabiarazi behar da eta bertatik abiarazitako aplikazioei soilik eragiten die.</value>
   </data>
   <data name="Globals_TextMeasurement_Graphemes.Text" xml:space="preserve">
     <value>Grafema-multzoak</value>
@@ -376,7 +376,7 @@
     <comment>A label for a drop down selector, referring to the East Asian Ambiguous Width Unicode specification.</comment>
   </data>
   <data name="Globals_AmbiguousWidth.HelpText" xml:space="preserve">
-    <value>Ekialdeko Asiako karaktere anbiguoen zabalera ezartzen du. "Estua" aukerak (lehenetsia) bateragarritasuna lehenesten du; "Zabala" aukerak, berriz, CJK letra-tipo askorekin irakurgarritasuna. "Zabala" moduan, baliteke aplikazio batzuek behar bezala ez funtzionatzea eta kurtsorea modu irregularrean mugitzea. Ezarpen hau aldatzeko Terminal Adimenduna berrabiarazi behar da eta bertatik abiarazitako aplikazioei soilik eragiten die.</value>
+    <value>Ekialdeko Asiako karaktere anbiguoen zabalera ezartzen du. "Estua" aukerak (lehenetsia) bateragarritasuna lehenesten du; "Zabala" aukerak, berriz, CJK letra-tipo askorekin irakurgarritasuna. "Zabala" moduan, baliteke aplikazio batzuek behar bezala ez funtzionatzea eta kurtsorea modu irregularrean mugitzea. Ezarpen hau aldatzeko SWE Terminal berrabiarazi behar da eta bertatik abiarazitako aplikazioei soilik eragiten die.</value>
   </data>
   <data name="Globals_AmbiguousWidth_Narrow.Text" xml:space="preserve">
     <value>Estua</value>
@@ -582,8 +582,8 @@
     <comment>{Locked="OSC 777"}Help text for the OSC 777 desktop notification toggle.</comment>
   </data>
   <data name="Globals_AllowHeadless.Header" xml:space="preserve">
-    <value>Baimendu Terminal Adimenduna atzeko planoan exekutatzea</value>
-    <comment>Header for a control to toggle support for Intelligent Terminal to run in the background.</comment>
+    <value>Baimendu SWE Terminal atzeko planoan exekutatzea</value>
+    <comment>Header for a control to toggle support for SWE Terminal to run in the background.</comment>
   </data>
   <data name="Globals_DebugFeaturesEnabled.Header" xml:space="preserve">
     <value>Gaitu arazketa-eginbideak</value>
@@ -2459,8 +2459,8 @@ In this context, "agent" refers to an AI agent (e.g. Copilot, Claude, Gemini), n
     <comment>As in: Always VS Never</comment>
   </data>
   <data name="Settings_PortableModeNote.Text" xml:space="preserve">
-    <value>Terminal Adimenduna modu eramangarrian exekutatzen ari da.</value>
-    <comment>A disclaimer that indicates that Intelligent Terminal is running in a mode that saves settings to a different folder.</comment>
+    <value>SWE Terminal modu eramangarrian exekutatzen ari da.</value>
+    <comment>A disclaimer that indicates that SWE Terminal is running in a mode that saves settings to a different folder.</comment>
   </data>
   <data name="Settings_PortableModeInfoLink.NavigateUri" xml:space="preserve">
     <value>https://go.microsoft.com/fwlink/?linkid=2229086</value>
@@ -2818,7 +2818,7 @@ In this context, "agent" refers to an AI agent (e.g. Copilot, Claude, Gemini), n
     <comment>Header for a control to toggle allowing unfocused windows to have an acrylic background.</comment>
   </data>
   <data name="Globals_ShowAdminShield.Header" xml:space="preserve">
-    <value>Bistaratu ezkutua izenburu-barran Terminal Adimenduna administratzaile gisa exekutatzen ari denean</value>
+    <value>Bistaratu ezkutua izenburu-barran SWE Terminal administratzaile gisa exekutatzen ari denean</value>
     <comment>Header for a control to toggle displaying a shield in the title bar of the app. "Admin" refers to elevated sessions like "run as Admin"</comment>
   </data>
   <data name="Globals_ShowTabsFullscreen.Header" xml:space="preserve">
@@ -3143,7 +3143,7 @@ In this context, "agent" refers to an AI agent (e.g. Copilot, Claude, Gemini), n
   </data>
   <data name="AIAgents_ComplianceHosting" xml:space="preserve">
     <value>Zuk ostatatzen dituzun eta konektatzea aukeratzen duzun AA agente eta modeloak zure aukera dira. Hirugarren baten agente edo modelo bat aukeratzen baduzu, baliteke Microsoft-ek ez hornitzea, ostatatzea, kudeatzea edo gainbegiratzea. Zuk ostatatutako agente edo modelo batekin elkarreragiteko {0} erabiltzen baduzu, zure ardurapean egiten duzu.</value>
-    <comment>First dialog paragraph. {0} is the application product display name from its existing resource, such as Intelligent Terminal, not an agent or model name. Agent means AI software. {Locked="Microsoft"} Compliance-approved wording: preserve the existing value in every locale verbatim, including agent terminology.</comment>
+    <comment>First dialog paragraph. {0} is the application product display name from its existing resource, such as SWE Terminal, not an agent or model name. Agent means AI software. {Locked="Microsoft"} Compliance-approved wording: preserve the existing value in every locale verbatim, including agent terminology.</comment>
   </data>
   <data name="AIAgents_ComplianceModels.Text" xml:space="preserve">
     <value>Hirugarren baten modeloa aukeratzen baduzu, Microsoft-ek ez ditu modeloaren erantzunak iragazten, moderatzen edo baliozkotzen. Zure ardura da edukien jatorria jarraitzeko zure soluzioak eta AA arduratsurako arriskuak arintzeko neurriak ezartzea, hala nola sistema-gonbitak, eduki-iragazkiak edo beste segurtasun-sistema batzuk, baita irteera erabili aurretik berrikustea ere; edo hautatutako modeloak soluzio horiek zure izenean ezartzen dituela zehaztea.</value>
