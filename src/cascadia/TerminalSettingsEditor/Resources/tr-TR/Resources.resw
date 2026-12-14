@@ -358,7 +358,7 @@
     <comment>This text is shown next to a list of choices.</comment>
   </data>
   <data name="Globals_TextMeasurement.HelpText" xml:space="preserve">
-    <value>Gelen metnin hücreler halinde gruplanma biçimini değiştirir. "Grafem kümeleri" seçeneği en modern ve Unicode'a uygun yöntemdir. "wcswidth" UNIX'te yaygın bir yaklaşımdır; "Windows Konsolu" ise Windows'taki eski davranışı taklit eder. Bu ayarı değiştirmek Akıllı Terminal'in yeniden başlatılmasını gerektirir ve yalnızca içinden başlatılan uygulamalara uygulanır.</value>
+    <value>Gelen metnin hücreler halinde gruplanma biçimini değiştirir. "Grafem kümeleri" seçeneği en modern ve Unicode'a uygun yöntemdir. "wcswidth" UNIX'te yaygın bir yaklaşımdır; "Windows Konsolu" ise Windows'taki eski davranışı taklit eder. Bu ayarı değiştirmek SWE Terminal'in yeniden başlatılmasını gerektirir ve yalnızca içinden başlatılan uygulamalara uygulanır.</value>
   </data>
   <data name="Globals_TextMeasurement_Graphemes.Text" xml:space="preserve">
     <value>Grafem kümeleri</value>
@@ -376,7 +376,7 @@
     <comment>A label for a drop down selector, referring to the East Asian Ambiguous Width Unicode specification.</comment>
   </data>
   <data name="Globals_AmbiguousWidth.HelpText" xml:space="preserve">
-    <value>Doğu Asya genişliği belirsiz karakterler için kullanılacak genişliği ayarlar. "Dar" (varsayılan) uyumluluğa, "Geniş" ise birçok CJK yazı tipinde okunabilirliğe öncelik verir. "Geniş" modunda bazı uygulamalar düzgün çalışmayabilir ve düzensiz imleç hareketlerine yol açabilir. Bu ayarı değiştirmek Akıllı Terminal'in yeniden başlatılmasını gerektirir ve yalnızca içinden başlatılan uygulamalara uygulanır.</value>
+    <value>Doğu Asya genişliği belirsiz karakterler için kullanılacak genişliği ayarlar. "Dar" (varsayılan) uyumluluğa, "Geniş" ise birçok CJK yazı tipinde okunabilirliğe öncelik verir. "Geniş" modunda bazı uygulamalar düzgün çalışmayabilir ve düzensiz imleç hareketlerine yol açabilir. Bu ayarı değiştirmek SWE Terminal'in yeniden başlatılmasını gerektirir ve yalnızca içinden başlatılan uygulamalara uygulanır.</value>
   </data>
   <data name="Globals_AmbiguousWidth_Narrow.Text" xml:space="preserve">
     <value>Dar</value>
@@ -582,8 +582,8 @@
     <comment>{Locked="OSC 777"}Help text for the OSC 777 desktop notification toggle.</comment>
   </data>
   <data name="Globals_AllowHeadless.Header" xml:space="preserve">
-    <value>Akıllı Terminal'in arka planda çalışmasına izin ver</value>
-    <comment>Header for a control to toggle support for Intelligent Terminal to run in the background.</comment>
+    <value>SWE Terminal'in arka planda çalışmasına izin ver</value>
+    <comment>Header for a control to toggle support for SWE Terminal to run in the background.</comment>
   </data>
   <data name="Globals_DebugFeaturesEnabled.Header" xml:space="preserve">
     <value>Hata ayıklama özelliklerini etkinleştir</value>
@@ -2459,8 +2459,8 @@ In this context, "agent" refers to an AI agent (e.g. Copilot, Claude, Gemini), n
     <comment>As in: Always VS Never</comment>
   </data>
   <data name="Settings_PortableModeNote.Text" xml:space="preserve">
-    <value>Akıllı Terminal taşınabilir modda çalışıyor.</value>
-    <comment>A disclaimer that indicates that Intelligent Terminal is running in a mode that saves settings to a different folder.</comment>
+    <value>SWE Terminal taşınabilir modda çalışıyor.</value>
+    <comment>A disclaimer that indicates that SWE Terminal is running in a mode that saves settings to a different folder.</comment>
   </data>
   <data name="Settings_PortableModeInfoLink.NavigateUri" xml:space="preserve">
     <value>https://go.microsoft.com/fwlink/?linkid=2229086</value>
@@ -2818,7 +2818,7 @@ In this context, "agent" refers to an AI agent (e.g. Copilot, Claude, Gemini), n
     <comment>Header for a control to toggle allowing unfocused windows to have an acrylic background.</comment>
   </data>
   <data name="Globals_ShowAdminShield.Header" xml:space="preserve">
-    <value>Akıllı Terminal yönetici olarak çalışırken başlık çubuğunda bir kalkan göster</value>
+    <value>SWE Terminal yönetici olarak çalışırken başlık çubuğunda bir kalkan göster</value>
     <comment>Header for a control to toggle displaying a shield in the title bar of the app. "Admin" refers to elevated sessions like "run as Admin"</comment>
   </data>
   <data name="Globals_ShowTabsFullscreen.Header" xml:space="preserve">
@@ -3143,7 +3143,7 @@ In this context, "agent" refers to an AI agent (e.g. Copilot, Claude, Gemini), n
   </data>
   <data name="AIAgents_ComplianceHosting" xml:space="preserve">
     <value>Barındırdığınız ve bağlanmayı tercih ettiğiniz AI aracıları ve modelleri sizin seçiminizdir. Üçüncü taraf bir aracı veya model seçerseniz Microsoft bunları sağlamayabilir, barındırmayabilir, işletmeyebilir veya izlemeyebilir. Barındırdığınız bir aracı veya modelle etkileşim kurmak için {0} kullanırsanız bunun riski size aittir.</value>
-    <comment>First dialog paragraph. {0} is the application product display name from its existing resource, such as Intelligent Terminal, not an agent or model name. Agent means AI software. {Locked="Microsoft"} Compliance-approved wording: preserve the existing value in every locale verbatim, including agent terminology.</comment>
+    <comment>First dialog paragraph. {0} is the application product display name from its existing resource, such as SWE Terminal, not an agent or model name. Agent means AI software. {Locked="Microsoft"} Compliance-approved wording: preserve the existing value in every locale verbatim, including agent terminology.</comment>
   </data>
   <data name="AIAgents_ComplianceModels.Text" xml:space="preserve">
     <value>Üçüncü taraf bir model seçerseniz Microsoft, modelin yanıtlarını filtrelemez, denetlemez veya doğrulamaz. Kendi içerik kökeni izleme çözümlerinizi, sistem istemleri, içerik filtreleri veya diğer güvenlik sistemleri gibi sorumlu AI risk azaltma önlemlerinizi uygulamak ve çıktıyı kullanmadan önce gözden geçirmek ya da seçtiğiniz modelin bu çözümleri sizin adınıza uyguladığını belirlemek sizin sorumluluğunuzdadır.</value>

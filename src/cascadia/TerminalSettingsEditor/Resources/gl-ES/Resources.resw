@@ -358,7 +358,7 @@
     <comment>This text is shown next to a list of choices.</comment>
   </data>
   <data name="Globals_TextMeasurement.HelpText" xml:space="preserve">
-    <value>Cambia a maneira de agrupar o texto entrante en celas. A opción «Grupos de grafemas» é a máis moderna e a máis correcta segundo Unicode; «wcswidth» é un método común en UNIX e «Consola de Windows» reproduce o funcionamento anterior de Windows. Cambiar esta opción require reiniciar Terminal Intelixente e só se aplica ás aplicacións iniciadas desde el.</value>
+    <value>Cambia a maneira de agrupar o texto entrante en celas. A opción «Grupos de grafemas» é a máis moderna e a máis correcta segundo Unicode; «wcswidth» é un método común en UNIX e «Consola de Windows» reproduce o funcionamento anterior de Windows. Cambiar esta opción require reiniciar SWE Terminal e só se aplica ás aplicacións iniciadas desde el.</value>
   </data>
   <data name="Globals_TextMeasurement_Graphemes.Text" xml:space="preserve">
     <value>Grupos de grafemas</value>
@@ -376,7 +376,7 @@
     <comment>A label for a drop down selector, referring to the East Asian Ambiguous Width Unicode specification.</comment>
   </data>
   <data name="Globals_AmbiguousWidth.HelpText" xml:space="preserve">
-    <value>Define a largura dos caracteres ambiguos de Asia oriental. «Estreita» (predefinida) dá prioridade á compatibilidade e «Ancha» á lexibilidade con moitos tipos de letra CJK. No modo «Ancha», algunhas aplicacións poden non funcionar correctamente e provocar movementos erráticos do cursor. Cambiar esta opción require reiniciar Terminal Intelixente e só se aplica ás aplicacións iniciadas desde el.</value>
+    <value>Define a largura dos caracteres ambiguos de Asia oriental. «Estreita» (predefinida) dá prioridade á compatibilidade e «Ancha» á lexibilidade con moitos tipos de letra CJK. No modo «Ancha», algunhas aplicacións poden non funcionar correctamente e provocar movementos erráticos do cursor. Cambiar esta opción require reiniciar SWE Terminal e só se aplica ás aplicacións iniciadas desde el.</value>
   </data>
   <data name="Globals_AmbiguousWidth_Narrow.Text" xml:space="preserve">
     <value>Estreita</value>
@@ -582,8 +582,8 @@
     <comment>{Locked="OSC 777"}Help text for the OSC 777 desktop notification toggle.</comment>
   </data>
   <data name="Globals_AllowHeadless.Header" xml:space="preserve">
-    <value>Permitir que Terminal Intelixente se execute en segundo plano</value>
-    <comment>Header for a control to toggle support for Intelligent Terminal to run in the background.</comment>
+    <value>Permitir que SWE Terminal se execute en segundo plano</value>
+    <comment>Header for a control to toggle support for SWE Terminal to run in the background.</comment>
   </data>
   <data name="Globals_DebugFeaturesEnabled.Header" xml:space="preserve">
     <value>Activar funcións de depuración</value>
@@ -2459,8 +2459,8 @@ In this context, "agent" refers to an AI agent (e.g. Copilot, Claude, Gemini), n
     <comment>As in: Always VS Never</comment>
   </data>
   <data name="Settings_PortableModeNote.Text" xml:space="preserve">
-    <value>Terminal Intelixente execútase no modo portátil.</value>
-    <comment>A disclaimer that indicates that Intelligent Terminal is running in a mode that saves settings to a different folder.</comment>
+    <value>SWE Terminal execútase no modo portátil.</value>
+    <comment>A disclaimer that indicates that SWE Terminal is running in a mode that saves settings to a different folder.</comment>
   </data>
   <data name="Settings_PortableModeInfoLink.NavigateUri" xml:space="preserve">
     <value>https://go.microsoft.com/fwlink/?linkid=2229086</value>
@@ -2818,7 +2818,7 @@ In this context, "agent" refers to an AI agent (e.g. Copilot, Claude, Gemini), n
     <comment>Header for a control to toggle allowing unfocused windows to have an acrylic background.</comment>
   </data>
   <data name="Globals_ShowAdminShield.Header" xml:space="preserve">
-    <value>Mostrar un escudo na barra de título cando Terminal Intelixente se execute como administrador</value>
+    <value>Mostrar un escudo na barra de título cando SWE Terminal se execute como administrador</value>
     <comment>Header for a control to toggle displaying a shield in the title bar of the app. "Admin" refers to elevated sessions like "run as Admin"</comment>
   </data>
   <data name="Globals_ShowTabsFullscreen.Header" xml:space="preserve">
@@ -3143,7 +3143,7 @@ In this context, "agent" refers to an AI agent (e.g. Copilot, Claude, Gemini), n
   </data>
   <data name="AIAgents_ComplianceHosting" xml:space="preserve">
     <value>Vostede decide que axentes e modelos de IA aloxa e a cales decide conectarse. Se escolle un axente ou modelo de terceiros, é posible que Microsoft non os proporcione, aloxe, opere nin supervise. Se usa {0} para interactuar cun axente ou modelo que vostede aloxa, faino pola súa conta e risco.</value>
-    <comment>First dialog paragraph. {0} is the application product display name from its existing resource, such as Intelligent Terminal, not an agent or model name. Agent means AI software. {Locked="Microsoft"} Compliance-approved wording: preserve the existing value in every locale verbatim, including agent terminology.</comment>
+    <comment>First dialog paragraph. {0} is the application product display name from its existing resource, such as SWE Terminal, not an agent or model name. Agent means AI software. {Locked="Microsoft"} Compliance-approved wording: preserve the existing value in every locale verbatim, including agent terminology.</comment>
   </data>
   <data name="AIAgents_ComplianceModels.Text" xml:space="preserve">
     <value>Se escolle un modelo de terceiros, Microsoft non filtra, modera nin valida as respostas do modelo. É responsable de aplicar as súas propias solucións de rastrexabilidade da orixe do contido, medidas de mitigación para unha IA responsable, como instrucións do sistema, filtros de contido ou outros sistemas de seguridade, e de revisar a saída antes de usala; ou de determinar que o modelo seleccionado aplica estas solucións no seu nome.</value>

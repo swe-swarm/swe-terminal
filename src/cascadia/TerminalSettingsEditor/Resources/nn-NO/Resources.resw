@@ -358,7 +358,7 @@
     <comment>This text is shown next to a list of choices.</comment>
   </data>
   <data name="Globals_TextMeasurement.HelpText" xml:space="preserve">
-    <value>Dette endrar korleis innkomande tekst vert gruppert i celler. «Grafemklyngjer» er den mest moderne og Unicode-korrekte metoden, medan «wcswidth» er vanleg på UNIX og «Windows-konsoll» etterliknar den tidlegare åtferda i Windows. Du må starte Intelligent Terminal på nytt etter å ha endra denne innstillinga. Ho gjeld berre program som vert starta inni terminalen.</value>
+    <value>Dette endrar korleis innkomande tekst vert gruppert i celler. «Grafemklyngjer» er den mest moderne og Unicode-korrekte metoden, medan «wcswidth» er vanleg på UNIX og «Windows-konsoll» etterliknar den tidlegare åtferda i Windows. Du må starte SWE Terminal på nytt etter å ha endra denne innstillinga. Ho gjeld berre program som vert starta inni terminalen.</value>
   </data>
   <data name="Globals_TextMeasurement_Graphemes.Text" xml:space="preserve">
     <value>Grafemklyngjer</value>
@@ -376,7 +376,7 @@
     <comment>A label for a drop down selector, referring to the East Asian Ambiguous Width Unicode specification.</comment>
   </data>
   <data name="Globals_AmbiguousWidth.HelpText" xml:space="preserve">
-    <value>Vel breidda på austasiatiske teikn med tvitydig breidd. «Smal» (standard) prioriterer kompatibilitet, medan «Brei» prioriterer leselegheit med mange CJK-skrifter. I modusen «Brei» kan somme program fungere feil og gje ujamne markørrørsler. Du må starte Intelligent Terminal på nytt etter å ha endra denne innstillinga. Ho gjeld berre program som vert starta inni terminalen.</value>
+    <value>Vel breidda på austasiatiske teikn med tvitydig breidd. «Smal» (standard) prioriterer kompatibilitet, medan «Brei» prioriterer leselegheit med mange CJK-skrifter. I modusen «Brei» kan somme program fungere feil og gje ujamne markørrørsler. Du må starte SWE Terminal på nytt etter å ha endra denne innstillinga. Ho gjeld berre program som vert starta inni terminalen.</value>
   </data>
   <data name="Globals_AmbiguousWidth_Narrow.Text" xml:space="preserve">
     <value>Smal</value>
@@ -582,8 +582,8 @@
     <comment>{Locked="OSC 777"}Help text for the OSC 777 desktop notification toggle.</comment>
   </data>
   <data name="Globals_AllowHeadless.Header" xml:space="preserve">
-    <value>Tillat at Intelligent Terminal køyrer i bakgrunnen</value>
-    <comment>Header for a control to toggle support for Intelligent Terminal to run in the background.</comment>
+    <value>Tillat at SWE Terminal køyrer i bakgrunnen</value>
+    <comment>Header for a control to toggle support for SWE Terminal to run in the background.</comment>
   </data>
   <data name="Globals_DebugFeaturesEnabled.Header" xml:space="preserve">
     <value>Slå på feilsøkingsfunksjonar</value>
@@ -2459,8 +2459,8 @@ In this context, "agent" refers to an AI agent (e.g. Copilot, Claude, Gemini), n
     <comment>As in: Always VS Never</comment>
   </data>
   <data name="Settings_PortableModeNote.Text" xml:space="preserve">
-    <value>Intelligent Terminal køyrer i flyttbar modus.</value>
-    <comment>A disclaimer that indicates that Intelligent Terminal is running in a mode that saves settings to a different folder.</comment>
+    <value>SWE Terminal køyrer i flyttbar modus.</value>
+    <comment>A disclaimer that indicates that SWE Terminal is running in a mode that saves settings to a different folder.</comment>
   </data>
   <data name="Settings_PortableModeInfoLink.NavigateUri" xml:space="preserve">
     <value>https://go.microsoft.com/fwlink/?linkid=2229086</value>
@@ -2818,7 +2818,7 @@ In this context, "agent" refers to an AI agent (e.g. Copilot, Claude, Gemini), n
     <comment>Header for a control to toggle allowing unfocused windows to have an acrylic background.</comment>
   </data>
   <data name="Globals_ShowAdminShield.Header" xml:space="preserve">
-    <value>Vis eit skjold i tittellinja når Intelligent Terminal køyrer som administrator</value>
+    <value>Vis eit skjold i tittellinja når SWE Terminal køyrer som administrator</value>
     <comment>Header for a control to toggle displaying a shield in the title bar of the app. "Admin" refers to elevated sessions like "run as Admin"</comment>
   </data>
   <data name="Globals_ShowTabsFullscreen.Header" xml:space="preserve">
@@ -3143,7 +3143,7 @@ In this context, "agent" refers to an AI agent (e.g. Copilot, Claude, Gemini), n
   </data>
   <data name="AIAgents_ComplianceHosting" xml:space="preserve">
     <value>Det er ditt val kva AI-agentar og modellar du sjølv er vert for og vel å kople til. Dersom du vel ein agent eller modell frå ein tredjepart, er det ikkje sikkert at Microsoft leverer, er vert for, driv eller overvakar dei. Dersom du brukar {0} til å samhandle med ein agent eller modell du sjølv er vert for, gjer du det på eigen risiko.</value>
-    <comment>First dialog paragraph. {0} is the application product display name from its existing resource, such as Intelligent Terminal, not an agent or model name. Agent means AI software. {Locked="Microsoft"} Compliance-approved wording: preserve the existing value in every locale verbatim, including agent terminology.</comment>
+    <comment>First dialog paragraph. {0} is the application product display name from its existing resource, such as SWE Terminal, not an agent or model name. Agent means AI software. {Locked="Microsoft"} Compliance-approved wording: preserve the existing value in every locale verbatim, including agent terminology.</comment>
   </data>
   <data name="AIAgents_ComplianceModels.Text" xml:space="preserve">
     <value>Dersom du vel ein modell frå ein tredjepart, filtrerer, modererer eller validerer ikkje Microsoft svara frå modellen. Du har ansvaret for å ta i bruk eigne løysingar for sporing av innhaldsopphav og tryggingstiltak for ansvarleg bruk av AI, som systemførespurnader, innhaldsfilter eller andre tryggingssystem, og for å gå gjennom utdata før du brukar dei; eller for å slå fast at modellen du har valt, tek i bruk desse løysingane på dine vegner.</value>

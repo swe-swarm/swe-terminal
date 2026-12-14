@@ -358,7 +358,7 @@
     <comment>This text is shown next to a list of choices.</comment>
   </data>
   <data name="Globals_TextMeasurement.HelpText" xml:space="preserve">
-    <value>Þetta breytir því hvernig innkomandi texti er flokkaður í reiti. Valkosturinn „Stafþyrpingar“ er nútímalegasta og réttasta aðferðin samkvæmt Unicode, en „wcswidth“ er algeng nálgun í UNIX og „Stjórnborð Windows“ líkir eftir eldri hegðun Windows. Breyting á þessari stillingu krefst endurræsingar Snjallútstöðvar og gildir aðeins um forrit sem eru ræst innan hennar.</value>
+    <value>Þetta breytir því hvernig innkomandi texti er flokkaður í reiti. Valkosturinn „Stafþyrpingar“ er nútímalegasta og réttasta aðferðin samkvæmt Unicode, en „wcswidth“ er algeng nálgun í UNIX og „Stjórnborð Windows“ líkir eftir eldri hegðun Windows. Breyting á þessari stillingu krefst endurræsingar SWE Terminal og gildir aðeins um forrit sem eru ræst innan hennar.</value>
   </data>
   <data name="Globals_TextMeasurement_Graphemes.Text" xml:space="preserve">
     <value>Stafþyrpingar</value>
@@ -376,7 +376,7 @@
     <comment>A label for a drop down selector, referring to the East Asian Ambiguous Width Unicode specification.</comment>
   </data>
   <data name="Globals_AmbiguousWidth.HelpText" xml:space="preserve">
-    <value>Stillir breidd austur-asískra stafa með óljósa breidd. „Þröng“ (sjálfgefið) setur samhæfni í forgang en „Breið“ bætir læsileika margra CJK-leturgerða. Í breiðum ham gætu sum forrit virkað rangt og valdið óreglulegum bendilshreyfingum. Breyting á þessari stillingu krefst endurræsingar Snjallútstöðvar og gildir aðeins um forrit sem eru ræst innan hennar.</value>
+    <value>Stillir breidd austur-asískra stafa með óljósa breidd. „Þröng“ (sjálfgefið) setur samhæfni í forgang en „Breið“ bætir læsileika margra CJK-leturgerða. Í breiðum ham gætu sum forrit virkað rangt og valdið óreglulegum bendilshreyfingum. Breyting á þessari stillingu krefst endurræsingar SWE Terminal og gildir aðeins um forrit sem eru ræst innan hennar.</value>
   </data>
   <data name="Globals_AmbiguousWidth_Narrow.Text" xml:space="preserve">
     <value>Þröng</value>
@@ -582,8 +582,8 @@
     <comment>{Locked="OSC 777"}Help text for the OSC 777 desktop notification toggle.</comment>
   </data>
   <data name="Globals_AllowHeadless.Header" xml:space="preserve">
-    <value>Leyfa Snjallútstöð að keyra í bakgrunni</value>
-    <comment>Header for a control to toggle support for Intelligent Terminal to run in the background.</comment>
+    <value>Leyfa SWE Terminal að keyra í bakgrunni</value>
+    <comment>Header for a control to toggle support for SWE Terminal to run in the background.</comment>
   </data>
   <data name="Globals_DebugFeaturesEnabled.Header" xml:space="preserve">
     <value>Virkja villuleitareiginleika</value>
@@ -2459,8 +2459,8 @@ In this context, "agent" refers to an AI agent (e.g. Copilot, Claude, Gemini), n
     <comment>As in: Always VS Never</comment>
   </data>
   <data name="Settings_PortableModeNote.Text" xml:space="preserve">
-    <value>Snjallútstöð keyrir í flytjanlegum ham.</value>
-    <comment>A disclaimer that indicates that Intelligent Terminal is running in a mode that saves settings to a different folder.</comment>
+    <value>SWE Terminal keyrir í flytjanlegum ham.</value>
+    <comment>A disclaimer that indicates that SWE Terminal is running in a mode that saves settings to a different folder.</comment>
   </data>
   <data name="Settings_PortableModeInfoLink.NavigateUri" xml:space="preserve">
     <value>https://go.microsoft.com/fwlink/?linkid=2229086</value>
@@ -2818,7 +2818,7 @@ In this context, "agent" refers to an AI agent (e.g. Copilot, Claude, Gemini), n
     <comment>Header for a control to toggle allowing unfocused windows to have an acrylic background.</comment>
   </data>
   <data name="Globals_ShowAdminShield.Header" xml:space="preserve">
-    <value>Birta skjöld á titilstikunni þegar Snjallútstöð keyrir sem stjórnandi</value>
+    <value>Birta skjöld á titilstikunni þegar SWE Terminal keyrir sem stjórnandi</value>
     <comment>Header for a control to toggle displaying a shield in the title bar of the app. "Admin" refers to elevated sessions like "run as Admin"</comment>
   </data>
   <data name="Globals_ShowTabsFullscreen.Header" xml:space="preserve">
@@ -3143,7 +3143,7 @@ In this context, "agent" refers to an AI agent (e.g. Copilot, Claude, Gemini), n
   </data>
   <data name="AIAgents_ComplianceHosting" xml:space="preserve">
     <value>Það er þitt val hvaða gervigreindaragenta og líkön þú hýsir og velur að tengjast. Ef þú velur agent eða líkan frá þriðja aðila er hugsanlegt að Microsoft útvegi þau ekki, hýsi þau ekki, reki þau ekki eða hafi eftirlit með þeim. Ef þú notar {0} til að eiga samskipti við agent eða líkan sem þú hýsir gerir þú það á eigin ábyrgð.</value>
-    <comment>First dialog paragraph. {0} is the application product display name from its existing resource, such as Intelligent Terminal, not an agent or model name. Agent means AI software. {Locked="Microsoft"} Compliance-approved wording: preserve the existing value in every locale verbatim, including agent terminology.</comment>
+    <comment>First dialog paragraph. {0} is the application product display name from its existing resource, such as SWE Terminal, not an agent or model name. Agent means AI software. {Locked="Microsoft"} Compliance-approved wording: preserve the existing value in every locale verbatim, including agent terminology.</comment>
   </data>
   <data name="AIAgents_ComplianceModels.Text" xml:space="preserve">
     <value>Ef þú velur líkan frá þriðja aðila síar Microsoft ekki svör líkansins, stýrir ekki efni þeirra og staðfestir þau ekki. Þú berð ábyrgð á að innleiða eigin lausnir til að rekja uppruna efnis, öryggisráðstafanir fyrir ábyrga gervigreind, svo sem kerfisfyrirmæli, efnissíur eða önnur öryggiskerfi, og á að yfirfara úttak áður en þú notar það; eða að ganga úr skugga um að valið líkan innleiði þessar lausnir fyrir þína hönd.</value>

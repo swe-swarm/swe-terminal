@@ -358,7 +358,7 @@
     <comment>This text is shown next to a list of choices.</comment>
   </data>
   <data name="Globals_TextMeasurement.HelpText" xml:space="preserve">
-    <value>Kiruvchi matnning kataklarga guruhlanish usulini o‘zgartiradi. "Grafema klasterlari" eng zamonaviy va Unicode ga mos usul, "wcswidth" esa UNIX da keng tarqalgan, "Windows konsoli" esa Windows dagi avvalgi usulni takrorlaydi. Bu sozlamani o‘zgartirish Aqlli terminalni qayta ishga tushirishni talab qiladi va faqat uning ichidan ishga tushirilgan ilovalarga qo‘llanadi.</value>
+    <value>Kiruvchi matnning kataklarga guruhlanish usulini o‘zgartiradi. "Grafema klasterlari" eng zamonaviy va Unicode ga mos usul, "wcswidth" esa UNIX da keng tarqalgan, "Windows konsoli" esa Windows dagi avvalgi usulni takrorlaydi. Bu sozlamani o‘zgartirish SWE Terminalni qayta ishga tushirishni talab qiladi va faqat uning ichidan ishga tushirilgan ilovalarga qo‘llanadi.</value>
   </data>
   <data name="Globals_TextMeasurement_Graphemes.Text" xml:space="preserve">
     <value>Grafema klasterlari</value>
@@ -376,7 +376,7 @@
     <comment>A label for a drop down selector, referring to the East Asian Ambiguous Width Unicode specification.</comment>
   </data>
   <data name="Globals_AmbiguousWidth.HelpText" xml:space="preserve">
-    <value>Sharqiy Osiyoning kengligi noaniq belgilari uchun kenglikni belgilaydi. "Tor" (standart) moslikni, "Keng" esa ko‘plab CJK shriftlarida o‘qish qulayligini ustun qo‘yadi. "Keng" rejimida ayrim ilovalar noto‘g‘ri ishlashi va kursor tartibsiz harakatlanishi mumkin. Bu sozlamani o‘zgartirish Aqlli terminalni qayta ishga tushirishni talab qiladi va faqat uning ichidan ishga tushirilgan ilovalarga qo‘llanadi.</value>
+    <value>Sharqiy Osiyoning kengligi noaniq belgilari uchun kenglikni belgilaydi. "Tor" (standart) moslikni, "Keng" esa ko‘plab CJK shriftlarida o‘qish qulayligini ustun qo‘yadi. "Keng" rejimida ayrim ilovalar noto‘g‘ri ishlashi va kursor tartibsiz harakatlanishi mumkin. Bu sozlamani o‘zgartirish SWE Terminalni qayta ishga tushirishni talab qiladi va faqat uning ichidan ishga tushirilgan ilovalarga qo‘llanadi.</value>
   </data>
   <data name="Globals_AmbiguousWidth_Narrow.Text" xml:space="preserve">
     <value>Tor</value>
@@ -582,8 +582,8 @@
     <comment>{Locked="OSC 777"}Help text for the OSC 777 desktop notification toggle.</comment>
   </data>
   <data name="Globals_AllowHeadless.Header" xml:space="preserve">
-    <value>Aqlli terminalga fonda ishlashga ruxsat berish</value>
-    <comment>Header for a control to toggle support for Intelligent Terminal to run in the background.</comment>
+    <value>SWE Terminalga fonda ishlashga ruxsat berish</value>
+    <comment>Header for a control to toggle support for SWE Terminal to run in the background.</comment>
   </data>
   <data name="Globals_DebugFeaturesEnabled.Header" xml:space="preserve">
     <value>Nosozliklarni tuzatish imkoniyatlarini yoqish</value>
@@ -2459,8 +2459,8 @@ In this context, "agent" refers to an AI agent (e.g. Copilot, Claude, Gemini), n
     <comment>As in: Always VS Never</comment>
   </data>
   <data name="Settings_PortableModeNote.Text" xml:space="preserve">
-    <value>Aqlli terminal ko‘chma rejimda ishlamoqda.</value>
-    <comment>A disclaimer that indicates that Intelligent Terminal is running in a mode that saves settings to a different folder.</comment>
+    <value>SWE Terminal ko‘chma rejimda ishlamoqda.</value>
+    <comment>A disclaimer that indicates that SWE Terminal is running in a mode that saves settings to a different folder.</comment>
   </data>
   <data name="Settings_PortableModeInfoLink.NavigateUri" xml:space="preserve">
     <value>https://go.microsoft.com/fwlink/?linkid=2229086</value>
@@ -2818,7 +2818,7 @@ In this context, "agent" refers to an AI agent (e.g. Copilot, Claude, Gemini), n
     <comment>Header for a control to toggle allowing unfocused windows to have an acrylic background.</comment>
   </data>
   <data name="Globals_ShowAdminShield.Header" xml:space="preserve">
-    <value>Aqlli terminal administrator sifatida ishlaganda sarlavha satrida qalqon ko‘rsatish</value>
+    <value>SWE Terminal administrator sifatida ishlaganda sarlavha satrida qalqon ko‘rsatish</value>
     <comment>Header for a control to toggle displaying a shield in the title bar of the app. "Admin" refers to elevated sessions like "run as Admin"</comment>
   </data>
   <data name="Globals_ShowTabsFullscreen.Header" xml:space="preserve">
@@ -3143,7 +3143,7 @@ In this context, "agent" refers to an AI agent (e.g. Copilot, Claude, Gemini), n
   </data>
   <data name="AIAgents_ComplianceHosting" xml:space="preserve">
     <value>O‘zingiz joylashtiradigan va ulanishni tanlaydigan AI agentlar va modellarni o‘zingiz tanlaysiz. Uchinchi tomon agenti yoki modelini tanlasangiz, Microsoft ularni taqdim etmasligi, joylashtirmasligi, ishlatmasligi yoki nazorat qilmasligi mumkin. O‘zingiz joylashtirgan agent yoki model bilan ishlash uchun {0} ilovasidan foydalansangiz, buni o‘z tavakkalingiz bilan amalga oshirasiz.</value>
-    <comment>First dialog paragraph. {0} is the application product display name from its existing resource, such as Intelligent Terminal, not an agent or model name. Agent means AI software. {Locked="Microsoft"} Compliance-approved wording: preserve the existing value in every locale verbatim, including agent terminology.</comment>
+    <comment>First dialog paragraph. {0} is the application product display name from its existing resource, such as SWE Terminal, not an agent or model name. Agent means AI software. {Locked="Microsoft"} Compliance-approved wording: preserve the existing value in every locale verbatim, including agent terminology.</comment>
   </data>
   <data name="AIAgents_ComplianceModels.Text" xml:space="preserve">
     <value>Uchinchi tomon modelini tanlasangiz, Microsoft model javoblarini filtrlamaydi, moderatsiya qilmaydi yoki tekshirmaydi. Kontentning kelib chiqishini kuzatish yechimlarini, tizim ko‘rsatmalari, kontent filtrlari yoki boshqa xavfsizlik tizimlari kabi mas’uliyatli AI xavfini kamaytirish choralarini o‘zingiz joriy etish va natijani ishlatishdan oldin ko‘rib chiqish yoki tanlagan modelingiz bu yechimlarni sizning nomingizdan amalga oshirishini aniqlash sizning zimmangizda.</value>

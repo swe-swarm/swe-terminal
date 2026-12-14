@@ -358,7 +358,7 @@
     <comment>This text is shown next to a list of choices.</comment>
   </data>
   <data name="Globals_TextMeasurement.HelpText" xml:space="preserve">
-    <value>Modifică modul în care textul primit este grupat în celule. Opțiunea „Grupuri de grafeme” este cea mai modernă și mai corectă din perspectiva Unicode, în timp ce „wcswidth” este o abordare comună pe UNIX, iar „Consolă Windows” reproduce comportamentul anterior din Windows. Modificarea acestei setări necesită repornirea aplicației Terminal Inteligent și se aplică numai aplicațiilor lansate din aceasta.</value>
+    <value>Modifică modul în care textul primit este grupat în celule. Opțiunea „Grupuri de grafeme” este cea mai modernă și mai corectă din perspectiva Unicode, în timp ce „wcswidth” este o abordare comună pe UNIX, iar „Consolă Windows” reproduce comportamentul anterior din Windows. Modificarea acestei setări necesită repornirea aplicației SWE Terminal și se aplică numai aplicațiilor lansate din aceasta.</value>
   </data>
   <data name="Globals_TextMeasurement_Graphemes.Text" xml:space="preserve">
     <value>Grupuri de grafeme</value>
@@ -376,7 +376,7 @@
     <comment>A label for a drop down selector, referring to the East Asian Ambiguous Width Unicode specification.</comment>
   </data>
   <data name="Globals_AmbiguousWidth.HelpText" xml:space="preserve">
-    <value>Setează lățimea utilizată pentru caracterele est-asiatice ambigue. Opțiunea „Îngustă” (implicită) prioritizează compatibilitatea, iar „Lată” prioritizează lizibilitatea în multe fonturi CJK. În modul „Lată”, unele aplicații pot funcționa incorect și pot provoca mișcări neregulate ale cursorului. Modificarea acestei setări necesită repornirea aplicației Terminal Inteligent și se aplică numai aplicațiilor lansate din aceasta.</value>
+    <value>Setează lățimea utilizată pentru caracterele est-asiatice ambigue. Opțiunea „Îngustă” (implicită) prioritizează compatibilitatea, iar „Lată” prioritizează lizibilitatea în multe fonturi CJK. În modul „Lată”, unele aplicații pot funcționa incorect și pot provoca mișcări neregulate ale cursorului. Modificarea acestei setări necesită repornirea aplicației SWE Terminal și se aplică numai aplicațiilor lansate din aceasta.</value>
   </data>
   <data name="Globals_AmbiguousWidth_Narrow.Text" xml:space="preserve">
     <value>Îngustă</value>
@@ -582,8 +582,8 @@
     <comment>{Locked="OSC 777"}Help text for the OSC 777 desktop notification toggle.</comment>
   </data>
   <data name="Globals_AllowHeadless.Header" xml:space="preserve">
-    <value>Permiteți ca Terminal Inteligent să ruleze în fundal</value>
-    <comment>Header for a control to toggle support for Intelligent Terminal to run in the background.</comment>
+    <value>Permiteți ca SWE Terminal să ruleze în fundal</value>
+    <comment>Header for a control to toggle support for SWE Terminal to run in the background.</comment>
   </data>
   <data name="Globals_DebugFeaturesEnabled.Header" xml:space="preserve">
     <value>Activați funcționalitățile de depanare</value>
@@ -2459,8 +2459,8 @@ In this context, "agent" refers to an AI agent (e.g. Copilot, Claude, Gemini), n
     <comment>As in: Always VS Never</comment>
   </data>
   <data name="Settings_PortableModeNote.Text" xml:space="preserve">
-    <value>Terminal Inteligent rulează în modul portabil.</value>
-    <comment>A disclaimer that indicates that Intelligent Terminal is running in a mode that saves settings to a different folder.</comment>
+    <value>SWE Terminal rulează în modul portabil.</value>
+    <comment>A disclaimer that indicates that SWE Terminal is running in a mode that saves settings to a different folder.</comment>
   </data>
   <data name="Settings_PortableModeInfoLink.NavigateUri" xml:space="preserve">
     <value>https://go.microsoft.com/fwlink/?linkid=2229086</value>
@@ -2818,7 +2818,7 @@ In this context, "agent" refers to an AI agent (e.g. Copilot, Claude, Gemini), n
     <comment>Header for a control to toggle allowing unfocused windows to have an acrylic background.</comment>
   </data>
   <data name="Globals_ShowAdminShield.Header" xml:space="preserve">
-    <value>Afișați un scut în bara de titlu când Terminal Inteligent rulează ca administrator</value>
+    <value>Afișați un scut în bara de titlu când SWE Terminal rulează ca administrator</value>
     <comment>Header for a control to toggle displaying a shield in the title bar of the app. "Admin" refers to elevated sessions like "run as Admin"</comment>
   </data>
   <data name="Globals_ShowTabsFullscreen.Header" xml:space="preserve">
@@ -3143,7 +3143,7 @@ In this context, "agent" refers to an AI agent (e.g. Copilot, Claude, Gemini), n
   </data>
   <data name="AIAgents_ComplianceHosting" xml:space="preserve">
     <value>Agenții și modelele AI pe care le găzduiți și la care alegeți să vă conectați sunt alegerea dvs. Dacă alegeți un agent sau un model terț, este posibil ca Microsoft să nu îl furnizeze, găzduiască, opereze sau monitorizeze. Dacă utilizați {0} pentru a interacționa cu un agent sau un model pe care îl găzduiți, o faceți pe propriul risc.</value>
-    <comment>First dialog paragraph. {0} is the application product display name from its existing resource, such as Intelligent Terminal, not an agent or model name. Agent means AI software. {Locked="Microsoft"} Compliance-approved wording: preserve the existing value in every locale verbatim, including agent terminology.</comment>
+    <comment>First dialog paragraph. {0} is the application product display name from its existing resource, such as SWE Terminal, not an agent or model name. Agent means AI software. {Locked="Microsoft"} Compliance-approved wording: preserve the existing value in every locale verbatim, including agent terminology.</comment>
   </data>
   <data name="AIAgents_ComplianceModels.Text" xml:space="preserve">
     <value>Dacă alegeți un model terț, Microsoft nu filtrează, moderează și nu validează răspunsurile modelului. Vă revine responsabilitatea de a implementa propriile soluții de urmărire a provenienței conținutului, măsuri de reducere a riscurilor pentru o utilizare responsabilă a AI, precum solicitări de sistem, filtre de conținut sau alte sisteme de siguranță, și de a examina rezultatele înainte de a le utiliza; sau de a stabili că modelul selectat implementează aceste soluții în numele dvs.</value>

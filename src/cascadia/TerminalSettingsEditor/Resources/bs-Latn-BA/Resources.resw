@@ -358,7 +358,7 @@
     <comment>This text is shown next to a list of choices.</comment>
   </data>
   <data name="Globals_TextMeasurement.HelpText" xml:space="preserve">
-    <value>Ovo mijenja način grupisanja dolaznog teksta u ćelije. Opcija "Grafemske grupe" najmoderniji je način usklađen s Unicode standardom, dok je "wcswidth" uobičajen pristup na UNIX sistemima, a "Windows konzola" oponaša raniji način rada na Windowsu. Promjena ove postavke zahtijeva ponovno pokretanje aplikacije Intelligent Terminal i odnosi se samo na aplikacije pokrenute iz nje.</value>
+    <value>Ovo mijenja način grupisanja dolaznog teksta u ćelije. Opcija "Grafemske grupe" najmoderniji je način usklađen s Unicode standardom, dok je "wcswidth" uobičajen pristup na UNIX sistemima, a "Windows konzola" oponaša raniji način rada na Windowsu. Promjena ove postavke zahtijeva ponovno pokretanje aplikacije SWE Terminal i odnosi se samo na aplikacije pokrenute iz nje.</value>
   </data>
   <data name="Globals_TextMeasurement_Graphemes.Text" xml:space="preserve">
     <value>Grafemske grupe</value>
@@ -376,7 +376,7 @@
     <comment>A label for a drop down selector, referring to the East Asian Ambiguous Width Unicode specification.</comment>
   </data>
   <data name="Globals_AmbiguousWidth.HelpText" xml:space="preserve">
-    <value>Postavlja širinu istočnoazijskih znakova neodređene širine. "Usko" (zadano) daje prednost kompatibilnosti, dok "Široko" daje prednost čitljivosti s mnogim CJK fontovima. U načinu "Široko" neke aplikacije možda neće raditi ispravno i mogu izazvati nepravilno pomjeranje kursora. Promjena ove postavke zahtijeva ponovno pokretanje aplikacije Intelligent Terminal i odnosi se samo na aplikacije pokrenute iz nje.</value>
+    <value>Postavlja širinu istočnoazijskih znakova neodređene širine. "Usko" (zadano) daje prednost kompatibilnosti, dok "Široko" daje prednost čitljivosti s mnogim CJK fontovima. U načinu "Široko" neke aplikacije možda neće raditi ispravno i mogu izazvati nepravilno pomjeranje kursora. Promjena ove postavke zahtijeva ponovno pokretanje aplikacije SWE Terminal i odnosi se samo na aplikacije pokrenute iz nje.</value>
   </data>
   <data name="Globals_AmbiguousWidth_Narrow.Text" xml:space="preserve">
     <value>Usko</value>
@@ -582,8 +582,8 @@
     <comment>{Locked="OSC 777"}Help text for the OSC 777 desktop notification toggle.</comment>
   </data>
   <data name="Globals_AllowHeadless.Header" xml:space="preserve">
-    <value>Dozvoli aplikaciji Intelligent Terminal da radi u pozadini</value>
-    <comment>Header for a control to toggle support for Intelligent Terminal to run in the background.</comment>
+    <value>Dozvoli aplikaciji SWE Terminal da radi u pozadini</value>
+    <comment>Header for a control to toggle support for SWE Terminal to run in the background.</comment>
   </data>
   <data name="Globals_DebugFeaturesEnabled.Header" xml:space="preserve">
     <value>Omogući funkcije otklanjanja grešaka</value>
@@ -2459,8 +2459,8 @@ In this context, "agent" refers to an AI agent (e.g. Copilot, Claude, Gemini), n
     <comment>As in: Always VS Never</comment>
   </data>
   <data name="Settings_PortableModeNote.Text" xml:space="preserve">
-    <value>Intelligent Terminal radi u prenosivom načinu.</value>
-    <comment>A disclaimer that indicates that Intelligent Terminal is running in a mode that saves settings to a different folder.</comment>
+    <value>SWE Terminal radi u prenosivom načinu.</value>
+    <comment>A disclaimer that indicates that SWE Terminal is running in a mode that saves settings to a different folder.</comment>
   </data>
   <data name="Settings_PortableModeInfoLink.NavigateUri" xml:space="preserve">
     <value>https://go.microsoft.com/fwlink/?linkid=2229086</value>
@@ -2818,7 +2818,7 @@ In this context, "agent" refers to an AI agent (e.g. Copilot, Claude, Gemini), n
     <comment>Header for a control to toggle allowing unfocused windows to have an acrylic background.</comment>
   </data>
   <data name="Globals_ShowAdminShield.Header" xml:space="preserve">
-    <value>Prikaži štit na naslovnoj traci kada je Intelligent Terminal pokrenut kao administrator</value>
+    <value>Prikaži štit na naslovnoj traci kada je SWE Terminal pokrenut kao administrator</value>
     <comment>Header for a control to toggle displaying a shield in the title bar of the app. "Admin" refers to elevated sessions like "run as Admin"</comment>
   </data>
   <data name="Globals_ShowTabsFullscreen.Header" xml:space="preserve">
@@ -3143,7 +3143,7 @@ In this context, "agent" refers to an AI agent (e.g. Copilot, Claude, Gemini), n
   </data>
   <data name="AIAgents_ComplianceHosting" xml:space="preserve">
     <value>AI agenti i modeli koje sami hostujete i s kojima se odlučite povezati vaš su izbor. Ako odaberete agenta ili model treće strane, Microsoft ih možda ne pruža, ne hostuje, ne upravlja njima niti ih nadzire. Ako koristite {0} za interakciju s agentom ili modelom koji sami hostujete, činite to na vlastiti rizik.</value>
-    <comment>First dialog paragraph. {0} is the application product display name from its existing resource, such as Intelligent Terminal, not an agent or model name. Agent means AI software. {Locked="Microsoft"} Compliance-approved wording: preserve the existing value in every locale verbatim, including agent terminology.</comment>
+    <comment>First dialog paragraph. {0} is the application product display name from its existing resource, such as SWE Terminal, not an agent or model name. Agent means AI software. {Locked="Microsoft"} Compliance-approved wording: preserve the existing value in every locale verbatim, including agent terminology.</comment>
   </data>
   <data name="AIAgents_ComplianceModels.Text" xml:space="preserve">
     <value>Ako odaberete model treće strane, Microsoft ne filtrira, moderira niti provjerava odgovore modela. Odgovorni ste za implementaciju vlastitih rješenja za praćenje porijekla sadržaja, mjera za odgovornu upotrebu AI-ja, kao što su sistemski upiti, filteri sadržaja ili drugi sigurnosni sistemi, te za pregled izlaza prije upotrebe; ili za utvrđivanje da vaš odabrani model implementira ova rješenja u vaše ime.</value>

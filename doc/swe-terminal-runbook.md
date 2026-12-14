@@ -96,6 +96,7 @@ another worktree. For each iteration record **expected → observed → decision
 | The Store name parser returned an object, not a Map. | Corrected the inspection and confirmed all 89 entries use the invariant brand. No Store operation was performed. |
 | A link search mistook a PowerShell cast for Markdown. | Excluded fenced code. All 25 relative links checked in the README, Copilot instructions, runbook and proposal resolved. The example manifest parsed as JSON. |
 | Package XML, marketplace paths, selector and skill Pester tests, and installer bootstrap tests were checked. Hook tests ran with a Windows platform override, not on Windows. | Keep native registration, live CLI and UI checks open. |
+| English resource syntax and encoding passed before and after renaming. The WTA checks found localized spellings of the locked `AI` token, and pseudo-locale checks flagged English fallback text. | Preserve protected identifiers while translating the surrounding sentence. Recheck keys, placeholders, locks and pseudo-localization, not just file syntax. |
 | Windows-target Cargo build, test and test-check reached missing `lib.exe`; `cmd.exe` and MSBuild were unavailable. Crate-wide formatting exposed pre-existing differences. Workflow generator access returned HTTP 403. | Resume on Windows with MSVC; verify generated workflow metadata separately. No release or successful Windows build is claimed. |
 
 ### PR tool inventory
@@ -107,7 +108,7 @@ workspace tools, not MCP capabilities exposed by the terminal:
 
 * Copilot orchestration: `skill` (`ensure-localization`), `task`, `write_agent`,
   `read_agent`, `vote_memory`, `multi_tool_use.parallel`.
-* Repository operations: `view`, `glob`, `rg`, `bash`, `read_bash`, `apply_patch`.
+* Repository operations: `view`, `glob`, `rg`, `bash`, `list_bash`, `read_bash`, `apply_patch`.
 * Change delivery and checks: `runtime-tools-secret_scanning`,
   `engine-tools-report_progress`, `codeql_checker`.
 

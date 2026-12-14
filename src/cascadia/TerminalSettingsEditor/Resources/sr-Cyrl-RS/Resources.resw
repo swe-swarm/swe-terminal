@@ -358,7 +358,7 @@
     <comment>This text is shown next to a list of choices.</comment>
   </data>
   <data name="Globals_TextMeasurement.HelpText" xml:space="preserve">
-    <value>Ово мења начин на који се долазни текст распоређује у ћелије. Опција „Скупине графема” је најсавременији и Unicode-исправан начин за то, док је „wcswidth” уобичајен приступ на UNIX системима, а „Windows Console” опонаша начин на који је то некада радило у Windows-у. Измена овог подешавања захтева поновно покретање програма Интелигентни Терминал и примењује се само на апликације покренуте из њега.</value>
+    <value>Ово мења начин на који се долазни текст распоређује у ћелије. Опција „Скупине графема” је најсавременији и Unicode-исправан начин за то, док је „wcswidth” уобичајен приступ на UNIX системима, а „Windows Console” опонаша начин на који је то некада радило у Windows-у. Измена овог подешавања захтева поновно покретање програма SWE Terminal и примењује се само на апликације покренуте из њега.</value>
   </data>
   <data name="Globals_TextMeasurement_Graphemes.Text" xml:space="preserve">
     <value>Скупине графема</value>
@@ -374,7 +374,7 @@
     <value>Ширина двосмислених знакова</value>
     <comment>A label for a drop down selector, referring to the East Asian Ambiguous Width Unicode specification.</comment>
   </data><data name="Globals_AmbiguousWidth.HelpText" xml:space="preserve">
-    <value>Подешава ширину која се користи за источноазијске знакове двосмислене ширине. „Уско” (подразумевано) даје предност компатибилности, док „Широко” даје предност читљивости са многим CJK фонтовима. У режиму „Широко” неке апликације можда неће радити исправно и могу изазвати непредвидљиво померање курсора. Измена овог подешавања захтева поновно покретање програма Интелигентни Терминал и примењује се само на апликације покренуте из њега.</value>
+    <value>Подешава ширину која се користи за источноазијске знакове двосмислене ширине. „Уско” (подразумевано) даје предност компатибилности, док „Широко” даје предност читљивости са многим CJK фонтовима. У режиму „Широко” неке апликације можда неће радити исправно и могу изазвати непредвидљиво померање курсора. Измена овог подешавања захтева поновно покретање програма SWE Terminal и примењује се само на апликације покренуте из њега.</value>
   </data><data name="Globals_AmbiguousWidth_Narrow.Text" xml:space="preserve">
     <value>Уско</value>
     <comment>As in "narrow width". Refers to the East Asian Ambiguous Width Unicode specification.</comment>
@@ -582,8 +582,8 @@
     <comment>{Locked="OSC 777"}Help text for the OSC 777 desktop notification toggle.</comment>
   </data>
   <data name="Globals_AllowHeadless.Header" xml:space="preserve">
-    <value>Дозволи да се Интелигентни Терминал извршава у позадини</value>
-    <comment>Header for a control to toggle support for Intelligent Terminal to run in the background.</comment>
+    <value>Дозволи да се SWE Terminal извршава у позадини</value>
+    <comment>Header for a control to toggle support for SWE Terminal to run in the background.</comment>
   </data>
   <data name="Globals_DebugFeaturesEnabled.Header" xml:space="preserve">
     <value>Укључи функције за отклањање грешака</value>
@@ -2382,8 +2382,8 @@ Alt+Shift+/ унесите упит; Alt+Shift+B покрените без по�
     <comment>As in: Always VS Never</comment>
   </data>
   <data name="Settings_PortableModeNote.Text" xml:space="preserve">
-    <value>Интелигентни Терминал се извршава у преносном режиму.</value>
-    <comment>A disclaimer that indicates that Intelligent Terminal is running in a mode that saves settings to a different folder.</comment>
+    <value>SWE Terminal се извршава у преносном режиму.</value>
+    <comment>A disclaimer that indicates that SWE Terminal is running in a mode that saves settings to a different folder.</comment>
   </data>
   <data name="Settings_PortableModeInfoLink.NavigateUri" xml:space="preserve">
     <value>https://go.microsoft.com/fwlink/?linkid=2229086</value>
@@ -2741,7 +2741,7 @@ Alt+Shift+/ унесите упит; Alt+Shift+B покрените без по�
     <comment>Header for a control to toggle allowing unfocused windows to have an acrylic background.</comment>
   </data>
   <data name="Globals_ShowAdminShield.Header" xml:space="preserve">
-    <value>Прикажи штит у насловној линији када се Интелигентни Терминал извршава као Администратор</value>
+    <value>Прикажи штит у насловној линији када се SWE Terminal извршава као Администратор</value>
     <comment>Header for a control to toggle displaying a shield in the title bar of the app. "Admin" refers to elevated sessions like "run as Admin"</comment>
   </data>
   <data name="Globals_ShowTabsFullscreen.Header" xml:space="preserve">
@@ -3135,7 +3135,7 @@ Alt+Shift+/ унесите упит; Alt+Shift+B покрените без по�
   </data>
   <data name="AIAgents_ComplianceHosting" xml:space="preserve">
     <value>Агенти и модели вештачке интелигенције које хостујете и са којима бирате да се повежете ваш су избор. Ако изаберете агента или модел треће стране, Microsoft их можда не обезбеђује, не хостује, не покреће нити надгледа. Ако користите {0} за интеракцију са агентом или моделом који хостујете, то чините на сопствени ризик.</value>
-    <comment>First dialog paragraph. {0} is the application product display name from its existing resource, such as Intelligent Terminal, not an agent or model name. Agent means AI software. {Locked=&quot;Microsoft&quot;}</comment>
+    <comment>First dialog paragraph. {0} is the application product display name from its existing resource, such as SWE Terminal, not an agent or model name. Agent means AI software. {Locked=&quot;Microsoft&quot;}</comment>
   </data>
   <data name="AIAgents_ComplianceModels.Text" xml:space="preserve">
     <value>Ако изаберете модел треће стране, Microsoft не филтрира, не модерира нити проверава одговоре модела. Одговорни сте за примену сопствених решења за праћење порекла садржаја и мера за ублажавање ризика одговорне вештачке интелигенције, као што су системски упити, филтери садржаја или други безбедносни системи, као и за преглед излаза пре употребе; или за утврђивање да изабрани модел примењује ова решења у ваше име.</value>

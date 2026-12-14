@@ -358,7 +358,7 @@
     <comment>This text is shown next to a list of choices.</comment>
   </data>
   <data name="Globals_TextMeasurement.HelpText" xml:space="preserve">
-    <value>Maina ienākošā teksta grupēšanu šūnās. Opcija "Grafēmu kopas" ir vismodernākā un Unicode atbilstošākā metode, savukārt "wcswidth" ir izplatīta UNIX pieeja, bet "Windows konsole" atdarina agrāko Windows darbību. Mainot iestatījumu, jārestartē Viedais Terminālis; tas attiecas tikai uz tajā palaistajām lietojumprogrammām.</value>
+    <value>Maina ienākošā teksta grupēšanu šūnās. Opcija "Grafēmu kopas" ir vismodernākā un Unicode atbilstošākā metode, savukārt "wcswidth" ir izplatīta UNIX pieeja, bet "Windows konsole" atdarina agrāko Windows darbību. Mainot iestatījumu, jārestartē SWE Terminal; tas attiecas tikai uz tajā palaistajām lietojumprogrammām.</value>
   </data>
   <data name="Globals_TextMeasurement_Graphemes.Text" xml:space="preserve">
     <value>Grafēmu kopas</value>
@@ -376,7 +376,7 @@
     <comment>A label for a drop down selector, referring to the East Asian Ambiguous Width Unicode specification.</comment>
   </data>
   <data name="Globals_AmbiguousWidth.HelpText" xml:space="preserve">
-    <value>Iestata Austrumāzijas neviennozīmīgo rakstzīmju platumu. Opcija "Šaurs" (noklusējuma) dod priekšroku saderībai, bet "Plats" — lasāmībai ar daudziem CJK fontiem. Režīmā "Plats" dažas lietojumprogrammas var darboties nepareizi un izraisīt neparedzamas kursora kustības. Mainot iestatījumu, jārestartē Viedais Terminālis; tas attiecas tikai uz tajā palaistajām lietojumprogrammām.</value>
+    <value>Iestata Austrumāzijas neviennozīmīgo rakstzīmju platumu. Opcija "Šaurs" (noklusējuma) dod priekšroku saderībai, bet "Plats" — lasāmībai ar daudziem CJK fontiem. Režīmā "Plats" dažas lietojumprogrammas var darboties nepareizi un izraisīt neparedzamas kursora kustības. Mainot iestatījumu, jārestartē SWE Terminal; tas attiecas tikai uz tajā palaistajām lietojumprogrammām.</value>
   </data>
   <data name="Globals_AmbiguousWidth_Narrow.Text" xml:space="preserve">
     <value>Šaurs</value>
@@ -582,8 +582,8 @@
     <comment>{Locked="OSC 777"}Help text for the OSC 777 desktop notification toggle.</comment>
   </data>
   <data name="Globals_AllowHeadless.Header" xml:space="preserve">
-    <value>Atļaut programmai Viedais Terminālis darboties fonā</value>
-    <comment>Header for a control to toggle support for Intelligent Terminal to run in the background.</comment>
+    <value>Atļaut programmai SWE Terminal darboties fonā</value>
+    <comment>Header for a control to toggle support for SWE Terminal to run in the background.</comment>
   </data>
   <data name="Globals_DebugFeaturesEnabled.Header" xml:space="preserve">
     <value>Iespējot atkļūdošanas līdzekļus</value>
@@ -2459,8 +2459,8 @@ In this context, "agent" refers to an AI agent (e.g. Copilot, Claude, Gemini), n
     <comment>As in: Always VS Never</comment>
   </data>
   <data name="Settings_PortableModeNote.Text" xml:space="preserve">
-    <value>Viedais Terminālis darbojas portatīvajā režīmā.</value>
-    <comment>A disclaimer that indicates that Intelligent Terminal is running in a mode that saves settings to a different folder.</comment>
+    <value>SWE Terminal darbojas portatīvajā režīmā.</value>
+    <comment>A disclaimer that indicates that SWE Terminal is running in a mode that saves settings to a different folder.</comment>
   </data>
   <data name="Settings_PortableModeInfoLink.NavigateUri" xml:space="preserve">
     <value>https://go.microsoft.com/fwlink/?linkid=2229086</value>
@@ -2818,7 +2818,7 @@ In this context, "agent" refers to an AI agent (e.g. Copilot, Claude, Gemini), n
     <comment>Header for a control to toggle allowing unfocused windows to have an acrylic background.</comment>
   </data>
   <data name="Globals_ShowAdminShield.Header" xml:space="preserve">
-    <value>Rādīt vairogu virsrakstjoslā, kad Viedais Terminālis darbojas ar administratora tiesībām</value>
+    <value>Rādīt vairogu virsrakstjoslā, kad SWE Terminal darbojas ar administratora tiesībām</value>
     <comment>Header for a control to toggle displaying a shield in the title bar of the app. "Admin" refers to elevated sessions like "run as Admin"</comment>
   </data>
   <data name="Globals_ShowTabsFullscreen.Header" xml:space="preserve">
@@ -3143,7 +3143,7 @@ In this context, "agent" refers to an AI agent (e.g. Copilot, Claude, Gemini), n
   </data>
   <data name="AIAgents_ComplianceHosting" xml:space="preserve">
     <value>Jūs pats izvēlaties AI aģentus un modeļus, kurus mitināt un ar kuriem izveidojat savienojumu. Ja izvēlaties trešās puses aģentu vai modeli, Microsoft var tos nenodrošināt, nemitināt, nedarbināt un neuzraudzīt. Ja izmantojat {0}, lai mijiedarbotos ar aģentu vai modeli, ko mitināt pats, jūs to darāt uz savu risku.</value>
-    <comment>First dialog paragraph. {0} is the application product display name from its existing resource, such as Intelligent Terminal, not an agent or model name. Agent means AI software. {Locked="Microsoft"} Compliance-approved wording: preserve the existing value in every locale verbatim, including agent terminology.</comment>
+    <comment>First dialog paragraph. {0} is the application product display name from its existing resource, such as SWE Terminal, not an agent or model name. Agent means AI software. {Locked="Microsoft"} Compliance-approved wording: preserve the existing value in every locale verbatim, including agent terminology.</comment>
   </data>
   <data name="AIAgents_ComplianceModels.Text" xml:space="preserve">
     <value>Ja izvēlaties trešās puses modeli, Microsoft nefiltrē, nemoderē un nepārbauda modeļa atbildes. Jūs esat atbildīgs par savu satura izcelsmes izsekošanas risinājumu, atbildīga AI riska mazināšanas pasākumu, piemēram, sistēmas uzvedņu, satura filtru vai citu drošības sistēmu, ieviešanu un izvades pārskatīšanu pirms tās izmantošanas vai par pārliecināšanos, ka izvēlētais modelis nodrošina šos risinājumus jūsu vārdā.</value>

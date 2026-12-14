@@ -358,7 +358,7 @@
     <comment>This text is shown next to a list of choices.</comment>
   </data>
   <data name="Globals_TextMeasurement.HelpText" xml:space="preserve">
-    <value>ცვლის შემომავალი ტექსტის უჯრედებად დაჯგუფების წესს. „გრაფემების ჯგუფები“ ყველაზე თანამედროვე და Unicode-თან შესაბამისი მიდგომაა, „wcswidth“ გავრცელებულია UNIX-ში, ხოლო „Windows-ის კონსოლი“ Windows-ში ადრე გამოყენებულ ქცევას იმეორებს. ცვლილებას Intelligent Terminal-ის გადატვირთვა სჭირდება და მხოლოდ მის შიგნით გაშვებულ პროგრამებზე მოქმედებს.</value>
+    <value>ცვლის შემომავალი ტექსტის უჯრედებად დაჯგუფების წესს. „გრაფემების ჯგუფები“ ყველაზე თანამედროვე და Unicode-თან შესაბამისი მიდგომაა, „wcswidth“ გავრცელებულია UNIX-ში, ხოლო „Windows-ის კონსოლი“ Windows-ში ადრე გამოყენებულ ქცევას იმეორებს. ცვლილებას SWE Terminal-ის გადატვირთვა სჭირდება და მხოლოდ მის შიგნით გაშვებულ პროგრამებზე მოქმედებს.</value>
   </data>
   <data name="Globals_TextMeasurement_Graphemes.Text" xml:space="preserve">
     <value>გრაფემების ჯგუფები</value>
@@ -376,7 +376,7 @@
     <comment>A label for a drop down selector, referring to the East Asian Ambiguous Width Unicode specification.</comment>
   </data>
   <data name="Globals_AmbiguousWidth.HelpText" xml:space="preserve">
-    <value>განსაზღვრავს აღმოსავლეთ აზიური არაერთმნიშვნელოვანი სიმბოლოების სიგანეს. „ვიწრო“ (ნაგულისხმევი) უპირატესობას თავსებადობას ანიჭებს, ხოლო „ფართო“ — მრავალი CJK შრიფტის კითხვადობას. „ფართო“ რეჟიმში ზოგმა პროგრამამ შეიძლება არასწორად იმუშაოს და კურსორი არათანმიმდევრულად გადაადგილდეს. ცვლილებას Intelligent Terminal-ის გადატვირთვა სჭირდება და მხოლოდ მის შიგნით გაშვებულ პროგრამებზე მოქმედებს.</value>
+    <value>განსაზღვრავს აღმოსავლეთ აზიური არაერთმნიშვნელოვანი სიმბოლოების სიგანეს. „ვიწრო“ (ნაგულისხმევი) უპირატესობას თავსებადობას ანიჭებს, ხოლო „ფართო“ — მრავალი CJK შრიფტის კითხვადობას. „ფართო“ რეჟიმში ზოგმა პროგრამამ შეიძლება არასწორად იმუშაოს და კურსორი არათანმიმდევრულად გადაადგილდეს. ცვლილებას SWE Terminal-ის გადატვირთვა სჭირდება და მხოლოდ მის შიგნით გაშვებულ პროგრამებზე მოქმედებს.</value>
   </data>
   <data name="Globals_AmbiguousWidth_Narrow.Text" xml:space="preserve">
     <value>ვიწრო</value>
@@ -582,8 +582,8 @@
     <comment>{Locked="OSC 777"}Help text for the OSC 777 desktop notification toggle.</comment>
   </data>
   <data name="Globals_AllowHeadless.Header" xml:space="preserve">
-    <value>Intelligent Terminal-ის ფონში მუშაობის დაშვება</value>
-    <comment>Header for a control to toggle support for Intelligent Terminal to run in the background.</comment>
+    <value>SWE Terminal-ის ფონში მუშაობის დაშვება</value>
+    <comment>Header for a control to toggle support for SWE Terminal to run in the background.</comment>
   </data>
   <data name="Globals_DebugFeaturesEnabled.Header" xml:space="preserve">
     <value>გამართვის ფუნქციების ჩართვა</value>
@@ -2459,8 +2459,8 @@ In this context, "agent" refers to an AI agent (e.g. Copilot, Claude, Gemini), n
     <comment>As in: Always VS Never</comment>
   </data>
   <data name="Settings_PortableModeNote.Text" xml:space="preserve">
-    <value>Intelligent Terminal გადასატან რეჟიმში მუშაობს.</value>
-    <comment>A disclaimer that indicates that Intelligent Terminal is running in a mode that saves settings to a different folder.</comment>
+    <value>SWE Terminal გადასატან რეჟიმში მუშაობს.</value>
+    <comment>A disclaimer that indicates that SWE Terminal is running in a mode that saves settings to a different folder.</comment>
   </data>
   <data name="Settings_PortableModeInfoLink.NavigateUri" xml:space="preserve">
     <value>https://go.microsoft.com/fwlink/?linkid=2229086</value>
@@ -2818,7 +2818,7 @@ In this context, "agent" refers to an AI agent (e.g. Copilot, Claude, Gemini), n
     <comment>Header for a control to toggle allowing unfocused windows to have an acrylic background.</comment>
   </data>
   <data name="Globals_ShowAdminShield.Header" xml:space="preserve">
-    <value>სათაურის ზოლში ფარის ჩვენება, როცა Intelligent Terminal ადმინისტრატორად მუშაობს</value>
+    <value>სათაურის ზოლში ფარის ჩვენება, როცა SWE Terminal ადმინისტრატორად მუშაობს</value>
     <comment>Header for a control to toggle displaying a shield in the title bar of the app. "Admin" refers to elevated sessions like "run as Admin"</comment>
   </data>
   <data name="Globals_ShowTabsFullscreen.Header" xml:space="preserve">
@@ -3143,7 +3143,7 @@ In this context, "agent" refers to an AI agent (e.g. Copilot, Claude, Gemini), n
   </data>
   <data name="AIAgents_ComplianceHosting" xml:space="preserve">
     <value>თქვენ თავად ირჩევთ ხელოვნური ინტელექტის იმ აგენტებსა და მოდელებს, რომლებსაც მასპინძლობთ და რომლებთან დაკავშირებაც გსურთ. თუ მესამე მხარის აგენტს ან მოდელს აირჩევთ, Microsoft შესაძლოა არ უზრუნველყოფდეს, არ მასპინძლობდეს, არ მართავდეს ან არ აკონტროლებდეს მათ. თუ {0}-ს იყენებთ თქვენ მიერ განთავსებულ აგენტთან ან მოდელთან ურთიერთობისთვის, ამას საკუთარი რისკით აკეთებთ.</value>
-    <comment>First dialog paragraph. {0} is the application product display name from its existing resource, such as Intelligent Terminal, not an agent or model name. Agent means AI software. {Locked="Microsoft"} Compliance-approved wording: preserve the existing value in every locale verbatim, including agent terminology.</comment>
+    <comment>First dialog paragraph. {0} is the application product display name from its existing resource, such as SWE Terminal, not an agent or model name. Agent means AI software. {Locked="Microsoft"} Compliance-approved wording: preserve the existing value in every locale verbatim, including agent terminology.</comment>
   </data>
   <data name="AIAgents_ComplianceModels.Text" xml:space="preserve">
     <value>თუ მესამე მხარის მოდელს აირჩევთ, Microsoft არ ფილტრავს, არ მოდერირებს და არ ამოწმებს მოდელის პასუხებს. თქვენ ხართ პასუხისმგებელი შიგთავსის წარმომავლობის დასადგენი საკუთარი გადაწყვეტების, ხელოვნური ინტელექტის პასუხისმგებლობიანი გამოყენების დამცავი ზომების, როგორიცაა სისტემური მითითებები, შიგთავსის ფილტრები ან სხვა უსაფრთხოების სისტემები, დანერგვაზე და გამოტანის გამოყენებამდე მის გადახედვაზე; ან იმის დადგენაზე, რომ თქვენი არჩეული მოდელი ამ გადაწყვეტებს თქვენი სახელით ახორციელებს.</value>

@@ -358,7 +358,7 @@
     <comment>This text is shown next to a list of choices.</comment>
   </data>
   <data name="Globals_TextMeasurement.HelpText" xml:space="preserve">
-    <value>ገቢ ጽሑፍ ወደ ህዋሶች የሚመደብበትን መንገድ ይቀይራል። "የግራፊም ስብስቦች" ዘመናዊውና ለUnicode ትክክለኛው ዘዴ ሲሆን፣ "wcswidth" በUNIX የተለመደ ዘዴ ነው፤ "Windows Console" ደግሞ በWindows ላይ ቀድሞ ይሰራ የነበረውን ይከተላል። ይህን ቅንብር መቀየር ብልህ ተርሚናልን እንደገና ማስጀመር ይፈልጋል፣ የሚተገበረውም ከውስጡ በሚነሱ መተግበሪያዎች ላይ ብቻ ነው።</value>
+    <value>ገቢ ጽሑፍ ወደ ህዋሶች የሚመደብበትን መንገድ ይቀይራል። "የግራፊም ስብስቦች" ዘመናዊውና ለUnicode ትክክለኛው ዘዴ ሲሆን፣ "wcswidth" በUNIX የተለመደ ዘዴ ነው፤ "Windows Console" ደግሞ በWindows ላይ ቀድሞ ይሰራ የነበረውን ይከተላል። ይህን ቅንብር መቀየር SWE Terminalን እንደገና ማስጀመር ይፈልጋል፣ የሚተገበረውም ከውስጡ በሚነሱ መተግበሪያዎች ላይ ብቻ ነው።</value>
   </data>
   <data name="Globals_TextMeasurement_Graphemes.Text" xml:space="preserve">
     <value>የግራፊም ስብስቦች</value>
@@ -376,7 +376,7 @@
     <comment>A label for a drop down selector, referring to the East Asian Ambiguous Width Unicode specification.</comment>
   </data>
   <data name="Globals_AmbiguousWidth.HelpText" xml:space="preserve">
-    <value>ለምስራቅ እስያ አሻሚ ቁምፊዎች የሚጠቀመውን ስፋት ያዘጋጃል። "ጠባብ" (ነባሪ) ለተኳሃኝነት፣ "ሰፊ" ደግሞ ከብዙ የCJK ቅርጸ ቁምፊዎች ጋር ለንባብ ቀላልነት ቅድሚያ ይሰጣል። በ"ሰፊ" ሁነታ አንዳንድ መተግበሪያዎች በትክክል ላይሰሩና ያልተስተካከለ የጠቋሚ እንቅስቃሴ ሊያስከትሉ ይችላሉ። ይህን ቅንብር መቀየር ብልህ ተርሚናልን እንደገና ማስጀመር ይፈልጋል፣ የሚተገበረውም ከውስጡ በሚነሱ መተግበሪያዎች ላይ ብቻ ነው።</value>
+    <value>ለምስራቅ እስያ አሻሚ ቁምፊዎች የሚጠቀመውን ስፋት ያዘጋጃል። "ጠባብ" (ነባሪ) ለተኳሃኝነት፣ "ሰፊ" ደግሞ ከብዙ የCJK ቅርጸ ቁምፊዎች ጋር ለንባብ ቀላልነት ቅድሚያ ይሰጣል። በ"ሰፊ" ሁነታ አንዳንድ መተግበሪያዎች በትክክል ላይሰሩና ያልተስተካከለ የጠቋሚ እንቅስቃሴ ሊያስከትሉ ይችላሉ። ይህን ቅንብር መቀየር SWE Terminalን እንደገና ማስጀመር ይፈልጋል፣ የሚተገበረውም ከውስጡ በሚነሱ መተግበሪያዎች ላይ ብቻ ነው።</value>
   </data>
   <data name="Globals_AmbiguousWidth_Narrow.Text" xml:space="preserve">
     <value>ጠባብ</value>
@@ -582,8 +582,8 @@
     <comment>{Locked="OSC 777"}Help text for the OSC 777 desktop notification toggle.</comment>
   </data>
   <data name="Globals_AllowHeadless.Header" xml:space="preserve">
-    <value>ብልህ ተርሚናል በስተጀርባ እንዲሰራ ፍቀድ</value>
-    <comment>Header for a control to toggle support for Intelligent Terminal to run in the background.</comment>
+    <value>SWE Terminal በስተጀርባ እንዲሰራ ፍቀድ</value>
+    <comment>Header for a control to toggle support for SWE Terminal to run in the background.</comment>
   </data>
   <data name="Globals_DebugFeaturesEnabled.Header" xml:space="preserve">
     <value>የማረም ባህሪያትን አንቃ</value>
@@ -2459,8 +2459,8 @@ In this context, "agent" refers to an AI agent (e.g. Copilot, Claude, Gemini), n
     <comment>As in: Always VS Never</comment>
   </data>
   <data name="Settings_PortableModeNote.Text" xml:space="preserve">
-    <value>ብልህ ተርሚናል በተንቀሳቃሽ ሁነታ እየሰራ ነው።</value>
-    <comment>A disclaimer that indicates that Intelligent Terminal is running in a mode that saves settings to a different folder.</comment>
+    <value>SWE Terminal በተንቀሳቃሽ ሁነታ እየሰራ ነው።</value>
+    <comment>A disclaimer that indicates that SWE Terminal is running in a mode that saves settings to a different folder.</comment>
   </data>
   <data name="Settings_PortableModeInfoLink.NavigateUri" xml:space="preserve">
     <value>https://go.microsoft.com/fwlink/?linkid=2229086</value>
@@ -2818,7 +2818,7 @@ In this context, "agent" refers to an AI agent (e.g. Copilot, Claude, Gemini), n
     <comment>Header for a control to toggle allowing unfocused windows to have an acrylic background.</comment>
   </data>
   <data name="Globals_ShowAdminShield.Header" xml:space="preserve">
-    <value>ብልህ ተርሚናል እንደ አስተዳዳሪ ሲሰራ በርዕስ አሞሌው ውስጥ ጋሻ አሳይ</value>
+    <value>SWE Terminal እንደ አስተዳዳሪ ሲሰራ በርዕስ አሞሌው ውስጥ ጋሻ አሳይ</value>
     <comment>Header for a control to toggle displaying a shield in the title bar of the app. "Admin" refers to elevated sessions like "run as Admin"</comment>
   </data>
   <data name="Globals_ShowTabsFullscreen.Header" xml:space="preserve">
@@ -3143,7 +3143,7 @@ In this context, "agent" refers to an AI agent (e.g. Copilot, Claude, Gemini), n
   </data>
   <data name="AIAgents_ComplianceHosting" xml:space="preserve">
     <value>እርስዎ የሚያስተናግዷቸውና ለመገናኘት የሚመርጧቸው የAI ኤጅንቶችና ሞዴሎች የእርስዎ ምርጫ ናቸው። የሶስተኛ ወገን ኤጅንት ወይም ሞዴል ከመረጡ፣ Microsoft እነሱን ላያቀርብ፣ ላያስተናግድ፣ ላያስኬድ ወይም ላይከታተል ይችላል። እርስዎ ከሚያስተናግዱት ኤጅንት ወይም ሞዴል ጋር ለመገናኘት {0}ን ከተጠቀሙ፣ ይህን የሚያደርጉት በራስዎ ኃላፊነት ነው።</value>
-    <comment>First dialog paragraph. {0} is the application product display name from its existing resource, such as Intelligent Terminal, not an agent or model name. Agent means AI software. {Locked="Microsoft"} Compliance-approved wording: preserve the existing value in every locale verbatim, including agent terminology.</comment>
+    <comment>First dialog paragraph. {0} is the application product display name from its existing resource, such as SWE Terminal, not an agent or model name. Agent means AI software. {Locked="Microsoft"} Compliance-approved wording: preserve the existing value in every locale verbatim, including agent terminology.</comment>
   </data>
   <data name="AIAgents_ComplianceModels.Text" xml:space="preserve">
     <value>የሶስተኛ ወገን ሞዴል ከመረጡ፣ Microsoft የሞዴሉን ምላሾች አያጣራም፣ አይቆጣጠርም ወይም አያረጋግጥም። የራስዎን የይዘት ምንጭ መከታተያ መፍትሄዎችን፣ እንደ የስርዓት ጥያቄዎች፣ የይዘት ማጣሪያዎች ወይም ሌሎች የደህንነት ስርዓቶች ያሉ ኃላፊነት ያለው የAI ጥንቃቄ እርምጃዎችን የመተግበርና ውጤትን ከመጠቀምዎ በፊት የመገምገም ኃላፊነት አለብዎት፤ ወይም የመረጡት ሞዴል እነዚህን መፍትሄዎች በእርስዎ ምትክ እንደሚተገብር ማረጋገጥ አለብዎት።</value>

@@ -358,7 +358,7 @@
     <comment>This text is shown next to a list of choices.</comment>
   </data>
   <data name="Globals_TextMeasurement.HelpText" xml:space="preserve">
-    <value>Dadurch wird geändert, wie eingehender Text in Zellen gruppiert wird. Die Option "Grapheme clusters" ist die moderne und unicode-korrekte Methode, während "wcswidth" ein gängiger Ansatz für UNIX ist und "Windows-Konsole" die für die Arbeit unter Windows verwendete Methode repliziert. Das Ändern dieser Einstellung erfordert einen Neustart von Intelligentes Terminal und gilt nur für Anwendungen, die innerhalb der Einstellung gestartet werden.</value>
+    <value>Dadurch wird geändert, wie eingehender Text in Zellen gruppiert wird. Die Option "Grapheme clusters" ist die moderne und unicode-korrekte Methode, während "wcswidth" ein gängiger Ansatz für UNIX ist und "Windows-Konsole" die für die Arbeit unter Windows verwendete Methode repliziert. Das Ändern dieser Einstellung erfordert einen Neustart von SWE Terminal und gilt nur für Anwendungen, die innerhalb der Einstellung gestartet werden.</value>
   </data>
   <data name="Globals_TextMeasurement_Graphemes.Text" xml:space="preserve">
     <value>Graphemcluster</value>
@@ -376,7 +376,7 @@
     <comment>A label for a drop down selector, referring to the East Asian Ambiguous Width Unicode specification.</comment>
   </data>
   <data name="Globals_AmbiguousWidth.HelpText" xml:space="preserve">
-    <value>Legt die Breite fest, die für ostasiatische mehrdeutige Zeichen verwendet wird. „Eng“ (Standard) priorisiert die Kompatibilität, während „Weit“ die Lesbarkeit mit vielen CJK-Schriftarten priorisiert. Im Modus „Breit“ funktionieren einige Anwendungen möglicherweise nicht ordnungsgemäß und verursachen eine erratische Cursorbewegung. Das Ändern dieser Einstellung erfordert einen Neustart von Intelligentes Terminal und gilt nur für Anwendungen, die von dort aus gestartet werden.</value>
+    <value>Legt die Breite fest, die für ostasiatische mehrdeutige Zeichen verwendet wird. „Eng“ (Standard) priorisiert die Kompatibilität, während „Weit“ die Lesbarkeit mit vielen CJK-Schriftarten priorisiert. Im Modus „Breit“ funktionieren einige Anwendungen möglicherweise nicht ordnungsgemäß und verursachen eine erratische Cursorbewegung. Das Ändern dieser Einstellung erfordert einen Neustart von SWE Terminal und gilt nur für Anwendungen, die von dort aus gestartet werden.</value>
   </data>
   <data name="Globals_AmbiguousWidth_Narrow.Text" xml:space="preserve">
     <value>Schmal</value>
@@ -582,8 +582,8 @@
     <comment>{Locked="OSC 777"}Help text for the OSC 777 desktop notification toggle.</comment>
   </data>
   <data name="Globals_AllowHeadless.Header" xml:space="preserve">
-    <value>Ausführung von Intelligentes Terminal im Hintergrund zulassen</value>
-    <comment>Header for a control to toggle support for Intelligent Terminal to run in the background.</comment>
+    <value>Ausführung von SWE Terminal im Hintergrund zulassen</value>
+    <comment>Header for a control to toggle support for SWE Terminal to run in the background.</comment>
   </data>
   <data name="Globals_DebugFeaturesEnabled.Header" xml:space="preserve">
     <value>Debugfeatures aktivieren</value>
@@ -2291,8 +2291,8 @@
     <comment>As in: Always VS Never</comment>
   </data>
   <data name="Settings_PortableModeNote.Text" xml:space="preserve">
-    <value>Intelligentes Terminal wird im portablen Modus ausgeführt.</value>
-    <comment>A disclaimer that indicates that Intelligent Terminal is running in a mode that saves settings to a different folder.</comment>
+    <value>SWE Terminal wird im portablen Modus ausgeführt.</value>
+    <comment>A disclaimer that indicates that SWE Terminal is running in a mode that saves settings to a different folder.</comment>
   </data>
   <data name="Settings_PortableModeInfoLinkTextRun.Text" xml:space="preserve">
     <value>Weitere Informationen.</value>
@@ -2646,7 +2646,7 @@
     <comment>Header for a control to toggle allowing unfocused windows to have an acrylic background.</comment>
   </data>
   <data name="Globals_ShowAdminShield.Header" xml:space="preserve">
-    <value>Zeigt ein Schild in der Titelleiste an, wenn Intelligentes Terminal als Administrator ausgeführt wird.</value>
+    <value>Zeigt ein Schild in der Titelleiste an, wenn SWE Terminal als Administrator ausgeführt wird.</value>
     <comment>Header for a control to toggle displaying a shield in the title bar of the app. "Admin" refers to elevated sessions like "run as Admin"</comment>
   </data>
   <data name="Globals_ShowTabsFullscreen.Header" xml:space="preserve">
@@ -3095,7 +3095,7 @@ Alt+Shift+/ einen Prompt eingeben; Alt+Shift+B ohne anfänglichen Prompt starten
   </data>
   <data name="AIAgents_ComplianceHosting" xml:space="preserve">
     <value>Welche KI-Agenten und Modelle Sie hosten und mit welchen Sie sich verbinden, entscheiden Sie selbst. Wenn Sie einen Agenten oder ein Modell eines Drittanbieters wählen, werden diese möglicherweise nicht von Microsoft bereitgestellt, gehostet, betrieben oder überwacht. Wenn Sie {0} verwenden, um mit einem von Ihnen gehosteten Agenten oder Modell zu interagieren, geschieht dies auf eigenes Risiko.</value>
-    <comment>First dialog paragraph. {0} is the application product display name from its existing resource, such as Intelligent Terminal, not an agent or model name. Agent means AI software. {Locked=&quot;Microsoft&quot;}</comment>
+    <comment>First dialog paragraph. {0} is the application product display name from its existing resource, such as SWE Terminal, not an agent or model name. Agent means AI software. {Locked=&quot;Microsoft&quot;}</comment>
   </data>
   <data name="AIAgents_ComplianceModels.Text" xml:space="preserve">
     <value>Wenn Sie ein Modell eines Drittanbieters wählen, filtert, moderiert oder überprüft Microsoft die Modellantworten nicht. Sie sind dafür verantwortlich, eigene Lösungen zur Nachverfolgung der Herkunft von Inhalten und Maßnahmen für verantwortungsvolle KI zu implementieren, etwa Systemprompts, Inhaltsfilter oder andere Sicherheitssysteme, und die Ausgabe vor der Verwendung zu prüfen; oder festzustellen, dass das gewählte Modell diese Lösungen für Sie implementiert.</value>

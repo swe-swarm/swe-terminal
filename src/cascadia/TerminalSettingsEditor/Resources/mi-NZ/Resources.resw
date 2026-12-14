@@ -358,7 +358,7 @@
     <comment>This text is shown next to a list of choices.</comment>
   </data>
   <data name="Globals_TextMeasurement.HelpText" xml:space="preserve">
-    <value>Ka huri tēnei i te tikanga whakarōpū kuputuhi tāuru ki ngā pūtau. Ko te kōwhiringa "Ngā kāhui tohu tuhi" te tikanga hou rawa, tika rawa hoki ki Unicode, ko "wcswidth" he tikanga noa ki UNIX, ā, ka tāwhai a "Papatohu Windows" i te tikanga o mua ki Windows. Me tīmata anō a Iho Atamai mō tēnei tautuhinga, ā, ka pā anake ki ngā taupānga ka whakarewahia mai i roto.</value>
+    <value>Ka huri tēnei i te tikanga whakarōpū kuputuhi tāuru ki ngā pūtau. Ko te kōwhiringa "Ngā kāhui tohu tuhi" te tikanga hou rawa, tika rawa hoki ki Unicode, ko "wcswidth" he tikanga noa ki UNIX, ā, ka tāwhai a "Papatohu Windows" i te tikanga o mua ki Windows. Me tīmata anō a SWE Terminal mō tēnei tautuhinga, ā, ka pā anake ki ngā taupānga ka whakarewahia mai i roto.</value>
   </data>
   <data name="Globals_TextMeasurement_Graphemes.Text" xml:space="preserve">
     <value>Ngā kāhui tohu tuhi</value>
@@ -376,7 +376,7 @@
     <comment>A label for a drop down selector, referring to the East Asian Ambiguous Width Unicode specification.</comment>
   </data>
   <data name="Globals_AmbiguousWidth.HelpText" xml:space="preserve">
-    <value>Ka tautuhi i te whānui mō ngā pūāhua Āhia ki te Rāwhiti whānui-rangirua. Ka whakaarotau te "Whāiti" (taunoa) i te hototahitanga, ko te "Whānui" ka whakaarotau i te ngāwari pānui o ngā momotuhi CJK maha. I te aratau "Whānui", ka hē pea ētahi taupānga, ka kotiti hoki te pehu. Me tīmata anō a Iho Atamai mō tēnei tautuhinga, ā, ka pā anake ki ngā taupānga ka whakarewahia mai i roto.</value>
+    <value>Ka tautuhi i te whānui mō ngā pūāhua Āhia ki te Rāwhiti whānui-rangirua. Ka whakaarotau te "Whāiti" (taunoa) i te hototahitanga, ko te "Whānui" ka whakaarotau i te ngāwari pānui o ngā momotuhi CJK maha. I te aratau "Whānui", ka hē pea ētahi taupānga, ka kotiti hoki te pehu. Me tīmata anō a SWE Terminal mō tēnei tautuhinga, ā, ka pā anake ki ngā taupānga ka whakarewahia mai i roto.</value>
   </data>
   <data name="Globals_AmbiguousWidth_Narrow.Text" xml:space="preserve">
     <value>Whāiti</value>
@@ -582,8 +582,8 @@
     <comment>{Locked="OSC 777"}Help text for the OSC 777 desktop notification toggle.</comment>
   </data>
   <data name="Globals_AllowHeadless.Header" xml:space="preserve">
-    <value>Whakaaetia a Iho Atamai kia whakahaere ki muri</value>
-    <comment>Header for a control to toggle support for Intelligent Terminal to run in the background.</comment>
+    <value>Whakaaetia a SWE Terminal kia whakahaere ki muri</value>
+    <comment>Header for a control to toggle support for SWE Terminal to run in the background.</comment>
   </data>
   <data name="Globals_DebugFeaturesEnabled.Header" xml:space="preserve">
     <value>Whakahohea ngā āhuatanga patuiro</value>
@@ -2459,8 +2459,8 @@ In this context, "agent" refers to an AI agent (e.g. Copilot, Claude, Gemini), n
     <comment>As in: Always VS Never</comment>
   </data>
   <data name="Settings_PortableModeNote.Text" xml:space="preserve">
-    <value>Kei te whakahaere a Iho Atamai ki te aratau kawe.</value>
-    <comment>A disclaimer that indicates that Intelligent Terminal is running in a mode that saves settings to a different folder.</comment>
+    <value>Kei te whakahaere a SWE Terminal ki te aratau kawe.</value>
+    <comment>A disclaimer that indicates that SWE Terminal is running in a mode that saves settings to a different folder.</comment>
   </data>
   <data name="Settings_PortableModeInfoLink.NavigateUri" xml:space="preserve">
     <value>https://go.microsoft.com/fwlink/?linkid=2229086</value>
@@ -2818,7 +2818,7 @@ In this context, "agent" refers to an AI agent (e.g. Copilot, Claude, Gemini), n
     <comment>Header for a control to toggle allowing unfocused windows to have an acrylic background.</comment>
   </data>
   <data name="Globals_ShowAdminShield.Header" xml:space="preserve">
-    <value>Whakaaturia he whakangungu rākau ki te pae taitara ina whakahaere a Iho Atamai hei kaiwhakahaere</value>
+    <value>Whakaaturia he whakangungu rākau ki te pae taitara ina whakahaere a SWE Terminal hei kaiwhakahaere</value>
     <comment>Header for a control to toggle displaying a shield in the title bar of the app. "Admin" refers to elevated sessions like "run as Admin"</comment>
   </data>
   <data name="Globals_ShowTabsFullscreen.Header" xml:space="preserve">
@@ -3143,7 +3143,7 @@ In this context, "agent" refers to an AI agent (e.g. Copilot, Claude, Gemini), n
   </data>
   <data name="AIAgents_ComplianceHosting" xml:space="preserve">
     <value>Kei a koe te kōwhiringa mō ngā kaitiaki AI me ngā tauira ka hautūhia e koe, ka kōwhiria hoki hei tūhono atu. Ki te kōwhiri koe i tētahi kaitiaki, tauira rānei nō te rōpū tuatoru, kāore pea a Microsoft e whakarato, e hautū, e whakahaere, e aroturuki rānei i aua mea. Ki te whakamahi koe i a {0} hei pāhekoheko ki tētahi kaitiaki, tauira rānei ka hautūhia e koe, kei a koe anake te mōrea.</value>
-    <comment>First dialog paragraph. {0} is the application product display name from its existing resource, such as Intelligent Terminal, not an agent or model name. Agent means AI software. {Locked="Microsoft"} Compliance-approved wording: preserve the existing value in every locale verbatim, including agent terminology.</comment>
+    <comment>First dialog paragraph. {0} is the application product display name from its existing resource, such as SWE Terminal, not an agent or model name. Agent means AI software. {Locked="Microsoft"} Compliance-approved wording: preserve the existing value in every locale verbatim, including agent terminology.</comment>
   </data>
   <data name="AIAgents_ComplianceModels.Text" xml:space="preserve">
     <value>Ki te kōwhiri koe i tētahi tauira nō te rōpū tuatoru, kāore a Microsoft e tātari, e whakahaere i te tika o ngā ihirangi, e whakamana rānei i ngā whakautu tauira. Kei a koe te kawenga ki te whakatinana i āu ake otinga whai takenga ihirangi, ngā whakamaurutanga AI haepapa, pērā i ngā tono pūnaha, ngā tātari ihirangi, ētahi atu pūnaha haumaru rānei, me te arotake i te putanga i mua i te whakamahi; ki te whakatau rānei kei te whakatinana tō tauira kua tīpakohia i ēnei otinga māu.</value>

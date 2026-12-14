@@ -358,7 +358,7 @@
     <comment>This text is shown next to a list of choices.</comment>
   </data>
   <data name="Globals_TextMeasurement.HelpText" xml:space="preserve">
-    <value>Canvia la manera d'agrupar el text entrant en cel·les. L'opció «Grups de grafemes» és la més moderna i la més conforme amb Unicode, mentre que «wcswidth» és un mètode habitual en UNIX i «Consola del Windows» reproduïx el comportament anterior del Windows. Cal reiniciar Terminal Intel·ligent per a canviar esta opció, que només s'aplica a les aplicacions iniciades des d'ell.</value>
+    <value>Canvia la manera d'agrupar el text entrant en cel·les. L'opció «Grups de grafemes» és la més moderna i la més conforme amb Unicode, mentre que «wcswidth» és un mètode habitual en UNIX i «Consola del Windows» reproduïx el comportament anterior del Windows. Cal reiniciar SWE Terminal per a canviar esta opció, que només s'aplica a les aplicacions iniciades des d'ell.</value>
   </data>
   <data name="Globals_TextMeasurement_Graphemes.Text" xml:space="preserve">
     <value>Grups de grafemes</value>
@@ -376,7 +376,7 @@
     <comment>A label for a drop down selector, referring to the East Asian Ambiguous Width Unicode specification.</comment>
   </data>
   <data name="Globals_AmbiguousWidth.HelpText" xml:space="preserve">
-    <value>Definix l'amplària dels caràcters d'amplària ambigua d'Àsia oriental. «Estreta» (per defecte) prioritza la compatibilitat, mentre que «Ampla» prioritza la llegibilitat amb moltes fonts CJK. En mode «Ampla», algunes aplicacions poden funcionar incorrectament i causar moviments erràtics del cursor. Cal reiniciar Terminal Intel·ligent per a canviar esta opció, que només s'aplica a les aplicacions iniciades des d'ell.</value>
+    <value>Definix l'amplària dels caràcters d'amplària ambigua d'Àsia oriental. «Estreta» (per defecte) prioritza la compatibilitat, mentre que «Ampla» prioritza la llegibilitat amb moltes fonts CJK. En mode «Ampla», algunes aplicacions poden funcionar incorrectament i causar moviments erràtics del cursor. Cal reiniciar SWE Terminal per a canviar esta opció, que només s'aplica a les aplicacions iniciades des d'ell.</value>
   </data>
   <data name="Globals_AmbiguousWidth_Narrow.Text" xml:space="preserve">
     <value>Estreta</value>
@@ -582,8 +582,8 @@
     <comment>{Locked="OSC 777"}Help text for the OSC 777 desktop notification toggle.</comment>
   </data>
   <data name="Globals_AllowHeadless.Header" xml:space="preserve">
-    <value>Permet que Terminal Intel·ligent s'execute en segon pla</value>
-    <comment>Header for a control to toggle support for Intelligent Terminal to run in the background.</comment>
+    <value>Permet que SWE Terminal s'execute en segon pla</value>
+    <comment>Header for a control to toggle support for SWE Terminal to run in the background.</comment>
   </data>
   <data name="Globals_DebugFeaturesEnabled.Header" xml:space="preserve">
     <value>Activa les funcions de depuració</value>
@@ -2459,8 +2459,8 @@ In this context, "agent" refers to an AI agent (e.g. Copilot, Claude, Gemini), n
     <comment>As in: Always VS Never</comment>
   </data>
   <data name="Settings_PortableModeNote.Text" xml:space="preserve">
-    <value>Terminal Intel·ligent s'està executant en mode portàtil.</value>
-    <comment>A disclaimer that indicates that Intelligent Terminal is running in a mode that saves settings to a different folder.</comment>
+    <value>SWE Terminal s'està executant en mode portàtil.</value>
+    <comment>A disclaimer that indicates that SWE Terminal is running in a mode that saves settings to a different folder.</comment>
   </data>
   <data name="Settings_PortableModeInfoLink.NavigateUri" xml:space="preserve">
     <value>https://go.microsoft.com/fwlink/?linkid=2229086</value>
@@ -2818,7 +2818,7 @@ In this context, "agent" refers to an AI agent (e.g. Copilot, Claude, Gemini), n
     <comment>Header for a control to toggle allowing unfocused windows to have an acrylic background.</comment>
   </data>
   <data name="Globals_ShowAdminShield.Header" xml:space="preserve">
-    <value>Mostra un escut en la barra de títol quan Terminal Intel·ligent s'executa com a administrador</value>
+    <value>Mostra un escut en la barra de títol quan SWE Terminal s'executa com a administrador</value>
     <comment>Header for a control to toggle displaying a shield in the title bar of the app. "Admin" refers to elevated sessions like "run as Admin"</comment>
   </data>
   <data name="Globals_ShowTabsFullscreen.Header" xml:space="preserve">
@@ -3143,7 +3143,7 @@ In this context, "agent" refers to an AI agent (e.g. Copilot, Claude, Gemini), n
   </data>
   <data name="AIAgents_ComplianceHosting" xml:space="preserve">
     <value>Els agents i models d'IA que allotgeu i als quals decidiu connectar-vos són una tria vostra. Si trieu un agent o model de tercers, és possible que Microsoft no els proporcione, allotge, opere ni supervise. Si utilitzeu {0} per a interactuar amb un agent o model que allotgeu, ho feu pel vostre compte i risc.</value>
-    <comment>First dialog paragraph. {0} is the application product display name from its existing resource, such as Intelligent Terminal, not an agent or model name. Agent means AI software. {Locked="Microsoft"} Compliance-approved wording: preserve the existing value in every locale verbatim, including agent terminology.</comment>
+    <comment>First dialog paragraph. {0} is the application product display name from its existing resource, such as SWE Terminal, not an agent or model name. Agent means AI software. {Locked="Microsoft"} Compliance-approved wording: preserve the existing value in every locale verbatim, including agent terminology.</comment>
   </data>
   <data name="AIAgents_ComplianceModels.Text" xml:space="preserve">
     <value>Si trieu un model de tercers, Microsoft no filtra, modera ni valida les respostes del model. Sou responsables d'implementar les vostres solucions de procedència del contingut i mesures de mitigació d'IA responsable, com ara instruccions de sistema, filtres de contingut o altres sistemes de seguretat, i de revisar els resultats abans d'utilitzar-los; o bé de determinar que el model seleccionat implementa estes solucions en nom vostre.</value>

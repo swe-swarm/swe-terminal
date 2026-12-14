@@ -358,7 +358,7 @@
     <comment>This text is shown next to a list of choices.</comment>
   </data>
   <data name="Globals_TextMeasurement.HelpText" xml:space="preserve">
-    <value>Ini mengubah cara teks masuk dikumpulkan ke dalam sel. Pilihan "Kelompok grafem" ialah cara yang paling moden dan tepat mengikut Unicode, manakala "wcswidth" ialah pendekatan lazim pada UNIX, dan "Konsol Windows" meniru cara lama pada Windows. Perubahan tetapan ini memerlukan Terminal Pintar dimulakan semula dan hanya terpakai pada aplikasi yang dilancarkan dari dalamnya.</value>
+    <value>Ini mengubah cara teks masuk dikumpulkan ke dalam sel. Pilihan "Kelompok grafem" ialah cara yang paling moden dan tepat mengikut Unicode, manakala "wcswidth" ialah pendekatan lazim pada UNIX, dan "Konsol Windows" meniru cara lama pada Windows. Perubahan tetapan ini memerlukan SWE Terminal dimulakan semula dan hanya terpakai pada aplikasi yang dilancarkan dari dalamnya.</value>
   </data>
   <data name="Globals_TextMeasurement_Graphemes.Text" xml:space="preserve">
     <value>Kelompok grafem</value>
@@ -376,7 +376,7 @@
     <comment>A label for a drop down selector, referring to the East Asian Ambiguous Width Unicode specification.</comment>
   </data>
   <data name="Globals_AmbiguousWidth.HelpText" xml:space="preserve">
-    <value>Menetapkan lebar aksara Taksa Asia Timur. "Sempit" (lalai) mengutamakan keserasian, manakala "Lebar" mengutamakan kebolehbacaan dengan banyak fon CJK. Dalam mod "Lebar", sesetengah aplikasi mungkin tidak berfungsi dengan betul dan menyebabkan pergerakan kursor tidak menentu. Perubahan tetapan ini memerlukan Terminal Pintar dimulakan semula dan hanya terpakai pada aplikasi yang dilancarkan dari dalamnya.</value>
+    <value>Menetapkan lebar aksara Taksa Asia Timur. "Sempit" (lalai) mengutamakan keserasian, manakala "Lebar" mengutamakan kebolehbacaan dengan banyak fon CJK. Dalam mod "Lebar", sesetengah aplikasi mungkin tidak berfungsi dengan betul dan menyebabkan pergerakan kursor tidak menentu. Perubahan tetapan ini memerlukan SWE Terminal dimulakan semula dan hanya terpakai pada aplikasi yang dilancarkan dari dalamnya.</value>
   </data>
   <data name="Globals_AmbiguousWidth_Narrow.Text" xml:space="preserve">
     <value>Sempit</value>
@@ -582,8 +582,8 @@
     <comment>{Locked="OSC 777"}Help text for the OSC 777 desktop notification toggle.</comment>
   </data>
   <data name="Globals_AllowHeadless.Header" xml:space="preserve">
-    <value>Benarkan Terminal Pintar berjalan di latar belakang</value>
-    <comment>Header for a control to toggle support for Intelligent Terminal to run in the background.</comment>
+    <value>Benarkan SWE Terminal berjalan di latar belakang</value>
+    <comment>Header for a control to toggle support for SWE Terminal to run in the background.</comment>
   </data>
   <data name="Globals_DebugFeaturesEnabled.Header" xml:space="preserve">
     <value>Dayakan ciri penyahpepijatan</value>
@@ -2459,8 +2459,8 @@ In this context, "agent" refers to an AI agent (e.g. Copilot, Claude, Gemini), n
     <comment>As in: Always VS Never</comment>
   </data>
   <data name="Settings_PortableModeNote.Text" xml:space="preserve">
-    <value>Terminal Pintar berjalan dalam mod mudah alih.</value>
-    <comment>A disclaimer that indicates that Intelligent Terminal is running in a mode that saves settings to a different folder.</comment>
+    <value>SWE Terminal berjalan dalam mod mudah alih.</value>
+    <comment>A disclaimer that indicates that SWE Terminal is running in a mode that saves settings to a different folder.</comment>
   </data>
   <data name="Settings_PortableModeInfoLink.NavigateUri" xml:space="preserve">
     <value>https://go.microsoft.com/fwlink/?linkid=2229086</value>
@@ -2818,7 +2818,7 @@ In this context, "agent" refers to an AI agent (e.g. Copilot, Claude, Gemini), n
     <comment>Header for a control to toggle allowing unfocused windows to have an acrylic background.</comment>
   </data>
   <data name="Globals_ShowAdminShield.Header" xml:space="preserve">
-    <value>Paparkan perisai pada bar tajuk apabila Terminal Pintar berjalan sebagai Pentadbir</value>
+    <value>Paparkan perisai pada bar tajuk apabila SWE Terminal berjalan sebagai Pentadbir</value>
     <comment>Header for a control to toggle displaying a shield in the title bar of the app. "Admin" refers to elevated sessions like "run as Admin"</comment>
   </data>
   <data name="Globals_ShowTabsFullscreen.Header" xml:space="preserve">
@@ -3143,7 +3143,7 @@ In this context, "agent" refers to an AI agent (e.g. Copilot, Claude, Gemini), n
   </data>
   <data name="AIAgents_ComplianceHosting" xml:space="preserve">
     <value>Ejen dan model AI yang anda hoskan dan pilih untuk disambungkan adalah pilihan anda. Jika anda memilih ejen atau model pihak ketiga, Microsoft mungkin tidak menyediakan, mengehoskan, mengendalikan atau memantaunya. Jika anda menggunakan {0} untuk berinteraksi dengan ejen atau model yang anda hoskan, anda berbuat demikian atas risiko anda sendiri.</value>
-    <comment>First dialog paragraph. {0} is the application product display name from its existing resource, such as Intelligent Terminal, not an agent or model name. Agent means AI software. {Locked="Microsoft"} Compliance-approved wording: preserve the existing value in every locale verbatim, including agent terminology.</comment>
+    <comment>First dialog paragraph. {0} is the application product display name from its existing resource, such as SWE Terminal, not an agent or model name. Agent means AI software. {Locked="Microsoft"} Compliance-approved wording: preserve the existing value in every locale verbatim, including agent terminology.</comment>
   </data>
   <data name="AIAgents_ComplianceModels.Text" xml:space="preserve">
     <value>Jika anda memilih model pihak ketiga, Microsoft tidak menapis, memoderasi atau mengesahkan respons model. Anda bertanggungjawab untuk melaksanakan penyelesaian asal usul kandungan anda sendiri, langkah pengurangan risiko AI yang bertanggungjawab, seperti prom sistem, penapis kandungan atau sistem keselamatan lain, serta menyemak output sebelum menggunakannya; atau menentukan bahawa model yang anda pilih melaksanakan penyelesaian ini bagi pihak anda.</value>

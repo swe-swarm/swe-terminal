@@ -358,7 +358,7 @@
     <comment>This text is shown next to a list of choices.</comment>
   </data>
   <data name="Globals_TextMeasurement.HelpText" xml:space="preserve">
-    <value>Кіріс мәтіннің ұяшықтарға топтастырылу тәсілін өзгертеді. «Графемалық кластерлер» — ең заманауи әрі Unicode стандартына сай тәсіл, «wcswidth» — UNIX жүйесінде кең таралған тәсіл, ал «Windows консолі» Windows жүйесіндегі бұрынғы тәсілді қайталайды. Бұл параметрді өзгерту үшін Зияткер терминалды қайта іске қосу қажет және ол тек оның ішінен іске қосылған қолданбаларға қолданылады.</value>
+    <value>Кіріс мәтіннің ұяшықтарға топтастырылу тәсілін өзгертеді. «Графемалық кластерлер» — ең заманауи әрі Unicode стандартына сай тәсіл, «wcswidth» — UNIX жүйесінде кең таралған тәсіл, ал «Windows консолі» Windows жүйесіндегі бұрынғы тәсілді қайталайды. Бұл параметрді өзгерту үшін SWE Terminalды қайта іске қосу қажет және ол тек оның ішінен іске қосылған қолданбаларға қолданылады.</value>
   </data>
   <data name="Globals_TextMeasurement_Graphemes.Text" xml:space="preserve">
     <value>Графемалық кластерлер</value>
@@ -376,7 +376,7 @@
     <comment>A label for a drop down selector, referring to the East Asian Ambiguous Width Unicode specification.</comment>
   </data>
   <data name="Globals_AmbiguousWidth.HelpText" xml:space="preserve">
-    <value>Шығыс Азияның ені екіұшты таңбаларының енін орнатады. «Тар» (әдепкі) үйлесімділікке, ал «Кең» көптеген CJK қаріптерінде оқуға ыңғайлылыққа басымдық береді. «Кең» режимінде кейбір қолданбалар дұрыс жұмыс істемей, курсор ретсіз жылжуы мүмкін. Бұл параметрді өзгерту үшін Зияткер терминалды қайта іске қосу қажет және ол тек оның ішінен іске қосылған қолданбаларға қолданылады.</value>
+    <value>Шығыс Азияның ені екіұшты таңбаларының енін орнатады. «Тар» (әдепкі) үйлесімділікке, ал «Кең» көптеген CJK қаріптерінде оқуға ыңғайлылыққа басымдық береді. «Кең» режимінде кейбір қолданбалар дұрыс жұмыс істемей, курсор ретсіз жылжуы мүмкін. Бұл параметрді өзгерту үшін SWE Terminalды қайта іске қосу қажет және ол тек оның ішінен іске қосылған қолданбаларға қолданылады.</value>
   </data>
   <data name="Globals_AmbiguousWidth_Narrow.Text" xml:space="preserve">
     <value>Тар</value>
@@ -582,8 +582,8 @@
     <comment>{Locked="OSC 777"}Help text for the OSC 777 desktop notification toggle.</comment>
   </data>
   <data name="Globals_AllowHeadless.Header" xml:space="preserve">
-    <value>Зияткер терминалдың фонда жұмыс істеуіне рұқсат беру</value>
-    <comment>Header for a control to toggle support for Intelligent Terminal to run in the background.</comment>
+    <value>SWE Terminalдың фонда жұмыс істеуіне рұқсат беру</value>
+    <comment>Header for a control to toggle support for SWE Terminal to run in the background.</comment>
   </data>
   <data name="Globals_DebugFeaturesEnabled.Header" xml:space="preserve">
     <value>Жөндеу мүмкіндіктерін қосу</value>
@@ -2459,8 +2459,8 @@ In this context, "agent" refers to an AI agent (e.g. Copilot, Claude, Gemini), n
     <comment>As in: Always VS Never</comment>
   </data>
   <data name="Settings_PortableModeNote.Text" xml:space="preserve">
-    <value>Зияткер терминал тасымалды режимде жұмыс істеп тұр.</value>
-    <comment>A disclaimer that indicates that Intelligent Terminal is running in a mode that saves settings to a different folder.</comment>
+    <value>SWE Terminal тасымалды режимде жұмыс істеп тұр.</value>
+    <comment>A disclaimer that indicates that SWE Terminal is running in a mode that saves settings to a different folder.</comment>
   </data>
   <data name="Settings_PortableModeInfoLink.NavigateUri" xml:space="preserve">
     <value>https://go.microsoft.com/fwlink/?linkid=2229086</value>
@@ -2818,7 +2818,7 @@ In this context, "agent" refers to an AI agent (e.g. Copilot, Claude, Gemini), n
     <comment>Header for a control to toggle allowing unfocused windows to have an acrylic background.</comment>
   </data>
   <data name="Globals_ShowAdminShield.Header" xml:space="preserve">
-    <value>Зияткер терминал әкімші ретінде іске қосылғанда тақырып жолағында қалқанды көрсету</value>
+    <value>SWE Terminal әкімші ретінде іске қосылғанда тақырып жолағында қалқанды көрсету</value>
     <comment>Header for a control to toggle displaying a shield in the title bar of the app. "Admin" refers to elevated sessions like "run as Admin"</comment>
   </data>
   <data name="Globals_ShowTabsFullscreen.Header" xml:space="preserve">
@@ -3143,7 +3143,7 @@ In this context, "agent" refers to an AI agent (e.g. Copilot, Claude, Gemini), n
   </data>
   <data name="AIAgents_ComplianceHosting" xml:space="preserve">
     <value>Өзіңіз орналастыратын және қосылуды таңдайтын AI агенттері мен модельдерін өзіңіз таңдайсыз. Үшінші тарап агентін не моделін таңдасаңыз, Microsoft оларды ұсынбауы, орналастырмауы, басқармауы не бақыламауы мүмкін. Өзіңіз орналастырған агентпен не модельмен әрекеттесу үшін {0} пайдалансаңыз, оны өз тәуекеліңізге жасайсыз.</value>
-    <comment>First dialog paragraph. {0} is the application product display name from its existing resource, such as Intelligent Terminal, not an agent or model name. Agent means AI software. {Locked="Microsoft"} Compliance-approved wording: preserve the existing value in every locale verbatim, including agent terminology.</comment>
+    <comment>First dialog paragraph. {0} is the application product display name from its existing resource, such as SWE Terminal, not an agent or model name. Agent means AI software. {Locked="Microsoft"} Compliance-approved wording: preserve the existing value in every locale verbatim, including agent terminology.</comment>
   </data>
   <data name="AIAgents_ComplianceModels.Text" xml:space="preserve">
     <value>Үшінші тарап моделін таңдасаңыз, Microsoft модель жауаптарын сүзбейді, модерацияламайды және тексермейді. Мазмұнның шығу тегін қадағалау шешімдерін, жүйелік сұраулар, мазмұн сүзгілері немесе басқа қауіпсіздік жүйелері сияқты жауапты AI қауіпсіздік шараларын енгізуге және шығысты пайдаланбас бұрын қарап шығуға; не таңдалған модель бұл шешімдерді сіздің атыңыздан іске асыратынын анықтауға өзіңіз жауап бересіз.</value>

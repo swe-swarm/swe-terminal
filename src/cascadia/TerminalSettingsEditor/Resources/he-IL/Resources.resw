@@ -358,7 +358,7 @@
     <comment>This text is shown next to a list of choices.</comment>
   </data>
   <data name="Globals_TextMeasurement.HelpText" xml:space="preserve">
-    <value>משנה את האופן שבו טקסט נכנס מחולק לתאים. האפשרות &quot;אשכולות גרפמות&quot; היא השיטה העדכנית ביותר והתואמת ביותר ל-Unicode, ואילו &quot;wcswidth&quot; היא שיטה נפוצה ב-UNIX, ו&quot;מסוף Windows&quot; משחזרת את אופן הפעולה הישן ב-Windows. שינוי הגדרה זו מחייב הפעלה מחדש של מסוף חכם, והוא חל רק על יישומים המופעלים מתוכו.</value>
+    <value>משנה את האופן שבו טקסט נכנס מחולק לתאים. האפשרות &quot;אשכולות גרפמות&quot; היא השיטה העדכנית ביותר והתואמת ביותר ל-Unicode, ואילו &quot;wcswidth&quot; היא שיטה נפוצה ב-UNIX, ו&quot;מסוף Windows&quot; משחזרת את אופן הפעולה הישן ב-Windows. שינוי הגדרה זו מחייב הפעלה מחדש של SWE Terminal, והוא חל רק על יישומים המופעלים מתוכו.</value>
   </data>
   <data name="Globals_TextMeasurement_Graphemes.Text" xml:space="preserve">
     <value>אשכולות גרפמות</value>
@@ -376,7 +376,7 @@
     <comment>A label for a drop down selector, referring to the East Asian Ambiguous Width Unicode specification.</comment>
   </data>
   <data name="Globals_AmbiguousWidth.HelpText" xml:space="preserve">
-    <value>קובע את הרוחב של תווים מזרח-אסייתיים בעלי רוחב דו-משמעי. האפשרות &quot;צר&quot; (ברירת המחדל) נותנת עדיפות לתאימות, ואילו &quot;רחב&quot; נותנת עדיפות לקריאות בגופני CJK רבים. במצב &quot;רחב&quot;, ייתכן שיישומים מסוימים לא יפעלו כראוי ותנועת הסמן תהיה בלתי צפויה. שינוי הגדרה זו מחייב הפעלה מחדש של מסוף חכם, והוא חל רק על יישומים המופעלים מתוכו.</value>
+    <value>קובע את הרוחב של תווים מזרח-אסייתיים בעלי רוחב דו-משמעי. האפשרות &quot;צר&quot; (ברירת המחדל) נותנת עדיפות לתאימות, ואילו &quot;רחב&quot; נותנת עדיפות לקריאות בגופני CJK רבים. במצב &quot;רחב&quot;, ייתכן שיישומים מסוימים לא יפעלו כראוי ותנועת הסמן תהיה בלתי צפויה. שינוי הגדרה זו מחייב הפעלה מחדש של SWE Terminal, והוא חל רק על יישומים המופעלים מתוכו.</value>
   </data>
   <data name="Globals_AmbiguousWidth_Narrow.Text" xml:space="preserve">
     <value>צר</value>
@@ -582,8 +582,8 @@
     <comment>{Locked="OSC 777"}Help text for the OSC 777 desktop notification toggle.</comment>
   </data>
   <data name="Globals_AllowHeadless.Header" xml:space="preserve">
-    <value>אפשר למסוף חכם לפעול ברקע</value>
-    <comment>Header for a control to toggle support for Intelligent Terminal to run in the background.</comment>
+    <value>אפשר לSWE Terminal לפעול ברקע</value>
+    <comment>Header for a control to toggle support for SWE Terminal to run in the background.</comment>
   </data>
   <data name="Globals_DebugFeaturesEnabled.Header" xml:space="preserve">
     <value>הפעל תכונות לאיתור באגים</value>
@@ -2426,8 +2426,8 @@ Alt+Shift+/ הזן הנחיה; Alt+Shift+B הפעל ללא הנחיה התחלת
     <comment>As in: Always VS Never</comment>
   </data>
   <data name="Settings_PortableModeNote.Text" xml:space="preserve">
-    <value>מסוף חכם פועל במצב נייד.</value>
-    <comment>A disclaimer that indicates that Intelligent Terminal is running in a mode that saves settings to a different folder.</comment>
+    <value>SWE Terminal פועל במצב נייד.</value>
+    <comment>A disclaimer that indicates that SWE Terminal is running in a mode that saves settings to a different folder.</comment>
   </data>
   <data name="Settings_PortableModeInfoLink.NavigateUri" xml:space="preserve">
     <value>https://go.microsoft.com/fwlink/?linkid=2229086</value>
@@ -2785,7 +2785,7 @@ Alt+Shift+/ הזן הנחיה; Alt+Shift+B הפעל ללא הנחיה התחלת
     <comment>Header for a control to toggle allowing unfocused windows to have an acrylic background.</comment>
   </data>
   <data name="Globals_ShowAdminShield.Header" xml:space="preserve">
-    <value>הצג מגן בשורת הכותרת כאשר מסוף חכם פועל כמנהל מערכת</value>
+    <value>הצג מגן בשורת הכותרת כאשר SWE Terminal פועל כמנהל מערכת</value>
     <comment>Header for a control to toggle displaying a shield in the title bar of the app. "Admin" refers to elevated sessions like "run as Admin"</comment>
   </data>
   <data name="Globals_ShowTabsFullscreen.Header" xml:space="preserve">
@@ -3138,7 +3138,7 @@ Alt+Shift+/ הזן הנחיה; Alt+Shift+B הפעל ללא הנחיה התחלת
   </data>
   <data name="AIAgents_ComplianceHosting" xml:space="preserve">
     <value>סוכני הבינה המלאכותית והמודלים שבאירוח שלך ושבחרת להתחבר אליהם הם בחירה שלך. אם בחרת בסוכן או במודל של צד שלישי, ייתכן ש-Microsoft אינה מספקת, מארחת, מפעילה או מנטרת אותם. השימוש ב-{0} לצורך אינטראקציה עם סוכן או מודל שבאירוח שלך נעשה על אחריותך בלבד.</value>
-    <comment>First dialog paragraph. {0} is the application product display name from its existing resource, such as Intelligent Terminal, not an agent or model name. Agent means AI software. {Locked=&quot;Microsoft&quot;}</comment>
+    <comment>First dialog paragraph. {0} is the application product display name from its existing resource, such as SWE Terminal, not an agent or model name. Agent means AI software. {Locked=&quot;Microsoft&quot;}</comment>
   </data>
   <data name="AIAgents_ComplianceModels.Text" xml:space="preserve">
     <value>אם בחרת במודל של צד שלישי, Microsoft אינה מסננת, ממתנת או מאמתת את תגובות המודל. באחריותך ליישם פתרונות משלך למעקב אחר מקור התוכן ואמצעי הפחתת סיכונים לבינה מלאכותית אחראית, כגון הנחיות מערכת, מסנני תוכן או מערכות בטיחות אחרות, ולבדוק את הפלט לפני השימוש בו; או לוודא שהמודל שבחרת מיישם פתרונות אלה עבורך.</value>

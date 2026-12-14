@@ -358,7 +358,7 @@
     <comment>This text is shown next to a list of choices.</comment>
   </data>
   <data name="Globals_TextMeasurement.HelpText" xml:space="preserve">
-    <value>نحوهٔ گروه‌بندی متن ورودی در سلول‌ها را تغییر می‌دهد. گزینهٔ «خوشه‌های نویسه‌ای» جدیدترین و سازگارترین روش با Unicode است، در حالی که «wcswidth» روشی رایج در UNIX است و «کنسول Windows» رفتار قدیمی Windows را بازسازی می‌کند. تغییر این تنظیم نیازمند راه‌اندازی مجدد Intelligent Terminal است و فقط بر برنامه‌هایی اعمال می‌شود که از داخل آن اجرا می‌شوند.</value>
+    <value>نحوهٔ گروه‌بندی متن ورودی در سلول‌ها را تغییر می‌دهد. گزینهٔ «خوشه‌های نویسه‌ای» جدیدترین و سازگارترین روش با Unicode است، در حالی که «wcswidth» روشی رایج در UNIX است و «کنسول Windows» رفتار قدیمی Windows را بازسازی می‌کند. تغییر این تنظیم نیازمند راه‌اندازی مجدد SWE Terminal است و فقط بر برنامه‌هایی اعمال می‌شود که از داخل آن اجرا می‌شوند.</value>
   </data>
   <data name="Globals_TextMeasurement_Graphemes.Text" xml:space="preserve">
     <value>خوشه‌های نویسه‌ای</value>
@@ -376,7 +376,7 @@
     <comment>A label for a drop down selector, referring to the East Asian Ambiguous Width Unicode specification.</comment>
   </data>
   <data name="Globals_AmbiguousWidth.HelpText" xml:space="preserve">
-    <value>عرض مورد استفاده برای نویسه‌های آسیای شرقی با عرض مبهم را تعیین می‌کند. گزینهٔ «باریک» (پیش‌فرض) سازگاری را در اولویت قرار می‌دهد، در حالی که «پهن» خوانایی را با بسیاری از قلم‌های چینی، ژاپنی و کره‌ای در اولویت می‌گذارد. در حالت «پهن»، ممکن است برخی برنامه‌ها درست کار نکنند و مکان‌نما حرکات نامنظمی داشته باشد. تغییر این تنظیم نیازمند راه‌اندازی مجدد Intelligent Terminal است و فقط بر برنامه‌هایی اعمال می‌شود که از داخل آن اجرا می‌شوند.</value>
+    <value>عرض مورد استفاده برای نویسه‌های آسیای شرقی با عرض مبهم را تعیین می‌کند. گزینهٔ «باریک» (پیش‌فرض) سازگاری را در اولویت قرار می‌دهد، در حالی که «پهن» خوانایی را با بسیاری از قلم‌های چینی، ژاپنی و کره‌ای در اولویت می‌گذارد. در حالت «پهن»، ممکن است برخی برنامه‌ها درست کار نکنند و مکان‌نما حرکات نامنظمی داشته باشد. تغییر این تنظیم نیازمند راه‌اندازی مجدد SWE Terminal است و فقط بر برنامه‌هایی اعمال می‌شود که از داخل آن اجرا می‌شوند.</value>
   </data>
   <data name="Globals_AmbiguousWidth_Narrow.Text" xml:space="preserve">
     <value>باریک</value>
@@ -582,8 +582,8 @@
     <comment>{Locked="OSC 777"}Help text for the OSC 777 desktop notification toggle.</comment>
   </data>
   <data name="Globals_AllowHeadless.Header" xml:space="preserve">
-    <value>اجازهٔ اجرای Intelligent Terminal در پس‌زمینه</value>
-    <comment>Header for a control to toggle support for Intelligent Terminal to run in the background.</comment>
+    <value>اجازهٔ اجرای SWE Terminal در پس‌زمینه</value>
+    <comment>Header for a control to toggle support for SWE Terminal to run in the background.</comment>
   </data>
   <data name="Globals_DebugFeaturesEnabled.Header" xml:space="preserve">
     <value>فعال کردن قابلیت‌های اشکال‌زدایی</value>
@@ -2459,8 +2459,8 @@ In this context, "agent" refers to an AI agent (e.g. Copilot, Claude, Gemini), n
     <comment>As in: Always VS Never</comment>
   </data>
   <data name="Settings_PortableModeNote.Text" xml:space="preserve">
-    <value>Intelligent Terminal در حالت قابل‌حمل اجرا می‌شود.</value>
-    <comment>A disclaimer that indicates that Intelligent Terminal is running in a mode that saves settings to a different folder.</comment>
+    <value>SWE Terminal در حالت قابل‌حمل اجرا می‌شود.</value>
+    <comment>A disclaimer that indicates that SWE Terminal is running in a mode that saves settings to a different folder.</comment>
   </data>
   <data name="Settings_PortableModeInfoLink.NavigateUri" xml:space="preserve">
     <value>https://go.microsoft.com/fwlink/?linkid=2229086</value>
@@ -2818,7 +2818,7 @@ In this context, "agent" refers to an AI agent (e.g. Copilot, Claude, Gemini), n
     <comment>Header for a control to toggle allowing unfocused windows to have an acrylic background.</comment>
   </data>
   <data name="Globals_ShowAdminShield.Header" xml:space="preserve">
-    <value>نمایش سپر در نوار عنوان هنگام اجرای Intelligent Terminal با دسترسی سرپرست</value>
+    <value>نمایش سپر در نوار عنوان هنگام اجرای SWE Terminal با دسترسی سرپرست</value>
     <comment>Header for a control to toggle displaying a shield in the title bar of the app. "Admin" refers to elevated sessions like "run as Admin"</comment>
   </data>
   <data name="Globals_ShowTabsFullscreen.Header" xml:space="preserve">
@@ -3143,7 +3143,7 @@ In this context, "agent" refers to an AI agent (e.g. Copilot, Claude, Gemini), n
   </data>
   <data name="AIAgents_ComplianceHosting" xml:space="preserve">
     <value>انتخاب عامل‌ها و مدل‌های هوش مصنوعی که خودتان میزبانی می‌کنید و اتصال به آن‌ها را برمی‌گزینید با شماست. اگر عامل یا مدل شخص ثالثی را انتخاب کنید، ممکن است Microsoft آن‌ها را ارائه، میزبانی، اداره یا پایش نکند. اگر از {0} برای تعامل با عامل یا مدلی استفاده کنید که خودتان میزبانی می‌کنید، این کار با مسئولیت خودتان است.</value>
-    <comment>First dialog paragraph. {0} is the application product display name from its existing resource, such as Intelligent Terminal, not an agent or model name. Agent means AI software. {Locked="Microsoft"} Compliance-approved wording: preserve the existing value in every locale verbatim, including agent terminology.</comment>
+    <comment>First dialog paragraph. {0} is the application product display name from its existing resource, such as SWE Terminal, not an agent or model name. Agent means AI software. {Locked="Microsoft"} Compliance-approved wording: preserve the existing value in every locale verbatim, including agent terminology.</comment>
   </data>
   <data name="AIAgents_ComplianceModels.Text" xml:space="preserve">
     <value>اگر مدل شخص ثالثی را انتخاب کنید، Microsoft پاسخ‌های مدل را فیلتر، تعدیل یا اعتبارسنجی نمی‌کند. مسئولیت پیاده‌سازی راهکارهای منشأیابی محتوا و تدابیر هوش مصنوعی مسئولانه، مانند دستورهای سیستمی، فیلترهای محتوا یا سایر سامانه‌های ایمنی، و نیز بررسی خروجی پیش از استفاده از آن، یا اطمینان از اینکه مدل انتخابی شما این راهکارها را از طرف شما پیاده‌سازی می‌کند، بر عهدهٔ خودتان است.</value>

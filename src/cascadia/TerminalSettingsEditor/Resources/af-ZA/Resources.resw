@@ -358,7 +358,7 @@
     <comment>This text is shown next to a list of choices.</comment>
   </data>
   <data name="Globals_TextMeasurement.HelpText" xml:space="preserve">
-    <value>Dit verander hoe inkomende teks in selle gegroepeer word. Die opsie "Grafeemgroepe" is die modernste en korrekste manier volgens Unicode, terwyl "wcswidth" 'n algemene benadering op UNIX is en "Windows-konsole" naboots hoe dit vroeër op Windows gewerk het. Om hierdie instelling te verander, vereis 'n herbegin van Intelligente Terminaal en is slegs van toepassing op toepassings wat daarbinne begin word.</value>
+    <value>Dit verander hoe inkomende teks in selle gegroepeer word. Die opsie "Grafeemgroepe" is die modernste en korrekste manier volgens Unicode, terwyl "wcswidth" 'n algemene benadering op UNIX is en "Windows-konsole" naboots hoe dit vroeër op Windows gewerk het. Om hierdie instelling te verander, vereis 'n herbegin van SWE Terminal en is slegs van toepassing op toepassings wat daarbinne begin word.</value>
   </data>
   <data name="Globals_TextMeasurement_Graphemes.Text" xml:space="preserve">
     <value>Grafeemgroepe</value>
@@ -376,7 +376,7 @@
     <comment>A label for a drop down selector, referring to the East Asian Ambiguous Width Unicode specification.</comment>
   </data>
   <data name="Globals_AmbiguousWidth.HelpText" xml:space="preserve">
-    <value>Stel die wydte vir Oos-Asiatiese dubbelsinnige karakters. "Smal" (verstek) prioritiseer versoenbaarheid, terwyl "Wyd" leesbaarheid met baie CJK-lettertipes prioritiseer. In "Wyd"-modus werk sommige toepassings moontlik nie korrek nie en kan onreëlmatige wyserbewegings veroorsaak. Om hierdie instelling te verander, vereis 'n herbegin van Intelligente Terminaal en is slegs van toepassing op toepassings wat daarbinne begin word.</value>
+    <value>Stel die wydte vir Oos-Asiatiese dubbelsinnige karakters. "Smal" (verstek) prioritiseer versoenbaarheid, terwyl "Wyd" leesbaarheid met baie CJK-lettertipes prioritiseer. In "Wyd"-modus werk sommige toepassings moontlik nie korrek nie en kan onreëlmatige wyserbewegings veroorsaak. Om hierdie instelling te verander, vereis 'n herbegin van SWE Terminal en is slegs van toepassing op toepassings wat daarbinne begin word.</value>
   </data>
   <data name="Globals_AmbiguousWidth_Narrow.Text" xml:space="preserve">
     <value>Smal</value>
@@ -582,8 +582,8 @@
     <comment>{Locked="OSC 777"}Help text for the OSC 777 desktop notification toggle.</comment>
   </data>
   <data name="Globals_AllowHeadless.Header" xml:space="preserve">
-    <value>Laat Intelligente Terminaal toe om in die agtergrond te loop</value>
-    <comment>Header for a control to toggle support for Intelligent Terminal to run in the background.</comment>
+    <value>Laat SWE Terminal toe om in die agtergrond te loop</value>
+    <comment>Header for a control to toggle support for SWE Terminal to run in the background.</comment>
   </data>
   <data name="Globals_DebugFeaturesEnabled.Header" xml:space="preserve">
     <value>Aktiveer ontfoutingskenmerke</value>
@@ -2459,8 +2459,8 @@ In this context, "agent" refers to an AI agent (e.g. Copilot, Claude, Gemini), n
     <comment>As in: Always VS Never</comment>
   </data>
   <data name="Settings_PortableModeNote.Text" xml:space="preserve">
-    <value>Intelligente Terminaal loop in draagbare modus.</value>
-    <comment>A disclaimer that indicates that Intelligent Terminal is running in a mode that saves settings to a different folder.</comment>
+    <value>SWE Terminal loop in draagbare modus.</value>
+    <comment>A disclaimer that indicates that SWE Terminal is running in a mode that saves settings to a different folder.</comment>
   </data>
   <data name="Settings_PortableModeInfoLink.NavigateUri" xml:space="preserve">
     <value>https://go.microsoft.com/fwlink/?linkid=2229086</value>
@@ -2818,7 +2818,7 @@ In this context, "agent" refers to an AI agent (e.g. Copilot, Claude, Gemini), n
     <comment>Header for a control to toggle allowing unfocused windows to have an acrylic background.</comment>
   </data>
   <data name="Globals_ShowAdminShield.Header" xml:space="preserve">
-    <value>Vertoon 'n skild in die titelbalk wanneer Intelligente Terminaal as administrateur loop</value>
+    <value>Vertoon 'n skild in die titelbalk wanneer SWE Terminal as administrateur loop</value>
     <comment>Header for a control to toggle displaying a shield in the title bar of the app. "Admin" refers to elevated sessions like "run as Admin"</comment>
   </data>
   <data name="Globals_ShowTabsFullscreen.Header" xml:space="preserve">
@@ -3143,7 +3143,7 @@ In this context, "agent" refers to an AI agent (e.g. Copilot, Claude, Gemini), n
   </data>
   <data name="AIAgents_ComplianceHosting" xml:space="preserve">
     <value>Die KI-agente en -modelle wat jy huisves en kies om aan te koppel, is jou keuse. As jy 'n derdeparty-agent of -model kies, verskaf, huisves, bedryf of monitor Microsoft dit moontlik nie. As jy {0} gebruik om met 'n agent of model wat jy huisves te werk, doen jy dit op eie risiko.</value>
-    <comment>First dialog paragraph. {0} is the application product display name from its existing resource, such as Intelligent Terminal, not an agent or model name. Agent means AI software. {Locked="Microsoft"} Compliance-approved wording: preserve the existing value in every locale verbatim, including agent terminology.</comment>
+    <comment>First dialog paragraph. {0} is the application product display name from its existing resource, such as SWE Terminal, not an agent or model name. Agent means AI software. {Locked="Microsoft"} Compliance-approved wording: preserve the existing value in every locale verbatim, including agent terminology.</comment>
   </data>
   <data name="AIAgents_ComplianceModels.Text" xml:space="preserve">
     <value>As jy 'n derdepartymodel kies, filtreer, modereer of valideer Microsoft nie die model se antwoorde nie. Jy is daarvoor verantwoordelik om jou eie oplossings vir die naspeuring van inhoud se oorsprong en voorsorgmaatreëls vir verantwoordelike KI, soos stelselprompte, inhoudfilters of ander veiligheidstelsels, te implementeer en uitvoer te hersien voordat jy dit gebruik; of om vas te stel dat jou gekose model hierdie oplossings namens jou implementeer.</value>

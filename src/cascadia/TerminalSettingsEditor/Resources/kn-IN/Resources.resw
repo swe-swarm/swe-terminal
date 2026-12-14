@@ -358,7 +358,7 @@
     <comment>This text is shown next to a list of choices.</comment>
   </data>
   <data name="Globals_TextMeasurement.HelpText" xml:space="preserve">
-    <value>ಒಳಬರುವ ಪಠ್ಯವನ್ನು ಸೆಲ್‌ಗಳಾಗಿ ಗುಂಪು ಮಾಡುವ ವಿಧಾನವನ್ನು ಇದು ಬದಲಿಸುತ್ತದೆ. "ಲಿಪಿಚಿಹ್ನೆ ಗುಚ್ಛಗಳು" ಅತ್ಯಾಧುನಿಕ ಹಾಗೂ Unicode ಸರಿಯಾದ ವಿಧಾನ; "wcswidth" UNIX ನಲ್ಲಿ ಸಾಮಾನ್ಯ ವಿಧಾನ; "Windows ಕನ್ಸೋಲ್" Windows ನ ಹಳೆಯ ವರ್ತನೆಯನ್ನು ಪುನರಾವರ್ತಿಸುತ್ತದೆ. ಈ ಸೆಟ್ಟಿಂಗ್ ಬದಲಿಸಲು ಇಂಟೆಲಿಜೆಂಟ್ ಟರ್ಮಿನಲ್ ಮರುಪ್ರಾರಂಭ ಅಗತ್ಯವಿದೆ ಮತ್ತು ಅದರೊಳಗಿಂದ ಪ್ರಾರಂಭಿಸಿದ ಅಪ್ಲಿಕೇಶನ್‌ಗಳಿಗೆ ಮಾತ್ರ ಅನ್ವಯಿಸುತ್ತದೆ.</value>
+    <value>ಒಳಬರುವ ಪಠ್ಯವನ್ನು ಸೆಲ್‌ಗಳಾಗಿ ಗುಂಪು ಮಾಡುವ ವಿಧಾನವನ್ನು ಇದು ಬದಲಿಸುತ್ತದೆ. "ಲಿಪಿಚಿಹ್ನೆ ಗುಚ್ಛಗಳು" ಅತ್ಯಾಧುನಿಕ ಹಾಗೂ Unicode ಸರಿಯಾದ ವಿಧಾನ; "wcswidth" UNIX ನಲ್ಲಿ ಸಾಮಾನ್ಯ ವಿಧಾನ; "Windows ಕನ್ಸೋಲ್" Windows ನ ಹಳೆಯ ವರ್ತನೆಯನ್ನು ಪುನರಾವರ್ತಿಸುತ್ತದೆ. ಈ ಸೆಟ್ಟಿಂಗ್ ಬದಲಿಸಲು SWE Terminal ಮರುಪ್ರಾರಂಭ ಅಗತ್ಯವಿದೆ ಮತ್ತು ಅದರೊಳಗಿಂದ ಪ್ರಾರಂಭಿಸಿದ ಅಪ್ಲಿಕೇಶನ್‌ಗಳಿಗೆ ಮಾತ್ರ ಅನ್ವಯಿಸುತ್ತದೆ.</value>
   </data>
   <data name="Globals_TextMeasurement_Graphemes.Text" xml:space="preserve">
     <value>ಲಿಪಿಚಿಹ್ನೆ ಗುಚ್ಛಗಳು</value>
@@ -376,7 +376,7 @@
     <comment>A label for a drop down selector, referring to the East Asian Ambiguous Width Unicode specification.</comment>
   </data>
   <data name="Globals_AmbiguousWidth.HelpText" xml:space="preserve">
-    <value>ಪೂರ್ವ ಏಷ್ಯಾದ ಅನಿಶ್ಚಿತ ಅಗಲದ ಅಕ್ಷರಗಳಿಗೆ ಬಳಸುವ ಅಗಲ ಹೊಂದಿಸುತ್ತದೆ. "ಕಿರಿದಾದ" (ಡೀಫಾಲ್ಟ್) ಆಯ್ಕೆ ಹೊಂದಾಣಿಕೆಗೆ ಆದ್ಯತೆ ನೀಡುತ್ತದೆ; "ಅಗಲವಾದ" ಆಯ್ಕೆ ಅನೇಕ CJK ಫಾಂಟ್‌ಗಳಲ್ಲಿ ಓದುವ ಸುಲಭತೆಗೆ ಆದ್ಯತೆ ನೀಡುತ್ತದೆ. "ಅಗಲವಾದ" ಮೋಡ್‌ನಲ್ಲಿ ಕೆಲವು ಅಪ್ಲಿಕೇಶನ್‌ಗಳು ಸರಿಯಾಗಿ ಕೆಲಸ ಮಾಡದೆ ಕರ್ಸರ್ ಅಸ್ತವ್ಯಸ್ತವಾಗಿ ಚಲಿಸಬಹುದು. ಈ ಸೆಟ್ಟಿಂಗ್ ಬದಲಿಸಲು ಇಂಟೆಲಿಜೆಂಟ್ ಟರ್ಮಿನಲ್ ಮರುಪ್ರಾರಂಭ ಅಗತ್ಯವಿದೆ ಮತ್ತು ಅದರೊಳಗಿಂದ ಪ್ರಾರಂಭಿಸಿದ ಅಪ್ಲಿಕೇಶನ್‌ಗಳಿಗೆ ಮಾತ್ರ ಅನ್ವಯಿಸುತ್ತದೆ.</value>
+    <value>ಪೂರ್ವ ಏಷ್ಯಾದ ಅನಿಶ್ಚಿತ ಅಗಲದ ಅಕ್ಷರಗಳಿಗೆ ಬಳಸುವ ಅಗಲ ಹೊಂದಿಸುತ್ತದೆ. "ಕಿರಿದಾದ" (ಡೀಫಾಲ್ಟ್) ಆಯ್ಕೆ ಹೊಂದಾಣಿಕೆಗೆ ಆದ್ಯತೆ ನೀಡುತ್ತದೆ; "ಅಗಲವಾದ" ಆಯ್ಕೆ ಅನೇಕ CJK ಫಾಂಟ್‌ಗಳಲ್ಲಿ ಓದುವ ಸುಲಭತೆಗೆ ಆದ್ಯತೆ ನೀಡುತ್ತದೆ. "ಅಗಲವಾದ" ಮೋಡ್‌ನಲ್ಲಿ ಕೆಲವು ಅಪ್ಲಿಕೇಶನ್‌ಗಳು ಸರಿಯಾಗಿ ಕೆಲಸ ಮಾಡದೆ ಕರ್ಸರ್ ಅಸ್ತವ್ಯಸ್ತವಾಗಿ ಚಲಿಸಬಹುದು. ಈ ಸೆಟ್ಟಿಂಗ್ ಬದಲಿಸಲು SWE Terminal ಮರುಪ್ರಾರಂಭ ಅಗತ್ಯವಿದೆ ಮತ್ತು ಅದರೊಳಗಿಂದ ಪ್ರಾರಂಭಿಸಿದ ಅಪ್ಲಿಕೇಶನ್‌ಗಳಿಗೆ ಮಾತ್ರ ಅನ್ವಯಿಸುತ್ತದೆ.</value>
   </data>
   <data name="Globals_AmbiguousWidth_Narrow.Text" xml:space="preserve">
     <value>ಕಿರಿದಾದ</value>
@@ -582,8 +582,8 @@
     <comment>{Locked="OSC 777"}Help text for the OSC 777 desktop notification toggle.</comment>
   </data>
   <data name="Globals_AllowHeadless.Header" xml:space="preserve">
-    <value>ಇಂಟೆಲಿಜೆಂಟ್ ಟರ್ಮಿನಲ್ ಹಿನ್ನೆಲೆಯಲ್ಲಿ ಚಲಿಸಲು ಅನುಮತಿಸಿ</value>
-    <comment>Header for a control to toggle support for Intelligent Terminal to run in the background.</comment>
+    <value>SWE Terminal ಹಿನ್ನೆಲೆಯಲ್ಲಿ ಚಲಿಸಲು ಅನುಮತಿಸಿ</value>
+    <comment>Header for a control to toggle support for SWE Terminal to run in the background.</comment>
   </data>
   <data name="Globals_DebugFeaturesEnabled.Header" xml:space="preserve">
     <value>ದೋಷಶೋಧನೆ ವೈಶಿಷ್ಟ್ಯಗಳನ್ನು ಸಕ್ರಿಯಗೊಳಿಸಿ</value>
@@ -2459,8 +2459,8 @@ In this context, "agent" refers to an AI agent (e.g. Copilot, Claude, Gemini), n
     <comment>As in: Always VS Never</comment>
   </data>
   <data name="Settings_PortableModeNote.Text" xml:space="preserve">
-    <value>ಇಂಟೆಲಿಜೆಂಟ್ ಟರ್ಮಿನಲ್ ಪೋರ್ಟಬಲ್ ಮೋಡ್‌ನಲ್ಲಿ ಚಲಿಸುತ್ತಿದೆ.</value>
-    <comment>A disclaimer that indicates that Intelligent Terminal is running in a mode that saves settings to a different folder.</comment>
+    <value>SWE Terminal ಪೋರ್ಟಬಲ್ ಮೋಡ್‌ನಲ್ಲಿ ಚಲಿಸುತ್ತಿದೆ.</value>
+    <comment>A disclaimer that indicates that SWE Terminal is running in a mode that saves settings to a different folder.</comment>
   </data>
   <data name="Settings_PortableModeInfoLink.NavigateUri" xml:space="preserve">
     <value>https://go.microsoft.com/fwlink/?linkid=2229086</value>
@@ -2818,7 +2818,7 @@ In this context, "agent" refers to an AI agent (e.g. Copilot, Claude, Gemini), n
     <comment>Header for a control to toggle allowing unfocused windows to have an acrylic background.</comment>
   </data>
   <data name="Globals_ShowAdminShield.Header" xml:space="preserve">
-    <value>ಇಂಟೆಲಿಜೆಂಟ್ ಟರ್ಮಿನಲ್ ನಿರ್ವಾಹಕರಾಗಿ ಚಲಿಸುವಾಗ ಶೀರ್ಷಿಕೆ ಪಟ್ಟಿಯಲ್ಲಿ ಗುರಾಣಿ ತೋರಿಸಿ</value>
+    <value>SWE Terminal ನಿರ್ವಾಹಕರಾಗಿ ಚಲಿಸುವಾಗ ಶೀರ್ಷಿಕೆ ಪಟ್ಟಿಯಲ್ಲಿ ಗುರಾಣಿ ತೋರಿಸಿ</value>
     <comment>Header for a control to toggle displaying a shield in the title bar of the app. "Admin" refers to elevated sessions like "run as Admin"</comment>
   </data>
   <data name="Globals_ShowTabsFullscreen.Header" xml:space="preserve">
@@ -3143,7 +3143,7 @@ In this context, "agent" refers to an AI agent (e.g. Copilot, Claude, Gemini), n
   </data>
   <data name="AIAgents_ComplianceHosting" xml:space="preserve">
     <value>ನೀವು ಹೋಸ್ಟ್ ಮಾಡುವ ಮತ್ತು ಸಂಪರ್ಕಿಸಲು ಆಯ್ಕೆಮಾಡುವ AI ಏಜೆಂಟ್‌ಗಳು ಮತ್ತು ಮಾಡೆಲ್‌ಗಳು ನಿಮ್ಮ ಆಯ್ಕೆಯಾಗಿವೆ. ಮೂರನೇ ಪಕ್ಷದ ಏಜೆಂಟ್ ಅಥವಾ ಮಾಡೆಲ್ ಆಯ್ಕೆಮಾಡಿದರೆ, Microsoft ಅವುಗಳನ್ನು ಒದಗಿಸದಿರಬಹುದು, ಹೋಸ್ಟ್ ಮಾಡದಿರಬಹುದು, ನಿರ್ವಹಿಸದಿರಬಹುದು ಅಥವಾ ಮೇಲ್ವಿಚಾರಣೆ ಮಾಡದಿರಬಹುದು. ನೀವು ಹೋಸ್ಟ್ ಮಾಡುವ ಏಜೆಂಟ್ ಅಥವಾ ಮಾಡೆಲ್‌ನೊಂದಿಗೆ ಸಂವಹಿಸಲು {0} ಬಳಸಿದರೆ, ನಿಮ್ಮ ಸ್ವಂತ ಹೊಣೆಗಾರಿಕೆಯಲ್ಲಿ ಹಾಗೆ ಮಾಡುತ್ತೀರಿ.</value>
-    <comment>First dialog paragraph. {0} is the application product display name from its existing resource, such as Intelligent Terminal, not an agent or model name. Agent means AI software. {Locked="Microsoft"} Compliance-approved wording: preserve the existing value in every locale verbatim, including agent terminology.</comment>
+    <comment>First dialog paragraph. {0} is the application product display name from its existing resource, such as SWE Terminal, not an agent or model name. Agent means AI software. {Locked="Microsoft"} Compliance-approved wording: preserve the existing value in every locale verbatim, including agent terminology.</comment>
   </data>
   <data name="AIAgents_ComplianceModels.Text" xml:space="preserve">
     <value>ನೀವು ಮೂರನೇ ಪಕ್ಷದ ಮಾಡೆಲ್ ಆಯ್ಕೆಮಾಡಿದರೆ, Microsoft ಅದರ ಪ್ರತಿಕ್ರಿಯೆಗಳನ್ನು ಶೋಧಿಸುವುದಿಲ್ಲ, ನಿಯಂತ್ರಿಸುವುದಿಲ್ಲ ಅಥವಾ ಪರಿಶೀಲಿಸುವುದಿಲ್ಲ. ನಿಮ್ಮದೇ ವಿಷಯ ಮೂಲ ಪತ್ತೆ ಪರಿಹಾರಗಳು, ಸಿಸ್ಟಮ್ ಪ್ರಾಂಪ್ಟ್‌ಗಳು, ವಿಷಯ ಶೋಧಕಗಳು ಅಥವಾ ಇತರ ಸುರಕ್ಷತಾ ವ್ಯವಸ್ಥೆಗಳಂತಹ ಜವಾಬ್ದಾರಿಯುತ AI ಅಪಾಯ ತಗ್ಗಿಸುವ ಕ್ರಮಗಳನ್ನು ಜಾರಿಗೆ ತರುವುದು ಮತ್ತು ಔಟ್‌ಪುಟ್ ಬಳಸುವ ಮೊದಲು ಪರಿಶೀಲಿಸುವುದು; ಅಥವಾ ಆಯ್ದ ಮಾಡೆಲ್ ನಿಮ್ಮ ಪರವಾಗಿ ಈ ಪರಿಹಾರಗಳನ್ನು ಜಾರಿಗೆ ತಂದಿದೆಯೆಂದು ನಿರ್ಧರಿಸುವುದು ನಿಮ್ಮ ಜವಾಬ್ದಾರಿ.</value>

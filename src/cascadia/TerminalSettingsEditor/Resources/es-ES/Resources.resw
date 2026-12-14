@@ -358,7 +358,7 @@
     <comment>This text is shown next to a list of choices.</comment>
   </data>
   <data name="Globals_TextMeasurement.HelpText" xml:space="preserve">
-    <value>Esto cambia la forma en que el texto entrante se agrupa en celdas. La opción "Grapheme clusters" es la forma más moderna y correcta de hacerlo, mientras que "wcswidth" es un enfoque común en UNIX y "Consola de Windows" replica la forma en que se utiliza para trabajar en Windows. Para cambiar esta configuración, es necesario reiniciar Terminal Inteligente y solo se aplica a las aplicaciones iniciadas desde ella.</value>
+    <value>Esto cambia la forma en que el texto entrante se agrupa en celdas. La opción "Grapheme clusters" es la forma más moderna y correcta de hacerlo, mientras que "wcswidth" es un enfoque común en UNIX y "Consola de Windows" replica la forma en que se utiliza para trabajar en Windows. Para cambiar esta configuración, es necesario reiniciar SWE Terminal y solo se aplica a las aplicaciones iniciadas desde ella.</value>
   </data>
   <data name="Globals_TextMeasurement_Graphemes.Text" xml:space="preserve">
     <value>Clústeres de Grapheme</value>
@@ -376,7 +376,7 @@
     <comment>A label for a drop down selector, referring to the East Asian Ambiguous Width Unicode specification.</comment>
   </data>
   <data name="Globals_AmbiguousWidth.HelpText" xml:space="preserve">
-    <value>Establece el ancho usado para los caracteres ambiguos de Asia Oriental. "Estrecho" (valor predeterminado) da prioridad a la compatibilidad, mientras que "Ancho" da prioridad a la legibilidad con muchas fuentes CJK. En el modo "Ancho", es posible que algunas aplicaciones no funcionen correctamente y provoquen un movimiento errático del cursor. Cambiar esta configuración requiere un reinicio de Terminal Inteligente y solo se aplica a las aplicaciones que se inician desde dentro de ella.</value>
+    <value>Establece el ancho usado para los caracteres ambiguos de Asia Oriental. "Estrecho" (valor predeterminado) da prioridad a la compatibilidad, mientras que "Ancho" da prioridad a la legibilidad con muchas fuentes CJK. En el modo "Ancho", es posible que algunas aplicaciones no funcionen correctamente y provoquen un movimiento errático del cursor. Cambiar esta configuración requiere un reinicio de SWE Terminal y solo se aplica a las aplicaciones que se inician desde dentro de ella.</value>
   </data>
   <data name="Globals_AmbiguousWidth_Narrow.Text" xml:space="preserve">
     <value>Estrecho</value>
@@ -582,8 +582,8 @@
     <comment>{Locked="OSC 777"}Help text for the OSC 777 desktop notification toggle.</comment>
   </data>
   <data name="Globals_AllowHeadless.Header" xml:space="preserve">
-    <value>Permitir que Terminal Inteligente se ejecuten en segundo plano</value>
-    <comment>Header for a control to toggle support for Intelligent Terminal to run in the background.</comment>
+    <value>Permitir que SWE Terminal se ejecuten en segundo plano</value>
+    <comment>Header for a control to toggle support for SWE Terminal to run in the background.</comment>
   </data>
   <data name="Globals_DebugFeaturesEnabled.Header" xml:space="preserve">
     <value>Habilitar características de depuración</value>
@@ -2291,8 +2291,8 @@
     <comment>As in: Always VS Never</comment>
   </data>
   <data name="Settings_PortableModeNote.Text" xml:space="preserve">
-    <value>Terminal Inteligente se ejecuta en modo portátil.</value>
-    <comment>A disclaimer that indicates that Intelligent Terminal is running in a mode that saves settings to a different folder.</comment>
+    <value>SWE Terminal se ejecuta en modo portátil.</value>
+    <comment>A disclaimer that indicates that SWE Terminal is running in a mode that saves settings to a different folder.</comment>
   </data>
   <data name="Settings_PortableModeInfoLinkTextRun.Text" xml:space="preserve">
     <value>Más información.</value>
@@ -2646,7 +2646,7 @@
     <comment>Header for a control to toggle allowing unfocused windows to have an acrylic background.</comment>
   </data>
   <data name="Globals_ShowAdminShield.Header" xml:space="preserve">
-    <value>Mostrar un escudo en la barra de título cuando Terminal Inteligente se ejecute como administrador</value>
+    <value>Mostrar un escudo en la barra de título cuando SWE Terminal se ejecute como administrador</value>
     <comment>Header for a control to toggle displaying a shield in the title bar of the app. "Admin" refers to elevated sessions like "run as Admin"</comment>
   </data>
   <data name="Globals_ShowTabsFullscreen.Header" xml:space="preserve">
@@ -3095,7 +3095,7 @@ Alt+Shift+/ introduzca una consulta; Alt+Shift+B inicie sin una consulta inicial
   </data>
   <data name="AIAgents_ComplianceHosting" xml:space="preserve">
     <value>Los agentes y modelos de IA que aloja y a los que decide conectarse son de su elección. Si elige un agente o modelo de terceros, es posible que Microsoft no lo proporcione, aloje, opere ni supervise. Si utiliza {0} para interactuar con un agente o modelo que aloja, lo hace bajo su propia responsabilidad.</value>
-    <comment>First dialog paragraph. {0} is the application product display name from its existing resource, such as Intelligent Terminal, not an agent or model name. Agent means AI software. {Locked=&quot;Microsoft&quot;}</comment>
+    <comment>First dialog paragraph. {0} is the application product display name from its existing resource, such as SWE Terminal, not an agent or model name. Agent means AI software. {Locked=&quot;Microsoft&quot;}</comment>
   </data>
   <data name="AIAgents_ComplianceModels.Text" xml:space="preserve">
     <value>Si elige un modelo de terceros, Microsoft no filtra, modera ni valida las respuestas del modelo. Es su responsabilidad implementar sus propias soluciones de procedencia del contenido y medidas de mitigación de IA responsable, como instrucciones del sistema, filtros de contenido u otros sistemas de seguridad, y revisar los resultados antes de utilizarlos; o determinar que el modelo seleccionado implementa estas soluciones en su nombre.</value>

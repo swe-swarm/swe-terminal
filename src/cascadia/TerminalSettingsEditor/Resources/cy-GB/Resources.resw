@@ -358,7 +358,7 @@
     <comment>This text is shown next to a list of choices.</comment>
   </data>
   <data name="Globals_TextMeasurement.HelpText" xml:space="preserve">
-    <value>Mae hyn yn newid sut y caiff testun sy'n dod i mewn ei grwpio mewn celloedd. "Clystyrau graffemau" yw'r dull mwyaf modern a chywir yn ôl Unicode, tra bo "wcswidth" yn ddull cyffredin ar UNIX, ac mae "Consol Windows" yn efelychu sut roedd yn gweithio ar Windows. Mae newid y gosodiad hwn yn gofyn am ailgychwyn Terfynell Ddeallus a dim ond i raglenni a lansiwyd o'i mewn y mae'n berthnasol.</value>
+    <value>Mae hyn yn newid sut y caiff testun sy'n dod i mewn ei grwpio mewn celloedd. "Clystyrau graffemau" yw'r dull mwyaf modern a chywir yn ôl Unicode, tra bo "wcswidth" yn ddull cyffredin ar UNIX, ac mae "Consol Windows" yn efelychu sut roedd yn gweithio ar Windows. Mae newid y gosodiad hwn yn gofyn am ailgychwyn SWE Terminal a dim ond i raglenni a lansiwyd o'i mewn y mae'n berthnasol.</value>
   </data>
   <data name="Globals_TextMeasurement_Graphemes.Text" xml:space="preserve">
     <value>Clystyrau graffemau</value>
@@ -376,7 +376,7 @@
     <comment>A label for a drop down selector, referring to the East Asian Ambiguous Width Unicode specification.</comment>
   </data>
   <data name="Globals_AmbiguousWidth.HelpText" xml:space="preserve">
-    <value>Gosod y lled ar gyfer nodau Amwys Dwyrain Asia. Mae "Cul" (diofyn) yn blaenoriaethu cydnawsedd, tra bo "Llydan" yn blaenoriaethu darllenadwyedd gyda llawer o ffontiau CJK. Yn y modd "Llydan", efallai na fydd rhai rhaglenni'n gweithio'n gywir gan achosi symudiad cyrchwr afreolaidd. Mae newid y gosodiad hwn yn gofyn am ailgychwyn Terfynell Ddeallus a dim ond i raglenni a lansiwyd o'i mewn y mae'n berthnasol.</value>
+    <value>Gosod y lled ar gyfer nodau Amwys Dwyrain Asia. Mae "Cul" (diofyn) yn blaenoriaethu cydnawsedd, tra bo "Llydan" yn blaenoriaethu darllenadwyedd gyda llawer o ffontiau CJK. Yn y modd "Llydan", efallai na fydd rhai rhaglenni'n gweithio'n gywir gan achosi symudiad cyrchwr afreolaidd. Mae newid y gosodiad hwn yn gofyn am ailgychwyn SWE Terminal a dim ond i raglenni a lansiwyd o'i mewn y mae'n berthnasol.</value>
   </data>
   <data name="Globals_AmbiguousWidth_Narrow.Text" xml:space="preserve">
     <value>Cul</value>
@@ -582,8 +582,8 @@
     <comment>{Locked="OSC 777"}Help text for the OSC 777 desktop notification toggle.</comment>
   </data>
   <data name="Globals_AllowHeadless.Header" xml:space="preserve">
-    <value>Caniatáu i Derfynell Ddeallus redeg yn y cefndir</value>
-    <comment>Header for a control to toggle support for Intelligent Terminal to run in the background.</comment>
+    <value>Caniatáu i SWE Terminal redeg yn y cefndir</value>
+    <comment>Header for a control to toggle support for SWE Terminal to run in the background.</comment>
   </data>
   <data name="Globals_DebugFeaturesEnabled.Header" xml:space="preserve">
     <value>Galluogi nodweddion dadfygio</value>
@@ -2459,8 +2459,8 @@ In this context, "agent" refers to an AI agent (e.g. Copilot, Claude, Gemini), n
     <comment>As in: Always VS Never</comment>
   </data>
   <data name="Settings_PortableModeNote.Text" xml:space="preserve">
-    <value>Mae Terfynell Ddeallus yn rhedeg yn y modd cludadwy.</value>
-    <comment>A disclaimer that indicates that Intelligent Terminal is running in a mode that saves settings to a different folder.</comment>
+    <value>Mae SWE Terminal yn rhedeg yn y modd cludadwy.</value>
+    <comment>A disclaimer that indicates that SWE Terminal is running in a mode that saves settings to a different folder.</comment>
   </data>
   <data name="Settings_PortableModeInfoLink.NavigateUri" xml:space="preserve">
     <value>https://go.microsoft.com/fwlink/?linkid=2229086</value>
@@ -2818,7 +2818,7 @@ In this context, "agent" refers to an AI agent (e.g. Copilot, Claude, Gemini), n
     <comment>Header for a control to toggle allowing unfocused windows to have an acrylic background.</comment>
   </data>
   <data name="Globals_ShowAdminShield.Header" xml:space="preserve">
-    <value>Dangos tarian yn y bar teitl pan fydd Terfynell Ddeallus yn rhedeg fel Gweinyddwr</value>
+    <value>Dangos tarian yn y bar teitl pan fydd SWE Terminal yn rhedeg fel Gweinyddwr</value>
     <comment>Header for a control to toggle displaying a shield in the title bar of the app. "Admin" refers to elevated sessions like "run as Admin"</comment>
   </data>
   <data name="Globals_ShowTabsFullscreen.Header" xml:space="preserve">
@@ -3143,7 +3143,7 @@ In this context, "agent" refers to an AI agent (e.g. Copilot, Claude, Gemini), n
   </data>
   <data name="AIAgents_ComplianceHosting" xml:space="preserve">
     <value>Chi sy'n dewis pa asiantau a modelau AI i'w gwesteio ac i gysylltu â hwy. Os dewiswch asiant neu fodel trydydd parti, efallai na fydd Microsoft yn eu darparu, eu gwesteio, eu gweithredu na'u monitro. Os defnyddiwch {0} i ryngweithio ag asiant neu fodel rydych yn ei westeio, rydych yn gwneud hynny ar eich menter eich hun.</value>
-    <comment>First dialog paragraph. {0} is the application product display name from its existing resource, such as Intelligent Terminal, not an agent or model name. Agent means AI software. {Locked="Microsoft"} Compliance-approved wording: preserve the existing value in every locale verbatim, including agent terminology.</comment>
+    <comment>First dialog paragraph. {0} is the application product display name from its existing resource, such as SWE Terminal, not an agent or model name. Agent means AI software. {Locked="Microsoft"} Compliance-approved wording: preserve the existing value in every locale verbatim, including agent terminology.</comment>
   </data>
   <data name="AIAgents_ComplianceModels.Text" xml:space="preserve">
     <value>Os dewiswch fodel trydydd parti, nid yw Microsoft yn hidlo, yn cymedroli nac yn dilysu ymatebion y model. Chi sy'n gyfrifol am roi eich datrysiadau tarddiad cynnwys eich hun ar waith, mesurau lliniaru AI cyfrifol, megis anogiadau system, hidlwyr cynnwys neu systemau diogelwch eraill, ac am adolygu allbwn cyn ei ddefnyddio; neu am benderfynu bod y model a ddewiswyd gennych yn rhoi'r datrysiadau hyn ar waith ar eich rhan.</value>

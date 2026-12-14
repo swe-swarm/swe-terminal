@@ -358,7 +358,7 @@
     <comment>This text is shown next to a list of choices.</comment>
   </data>
   <data name="Globals_TextMeasurement.HelpText" xml:space="preserve">
-    <value>Це змінює спосіб групування вхідного тексту в клітинки. Параметр "Кластери графем" є найсучаснішим і правильним для Unicode способом зробити це, тоді як "wcswidth" є поширеним підходом у UNIX, а "Консоль Windows" повторює спосіб, яким він працював у Windows. Зміна цього параметра потребує перезапуску Інтелектуальному Терміналу, і це стосується лише програм, запущених із нього.</value>
+    <value>Це змінює спосіб групування вхідного тексту в клітинки. Параметр "Кластери графем" є найсучаснішим і правильним для Unicode способом зробити це, тоді як "wcswidth" є поширеним підходом у UNIX, а "Консоль Windows" повторює спосіб, яким він працював у Windows. Зміна цього параметра потребує перезапуску SWE Terminal, і це стосується лише програм, запущених із нього.</value>
   </data>
   <data name="Globals_TextMeasurement_Graphemes.Text" xml:space="preserve">
     <value>Кластери графем</value>
@@ -563,8 +563,8 @@
     <comment>{Locked="OSC 777"}Help text for the OSC 777 desktop notification toggle.</comment>
   </data>
   <data name="Globals_AllowHeadless.Header" xml:space="preserve">
-    <value>Дозволити Інтелектуальному Терміналу працювати у фоновому режимі</value>
-    <comment>Header for a control to toggle support for Intelligent Terminal to run in the background.</comment>
+    <value>Дозволити SWE Terminal працювати у фоновому режимі</value>
+    <comment>Header for a control to toggle support for SWE Terminal to run in the background.</comment>
   </data>
   <data name="Globals_DebugFeaturesEnabled.Header" xml:space="preserve">
     <value>Увімкнути функції налагодження</value>
@@ -1905,8 +1905,8 @@
     <comment>As in: Always VS Never</comment>
   </data>
   <data name="Settings_PortableModeNote.Text" xml:space="preserve">
-    <value>Інтелектуальний Термінал працює в портативному режимі.</value>
-    <comment>A disclaimer that indicates that Intelligent Terminal is running in a mode that saves settings to a different folder.</comment>
+    <value>SWE Terminal працює в портативному режимі.</value>
+    <comment>A disclaimer that indicates that SWE Terminal is running in a mode that saves settings to a different folder.</comment>
   </data>
   <data name="Settings_PortableModeInfoLink.NavigateUri" xml:space="preserve">
     <value>https://go.microsoft.com/fwlink/?linkid=2229086</value>
@@ -2228,7 +2228,7 @@
     <comment>Header for a control to toggle allowing unfocused windows to have an acrylic background.</comment>
   </data>
   <data name="Globals_ShowAdminShield.Header" xml:space="preserve">
-    <value>Відображати щит у рядку заголовка, коли Інтелектуальний Термінал запущено від імені Адміністратора</value>
+    <value>Відображати щит у рядку заголовка, коли SWE Terminal запущено від імені Адміністратора</value>
     <comment>Header for a control to toggle displaying a shield in the title bar of the app. "Admin" refers to elevated sessions like "run as Admin"</comment>
   </data>
   <data name="Globals_ShowTabsFullscreen.Header" xml:space="preserve">
@@ -2610,7 +2610,7 @@ Alt+Shift+/ введіть запит; Alt+Shift+B запустіть без п�
     <comment>A label for a drop down selector, referring to the East Asian Ambiguous Width Unicode specification.</comment>
   </data>
   <data name="Globals_AmbiguousWidth.HelpText" xml:space="preserve">
-    <value>Задає ширину східноазійських символів із неоднозначною шириною. Значення "Вузька" (за замовчуванням) надає перевагу сумісності, а "Широка" — зручності читання з багатьма шрифтами CJK. У режимі "Широка" деякі програми можуть працювати неправильно й спричиняти непередбачуване переміщення курсора. Зміна цього параметра потребує перезапуску Інтелектуального Термінала та застосовується лише до програм, запущених із нього.</value>
+    <value>Задає ширину східноазійських символів із неоднозначною шириною. Значення "Вузька" (за замовчуванням) надає перевагу сумісності, а "Широка" — зручності читання з багатьма шрифтами CJK. У режимі "Широка" деякі програми можуть працювати неправильно й спричиняти непередбачуване переміщення курсора. Зміна цього параметра потребує перезапуску SWE Terminal та застосовується лише до програм, запущених із нього.</value>
   </data>
   <data name="Globals_AmbiguousWidth_Narrow.Text" xml:space="preserve">
     <value>Вузька</value>
@@ -3080,7 +3080,7 @@ Alt+Shift+/ введіть запит; Alt+Shift+B запустіть без п�
   </data>
   <data name="AIAgents_ComplianceHosting" xml:space="preserve">
     <value>Агенти й моделі ШІ, які ви розміщуєте в себе та до яких вирішуєте підключатися, — це ваш вибір. Якщо ви обираєте стороннього агента або модель, Microsoft може не надавати, не розміщувати, не експлуатувати й не відстежувати їх. Якщо ви використовуєте {0} для взаємодії з агентом або моделлю, які розміщуєте в себе, ви робите це на власний ризик.</value>
-    <comment>First dialog paragraph. {0} is the application product display name from its existing resource, such as Intelligent Terminal, not an agent or model name. Agent means AI software. {Locked=&quot;Microsoft&quot;}</comment>
+    <comment>First dialog paragraph. {0} is the application product display name from its existing resource, such as SWE Terminal, not an agent or model name. Agent means AI software. {Locked=&quot;Microsoft&quot;}</comment>
   </data>
   <data name="AIAgents_ComplianceModels.Text" xml:space="preserve">
     <value>Якщо ви обираєте сторонню модель, Microsoft не фільтрує, не модерує й не перевіряє відповіді моделі. Ви відповідаєте за впровадження власних рішень для відстеження походження вмісту та заходів зі зменшення ризиків відповідального використання ШІ, як-от системних запитів, фільтрів вмісту чи інших систем безпеки, а також за перевірку результатів перед використанням; або за визначення того, що обрана модель упроваджує ці рішення від вашого імені.</value>

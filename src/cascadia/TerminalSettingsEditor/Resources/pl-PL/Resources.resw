@@ -358,7 +358,7 @@
     <comment>This text is shown next to a list of choices.</comment>
   </data>
   <data name="Globals_TextMeasurement.HelpText" xml:space="preserve">
-    <value>Zmienia sposób grupowania przychodzącego tekstu w komórki. Opcja „Klastry grafemów” jest najnowocześniejsza i zgodna z Unicode, „wcswidth” to popularne podejście w systemach UNIX, a „Konsola systemu Windows” odtwarza dawne działanie w systemie Windows. Zmiana wymaga ponownego uruchomienia aplikacji Inteligentny Terminal i dotyczy tylko aplikacji uruchomionych z jej poziomu.</value>
+    <value>Zmienia sposób grupowania przychodzącego tekstu w komórki. Opcja „Klastry grafemów” jest najnowocześniejsza i zgodna z Unicode, „wcswidth” to popularne podejście w systemach UNIX, a „Konsola systemu Windows” odtwarza dawne działanie w systemie Windows. Zmiana wymaga ponownego uruchomienia aplikacji SWE Terminal i dotyczy tylko aplikacji uruchomionych z jej poziomu.</value>
   </data>
   <data name="Globals_TextMeasurement_Graphemes.Text" xml:space="preserve">
     <value>Klastry grafemów</value>
@@ -376,7 +376,7 @@
     <comment>A label for a drop down selector, referring to the East Asian Ambiguous Width Unicode specification.</comment>
   </data>
   <data name="Globals_AmbiguousWidth.HelpText" xml:space="preserve">
-    <value>Ustawia szerokość znaków wschodnioazjatyckich o niejednoznacznej szerokości. Opcja „Wąskie” (domyślna) stawia na zgodność, a „Szerokie” — na czytelność w wielu czcionkach CJK. W trybie „Szerokie” niektóre aplikacje mogą działać nieprawidłowo i powodować nieprzewidywalne ruchy kursora. Zmiana wymaga ponownego uruchomienia aplikacji Inteligentny Terminal i dotyczy tylko aplikacji uruchomionych z jej poziomu.</value>
+    <value>Ustawia szerokość znaków wschodnioazjatyckich o niejednoznacznej szerokości. Opcja „Wąskie” (domyślna) stawia na zgodność, a „Szerokie” — na czytelność w wielu czcionkach CJK. W trybie „Szerokie” niektóre aplikacje mogą działać nieprawidłowo i powodować nieprzewidywalne ruchy kursora. Zmiana wymaga ponownego uruchomienia aplikacji SWE Terminal i dotyczy tylko aplikacji uruchomionych z jej poziomu.</value>
   </data>
   <data name="Globals_AmbiguousWidth_Narrow.Text" xml:space="preserve">
     <value>Wąskie</value>
@@ -582,8 +582,8 @@
     <comment>{Locked="OSC 777"}Help text for the OSC 777 desktop notification toggle.</comment>
   </data>
   <data name="Globals_AllowHeadless.Header" xml:space="preserve">
-    <value>Zezwalaj aplikacji Inteligentny Terminal na działanie w tle</value>
-    <comment>Header for a control to toggle support for Intelligent Terminal to run in the background.</comment>
+    <value>Zezwalaj aplikacji SWE Terminal na działanie w tle</value>
+    <comment>Header for a control to toggle support for SWE Terminal to run in the background.</comment>
   </data>
   <data name="Globals_DebugFeaturesEnabled.Header" xml:space="preserve">
     <value>Włącz funkcje debugowania</value>
@@ -2459,8 +2459,8 @@ In this context, "agent" refers to an AI agent (e.g. Copilot, Claude, Gemini), n
     <comment>As in: Always VS Never</comment>
   </data>
   <data name="Settings_PortableModeNote.Text" xml:space="preserve">
-    <value>Aplikacja Inteligentny Terminal działa w trybie przenośnym.</value>
-    <comment>A disclaimer that indicates that Intelligent Terminal is running in a mode that saves settings to a different folder.</comment>
+    <value>Aplikacja SWE Terminal działa w trybie przenośnym.</value>
+    <comment>A disclaimer that indicates that SWE Terminal is running in a mode that saves settings to a different folder.</comment>
   </data>
   <data name="Settings_PortableModeInfoLink.NavigateUri" xml:space="preserve">
     <value>https://go.microsoft.com/fwlink/?linkid=2229086</value>
@@ -2818,7 +2818,7 @@ In this context, "agent" refers to an AI agent (e.g. Copilot, Claude, Gemini), n
     <comment>Header for a control to toggle allowing unfocused windows to have an acrylic background.</comment>
   </data>
   <data name="Globals_ShowAdminShield.Header" xml:space="preserve">
-    <value>Wyświetlaj tarczę na pasku tytułu, gdy aplikacja Inteligentny Terminal działa jako administrator</value>
+    <value>Wyświetlaj tarczę na pasku tytułu, gdy aplikacja SWE Terminal działa jako administrator</value>
     <comment>Header for a control to toggle displaying a shield in the title bar of the app. "Admin" refers to elevated sessions like "run as Admin"</comment>
   </data>
   <data name="Globals_ShowTabsFullscreen.Header" xml:space="preserve">
@@ -3143,7 +3143,7 @@ In this context, "agent" refers to an AI agent (e.g. Copilot, Claude, Gemini), n
   </data>
   <data name="AIAgents_ComplianceHosting" xml:space="preserve">
     <value>Wybór agentów i modeli AI, które hostujesz i z którymi chcesz się łączyć, należy do Ciebie. Jeśli wybierzesz agenta lub model innej firmy, Microsoft może ich nie dostarczać, nie hostować, nie obsługiwać ani nie monitorować. Jeśli używasz aplikacji {0} do interakcji z hostowanym przez siebie agentem lub modelem, robisz to na własne ryzyko.</value>
-    <comment>First dialog paragraph. {0} is the application product display name from its existing resource, such as Intelligent Terminal, not an agent or model name. Agent means AI software. {Locked="Microsoft"} Compliance-approved wording: preserve the existing value in every locale verbatim, including agent terminology.</comment>
+    <comment>First dialog paragraph. {0} is the application product display name from its existing resource, such as SWE Terminal, not an agent or model name. Agent means AI software. {Locked="Microsoft"} Compliance-approved wording: preserve the existing value in every locale verbatim, including agent terminology.</comment>
   </data>
   <data name="AIAgents_ComplianceModels.Text" xml:space="preserve">
     <value>Jeśli wybierzesz model innej firmy, Microsoft nie filtruje, nie moderuje ani nie weryfikuje odpowiedzi modelu. Odpowiadasz za wdrożenie własnych rozwiązań do ustalania pochodzenia treści, środków ograniczających ryzyko w ramach odpowiedzialnej AI, takich jak polecenia systemowe, filtry treści lub inne systemy bezpieczeństwa, oraz za sprawdzanie danych wyjściowych przed ich użyciem; ewentualnie za ustalenie, czy wybrany model wdraża te rozwiązania w Twoim imieniu.</value>

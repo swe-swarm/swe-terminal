@@ -358,7 +358,7 @@
     <comment>This text is shown next to a list of choices.</comment>
   </data>
   <data name="Globals_TextMeasurement.HelpText" xml:space="preserve">
-    <value>Mengubah cara teks masuk dikelompokkan ke dalam sel. Opsi "Klaster grafem" merupakan cara paling modern dan sesuai Unicode, sedangkan "wcswidth" adalah pendekatan umum di UNIX, dan "Konsol Windows" meniru cara kerjanya dahulu di Windows. Mengubah pengaturan ini memerlukan mulai ulang Terminal Cerdas dan hanya berlaku untuk aplikasi yang diluncurkan dari dalamnya.</value>
+    <value>Mengubah cara teks masuk dikelompokkan ke dalam sel. Opsi "Klaster grafem" merupakan cara paling modern dan sesuai Unicode, sedangkan "wcswidth" adalah pendekatan umum di UNIX, dan "Konsol Windows" meniru cara kerjanya dahulu di Windows. Mengubah pengaturan ini memerlukan mulai ulang SWE Terminal dan hanya berlaku untuk aplikasi yang diluncurkan dari dalamnya.</value>
   </data>
   <data name="Globals_TextMeasurement_Graphemes.Text" xml:space="preserve">
     <value>Klaster grafem</value>
@@ -376,7 +376,7 @@
     <comment>A label for a drop down selector, referring to the East Asian Ambiguous Width Unicode specification.</comment>
   </data>
   <data name="Globals_AmbiguousWidth.HelpText" xml:space="preserve">
-    <value>Menetapkan lebar yang digunakan untuk karakter Ambigu Asia Timur. "Sempit" (default) mengutamakan kompatibilitas, sedangkan "Lebar" mengutamakan keterbacaan dengan banyak font CJK. Dalam mode "Lebar", beberapa aplikasi mungkin tidak berfungsi dengan benar dan menyebabkan gerakan kursor yang tidak menentu. Mengubah pengaturan ini memerlukan mulai ulang Terminal Cerdas dan hanya berlaku untuk aplikasi yang diluncurkan dari dalamnya.</value>
+    <value>Menetapkan lebar yang digunakan untuk karakter Ambigu Asia Timur. "Sempit" (default) mengutamakan kompatibilitas, sedangkan "Lebar" mengutamakan keterbacaan dengan banyak font CJK. Dalam mode "Lebar", beberapa aplikasi mungkin tidak berfungsi dengan benar dan menyebabkan gerakan kursor yang tidak menentu. Mengubah pengaturan ini memerlukan mulai ulang SWE Terminal dan hanya berlaku untuk aplikasi yang diluncurkan dari dalamnya.</value>
   </data>
   <data name="Globals_AmbiguousWidth_Narrow.Text" xml:space="preserve">
     <value>Sempit</value>
@@ -582,8 +582,8 @@
     <comment>{Locked="OSC 777"}Help text for the OSC 777 desktop notification toggle.</comment>
   </data>
   <data name="Globals_AllowHeadless.Header" xml:space="preserve">
-    <value>Izinkan Terminal Cerdas berjalan di latar belakang</value>
-    <comment>Header for a control to toggle support for Intelligent Terminal to run in the background.</comment>
+    <value>Izinkan SWE Terminal berjalan di latar belakang</value>
+    <comment>Header for a control to toggle support for SWE Terminal to run in the background.</comment>
   </data>
   <data name="Globals_DebugFeaturesEnabled.Header" xml:space="preserve">
     <value>Aktifkan fitur penelusuran kesalahan</value>
@@ -2459,8 +2459,8 @@ In this context, "agent" refers to an AI agent (e.g. Copilot, Claude, Gemini), n
     <comment>As in: Always VS Never</comment>
   </data>
   <data name="Settings_PortableModeNote.Text" xml:space="preserve">
-    <value>Terminal Cerdas berjalan dalam mode portabel.</value>
-    <comment>A disclaimer that indicates that Intelligent Terminal is running in a mode that saves settings to a different folder.</comment>
+    <value>SWE Terminal berjalan dalam mode portabel.</value>
+    <comment>A disclaimer that indicates that SWE Terminal is running in a mode that saves settings to a different folder.</comment>
   </data>
   <data name="Settings_PortableModeInfoLink.NavigateUri" xml:space="preserve">
     <value>https://go.microsoft.com/fwlink/?linkid=2229086</value>
@@ -2818,7 +2818,7 @@ In this context, "agent" refers to an AI agent (e.g. Copilot, Claude, Gemini), n
     <comment>Header for a control to toggle allowing unfocused windows to have an acrylic background.</comment>
   </data>
   <data name="Globals_ShowAdminShield.Header" xml:space="preserve">
-    <value>Tampilkan perisai di bilah judul saat Terminal Cerdas berjalan sebagai Administrator</value>
+    <value>Tampilkan perisai di bilah judul saat SWE Terminal berjalan sebagai Administrator</value>
     <comment>Header for a control to toggle displaying a shield in the title bar of the app. "Admin" refers to elevated sessions like "run as Admin"</comment>
   </data>
   <data name="Globals_ShowTabsFullscreen.Header" xml:space="preserve">
@@ -3143,7 +3143,7 @@ In this context, "agent" refers to an AI agent (e.g. Copilot, Claude, Gemini), n
   </data>
   <data name="AIAgents_ComplianceHosting" xml:space="preserve">
     <value>Agen dan model AI yang Anda host dan pilih untuk dihubungkan merupakan pilihan Anda. Jika Anda memilih agen atau model pihak ketiga, Microsoft mungkin tidak menyediakan, menghosting, mengoperasikan, atau memantaunya. Jika Anda menggunakan {0} untuk berinteraksi dengan agen atau model yang Anda host, Anda melakukannya atas risiko Anda sendiri.</value>
-    <comment>First dialog paragraph. {0} is the application product display name from its existing resource, such as Intelligent Terminal, not an agent or model name. Agent means AI software. {Locked="Microsoft"} Compliance-approved wording: preserve the existing value in every locale verbatim, including agent terminology.</comment>
+    <comment>First dialog paragraph. {0} is the application product display name from its existing resource, such as SWE Terminal, not an agent or model name. Agent means AI software. {Locked="Microsoft"} Compliance-approved wording: preserve the existing value in every locale verbatim, including agent terminology.</comment>
   </data>
   <data name="AIAgents_ComplianceModels.Text" xml:space="preserve">
     <value>Jika Anda memilih model pihak ketiga, Microsoft tidak memfilter, memoderasi, atau memvalidasi respons model. Anda bertanggung jawab untuk menerapkan solusi pelacakan asal konten Anda sendiri, mitigasi AI yang bertanggung jawab, seperti perintah sistem, filter konten, atau sistem keamanan lainnya, dan untuk meninjau keluaran sebelum menggunakannya; atau memastikan bahwa model yang Anda pilih menerapkan solusi ini atas nama Anda.</value>
