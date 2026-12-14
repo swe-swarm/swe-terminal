@@ -6,13 +6,13 @@ setup.title.not_available: "AI ئاگېنتى ئىشلەتكىلى ئەمەس"
 setup.title.sign_in: "كىرىش تەلەپ قىلىنىدۇ"
 
 # %{agent} is replaced with the agent display name at runtime.
-setup.subtitle.copilot_missing: "سىزنىڭ AI ئاگېنتىڭىز \"%{agent}\" ئورنىتىلمىغان. ئورنىتىش ئۈچۈن تۆۋەندىكى قەدەملەرنى بېسىڭ. AI ئاگېنتىنى الماشتۇرۇش ئۈچۈن ئەقلىي تېرمىنال Settings > Agent قا كىرىڭ."
-setup.subtitle.agent_missing: "سىزنىڭ AI ئاگېنتىڭىز \"%{agent}\" ئورنىتىلمىغان. قولدا قايتا ئورنىتىپ سىناڭ. AI ئاگېنتىنى الماشتۇرۇش ئۈچۈن ئەقلىي تېرمىنال Settings > Agent قا كىرىڭ."
+setup.subtitle.copilot_missing: "سىزنىڭ AI ئاگېنتىڭىز \"%{agent}\" ئورنىتىلمىغان. ئورنىتىش ئۈچۈن تۆۋەندىكى قەدەملەرنى بېسىڭ. AI ئاگېنتىنى الماشتۇرۇش ئۈچۈن SWE Terminal Settings > Agent قا كىرىڭ."
+setup.subtitle.agent_missing: "سىزنىڭ AI ئاگېنتىڭىز \"%{agent}\" ئورنىتىلمىغان. قولدا قايتا ئورنىتىپ سىناڭ. AI ئاگېنتىنى الماشتۇرۇش ئۈچۈن SWE Terminal Settings > Agent قا كىرىڭ."
 setup.subtitle.authentication_required: "سىزنىڭ AI ۋەكىلىڭىز \"%{agent}\" تونۇقتۇرۇش تەلەپ قىلىدۇ."  # Shared AI-agent auth intro; %{agent} is the display name. May stand alone; when available, a space and flow-specific guidance follow.
 setup.auth.sign_in: "كىرىش ئۈچۈن تۆۋەندىكى قەدەملەرنى بېسىڭ."  # Shared guidance for device login and initial protocol SignIn; follows the auth intro.
 setup.auth.external_sign_in: "AI ۋەكىلى ئارقىلىق كىرىپ تۆۋەندە \"كىردىم\" نى تاللاڭ."  # External-agent sign-in, then the setup.option.retry_auth confirmation; follows the auth intro.
 setup.auth.select_method: "بۇ يەردە داۋاملاشتۇرۇش ئۈچۈن كىرىش ئۇسۇلىنى تاللاڭ."  # Shown only inside the actual sign-in method picker; follows the auth intro.
-setup.auth.switch_agent: "AI ئاگېنتىنى الماشتۇرۇش ئۈچۈن ئەقلىي تېرمىنال Settings > Agent قا كىرىڭ."  # Shared auth guidance; "Agent" names the selector on the Settings "Agents" page, not the navigation label. {Locked="Settings","Agent"}
+setup.auth.switch_agent: "AI ئاگېنتىنى الماشتۇرۇش ئۈچۈن SWE Terminal Settings > Agent قا كىرىڭ."  # Shared auth guidance; "Agent" names the selector on the Settings "Agents" page, not the navigation label. {Locked="Settings","Agent"}
 setup.subtitle.connection_failed: "%{agent} نى قوزغىتالمىدۇق."
 setup.subtitle.acp_missing: "%{agent} ئۈچۈن ACP مۇلازىمېتىرى ئورنىتىلمىغان. ئۇ ئاپتوماتىك ئورنىتىلىدۇ."  # Shown when the ordinary CLI exists but its separate ACP server is missing. %{agent} is the AI agent display name. {Locked="ACP"}
 
@@ -57,8 +57,8 @@ auth.failure_wait_timeout: "كىرىش بەلگىلەنگەن ۋاقىتتا ت�
 # ── Chat view (src/ui/chat.rs) ────────────────────────────────────────────────────────────────────────
 chat.activity_thinking: "ئويلىنىۋاتىدۇ…"
 # {Locked=qps-ploc,qps-ploca,qps-plocm}
-chat.welcome_title: "ئەقلىي تېرمىنال ھە خوش كەلدىڭىز!"
-chat.welcome_disclaimer: "ئەقلىي تېرمىنال AI ئىشلىتىدۇ."
+chat.welcome_title: "SWE Terminal ھە خوش كەلدىڭىز!"
+chat.welcome_disclaimer: "SWE Terminal AI ئىشلىتىدۇ."
 chat.plan_header: "پىلان:"
 chat.plan_marker_completed: "[x]"  # {Locked}
 chat.plan_marker_in_progress: "[>]"  # {Locked}
@@ -159,7 +159,7 @@ agents.status.error: "خاتالىق"
 agents.status.idle: "بوش"
 # Program status: a terminal program has completed work. This is not process exit or connection closure.
 agents.status.completed: "تاماملاندى"
-# Status badge for a session in use outside Intelligent Terminal's live registrations; detailed activity is not shown.
+# Status badge for a session in use outside SWE Terminal's live registrations; detailed activity is not shown.
 agents.status.in_use: "ئىشلىتىلىۋاتىدۇ"
 
 # ── Layout welcome hint (src/ui/layout.rs) ────────────────────────────────────────────────────────────────
@@ -269,7 +269,7 @@ error.wtcli_wait_for_parse: "wtcli wait-for نەتىجىسىنى ئانالىز�
 error.wtcli_wait_for_failed: "wtcli wait-for مەغلۇب بولدى: %{stderr}"
 
 # ── Hooks status output (src/main.rs) ─────────────────────────────────────────────────────────────
-# {Locked="CLI","PATH","wt-agent-hooks","wta","wta hooks status","%LOCALAPPDATA%","IntelligentTerminal","wta-install-hooks.log"} - tool/CLI names, env vars, log file names
+# {Locked="CLI","PATH","swe-hooks","wta","wta hooks status","%LOCALAPPDATA%","SWETerminal","wta-install-hooks.log"} - tool/CLI names, env vars, log file names
 hooks.bundle_source: "bundle source: %{source}%{path_suffix}"
 hooks.cli_not_on_path: "✗ CLI PATH دا ئەمەس"
 hooks.installed: "✓ ئورنىتىلدى"
@@ -277,7 +277,7 @@ hooks.marketplace_path_stale: "⚠ marketplace يولى ئەسكىردى"
 hooks.installed_but_disabled: "⚠ ئورنىتىلدى بىراق چەكلەنگەن"
 hooks.not_installed: "✗ ئورنىتىلمىغان"
 hooks.uninstall_skipped: "ئاتلىدى (CLI PATH دا ئەمەس)"
-hooks.install_succeeded: "✓ wt-agent-hooks %{clis} ئۈچۈن ئورنىتىلدى"
+hooks.install_succeeded: "✓ swe-hooks %{clis} ئۈچۈن ئورنىتىلدى"
 # ── Relative time and date formatting ───────────────────────────────────────
 time.just_now: "ھازىرلا"
 time.minute_singular: "%{count} مىنۇت بۇرۇن"

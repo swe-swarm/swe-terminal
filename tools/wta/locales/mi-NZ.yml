@@ -6,13 +6,13 @@ setup.title.not_available: "Kaore te agent e watea"
 setup.title.sign_in: "Me takiuru"
 
 # %{agent} is replaced with the agent display name at runtime.
-setup.subtitle.copilot_missing: "Kaore to agent \"%{agent}\" i tautahia. Whaia nga hipanga i raro nei ki te tauta. Ki te huri agent, haere ki Iho Atamai Settings > Agent."
-setup.subtitle.agent_missing: "Kaore to agent \"%{agent}\" i tautahia. Tautahia ano a ringa, katahi ka ngana ano. Ki te huri agent, haere ki Iho Atamai Settings > Agent."
+setup.subtitle.copilot_missing: "Kaore to agent \"%{agent}\" i tautahia. Whaia nga hipanga i raro nei ki te tauta. Ki te huri agent, haere ki SWE Terminal Settings > Agent."
+setup.subtitle.agent_missing: "Kaore to agent \"%{agent}\" i tautahia. Tautahia ano a ringa, katahi ka ngana ano. Ki te huri agent, haere ki SWE Terminal Settings > Agent."
 setup.subtitle.authentication_required: "Me whakamotuhēhē tō agent \"%{agent}\"."  # Shared AI-agent auth intro; %{agent} is the display name. May stand alone; when available, a space and flow-specific guidance follow.
 setup.auth.sign_in: "Whāia ngā hipanga i raro nei ki te takiuru."  # Shared guidance for device login and initial protocol SignIn; follows the auth intro.
 setup.auth.external_sign_in: "Takiuru mā te agent, kātahi ka kōwhiria \"Kua takiuru au\" i raro."  # External-agent sign-in, then the setup.option.retry_auth confirmation; follows the auth intro.
 setup.auth.select_method: "Kōwhiria he tikanga takiuru hei haere tonu i konei."  # Shown only inside the actual sign-in method picker; follows the auth intro.
-setup.auth.switch_agent: "Ki te huri agent, haere ki Iho Atamai Settings > Agent."  # Shared auth guidance; "Agent" names the selector on the Settings "Agents" page, not the navigation label. {Locked="Settings","Agent"}
+setup.auth.switch_agent: "Ki te huri agent, haere ki SWE Terminal Settings > Agent."  # Shared auth guidance; "Agent" names the selector on the Settings "Agents" page, not the navigation label. {Locked="Settings","Agent"}
 setup.subtitle.connection_failed: "Kāore i taea te tīmata i a %{agent}."
 setup.subtitle.acp_missing: "Kāore anō kia tāutatia te tūmau ACP mō %{agent}. Ka tāutatia aunoatia."  # Shown when the ordinary CLI exists but its separate ACP server is missing. %{agent} is the AI agent display name. {Locked="ACP"}
 
@@ -57,8 +57,8 @@ auth.failure_wait_timeout: "Kāore te takiuru i oti i te wā tika. Whakamātauri
 # ── Chat view (src/ui/chat.rs) ──────────────────────────────────────────────
 chat.activity_thinking: "E whakaaro ana..."
 # {Locked=qps-ploc,qps-ploca,qps-plocm}
-chat.welcome_title: "Nau mai ki Iho Atamai!"
-chat.welcome_disclaimer: "Ka whakamahia e Iho Atamai te AI."
+chat.welcome_title: "Nau mai ki SWE Terminal!"
+chat.welcome_disclaimer: "Ka whakamahia e SWE Terminal te AI."
 chat.plan_header: "Mahere:"
 chat.plan_marker_completed: "[x]"  # {Locked}
 chat.plan_marker_in_progress: "[>]"  # {Locked}
@@ -139,7 +139,7 @@ agents.status.error: "Hapa"
 agents.status.idle: "Noho noa"
 # Program status: a terminal program has completed work. This is not process exit or connection closure.
 agents.status.completed: "Kua oti"
-# Status badge for a session in use outside Intelligent Terminal's live registrations; detailed activity is not shown.
+# Status badge for a session in use outside SWE Terminal's live registrations; detailed activity is not shown.
 agents.status.in_use: "Kei te whakamahia"
 
 # ── Layout welcome hint (src/ui/layout.rs) ──────────────────────────────────
@@ -248,7 +248,7 @@ error.wtcli_wait_for_parse: "I rahua te wetewete i te putanga wtcli wait-for"
 error.wtcli_wait_for_failed: "I rahua a wtcli wait-for: %{stderr}"
 
 # ── Hooks status output (src/main.rs) ───────────────────────────────────────
-# {Locked="CLI","PATH","wt-agent-hooks","wta","wta hooks status","%LOCALAPPDATA%","IntelligentTerminal","wta-install-hooks.log"} - tool/CLI names, env vars, log file names
+# {Locked="CLI","PATH","swe-hooks","wta","wta hooks status","%LOCALAPPDATA%","SWETerminal","wta-install-hooks.log"} - tool/CLI names, env vars, log file names
 hooks.bundle_source: "puna kopaki: %{source}%{path_suffix}"
 hooks.cli_not_on_path: "✗ CLI kaore i runga i te PATH"
 hooks.installed: "✓ kua tautahia"
@@ -256,7 +256,7 @@ hooks.marketplace_path_stale: "⚠ ara makete kua tawhito"
 hooks.installed_but_disabled: "⚠ kua tautahia engari kua monokia"
 hooks.not_installed: "✗ kaore i tautahia"
 hooks.uninstall_skipped: "kua pekehia (CLI kaore i runga i te PATH)"
-hooks.install_succeeded: "✓ kua tautahia a wt-agent-hooks mo %{clis}"
+hooks.install_succeeded: "✓ kua tautahia a swe-hooks mo %{clis}"
 # ── Relative time + date formatting (src/ui/agents_view.rs) ─────────────────
 time.just_now: "inaianei tonu"
 time.minute_singular: "%{count} meneti ki muri"

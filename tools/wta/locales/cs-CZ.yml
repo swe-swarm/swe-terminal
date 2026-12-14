@@ -6,13 +6,13 @@ setup.title.not_available: "Agent není k dispozici"
 setup.title.sign_in: "Vyžadováno přihlášení"
 
 # %{agent} is replaced with the agent display name at runtime.
-setup.subtitle.copilot_missing: "Váš agent \"%{agent}\" není nainstalován. Postupujte podle níže uvedených kroků a nainstalujte ho. Chcete-li přepnout agenta, přejděte do Inteligentní Terminál Settings > Agent."
-setup.subtitle.agent_missing: "Váš agent \"%{agent}\" není nainstalován. Přeinstalujte ho ručně a zkuste to znovu. Chcete-li přepnout agenta, přejděte do Inteligentní Terminál Settings > Agent."
+setup.subtitle.copilot_missing: "Váš agent \"%{agent}\" není nainstalován. Postupujte podle níže uvedených kroků a nainstalujte ho. Chcete-li přepnout agenta, přejděte do SWE Terminal Settings > Agent."
+setup.subtitle.agent_missing: "Váš agent \"%{agent}\" není nainstalován. Přeinstalujte ho ručně a zkuste to znovu. Chcete-li přepnout agenta, přejděte do SWE Terminal Settings > Agent."
 setup.subtitle.authentication_required: "Váš agent \"%{agent}\" vyžaduje ověření."  # Shared AI-agent auth intro; %{agent} is the display name. May stand alone; when available, a space and flow-specific guidance follow.
 setup.auth.sign_in: "Postupujte podle níže uvedených kroků a přihlaste se."  # Shared guidance for device login and initial protocol SignIn; follows the auth intro.
 setup.auth.external_sign_in: "Přihlaste se přes agenta a pak vyberte \"Přihlásil/a jsem se\" níže."  # External-agent sign-in, then the setup.option.retry_auth confirmation; follows the auth intro.
 setup.auth.select_method: "Vyberte způsob přihlášení a pokračujte zde."  # Shown only inside the actual sign-in method picker; follows the auth intro.
-setup.auth.switch_agent: "Chcete-li přepnout agenta, přejděte do Inteligentní Terminál Settings > Agent."  # Shared auth guidance; "Agent" names the selector on the Settings "Agents" page, not the navigation label. {Locked="Settings","Agent"}
+setup.auth.switch_agent: "Chcete-li přepnout agenta, přejděte do SWE Terminal Settings > Agent."  # Shared auth guidance; "Agent" names the selector on the Settings "Agents" page, not the navigation label. {Locked="Settings","Agent"}
 setup.subtitle.connection_failed: "Nepodařilo se spustit agenta %{agent}."
 setup.subtitle.acp_missing: "Server ACP pro agenta %{agent} není nainstalován. Nainstaluje se automaticky."  # Shown when the ordinary CLI exists but its separate ACP server is missing. %{agent} is the AI agent display name. {Locked="ACP"}
 
@@ -57,8 +57,8 @@ auth.failure_wait_timeout: "Přihlášení nebylo dokončeno včas. Až budete p
 # ── Chat view (src/ui/chat.rs) ──────────────────────────────────────────────
 chat.activity_thinking: "Přemýšlím..."
 # {Locked=qps-ploc,qps-ploca,qps-plocm}
-chat.welcome_title: "Vítejte v Inteligentní Terminál!"
-chat.welcome_disclaimer: "Inteligentní Terminál používá AI."
+chat.welcome_title: "Vítejte v SWE Terminal!"
+chat.welcome_disclaimer: "SWE Terminal používá AI."
 chat.plan_header: "Plán:"
 chat.plan_marker_completed: "[x]"  # {Locked}
 chat.plan_marker_in_progress: "[>]"  # {Locked}
@@ -149,7 +149,7 @@ agents.status.error: "Chyba"
 agents.status.idle: "Nečinný"
 # Program status: a terminal program has completed work. This is not process exit or connection closure.
 agents.status.completed: "Dokončeno"
-# Status badge for a session in use outside Intelligent Terminal's live registrations; detailed activity is not shown.
+# Status badge for a session in use outside SWE Terminal's live registrations; detailed activity is not shown.
 agents.status.in_use: "Používá se"
 
 # ── Layout welcome hint (src/ui/layout.rs) ──────────────────────────────────
@@ -259,7 +259,7 @@ error.wtcli_wait_for_parse: "Failed to parse wtcli wait-for output"
 error.wtcli_wait_for_failed: "wtcli wait-for failed: %{stderr}"
 
 # ── Hooks status output (src/main.rs) ───────────────────────────────────────
-# {Locked="CLI","PATH","wt-agent-hooks","wta","wta hooks status","%LOCALAPPDATA%","IntelligentTerminal","wta-install-hooks.log"} - tool/CLI names, env vars, log file names
+# {Locked="CLI","PATH","swe-hooks","wta","wta hooks status","%LOCALAPPDATA%","SWETerminal","wta-install-hooks.log"} - tool/CLI names, env vars, log file names
 hooks.bundle_source: "bundle source: %{source}%{path_suffix}"
 hooks.cli_not_on_path: "✗ CLI not on PATH"
 hooks.installed: "✓ installed"
@@ -267,7 +267,7 @@ hooks.marketplace_path_stale: "⚠ marketplace path stale"
 hooks.installed_but_disabled: "⚠ installed but disabled"
 hooks.not_installed: "✗ not installed"
 hooks.uninstall_skipped: "skipped (CLI not on PATH)"
-hooks.install_succeeded: "✓ wt-agent-hooks installed for %{clis}"
+hooks.install_succeeded: "✓ swe-hooks installed for %{clis}"
 
 # ── Relative time + date formatting (src/ui/agents_view.rs) ─────────────────
 # rust-i18n has no CLDR plural support; Rust selects singular vs. other.

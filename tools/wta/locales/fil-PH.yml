@@ -6,13 +6,13 @@ setup.title.not_available: "Hindi available ang agent"
 setup.title.sign_in: "Kailangang mag-sign in"
 
 # %{agent} ay pinapalitan ng display name ng agent sa runtime.
-setup.subtitle.copilot_missing: "Ang agent mong \"%{agent}\" ay hindi pa naka-install. Sundin ang mga hakbang sa ibaba para i-install ito. Para magpalit ng agent, pumunta sa Matalinong Terminal Settings > Agent."
-setup.subtitle.agent_missing: "Ang agent mong \"%{agent}\" ay hindi pa naka-install. Mangyaring i-install nang manu-mano, pagkatapos ay subukang muli. Para magpalit ng agent, pumunta sa Matalinong Terminal Settings > Agent."
+setup.subtitle.copilot_missing: "Ang agent mong \"%{agent}\" ay hindi pa naka-install. Sundin ang mga hakbang sa ibaba para i-install ito. Para magpalit ng agent, pumunta sa SWE Terminal Settings > Agent."
+setup.subtitle.agent_missing: "Ang agent mong \"%{agent}\" ay hindi pa naka-install. Mangyaring i-install nang manu-mano, pagkatapos ay subukang muli. Para magpalit ng agent, pumunta sa SWE Terminal Settings > Agent."
 setup.subtitle.authentication_required: "Ang agent mong \"%{agent}\" ay nangangailangan ng authentication."  # Shared AI-agent auth intro; %{agent} is the display name. May stand alone; when available, a space and flow-specific guidance follow.
 setup.auth.sign_in: "Sundin ang mga hakbang sa ibaba para mag-sign in."  # Shared guidance for device login and initial protocol SignIn; follows the auth intro.
 setup.auth.external_sign_in: "Mangyaring mag-sign in sa pamamagitan ng agent, pagkatapos ay piliin ang \"Naka-sign in na ako\" sa ibaba."  # External-agent sign-in, then the setup.option.retry_auth confirmation; follows the auth intro.
 setup.auth.select_method: "Pumili ng paraan ng pag-sign in para magpatuloy dito."  # Shown only inside the actual sign-in method picker; follows the auth intro.
-setup.auth.switch_agent: "Para magpalit ng agent, pumunta sa Matalinong Terminal Settings > Agent."  # Shared auth guidance; "Agent" names the selector on the Settings "Agents" page, not the navigation label. {Locked="Settings","Agent"}
+setup.auth.switch_agent: "Para magpalit ng agent, pumunta sa SWE Terminal Settings > Agent."  # Shared auth guidance; "Agent" names the selector on the Settings "Agents" page, not the navigation label. {Locked="Settings","Agent"}
 setup.subtitle.connection_failed: "Hindi namin masimulan ang %{agent}."
 setup.subtitle.acp_missing: "Hindi pa naka-install ang ACP server para sa %{agent}. Awtomatiko itong mai-install."  # Shown when the ordinary CLI exists but its separate ACP server is missing. %{agent} is the AI agent display name. {Locked="ACP"}
 
@@ -57,8 +57,8 @@ auth.failure_wait_timeout: "Hindi natapos sa oras ang pag-sign in. Subukang muli
 # ── Chat view (src/ui/chat.rs) ──────────────────────────────────────────────
 chat.activity_thinking: "Nag-iisip…"
 # {Locked=qps-ploc,qps-ploca,qps-plocm}
-chat.welcome_title: "Maligayang pagdating sa Matalinong Terminal!"
-chat.welcome_disclaimer: "Gumagamit ang Matalinong Terminal ng AI."
+chat.welcome_title: "Maligayang pagdating sa SWE Terminal!"
+chat.welcome_disclaimer: "Gumagamit ang SWE Terminal ng AI."
 chat.plan_header: "Plano:"
 chat.plan_marker_completed: "[x]"  # {Locked}
 chat.plan_marker_in_progress: "[>]"  # {Locked}
@@ -139,7 +139,7 @@ agents.status.error: "May error"
 agents.status.idle: "Walang ginagawa"
 # Program status: a terminal program has completed work. This is not process exit or connection closure.
 agents.status.completed: "Nakumpleto"
-# Status badge for a session in use outside Intelligent Terminal's live registrations; detailed activity is not shown.
+# Status badge for a session in use outside SWE Terminal's live registrations; detailed activity is not shown.
 agents.status.in_use: "Ginagamit"
 
 # ── Layout welcome hint (src/ui/layout.rs) ──────────────────────────────────
@@ -248,7 +248,7 @@ error.wtcli_wait_for_parse: "Hindi ma-parse ang output ng wtcli wait-for"
 error.wtcli_wait_for_failed: "Nabigo ang wtcli wait-for: %{stderr}"
 
 # ── Hooks status output (src/main.rs) ───────────────────────────────────────
-# {Locked="CLI","PATH","wt-agent-hooks","wta","wta hooks status","%LOCALAPPDATA%","IntelligentTerminal","wta-install-hooks.log"} - tool/CLI names, env vars, log file names
+# {Locked="CLI","PATH","swe-hooks","wta","wta hooks status","%LOCALAPPDATA%","SWETerminal","wta-install-hooks.log"} - tool/CLI names, env vars, log file names
 hooks.bundle_source: "pinagmulan ng bundle: %{source}%{path_suffix}"
 hooks.cli_not_on_path: "✗ Wala ang CLI sa PATH"
 hooks.installed: "✓ naka-install"
@@ -256,7 +256,7 @@ hooks.marketplace_path_stale: "⚠ luma na ang marketplace path"
 hooks.installed_but_disabled: "⚠ naka-install pero naka-disable"
 hooks.not_installed: "✗ hindi naka-install"
 hooks.uninstall_skipped: "nilaktawan (wala ang CLI sa PATH)"
-hooks.install_succeeded: "✓ Naka-install ang wt-agent-hooks para sa %{clis}"
+hooks.install_succeeded: "✓ Naka-install ang swe-hooks para sa %{clis}"
 
 # ── Relative time and date formatting ─────────────────────────────────────
 time.just_now: "ngayon lang"

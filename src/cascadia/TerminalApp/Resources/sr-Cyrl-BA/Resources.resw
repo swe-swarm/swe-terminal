@@ -6,16 +6,16 @@
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
   <!-- ═══ FRE Welcome Page ═══ -->
   <data name="FreOverlay_WelcomeTitle.Text" xml:space="preserve">
-    <value>Добро дошли у Интелигентни Терминал</value>
-    <comment>{Locked=qps-ploc,qps-ploca,qps-plocm} "Intelligent Terminal" is the product name.</comment>
+    <value>Добро дошли у SWE Terminal</value>
+    <comment>{Locked=qps-ploc,qps-ploca,qps-plocm} "SWE Terminal" is the product name.</comment>
   </data>
   <data name="FreOverlay_WelcomeSubtitlePrefix" xml:space="preserve">
     <value>Подесите уграђеног помоћника да вам помогне да објасните грешке, саставите команде и ријешите блокаде у задацима тамо гдје радите. </value>
     <comment>Text shown immediately before the FreOverlay_WelcomeSubtitleLink hyperlink. Include any spacing needed to separate the prefix from the link in the target language.</comment>
   </data>
   <data name="FreOverlay_WelcomeSubtitleLink" xml:space="preserve">
-    <value>Сазнајте више о Интелигентни Терминал</value>
-    <comment>{Locked=qps-ploc,qps-ploca,qps-plocm} "Intelligent Terminal" is the product name.</comment>
+    <value>Сазнајте више о SWE Terminal</value>
+    <comment>{Locked=qps-ploc,qps-ploca,qps-plocm} "SWE Terminal" is the product name.</comment>
   </data>
   <data name="FreOverlay_Card1Title.Text" xml:space="preserve">
     <value>Останите у току са уграђеним ВИ агентом</value>
@@ -183,8 +183,8 @@
     <comment>{Locked="winget"} FRE setup error. {0} is the package display name (appears twice). Shown when no manifest with the requested package ID was returned from the catalog search.</comment>
   </data>
   <data name="FreOverlay_InstallError_Timeout" xml:space="preserve">
-    <value>Инсталација {0} трајала је дуже од 20 минута. Intelligent Terminal је престао да чека, али инсталатор можда још ради у позадини. Провјерите Task Manager или покушајте поново касније.</value>
-    <comment>{Locked="Intelligent Terminal","Task Manager"} FRE setup error. {0} is the package display name. Shown when our 20-minute hard timeout expired before the install completed.</comment>
+    <value>Инсталација {0} трајала је дуже од 20 минута. SWE Terminal је престао да чека, али инсталатор можда још ради у позадини. Провјерите Task Manager или покушајте поново касније.</value>
+    <comment>{Locked="SWE Terminal","Task Manager"} FRE setup error. {0} is the package display name. Shown when our 20-minute hard timeout expired before the install completed.</comment>
   </data>
   <data name="FreOverlay_InstallErrorWingetMissing" xml:space="preserve">
     <value>Windows Package Manager (winget) није инсталиран или није доступан. Прво га инсталирајте, а затим покушајте поново.</value>
@@ -547,11 +547,11 @@
   </data>
   <data name="VerticalTabsHistoryStatusInUse" xml:space="preserve">
     <value>У употреби</value>
-    <comment>Agent History session status: another application is using the session, which is not registered as live in Intelligent Terminal. Its detailed activity is not shown.</comment>
+    <comment>Agent History session status: another application is using the session, which is not registered as live in SWE Terminal. Its detailed activity is not shown.</comment>
   </data>
   <data name="VerticalTabsHistoryInUseToolTip" xml:space="preserve">
     <value>Ова сесија је отворена у другој апликацији.</value>
-    <comment>Tooltip for a recent AI-agent session currently in use without a live Intelligent Terminal registration. Another application, rather than this terminal, has the session open.</comment>
+    <comment>Tooltip for a recent AI-agent session currently in use without a live SWE Terminal registration. Another application, rather than this terminal, has the session open.</comment>
   </data>
   <data name="VerticalTabsHistoryStatusWorking" xml:space="preserve">
     <value>Ради</value>
@@ -631,7 +631,7 @@
   </data>
   <data name="VerticalTabsHistoryOtherWindowStatusFormat" xml:space="preserve">
     <value>{0} · У другом прозору</value>
-    <comment>Status annotation for a live agent session attached to a different Intelligent Terminal window. {0} is the already-localized activity status, such as Working or Idle. Keep the status first. This does not mean another tab, WSL distro, historical session, or detached background tab.</comment>
+    <comment>Status annotation for a live agent session attached to a different SWE Terminal window. {0} is the already-localized activity status, such as Working or Idle. Keep the status first. This does not mean another tab, WSL distro, historical session, or detached background tab.</comment>
   </data>
   <data name="TabColorChoose"><value>Промијени боју картице</value></data>
   <data name="RenameTabText"><value>Преименуј картицу</value></data>

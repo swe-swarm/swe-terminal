@@ -6,13 +6,13 @@ setup.title.not_available: "ఏజెంట్ అందుబాటులో �
 setup.title.sign_in: "సైన్ ఇన్ అవసరం"
 
 # %{agent} రన్‌టైమ్‌లో ఏజెంట్ ప్రదర్శన పేరుతో భర్తీ చేయబడుతుంది.
-setup.subtitle.copilot_missing: "మీ ఏజెంట్ \"%{agent}\" ఇన్‌స్టాల్ చేయబడలేదు. ఇన్‌స్టాల్ చేయడానికి దిగువ దశలను అనుసరించండి. ఏజెంట్‌ను మార్చడానికి ఇంటెలిజెంట్ టెర్మినల్ Settings > Agent కు వెళ్ళండి."
-setup.subtitle.agent_missing: "మీ ఏజెంట్ \"%{agent}\" ఇన్‌స్టాల్ చేయబడలేదు. దయచేసి మాన్యువల్‌గా మళ్ళీ ఇన్‌స్టాల్ చేసి, మళ్ళీ ప్రయత్నించండి. ఏజెంట్‌ను మార్చడానికి ఇంటెలిజెంట్ టెర్మినల్ Settings > Agent కు వెళ్ళండి."
+setup.subtitle.copilot_missing: "మీ ఏజెంట్ \"%{agent}\" ఇన్‌స్టాల్ చేయబడలేదు. ఇన్‌స్టాల్ చేయడానికి దిగువ దశలను అనుసరించండి. ఏజెంట్‌ను మార్చడానికి SWE Terminal Settings > Agent కు వెళ్ళండి."
+setup.subtitle.agent_missing: "మీ ఏజెంట్ \"%{agent}\" ఇన్‌స్టాల్ చేయబడలేదు. దయచేసి మాన్యువల్‌గా మళ్ళీ ఇన్‌స్టాల్ చేసి, మళ్ళీ ప్రయత్నించండి. ఏజెంట్‌ను మార్చడానికి SWE Terminal Settings > Agent కు వెళ్ళండి."
 setup.subtitle.authentication_required: "మీ ఏజెంట్ \"%{agent}\" కు ప్రామాణీకరణ అవసరం."  # Shared AI-agent auth intro; %{agent} is the display name. May stand alone; when available, a space and flow-specific guidance follow.
 setup.auth.sign_in: "సైన్ ఇన్ చేయడానికి దిగువ దశలను అనుసరించండి."  # Shared guidance for device login and initial protocol SignIn; follows the auth intro.
 setup.auth.external_sign_in: "దయచేసి ఏజెంట్ ద్వారా సైన్ ఇన్ చేసి, క్రింద \"నేను సైన్ ఇన్ చేసాను\" ఎంచుకోండి."  # External-agent sign-in, then the setup.option.retry_auth confirmation; follows the auth intro.
 setup.auth.select_method: "ఇక్కడ కొనసాగించడానికి సైన్ ఇన్ పద్ధతిని ఎంచుకోండి."  # Shown only inside the actual sign-in method picker; follows the auth intro.
-setup.auth.switch_agent: "ఏజెంట్‌ను మార్చడానికి ఇంటెలిజెంట్ టెర్మినల్ Settings > Agent కు వెళ్ళండి."  # Shared auth guidance; "Agent" names the selector on the Settings "Agents" page, not the navigation label. {Locked="Settings","Agent"}
+setup.auth.switch_agent: "ఏజెంట్‌ను మార్చడానికి SWE Terminal Settings > Agent కు వెళ్ళండి."  # Shared auth guidance; "Agent" names the selector on the Settings "Agents" page, not the navigation label. {Locked="Settings","Agent"}
 setup.subtitle.connection_failed: "మేము %{agent}ను ప్రారంభించలేకపోయాము."
 setup.subtitle.acp_missing: "%{agent} కోసం ACP సర్వర్ ఇన్‌స్టాల్ చేయబడలేదు. ఇది ఆటోమేటిక్‌గా ఇన్‌స్టాల్ చేయబడుతుంది."  # Shown when the ordinary CLI exists but its separate ACP server is missing. %{agent} is the AI agent display name. {Locked="ACP"}
 
@@ -57,8 +57,8 @@ auth.failure_wait_timeout: "సైన్ ఇన్ సమయానికి ప�
 # ── చాట్ వ్యూ (src/ui/chat.rs) ──────────────────────────────────────────────
 chat.activity_thinking: "ఆలోచిస్తోంది…"
 # {Locked=qps-ploc,qps-ploca,qps-plocm}
-chat.welcome_title: "ఇంటెలిజెంట్ టెర్మినల్-కు స్వాగతం!"
-chat.welcome_disclaimer: "ఇంటెలిజెంట్ టెర్మినల్ AI ఉపయోగిస్తుంది."
+chat.welcome_title: "SWE Terminal-కు స్వాగతం!"
+chat.welcome_disclaimer: "SWE Terminal AI ఉపయోగిస్తుంది."
 chat.plan_header: "ప్లాన్:"
 chat.plan_marker_completed: "[x]"  # {Locked}
 chat.plan_marker_in_progress: "[>]"  # {Locked}
@@ -152,7 +152,7 @@ agents.status.error: "ఎర్రర్"
 agents.status.idle: "నిష్క్రియం"
 # Program status: a terminal program has completed work. This is not process exit or connection closure.
 agents.status.completed: "పూర్తయింది"
-# Status badge for a session in use outside Intelligent Terminal's live registrations; detailed activity is not shown.
+# Status badge for a session in use outside SWE Terminal's live registrations; detailed activity is not shown.
 agents.status.in_use: "వినియోగంలో"
 
 # ── లేఔట్ స్వాగత సూచన (src/ui/layout.rs) ──────────────────────────────────
@@ -261,7 +261,7 @@ error.wtcli_wait_for_parse: "wtcli wait-for అవుట్‌పుట్ ప�
 error.wtcli_wait_for_failed: "wtcli wait-for విఫలమైంది: %{stderr}"
 
 # ── హూక్స్ స్థితి అవుట్‌పుట్ (src/main.rs) ───────────────────────────────────────
-# {Locked="CLI","PATH","wt-agent-hooks","wta","wta hooks status","%LOCALAPPDATA%","IntelligentTerminal","wta-install-hooks.log"} - టూల్/CLI పేర్లు, ఎన్విరాన్‌మెంట్ వేరియబుల్స్, లాగ్ ఫైల్ పేర్లు
+# {Locked="CLI","PATH","swe-hooks","wta","wta hooks status","%LOCALAPPDATA%","SWETerminal","wta-install-hooks.log"} - టూల్/CLI పేర్లు, ఎన్విరాన్‌మెంట్ వేరియబుల్స్, లాగ్ ఫైల్ పేర్లు
 hooks.bundle_source: "బండిల్ సోర్స్: %{source}%{path_suffix}"
 hooks.cli_not_on_path: "✗ CLI PATH లో లేదు"
 hooks.installed: "✓ ఇన్‌స్టాల్ చేయబడింది"
@@ -269,7 +269,7 @@ hooks.marketplace_path_stale: "⚠ మార్కెట్‌ప్లేస్
 hooks.installed_but_disabled: "⚠ ఇన్‌స్టాల్ చేయబడింది కానీ డిజేబుల్ చేయబడింది"
 hooks.not_installed: "✗ ఇన్‌స్టాల్ చేయబడలేదు"
 hooks.uninstall_skipped: "దాటవేయబడింది (CLI PATH లో లేదు)"
-hooks.install_succeeded: "✓ wt-agent-hooks %{clis} కోసం ఇన్‌స్టాల్ చేయబడింది"
+hooks.install_succeeded: "✓ swe-hooks %{clis} కోసం ఇన్‌స్టాల్ చేయబడింది"
 
 # ── Relative time and date formatting ─────────────────────────────────────
 time.just_now: "ఇప్పుడే"

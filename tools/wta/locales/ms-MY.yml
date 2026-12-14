@@ -6,13 +6,13 @@ setup.title.not_available: "Ejen AI tidak tersedia"
 setup.title.sign_in: "Log masuk diperlukan"
 
 # %{agent} digantikan dengan nama paparan ejen AI semasa masa jalan.
-setup.subtitle.copilot_missing: "Ejen AI \"%{agent}\" anda belum dipasang. Ikuti langkah di bawah untuk memasangnya. Untuk menukar ejen AI, pergi ke Terminal Pintar Settings > Agent."
-setup.subtitle.agent_missing: "Ejen AI \"%{agent}\" anda belum dipasang. Sila pasang semula secara manual, kemudian cuba lagi. Untuk menukar ejen AI, pergi ke Terminal Pintar Settings > Agent."
+setup.subtitle.copilot_missing: "Ejen AI \"%{agent}\" anda belum dipasang. Ikuti langkah di bawah untuk memasangnya. Untuk menukar ejen AI, pergi ke SWE Terminal Settings > Agent."
+setup.subtitle.agent_missing: "Ejen AI \"%{agent}\" anda belum dipasang. Sila pasang semula secara manual, kemudian cuba lagi. Untuk menukar ejen AI, pergi ke SWE Terminal Settings > Agent."
 setup.subtitle.authentication_required: "Ejen AI \"%{agent}\" anda memerlukan pengesahan."  # Shared AI-agent auth intro; %{agent} is the display name. May stand alone; when available, a space and flow-specific guidance follow.
 setup.auth.sign_in: "Ikuti langkah di bawah untuk log masuk."  # Shared guidance for device login and initial protocol SignIn; follows the auth intro.
 setup.auth.external_sign_in: "Sila log masuk melalui ejen AI, kemudian pilih \"Saya telah log masuk\" di bawah."  # External-agent sign-in, then the setup.option.retry_auth confirmation; follows the auth intro.
 setup.auth.select_method: "Pilih kaedah log masuk untuk meneruskan di sini."  # Shown only inside the actual sign-in method picker; follows the auth intro.
-setup.auth.switch_agent: "Untuk menukar ejen AI, pergi ke Terminal Pintar Settings > Agent."  # Shared auth guidance; "Agent" names the selector on the Settings "Agents" page, not the navigation label. {Locked="Settings","Agent"}
+setup.auth.switch_agent: "Untuk menukar ejen AI, pergi ke SWE Terminal Settings > Agent."  # Shared auth guidance; "Agent" names the selector on the Settings "Agents" page, not the navigation label. {Locked="Settings","Agent"}
 setup.subtitle.connection_failed: "Kami tidak dapat memulakan %{agent}."
 setup.subtitle.acp_missing: "Pelayan ACP untuk %{agent} belum dipasang. Pelayan ini akan dipasang secara automatik."  # Shown when the ordinary CLI exists but its separate ACP server is missing. %{agent} is the AI agent display name. {Locked="ACP"}
 
@@ -57,8 +57,8 @@ auth.failure_wait_timeout: "Daftar masuk tidak selesai dalam masa yang ditetapka
 # ── Chat view (src/ui/chat.rs) ──────────────────────────────────────────────
 chat.activity_thinking: "Sedang berfikir…"
 # {Locked=qps-ploc,qps-ploca,qps-plocm}
-chat.welcome_title: "Selamat datang ke Terminal Pintar!"
-chat.welcome_disclaimer: "Terminal Pintar menggunakan AI."
+chat.welcome_title: "Selamat datang ke SWE Terminal!"
+chat.welcome_disclaimer: "SWE Terminal menggunakan AI."
 chat.plan_header: "Pelan:"
 chat.plan_marker_completed: "[x]"  # {Locked}
 chat.plan_marker_in_progress: "[>]"  # {Locked}
@@ -139,7 +139,7 @@ agents.status.error: "Ralat"
 agents.status.idle: "Menganggur"
 # Program status: a terminal program has completed work. This is not process exit or connection closure.
 agents.status.completed: "Selesai"
-# Status badge for a session in use outside Intelligent Terminal's live registrations; detailed activity is not shown.
+# Status badge for a session in use outside SWE Terminal's live registrations; detailed activity is not shown.
 agents.status.in_use: "Sedang digunakan"
 
 # ── Layout welcome hint (src/ui/layout.rs) ──────────────────────────────────
@@ -248,7 +248,7 @@ error.wtcli_wait_for_parse: "Gagal memproses output wtcli wait-for"
 error.wtcli_wait_for_failed: "wtcli wait-for gagal: %{stderr}"
 
 # ── Hooks status output (src/main.rs) ───────────────────────────────────────
-# {Locked="CLI","PATH","wt-agent-hooks","wta","wta hooks status","%LOCALAPPDATA%","IntelligentTerminal","wta-install-hooks.log"} - tool/CLI names, env vars, log file names
+# {Locked="CLI","PATH","swe-hooks","wta","wta hooks status","%LOCALAPPDATA%","SWETerminal","wta-install-hooks.log"} - tool/CLI names, env vars, log file names
 hooks.bundle_source: "sumber bundel: %{source}%{path_suffix}"
 hooks.cli_not_on_path: "✗ CLI tiada dalam PATH"
 hooks.installed: "✓ dipasang"
@@ -256,7 +256,7 @@ hooks.marketplace_path_stale: "⚠ laluan marketplace sudah lapuk"
 hooks.installed_but_disabled: "⚠ dipasang tetapi dinyahdayakan"
 hooks.not_installed: "✗ belum dipasang"
 hooks.uninstall_skipped: "dilangkau (CLI tiada dalam PATH)"
-hooks.install_succeeded: "✓ wt-agent-hooks dipasang untuk %{clis}"
+hooks.install_succeeded: "✓ swe-hooks dipasang untuk %{clis}"
 
 # ── Relative time and date formatting ─────────────────────────────────────
 time.just_now: "baru sahaja"

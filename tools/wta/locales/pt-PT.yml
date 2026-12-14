@@ -6,13 +6,13 @@ setup.title.not_available: "Agente não disponível"
 setup.title.sign_in: "Início de sessão necessário"
 
 # %{agent} é substituído pelo nome de apresentação do agente em tempo de execução.
-setup.subtitle.copilot_missing: "O seu agente \"%{agent}\" não está instalado. Siga os passos abaixo para o instalar. Para mudar de agente, aceda a Definições do Terminal Inteligente > Agente."
-setup.subtitle.agent_missing: "O seu agente \"%{agent}\" não está instalado. Reinstale-o manualmente e tente novamente. Para mudar de agente, aceda a Definições do Terminal Inteligente > Agente."
+setup.subtitle.copilot_missing: "O seu agente \"%{agent}\" não está instalado. Siga os passos abaixo para o instalar. Para mudar de agente, aceda a Definições do SWE Terminal > Agente."
+setup.subtitle.agent_missing: "O seu agente \"%{agent}\" não está instalado. Reinstale-o manualmente e tente novamente. Para mudar de agente, aceda a Definições do SWE Terminal > Agente."
 setup.subtitle.authentication_required: "O seu agente \"%{agent}\" requer autenticação."  # Shared AI-agent auth intro; %{agent} is the display name. May stand alone; when available, a space and flow-specific guidance follow.
 setup.auth.sign_in: "Siga os passos abaixo para iniciar sessão."  # Shared guidance for device login and initial protocol SignIn; follows the auth intro.
 setup.auth.external_sign_in: "Inicie sessão através do agente e selecione \"Já iniciei sessão\" abaixo."  # External-agent sign-in, then the setup.option.retry_auth confirmation; follows the auth intro.
 setup.auth.select_method: "Selecione um método de início de sessão para continuar aqui."  # Shown only inside the actual sign-in method picker; follows the auth intro.
-setup.auth.switch_agent: "Para mudar de agente, aceda a Terminal Inteligente Settings > Agent."  # Shared auth guidance; "Agent" names the selector on the Settings "Agents" page, not the navigation label. {Locked="Settings","Agent"}
+setup.auth.switch_agent: "Para mudar de agente, aceda a SWE Terminal Settings > Agent."  # Shared auth guidance; "Agent" names the selector on the Settings "Agents" page, not the navigation label. {Locked="Settings","Agent"}
 setup.subtitle.connection_failed: "Não foi possível iniciar %{agent}."
 setup.subtitle.acp_missing: "O servidor ACP de %{agent} não está instalado. Será instalado automaticamente."  # Shown when the ordinary CLI exists but its separate ACP server is missing. %{agent} is the AI agent display name. {Locked="ACP"}
 
@@ -57,8 +57,8 @@ auth.failure_wait_timeout: "O início de sessão não foi concluído a tempo. Te
 # ── Vista de conversação (src/ui/chat.rs) ──────────────────────────────────────────────
 chat.activity_thinking: "A pensar…"
 # {Locked=qps-ploc,qps-ploca,qps-plocm}
-chat.welcome_title: "Bem-vindo ao Terminal Inteligente!"
-chat.welcome_disclaimer: "O Terminal Inteligente utiliza IA."
+chat.welcome_title: "Bem-vindo ao SWE Terminal!"
+chat.welcome_disclaimer: "O SWE Terminal utiliza AI."
 chat.plan_header: "Plano:"
 chat.plan_marker_completed: "[x]"  # {Locked}
 chat.plan_marker_in_progress: "[>]"  # {Locked}
@@ -139,7 +139,7 @@ agents.status.error: "Erro"
 agents.status.idle: "Inativo"
 # Program status: a terminal program has completed work. This is not process exit or connection closure.
 agents.status.completed: "Concluído"
-# Status badge for a session in use outside Intelligent Terminal's live registrations; detailed activity is not shown.
+# Status badge for a session in use outside SWE Terminal's live registrations; detailed activity is not shown.
 agents.status.in_use: "Em uso"
 
 # ── Sugestão de boas-vindas da disposição (src/ui/layout.rs) ──────────────────────────────────────
@@ -248,7 +248,7 @@ error.wtcli_wait_for_parse: "Falha ao analisar a saída de wtcli wait-for"
 error.wtcli_wait_for_failed: "wtcli wait-for falhou: %{stderr}"
 
 # ── Saída de estado dos hooks (src/main.rs) ───────────────────────────────────────────
-# {Locked="CLI","PATH","wt-agent-hooks","wta","wta hooks status","%LOCALAPPDATA%","IntelligentTerminal","wta-install-hooks.log"} - nomes de ferramentas/CLI, variáveis de ambiente, nomes de ficheiros de registo
+# {Locked="CLI","PATH","swe-hooks","wta","wta hooks status","%LOCALAPPDATA%","SWETerminal","wta-install-hooks.log"} - nomes de ferramentas/CLI, variáveis de ambiente, nomes de ficheiros de registo
 hooks.bundle_source: "origem do pacote: %{source}%{path_suffix}"
 hooks.cli_not_on_path: "✗ CLI não está no PATH"
 hooks.installed: "✓ Instalado"
@@ -256,7 +256,7 @@ hooks.marketplace_path_stale: "⚠ Caminho do marketplace desatualizado"
 hooks.installed_but_disabled: "⚠ Instalado mas desativado"
 hooks.not_installed: "✗ Não instalado"
 hooks.uninstall_skipped: "Ignorado (CLI não está no PATH)"
-hooks.install_succeeded: "✓ wt-agent-hooks instalado para %{clis}"
+hooks.install_succeeded: "✓ swe-hooks instalado para %{clis}"
 
 # ── Relative time + date formatting (src/ui/agents_view.rs) ─────────────────
 time.just_now: "agora mesmo"

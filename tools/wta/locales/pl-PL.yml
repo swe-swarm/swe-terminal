@@ -6,13 +6,13 @@ setup.title.not_available: "Agent niedostępny"
 setup.title.sign_in: "Wymagane logowanie"
 
 # %{agent} is replaced with the agent display name at runtime.
-setup.subtitle.copilot_missing: "Agent \"%{agent}\" nie jest zainstalowany. Wykonaj poniższe kroki, aby go zainstalować. Aby zmienić agenta, przejdź do Inteligentny Terminal Settings > Agent."
-setup.subtitle.agent_missing: "Agent \"%{agent}\" nie jest zainstalowany. Zainstaluj go ponownie ręcznie, a następnie spróbuj ponownie. Aby zmienić agenta, przejdź do Inteligentny Terminal Settings > Agent."
+setup.subtitle.copilot_missing: "Agent \"%{agent}\" nie jest zainstalowany. Wykonaj poniższe kroki, aby go zainstalować. Aby zmienić agenta, przejdź do SWE Terminal Settings > Agent."
+setup.subtitle.agent_missing: "Agent \"%{agent}\" nie jest zainstalowany. Zainstaluj go ponownie ręcznie, a następnie spróbuj ponownie. Aby zmienić agenta, przejdź do SWE Terminal Settings > Agent."
 setup.subtitle.authentication_required: "Agent \"%{agent}\" wymaga uwierzytelnienia."  # Shared AI-agent auth intro; %{agent} is the display name. May stand alone; when available, a space and flow-specific guidance follow.
 setup.auth.sign_in: "Wykonaj poniższe kroki, aby się zalogować."  # Shared guidance for device login and initial protocol SignIn; follows the auth intro.
 setup.auth.external_sign_in: "Zaloguj się za pomocą agenta, a następnie wybierz poniżej \"Zalogowałem się\"."  # External-agent sign-in, then the setup.option.retry_auth confirmation; follows the auth intro.
 setup.auth.select_method: "Wybierz metodę logowania, aby kontynuować tutaj."  # Shown only inside the actual sign-in method picker; follows the auth intro.
-setup.auth.switch_agent: "Aby zmienić agenta, przejdź do Inteligentny Terminal Settings > Agent."  # Shared auth guidance; "Agent" names the selector on the Settings "Agents" page, not the navigation label. {Locked="Settings","Agent"}
+setup.auth.switch_agent: "Aby zmienić agenta, przejdź do SWE Terminal Settings > Agent."  # Shared auth guidance; "Agent" names the selector on the Settings "Agents" page, not the navigation label. {Locked="Settings","Agent"}
 setup.subtitle.connection_failed: "Nie udało się uruchomić agenta %{agent}."
 setup.subtitle.acp_missing: "Serwer ACP agenta %{agent} nie jest zainstalowany. Zostanie zainstalowany automatycznie."  # Shown when the ordinary CLI exists but its separate ACP server is missing. %{agent} is the AI agent display name. {Locked="ACP"}
 
@@ -57,8 +57,8 @@ auth.failure_wait_timeout: "Logowanie nie zostało ukończone na czas. Spróbuj 
 # ── Chat view (src/ui/chat.rs) ──────────────────────────────────────────────
 chat.activity_thinking: "Myślenie..."
 # {Locked=qps-ploc,qps-ploca,qps-plocm}
-chat.welcome_title: "Witamy w Inteligentny Terminal!"
-chat.welcome_disclaimer: "Inteligentny Terminal korzysta z AI."
+chat.welcome_title: "Witamy w SWE Terminal!"
+chat.welcome_disclaimer: "SWE Terminal korzysta z AI."
 chat.plan_header: "Plan:"
 chat.plan_marker_completed: "[x]"  # {Locked}
 chat.plan_marker_in_progress: "[>]"  # {Locked}
@@ -148,7 +148,7 @@ agents.status.error: "Błąd"
 agents.status.idle: "Bezczynny"
 # Program status: a terminal program has completed work. This is not process exit or connection closure.
 agents.status.completed: "Ukończono"
-# Status badge for a session in use outside Intelligent Terminal's live registrations; detailed activity is not shown.
+# Status badge for a session in use outside SWE Terminal's live registrations; detailed activity is not shown.
 agents.status.in_use: "W użyciu"
 
 # ── Layout welcome hint (src/ui/layout.rs) ──────────────────────────────────
@@ -257,7 +257,7 @@ error.wtcli_wait_for_parse: "Failed to parse wtcli wait-for output"
 error.wtcli_wait_for_failed: "wtcli wait-for failed: %{stderr}"
 
 # ── Hooks status output (src/main.rs) ───────────────────────────────────────
-# {Locked="CLI","PATH","wt-agent-hooks","wta","wta hooks status","%LOCALAPPDATA%","IntelligentTerminal","wta-install-hooks.log"} - tool/CLI names, env vars, log file names
+# {Locked="CLI","PATH","swe-hooks","wta","wta hooks status","%LOCALAPPDATA%","SWETerminal","wta-install-hooks.log"} - tool/CLI names, env vars, log file names
 hooks.bundle_source: "bundle source: %{source}%{path_suffix}"
 hooks.cli_not_on_path: "✗ CLI not on PATH"
 hooks.installed: "✓ installed"
@@ -265,7 +265,7 @@ hooks.marketplace_path_stale: "⚠ marketplace path stale"
 hooks.installed_but_disabled: "⚠ installed but disabled"
 hooks.not_installed: "✗ not installed"
 hooks.uninstall_skipped: "skipped (CLI not on PATH)"
-hooks.install_succeeded: "✓ wt-agent-hooks zainstalowano dla %{clis}"
+hooks.install_succeeded: "✓ swe-hooks zainstalowano dla %{clis}"
 
 # ── Relative time + date formatting (src/ui/agents_view.rs) ─────────────────
 # rust-i18n has no CLDR plural support; Rust selects singular vs. other.

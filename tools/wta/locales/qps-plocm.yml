@@ -1,22 +1,22 @@
 # Setup screen titles
-# {Locked="Intelligent Terminal"} - product name, do not translate
+# {Locked="SWE Terminal"} - product name, do not translate
 setup.title.agent_missing: "[!! Age_nt not found !!]"
 setup.title.agent_error: "[!! Age_nt connection failed !!]"
 setup.title.not_available: "[!! Age_nt not available !!]"
 setup.title.sign_in: "[!! Sig_n in required !!]"
 
 # %{agent} is replaced with the agent display name at runtime.
-setup.subtitle.copilot_missing: "[!! You_r agent \"%{agent}\" is not installed. Follow the steps below to install it. To switch agents, go to Intelligent Terminal Settings > Agent. !!]"
-setup.subtitle.agent_missing: "[!! You_r agent \"%{agent}\" is not installed. Please install it manually, then try again. To switch agents, go to Intelligent Terminal Settings > Agent. !!]"
+setup.subtitle.copilot_missing: "[!! \u202eYour agent \"%{agent}\" is not installed. Follow the steps below to install it. To switch agents, go to SWE Terminal Settings > Agent.\u202c !!]"
+setup.subtitle.agent_missing: "[!! \u202eYour agent \"%{agent}\" is not installed. Please install it manually, then try again. To switch agents, go to SWE Terminal Settings > Agent.\u202c !!]"
 setup.subtitle.authentication_required: "[!! \u202eYou_r agent \"%{agent}\" requires authentication.\u202c !!]"  # Shared AI-agent auth intro; %{agent} is the display name. May stand alone; when available, a space and flow-specific guidance follow.
 setup.auth.sign_in: "[!! \u202eFol_low the steps below to sign in.\u202c !!]"  # Shared guidance for device login and initial protocol SignIn; follows the auth intro.
 setup.auth.external_sign_in: "[!! \u202ePle_ase sign in via the agent, then select \"I've_ signed in\" below.\u202c !!]"  # External-agent sign-in, then the setup.option.retry_auth confirmation; follows the auth intro.
 setup.auth.select_method: "[!! \u202eSel_ect a sign-in method to continue here.\u202c !!]"  # Shown only inside the actual sign-in method picker; follows the auth intro.
-setup.auth.switch_agent: "[!! \u202eTo_ switch agents, go to Intelligent Terminal Settings > Agent.\u202c !!]"  # Shared auth guidance; "Agent" names the selector on the Settings "Agents" page, not the navigation label. {Locked="Settings","Agent"}
+setup.auth.switch_agent: "[!! \u202eTo_ switch agents, go to SWE Terminal Settings > Agent.\u202c !!]"  # Shared auth guidance; "Agent" names the selector on the Settings "Agents" page, not the navigation label. {Locked="Settings","Agent"}
 setup.subtitle.connection_failed: "[!! We_ couldn't start %{agent}. !!]"
 setup.subtitle.acp_missing: "[!! \u202eThe \u202dACP\u202c server for \u202d%{agent}\u202c is not installed. It will be installed automatically.\u202c !!]"  # Shown when the ordinary CLI exists but its separate ACP server is missing. %{agent} is the AI agent display name. {Locked="ACP"}
 
-# {Locked="Intelligent Terminal"}, {Locked="Settings"}
+# {Locked="SWE Terminal"}, {Locked="Settings"}
 
 setup.option.install: "[!! Ins_tall %{agent} !!]"
 setup.option.install_hint: "[!! (Wi_ll be installed automatically) !!]"
@@ -56,9 +56,9 @@ auth.failure_wait_timeout: "[!! \u202eSig_n-in did not finish in time. Try again
 
 # ── Chat view (src/ui/chat.rs) ──────────────────────────────────────────────
 chat.activity_thinking: "[!! Thi_nking... !!]"
-# {Locked="Intelligent Terminal"} - product name, do not translate
-chat.welcome_title: "[!! Welco_me to Intelligent Terminal! !!]"
-chat.welcome_disclaimer: "[!! Inte_lligent Terminal uses AI. !!]"
+# {Locked="SWE Terminal"} - product name, do not translate
+chat.welcome_title: "[!! \u202eWelcome to SWE Terminal!\u202c !!]"
+chat.welcome_disclaimer: "[!! \u202eSWE Terminal uses AI.\u202c !!]"
 chat.plan_header: "[!! Pla_n: !!]"
 chat.plan_marker_completed: "[x]"  # {Locked}
 chat.plan_marker_in_progress: "[>]"  # {Locked}
@@ -139,7 +139,7 @@ agents.status.error: "[!! Err_or !!]"
 agents.status.idle: "[!! Idl_e !!]"
 # Program status: a terminal program has completed work. This is not process exit or connection closure.
 agents.status.completed: "[!! \u202eCompleted\u202c !!]"
-# Status badge for a session in use outside Intelligent Terminal's live registrations; detailed activity is not shown.
+# Status badge for a session in use outside SWE Terminal's live registrations; detailed activity is not shown.
 agents.status.in_use: "[!! Îñ ûśé !!]"
 
 # ── Layout welcome hint (src/ui/layout.rs) ──────────────────────────────────
@@ -248,7 +248,7 @@ error.wtcli_wait_for_parse: "[!! Fai_led to parse wtcli wait-for output !!]"
 error.wtcli_wait_for_failed: "[!! wtc_li wait-for failed: %{stderr} !!]"
 
 # ── Hooks status output (src/main.rs) ───────────────────────────────────────
-# {Locked="CLI","PATH","wt-agent-hooks","wta","wta hooks status","%LOCALAPPDATA%","IntelligentTerminal","wta-install-hooks.log"} - tool/CLI names, env vars, log file names
+# {Locked="CLI","PATH","swe-hooks","wta","wta hooks status","%LOCALAPPDATA%","SWETerminal","wta-install-hooks.log"} - tool/CLI names, env vars, log file names
 hooks.bundle_source: "[!! bun_dle source: %{source}%{path_suffix} !!]"
 hooks.cli_not_on_path: "[!! ✗ C_LI not on PATH !!]"
 hooks.installed: "[!! ✓ i_nstalled !!]"
@@ -256,7 +256,7 @@ hooks.marketplace_path_stale: "[!! ⚠ m_arketplace path stale !!]"
 hooks.installed_but_disabled: "[!! ⚠ i_nstalled but disabled !!]"
 hooks.not_installed: "[!! ✗ n_ot installed !!]"
 hooks.uninstall_skipped: "[!! ski_pped (CLI not on PATH) !!]"
-hooks.install_succeeded: "[!! ✓ wt-_agent-hooks installed for %{clis} !!]"
+hooks.install_succeeded: "[!! \u202e✓ swe-hooks installed for %{clis}\u202c !!]"
 # ── Relative time + date formatting (src/ui/agents_view.rs) ─────────────────
 time.just_now: "[!! just now !!]"
 time.minute_singular: "[!! %{count} minute ago !!]"

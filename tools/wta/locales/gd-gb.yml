@@ -6,13 +6,13 @@ setup.title.not_available: "Chan eil an àidseant ri fhaighinn"
 setup.title.sign_in: "Feumaidh tu clàradh a-steach"
 
 # Thèid %{agent} a chur an àite ainm-taisbeanaidh an àidseant aig àm ruith.
-setup.subtitle.copilot_missing: "Chan eil an àidseant agad \"%{agent}\" air a stàladh. Lean na ceumannan gu h-ìosal gus a stàladh. Airson àidseant atharrachadh, rach gu Tèirmineal Glic Settings > Agent."
-setup.subtitle.agent_missing: "Chan eil an àidseant agad \"%{agent}\" air a stàladh. Ath-stàlaich e le làimh, an uair sin feuch a-rithist. Airson àidseant atharrachadh, rach gu Tèirmineal Glic Settings > Agent."
+setup.subtitle.copilot_missing: "Chan eil an àidseant agad \"%{agent}\" air a stàladh. Lean na ceumannan gu h-ìosal gus a stàladh. Airson àidseant atharrachadh, rach gu SWE Terminal Settings > Agent."
+setup.subtitle.agent_missing: "Chan eil an àidseant agad \"%{agent}\" air a stàladh. Ath-stàlaich e le làimh, an uair sin feuch a-rithist. Airson àidseant atharrachadh, rach gu SWE Terminal Settings > Agent."
 setup.subtitle.authentication_required: "Feumaidh an neach-gnìomha agad \"%{agent}\" dearbhadh."  # Shared AI-agent auth intro; %{agent} is the display name. May stand alone; when available, a space and flow-specific guidance follow.
 setup.auth.sign_in: "Lean na ceumannan gu h-ìosal gus clàradh a-steach."  # Shared guidance for device login and initial protocol SignIn; follows the auth intro.
 setup.auth.external_sign_in: "Clàraich a-steach tron neach-gnìomha, an uair sin tagh \"Chlàraich mi a-steach\" gu h-ìosal."  # External-agent sign-in, then the setup.option.retry_auth confirmation; follows the auth intro.
 setup.auth.select_method: "Tagh dòigh clàraidh a-steach gus leantainn air adhart an seo."  # Shown only inside the actual sign-in method picker; follows the auth intro.
-setup.auth.switch_agent: "Airson àidseant atharrachadh, rach gu Tèirmineal Glic Settings > Agent."  # Shared auth guidance; "Agent" names the selector on the Settings "Agents" page, not the navigation label. {Locked="Settings","Agent"}
+setup.auth.switch_agent: "Airson àidseant atharrachadh, rach gu SWE Terminal Settings > Agent."  # Shared auth guidance; "Agent" names the selector on the Settings "Agents" page, not the navigation label. {Locked="Settings","Agent"}
 setup.subtitle.connection_failed: "Cha b' urrainn dhuinn %{agent} a thòiseachadh."
 setup.subtitle.acp_missing: "Chan eil am frithealaiche ACP airson %{agent} air a stàladh. Thèid a stàladh gu fèin-obrachail."  # Shown when the ordinary CLI exists but its separate ACP server is missing. %{agent} is the AI agent display name. {Locked="ACP"}
 
@@ -57,8 +57,8 @@ auth.failure_wait_timeout: "Cha deach an clàradh a-steach a chrìochnachadh ann
 # ── Sealladh còmhraidh (src/ui/chat.rs) ──────────────────────────────────────────────
 chat.activity_thinking: "A' smaoineachadh…"
 # {Locked=qps-ploc,qps-ploca,qps-plocm}
-chat.welcome_title: "Fàilte gu Tèirmineal Glic!"
-chat.welcome_disclaimer: "Bidh Tèirmineal Glic a' cleachdadh AI."
+chat.welcome_title: "Fàilte gu SWE Terminal!"
+chat.welcome_disclaimer: "Bidh SWE Terminal a' cleachdadh AI."
 chat.plan_header: "Plana:"
 chat.plan_marker_completed: "[x]"  # {Locked}
 chat.plan_marker_in_progress: "[>]"  # {Locked}
@@ -139,7 +139,7 @@ agents.status.error: "Mearachd"
 agents.status.idle: "Na thàmh"
 # Program status: a terminal program has completed work. This is not process exit or connection closure.
 agents.status.completed: "Deiseil"
-# Status badge for a session in use outside Intelligent Terminal's live registrations; detailed activity is not shown.
+# Status badge for a session in use outside SWE Terminal's live registrations; detailed activity is not shown.
 agents.status.in_use: "Ga chleachdadh"
 
 # ── Sanas fàilte cruth (src/ui/layout.rs) ──────────────────────────────────
@@ -248,7 +248,7 @@ error.wtcli_wait_for_parse: "Dh'fhàillig toradh wtcli wait-for a pharsadh"
 error.wtcli_wait_for_failed: "Dh'fhàillig wtcli wait-for: %{stderr}"
 
 # ── Toradh inbhe dubhan (src/main.rs) ───────────────────────────────────
-# {Locked="CLI","PATH","wt-agent-hooks","wta","wta hooks status","%LOCALAPPDATA%","IntelligentTerminal","wta-install-hooks.log"} - ainmean innealan/CLI, caochladairean àrainneachd, ainmean fhaidhlichean loga
+# {Locked="CLI","PATH","swe-hooks","wta","wta hooks status","%LOCALAPPDATA%","SWETerminal","wta-install-hooks.log"} - ainmean innealan/CLI, caochladairean àrainneachd, ainmean fhaidhlichean loga
 hooks.bundle_source: "tùs buidhne: %{source}%{path_suffix}"
 hooks.cli_not_on_path: "✗ CLI chan eil air PATH"
 hooks.installed: "✓ air a stàladh"
@@ -256,7 +256,7 @@ hooks.marketplace_path_stale: "⚠ slighe margaidh seann-fhasanta"
 hooks.installed_but_disabled: "⚠ air a stàladh ach air a chur à comas"
 hooks.not_installed: "✗ gun stàladh"
 hooks.uninstall_skipped: "air a leum seachad (CLI chan eil air PATH)"
-hooks.install_succeeded: "✓ Chaidh wt-agent-hooks a stàladh airson %{clis}"
+hooks.install_succeeded: "✓ Chaidh swe-hooks a stàladh airson %{clis}"
 # ── Relative time + date formatting (src/ui/agents_view.rs) ─────────────────
 time.just_now: "an-dràsta fhèin"
 time.minute_singular: "%{count} mhionaid air ais"

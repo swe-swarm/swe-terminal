@@ -6,13 +6,13 @@ setup.title.not_available: "Ο παράγοντας δεν είναι διαθέ
 setup.title.sign_in: "Απαιτείται σύνδεση"
 
 # %{agent} is replaced with the agent display name at runtime.
-setup.subtitle.copilot_missing: "Ο παράγοντάς σας \"%{agent}\" δεν είναι εγκατεστημένος. Ακολουθήστε τα παρακάτω βήματα για να τον εγκαταστήσετε. Για αλλαγή παράγοντα, μεταβείτε στο Έξυπνο Τερματικό Settings > Agent."
-setup.subtitle.agent_missing: "Ο παράγοντάς σας \"%{agent}\" δεν είναι εγκατεστημένος. Εγκαταστήστε τον ξανά χειροκίνητα και δοκιμάστε ξανά. Για αλλαγή παράγοντα, μεταβείτε στο Έξυπνο Τερματικό Settings > Agent."
+setup.subtitle.copilot_missing: "Ο παράγοντάς σας \"%{agent}\" δεν είναι εγκατεστημένος. Ακολουθήστε τα παρακάτω βήματα για να τον εγκαταστήσετε. Για αλλαγή παράγοντα, μεταβείτε στο SWE Terminal Settings > Agent."
+setup.subtitle.agent_missing: "Ο παράγοντάς σας \"%{agent}\" δεν είναι εγκατεστημένος. Εγκαταστήστε τον ξανά χειροκίνητα και δοκιμάστε ξανά. Για αλλαγή παράγοντα, μεταβείτε στο SWE Terminal Settings > Agent."
 setup.subtitle.authentication_required: "Ο πράκτοράς σας \"%{agent}\" απαιτεί έλεγχο ταυτότητας."  # Shared AI-agent auth intro; %{agent} is the display name. May stand alone; when available, a space and flow-specific guidance follow.
 setup.auth.sign_in: "Ακολουθήστε τα παρακάτω βήματα για να συνδεθείτε."  # Shared guidance for device login and initial protocol SignIn; follows the auth intro.
 setup.auth.external_sign_in: "Συνδεθείτε μέσω του πράκτορα και επιλέξτε \"Έχω συνδεθεί\" παρακάτω."  # External-agent sign-in, then the setup.option.retry_auth confirmation; follows the auth intro.
 setup.auth.select_method: "Επιλέξτε μια μέθοδο σύνδεσης για να συνεχίσετε εδώ."  # Shown only inside the actual sign-in method picker; follows the auth intro.
-setup.auth.switch_agent: "Για αλλαγή παράγοντα, μεταβείτε στο Έξυπνο Τερματικό Settings > Agent."  # Shared auth guidance; "Agent" names the selector on the Settings "Agents" page, not the navigation label. {Locked="Settings","Agent"}
+setup.auth.switch_agent: "Για αλλαγή παράγοντα, μεταβείτε στο SWE Terminal Settings > Agent."  # Shared auth guidance; "Agent" names the selector on the Settings "Agents" page, not the navigation label. {Locked="Settings","Agent"}
 setup.subtitle.connection_failed: "Δεν ήταν δυνατή η εκκίνηση του %{agent}."
 setup.subtitle.acp_missing: "Ο διακομιστής ACP για τον παράγοντα %{agent} δεν είναι εγκατεστημένος. Θα εγκατασταθεί αυτόματα."  # Shown when the ordinary CLI exists but its separate ACP server is missing. %{agent} is the AI agent display name. {Locked="ACP"}
 
@@ -57,8 +57,8 @@ auth.failure_wait_timeout: "Η σύνδεση δεν ολοκληρώθηκε ε
 # ── Chat view (src/ui/chat.rs) ──────────────────────────────────────────────
 chat.activity_thinking: "Σκέφτομαι…"
 # {Locked=qps-ploc,qps-ploca,qps-plocm}
-chat.welcome_title: "Καλώς ήρθατε στο Έξυπνο Τερματικό!"
-chat.welcome_disclaimer: "Το Έξυπνο Τερματικό χρησιμοποιεί AI."
+chat.welcome_title: "Καλώς ήρθατε στο SWE Terminal!"
+chat.welcome_disclaimer: "Το SWE Terminal χρησιμοποιεί AI."
 chat.plan_header: "Σχέδιο:"
 chat.plan_marker_completed: "[x]"  # {Locked}
 chat.plan_marker_in_progress: "[>]"  # {Locked}
@@ -140,7 +140,7 @@ agents.status.error: "Σφάλμα"
 agents.status.idle: "Αδρανής"
 # Program status: a terminal program has completed work. This is not process exit or connection closure.
 agents.status.completed: "Ολοκληρώθηκε"
-# Status badge for a session in use outside Intelligent Terminal's live registrations; detailed activity is not shown.
+# Status badge for a session in use outside SWE Terminal's live registrations; detailed activity is not shown.
 agents.status.in_use: "Σε χρήση"
 
 # ── Layout welcome hint (src/ui/layout.rs) ──────────────────────────────────
@@ -250,7 +250,7 @@ error.wtcli_wait_for_parse: "Αποτυχία ανάλυσης εξόδου wtcl
 error.wtcli_wait_for_failed: "Το wtcli wait-for απέτυχε: %{stderr}"
 
 # ── Hooks status output (src/main.rs) ───────────────────────────────────────
-# {Locked="CLI","PATH","wt-agent-hooks","wta","wta hooks status","%LOCALAPPDATA%","IntelligentTerminal","wta-install-hooks.log"} - tool/CLI names, env vars, log file names
+# {Locked="CLI","PATH","swe-hooks","wta","wta hooks status","%LOCALAPPDATA%","SWETerminal","wta-install-hooks.log"} - tool/CLI names, env vars, log file names
 hooks.bundle_source: "πηγή πακέτου: %{source}%{path_suffix}"
 hooks.cli_not_on_path: "✗ Το CLI δεν βρίσκεται στο PATH"
 hooks.installed: "✓ εγκατεστημένο"
@@ -258,7 +258,7 @@ hooks.marketplace_path_stale: "⚠ η διαδρομή marketplace είναι π
 hooks.installed_but_disabled: "⚠ εγκατεστημένο αλλά απενεργοποιημένο"
 hooks.not_installed: "✗ δεν έχει εγκατασταθεί"
 hooks.uninstall_skipped: "παραλείφθηκε (το CLI δεν βρίσκεται στο PATH)"
-hooks.install_succeeded: "✓ Το wt-agent-hooks είναι εγκατεστημένο για %{clis}"
+hooks.install_succeeded: "✓ Το swe-hooks είναι εγκατεστημένο για %{clis}"
 # ── Relative time + date formatting (src/ui/agents_view.rs) ─────────────────
 time.just_now: "μόλις τώρα"
 time.minute_singular: "πριν από %{count} λεπτό"

@@ -6,13 +6,13 @@ setup.title.not_available: "عامل الذكاء الاصطناعي غير مت
 setup.title.sign_in: "تسجيل الدخول مطلوب"
 
 # يتم استبدال %{agent} باسم عرض عامل الذكاء الاصطناعي في وقت التشغيل.
-setup.subtitle.copilot_missing: "عامل الذكاء الاصطناعي \"%{agent}\" غير مثبّت. اتبع الخطوات أدناه لتثبيته. لتبديل عوامل الذكاء الاصطناعي، انتقل إلى الوحدة الطرفية الذكية Settings > Agent."
-setup.subtitle.agent_missing: "عامل الذكاء الاصطناعي \"%{agent}\" غير مثبّت. يُرجى إعادة تثبيته يدويًا، ثم أعد المحاولة. لتبديل عوامل الذكاء الاصطناعي، انتقل إلى الوحدة الطرفية الذكية Settings > Agent."
+setup.subtitle.copilot_missing: "عامل الذكاء الاصطناعي \"%{agent}\" غير مثبّت. اتبع الخطوات أدناه لتثبيته. لتبديل عوامل الذكاء الاصطناعي، انتقل إلى SWE Terminal Settings > Agent."
+setup.subtitle.agent_missing: "عامل الذكاء الاصطناعي \"%{agent}\" غير مثبّت. يُرجى إعادة تثبيته يدويًا، ثم أعد المحاولة. لتبديل عوامل الذكاء الاصطناعي، انتقل إلى SWE Terminal Settings > Agent."
 setup.subtitle.authentication_required: "يتطلب عامل الذكاء الاصطناعي \"%{agent}\" المصادقة."  # Shared AI-agent auth intro; %{agent} is the display name. May stand alone; when available, a space and flow-specific guidance follow.
 setup.auth.sign_in: "اتبع الخطوات أدناه لتسجيل الدخول."  # Shared guidance for device login and initial protocol SignIn; follows the auth intro.
 setup.auth.external_sign_in: "يُرجى تسجيل الدخول عبر عامل الذكاء الاصطناعي، ثم حدد \"لقد سجّلت الدخول\" أدناه."  # External-agent sign-in, then the setup.option.retry_auth confirmation; follows the auth intro.
 setup.auth.select_method: "حدد طريقة لتسجيل الدخول للمتابعة هنا."  # Shown only inside the actual sign-in method picker; follows the auth intro.
-setup.auth.switch_agent: "لتبديل عوامل الذكاء الاصطناعي، انتقل إلى الوحدة الطرفية الذكية Settings > Agent."  # Shared auth guidance; "Agent" names the selector on the Settings "Agents" page, not the navigation label. {Locked="Settings","Agent"}
+setup.auth.switch_agent: "لتبديل عوامل الذكاء الاصطناعي، انتقل إلى SWE Terminal Settings > Agent."  # Shared auth guidance; "Agent" names the selector on the Settings "Agents" page, not the navigation label. {Locked="Settings","Agent"}
 setup.subtitle.connection_failed: "تعذر بدء تشغيل %{agent}."
 setup.subtitle.acp_missing: "خادم ACP الخاص بـ %{agent} غير مثبّت. سيتم تثبيته تلقائيًا."  # Shown when the ordinary CLI exists but its separate ACP server is missing. %{agent} is the AI agent display name. {Locked="ACP"}
 
@@ -57,8 +57,8 @@ auth.failure_wait_timeout: "لم يكتمل تسجيل الدخول في الو�
 # ── عرض الدردشة (src/ui/chat.rs) ──────────────────────────────────────────────
 chat.activity_thinking: "جارٍ التفكير…"
 # {Locked=qps-ploc,qps-ploca,qps-plocm}
-chat.welcome_title: "مرحبًا بك في الوحدة الطرفية الذكية!"
-chat.welcome_disclaimer: "يستخدم الوحدة الطرفية الذكية الذكاء الاصطناعي."
+chat.welcome_title: "مرحبًا بك في SWE Terminal!"
+chat.welcome_disclaimer: "يستخدم SWE Terminal الذكاء الاصطناعي (AI)."
 chat.plan_header: "الخطة:"
 chat.plan_marker_completed: "[x]"  # {Locked}
 chat.plan_marker_in_progress: "[>]"  # {Locked}
@@ -153,7 +153,7 @@ agents.status.error: "خطأ"
 agents.status.idle: "خامل"
 # Program status: a terminal program has completed work. This is not process exit or connection closure.
 agents.status.completed: "مكتمل"
-# Status badge for a session in use outside Intelligent Terminal's live registrations; detailed activity is not shown.
+# Status badge for a session in use outside SWE Terminal's live registrations; detailed activity is not shown.
 agents.status.in_use: "قيد الاستخدام"
 
 # ── تلميح ترحيب التخطيط (src/ui/layout.rs) ──────────────────────────────────
@@ -263,7 +263,7 @@ error.wtcli_wait_for_parse: "فشل في تحليل مخرجات wtcli wait-for"
 error.wtcli_wait_for_failed: "فشل wtcli wait-for: %{stderr}"
 
 # ── مخرجات حالة الخطافات (src/main.rs) ───────────────────────────────────────
-# {Locked="CLI","PATH","wt-agent-hooks","wta","wta hooks status","%LOCALAPPDATA%","IntelligentTerminal","wta-install-hooks.log"} - أسماء الأدوات/CLI، متغيرات البيئة، أسماء ملفات السجل
+# {Locked="CLI","PATH","swe-hooks","wta","wta hooks status","%LOCALAPPDATA%","SWETerminal","wta-install-hooks.log"} - أسماء الأدوات/CLI، متغيرات البيئة، أسماء ملفات السجل
 hooks.bundle_source: "مصدر الحزمة: %{source}%{path_suffix}"
 hooks.cli_not_on_path: "✗ CLI ليس في PATH"
 hooks.installed: "✓ مثبّت"
@@ -271,7 +271,7 @@ hooks.marketplace_path_stale: "⚠ مسار المتجر قديم"
 hooks.installed_but_disabled: "⚠ مثبّت ولكن معطّل"
 hooks.not_installed: "✗ غير مثبّت"
 hooks.uninstall_skipped: "تم التخطي (CLI ليس في PATH)"
-hooks.install_succeeded: "✓ تم تثبيت wt-agent-hooks لـ %{clis}"
+hooks.install_succeeded: "✓ تم تثبيت swe-hooks لـ %{clis}"
 # ── Relative time and date formatting ───────────────────────────────────────
 time.just_now: "الآن"
 time.minute_singular: "منذ دقيقة واحدة"
